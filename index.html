@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>스티디365 SNS 검수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE 업무용 검수 도구, 차분하고 빠르게 고르는 화면
+   IDEA 카톡 알림톡처럼 노란 머리띠를 단 시안 카드 3장을 나란히 놓고 하나를 고르는 검수대
+   PICTURE 오늘의 시안 카드 이미지 3장이 첫 화면을 차지
+   COLOUR 흰 바탕, 잉크 #17171a, 카카오 노랑 #fde400 머리띠, 브랜드 주황 #ff5722 = 게시 버튼
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 위: 제목·날짜 줄 / 가운데: 시안 3열(폰에서는 가로 스와이프) / 아래: 전체 목록 표 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17171a,#f1f1f3);--sub:light-dark(#62626b,#a3a3ad);--line:light-dark(#e6e6ea,#2a2a30);--panel:light-dark(#f6f6f8,#1b1b1f);--y:#fde400;--o:#ff5722}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--y);color:#17171a}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.lead{margin:6px 0 0;font-size:16px}
+.how{font-size:14px;background:#fff;border-radius:12px;padding:10px 14px;max-width:440px;color:#17171a}
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;white-space:nowrap}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day small{margin-left:6px;font-size:13px;opacity:.75}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:18px 0 14px}
+.meta h2{font-size:26px;margin:0;letter-spacing:-.02em}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-wait{background:#fff2b3;color:#6b5600}.s-done{background:#d7f5e1;color:#0f6b35}.s-del{background:#eee;color:#555}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cand{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.cand.chosen{outline:3px solid var(--o);outline-offset:-3px}
+.cand .top{display:flex;justify-content:space-between;align-items:center;background:var(--y);color:#17171a;padding:10px 14px;font-weight:800}
+.cand img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--panel)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.expr{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.mean{color:var(--sub);font-size:15px}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px;display:flex;align-items:center}
+.txt{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:6px;overflow-wrap:anywhere}
+.tags{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+button.go,button.cp{font:inherit;font-weight:700;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button.go{flex:1;background:var(--o);color:#fff;border:0}
+button.go:disabled{background:var(--line);color:var(--sub);cursor:default}
+button.cp{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,.day:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
+h3{font-size:22px;margin:0 0 12px;letter-spacing:-.02em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700}
+td.nw{white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--sub);background:var(--panel);border-radius:16px}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dl{padding:22px}
+.dl h4{margin:0 0 6px;font-size:22px}
+.dl ol{padding-left:20px;margin:12px 0}
+.dl li{margin:8px 0}
+.say{display:flex;gap:8px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px;font-weight:700}
+.say span{flex:1}
+.dl a{color:var(--o);font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:900px){.cands{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cand{scroll-snap-align:start}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sub);font-size:13px;flex:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>오늘의 시안 검수</h1><p class="lead">스티디365 인스타·쓰레드 · 매일 아침 7시에 시안 3개가 올라와요</p></div>
+  <div class="how">마음에 드는 시안의 <b>이 시안으로 게시</b>를 누르면 게시 요청 방법이 나와요. 요청하기 전에는 절대 자동으로 올라가지 않아요.</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <nav class="days" id="days" aria-label="날짜"></nav>
+  <div class="meta" id="meta"></div>
+  <section class="cands" id="cands"><div class="empty">시안을 불러오는 중…</div></section>
+
+  <section style="margin-top:44px">
+    <h3>전체 기록</h3>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>날짜</th><th>상태</th><th>언어</th><th>주제</th><th>게시한 표현</th><th>후보</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">스프레드시트로 보려면 구글 시트에 <code id="csvf"></code> 를 붙여넣으세요.</p>
+  </section>
+</div></main>
+
+<dialog id="dlg"><div class="dl">
+  <h4 id="dt"></h4>
+  <p class="note" id="dd"></p>
+  <ol>
+    <li>Claude에게 이렇게 말하기 (가장 쉬움)
+      <div class="say"><span id="ds"></span><button class="cp" id="dcp">복사</button></div></li>
+    <li>또는 직접: <a id="dlink" href="#" target="_blank" rel="noopener">GitHub 게시 화면</a> → <b>Run workflow</b> → 날짜 <b id="d1"></b>, 시안 번호 <b id="d2"></b>, 확인란에 <b>게시</b> 입력 → 실행</li>
+  </ol>
+  <div class="row"><button class="cp" id="dclose" style="flex:1">닫기</button></div>
+</div></dialog>
+
+<script>
+{
+const REPO = "steady365/steady365-sns-bot";
+const ACTIONS = `https://github.com/${REPO}/actions/workflows/publish-approved.yml`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD = "일월화수목금토";
+const fmt = d => { const [y,m,dd] = d.split("-").map(Number); const w = new Date(y, m-1, dd).getDay(); return `${m}월 ${dd}일 (${WD[w]})`; };
+const chip = s => `<span class="chip ${s==="게시완료"?"s-done":s==="삭제"?"s-del":"s-wait"}">${esc(s)}</span>`;
+let days = [], cur = null;
+
+const $ = id => document.getElementById(id);
+$("csvf").textContent = `=IMPORTDATA("https://raw.githubusercontent.com/${REPO}/main/posts/index.csv")`;
+
+function renderDays(){
+  $("days").innerHTML = days.map((d,i) => `<button class="day" data-i="${i}" aria-pressed="${d===cur}">${esc(fmt(d.date))}<small>${esc(d.status)}</small></button>`).join("");
+}
+function renderDay(){
+  const d = cur;
+  if (!d){ $("cands").innerHTML = `<div class="empty">아직 시안이 없어요. 매일 아침 7시에 만들어져요.</div>`; $("meta").innerHTML=""; return; }
+  $("meta").innerHTML = `<h2>${esc(fmt(d.date))}</h2>${chip(d.status)}<span>${esc(d.language)} · ${esc(d.theme)}</span>`;
+  const locked = d.status !== "검수대기";
+  $("cands").innerHTML = d.candidates.map(c => `
+    <article class="cand ${d.chosen===c.n?"chosen":""}">
+      <div class="top"><span>시안 ${c.n}</span><span>${d.chosen===c.n?"게시한 시안":""}</span></div>
+      <img src="${esc(c.card)}?v=${esc(d.date)}" alt="시안 ${c.n} 카드: ${esc(c.expression)}" loading="lazy">
+      <div class="body">
+        <div class="expr">${esc(c.expression)}</div>
+        <div class="mean">${esc(c.pron_ko)} · ${esc(c.meaning)}</div>
+        <details open><summary>인스타 캡션</summary><div class="txt">${esc(c.ig_caption)}</div><div class="tags">${esc((c.hashtags||[]).join(" "))}</div></details>
+        <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
+        <div class="row"><button class="go" data-n="${c.n}" ${locked?"disabled":""}>${locked?(d.chosen===c.n?"게시됨":"선택 안 됨"):"이 시안으로 게시"}</button></div>
+      </div>
+    </article>`).join("");
+}
+function renderTable(){
+  $("tbl").tBodies[0].innerHTML = days.map(d => {
+    const ch = d.candidates.find(c => c.n === d.chosen);
+    return `<tr><td class="nw">${esc(fmt(d.date))}</td><td>${chip(d.status)}</td><td class="nw">${esc(d.language)}</td><td>${esc(d.theme)}</td><td>${esc(ch ? ch.expression : "-")}</td><td>${esc(d.candidates.map(c=>c.expression).join(" / "))}</td></tr>`;
+  }).join("");
+}
+function openDlg(n){
+  const c = cur.candidates.find(x => x.n === n);
+  $("dt").textContent = `${fmt(cur.date)} 시안 ${n} 게시`;
+  $("dd").textContent = `“${c.expression}” 카드가 인스타그램 피드와 쓰레드에 동시에 올라가요.`;
+  $("ds").textContent = `${cur.date} 시안 ${n}번 게시해줘`;
+  $("d1").textContent = cur.date; $("d2").textContent = n;
+  $("dlink").href = ACTIONS;
+  $("dlg").showModal();
+}
+$("days").addEventListener("click", e => { const b = e.target.closest(".day"); if(!b) return; cur = days[+b.dataset.i]; location.hash = "d" + cur.date.replaceAll("-",""); renderDays(); renderDay(); });
+$("cands").addEventListener("click", e => { const b = e.target.closest("button.go"); if(b && !b.disabled) openDlg(+b.dataset.n); });
+$("dclose").addEventListener("click", () => $("dlg").close());
+$("dcp").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ds").textContent); $("dcp").textContent = "복사됨"; setTimeout(()=>$("dcp").textContent="복사",1500); } catch { $("dcp").textContent = "직접 복사해 주세요"; } });
+
+fetch(`posts/index.json?t=${Date.now()}`).then(r => r.json()).then(data => {
+  days = data;
+  const h = location.hash.slice(2);
+  cur = days.find(d => d.date.replaceAll("-","") === h) || days.find(d => d.status === "검수대기") || days[0] || null;
+  renderDays(); renderDay(); renderTable();
+}).catch(() => { $("cands").innerHTML = `<div class="empty">목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>`; });
+}
+</script>
+</body>
+</html>
