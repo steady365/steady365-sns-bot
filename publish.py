@@ -58,3 +58,13 @@ def refresh_threads_token(token: str) -> dict:
     return _check(requests.get(f"{THREADS_GRAPH.rsplit('/v1.0', 1)[0]}/refresh_access_token", params={
         "grant_type": "th_refresh_token", "access_token": token,
     }, timeout=30))
+
+
+def delete_instagram(media_id: str):
+    return _check(requests.delete(f"{IG_GRAPH}/{media_id}",
+                                  params={"access_token": os.environ["IG_ACCESS_TOKEN"]}, timeout=30))
+
+
+def delete_threads(media_id: str):
+    return _check(requests.delete(f"{THREADS_GRAPH}/{media_id}",
+                                  params={"access_token": os.environ["THREADS_ACCESS_TOKEN"]}, timeout=30))

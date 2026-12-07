@@ -1,0 +1,33 @@
+name: 게시물 삭제
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "삭제할 게시 날짜 (YYYY-MM-DD)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 삭제
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python bot.py delete "${{ inputs.date }}"
+      - name: 결과 기록
+        if: always()
+        run: |
+          git config user.name "steady365-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts
+          git diff --cached --quiet || (git commit -m "post: ${{ inputs.date }} 삭제" && git push)

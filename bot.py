@@ -111,6 +111,29 @@ def cmd_publish():
         sys.exit("게시 실패:\n" + "\n".join(errors))
 
 
+def cmd_delete(d: str):
+    from publish import delete_instagram, delete_threads
+    result_path = POSTS / d / "result.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    errors = []
+    for name, fn in [("instagram", delete_instagram), ("threads", delete_threads)]:
+        mid = result.get(name)
+        if not mid:
+            continue
+        try:
+            fn(mid)
+            result[name] = None
+            result.setdefault("deleted", {})[name] = mid
+            print(f"{name}: 삭제 완료 ({mid})")
+        except Exception as e:
+            errors.append(f"{name}: {e}")
+            print(f"{name}: 삭제 실패 — {e}", file=sys.stderr)
+    result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if errors:
+        sys.exit("
+".join(errors))
+
+
 def cmd_refresh_threads():
     from publish import refresh_threads_token
     data = refresh_threads_token(os.environ["THREADS_ACCESS_TOKEN"])
@@ -127,6 +150,8 @@ if __name__ == "__main__":
         cmd_generate("--sample" in args)
     elif args[0] == "publish":
         cmd_publish()
+    elif args[0] == "delete":
+        cmd_delete(args[1])
     elif args[0] == "refresh-threads":
         cmd_refresh_threads()
     else:
