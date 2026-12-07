@@ -130,8 +130,7 @@ def cmd_delete(d: str):
             print(f"{name}: 삭제 실패 — {e}", file=sys.stderr)
     result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     if errors:
-        sys.exit("
-".join(errors))
+        sys.exit(chr(10).join(errors))
 
 
 def cmd_refresh_threads():
