@@ -1,0 +1,48 @@
+name: 검수 완료 시안 게시
+
+# 사람이 직접 실행할 때만 게시됩니다. 자동 실행(schedule)은 없습니다.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "게시할 날짜 (YYYY-MM-DD)"
+        required: true
+      candidate:
+        description: "게시할 시안 번호 (1, 2, 3)"
+        required: true
+      confirm:
+        description: "정말 게시하려면 '게시' 라고 입력"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sns-bot
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: inputs.confirm == '게시'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 인스타·쓰레드 게시
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python bot.py publish "${{ inputs.date }}" "${{ inputs.candidate }}"
+      - name: 게시 결과 기록
+        if: always()
+        run: |
+          git config user.name "steady365-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts
+          git diff --cached --quiet || (git commit -m "post: ${{ inputs.date }} 시안 ${{ inputs.candidate }} 게시" && git push)

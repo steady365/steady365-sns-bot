@@ -1,63 +1,46 @@
-name: 매일 인스타·쓰레드 게시
+name: 매일 시안 생성 (게시 안 함)
 
 on:
   schedule:
-    - cron: "30 3 * * *"   # 매일 12:30 KST (UTC 03:30). GitHub 사정으로 몇 분~수십 분 늦을 수 있음
-  workflow_dispatch:        # Actions 탭에서 수동 실행 가능
+    - cron: "0 22 * * *"   # 매일 07:00 KST (UTC 22:00 전날) — 아침에 검수할 수 있게
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "시안 만들 날짜 (비우면 오늘, YYYY-MM-DD)"
+        required: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-post
+  group: sns-bot
   cancel-in-progress: false
 
 jobs:
-  post:
+  draft:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - name: 일본어·중국어·이모지 폰트 설치
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji
-
       - name: 패키지·브라우저 설치
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-
-      - name: 오늘 콘텐츠 생성
+      - name: 시안 3개 생성
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRAFT_DATE: ${{ inputs.date }}
         run: python bot.py generate
-
-      - name: 이미지 커밋 (Meta가 가져갈 공개 URL 만들기)
-        id: push
+      - name: 시안 저장
         run: |
           git config user.name "steady365-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add posts
-          git diff --cached --quiet || git commit -m "post: $(TZ=Asia/Seoul date +%F) 콘텐츠"
+          git diff --cached --quiet || git commit -m "draft: $(TZ=Asia/Seoul date +%F) 시안"
           git push
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: 인스타·쓰레드 게시
-        env:
-          IMAGE_COMMIT_SHA: ${{ steps.push.outputs.sha }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-        run: python bot.py publish
-
-      - name: 게시 결과 기록
-        if: always()
-        run: |
-          git add posts
-          git diff --cached --quiet || (git commit -m "post: $(TZ=Asia/Seoul date +%F) 게시 결과" && git push)

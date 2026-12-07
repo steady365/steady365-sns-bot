@@ -6,7 +6,7 @@ import anthropic
 
 from config import BRAND, MODEL, THEMES, WEEKDAY_LANG, HASHTAGS_BASE, HASHTAGS_LANG
 
-SCHEMA = {
+ITEM = {
     "type": "object",
     "additionalProperties": False,
     "required": [
@@ -29,6 +29,11 @@ SCHEMA = {
         },
     },
 }
+SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["candidates"],
+    "properties": {"candidates": {"type": "array", "items": ITEM,
+                                  "description": "서로 다른 표현·다른 훅으로 만든 시안 후보들"}},
+}
 
 
 def todays_plan(today: date) -> tuple[str, str]:
@@ -38,7 +43,7 @@ def todays_plan(today: date) -> tuple[str, str]:
     return lang, theme
 
 
-def generate(today: date, recent_expressions: list[str]) -> dict:
+def generate(today: date, recent_expressions: list[str], n: int = 3) -> list[dict]:
     lang, theme = todays_plan(today)
     client = anthropic.Anthropic()
 
@@ -52,7 +57,8 @@ def generate(today: date, recent_expressions: list[str]) -> dict:
     )
     avoid = ", ".join(recent_expressions[-60:]) or "(없음)"
     prompt = (
-        f"오늘({today.isoformat()}) 올릴 게시물을 만들어 주세요.\n"
+        f"오늘({today.isoformat()}) 올릴 게시물 시안을 정확히 {n}개 만들어 주세요. "
+        "담당자가 이 중 하나를 골라 게시하므로, 시안마다 표현과 첫 줄 훅을 서로 다르게 하세요.\n"
         f"- 언어: {lang}\n- 주제: {theme}\n"
         f"- 최근에 이미 쓴 표현(겹치지 않게): {avoid}\n\n"
         "인스타 캡션 구성: 첫 줄은 스크롤을 멈추게 하는 짧은 훅 → 표현과 뜻 → 예문과 해석 → 쓰임 팁 → "
@@ -76,13 +82,15 @@ def generate(today: date, recent_expressions: list[str]) -> dict:
         raise RuntimeError("응답이 max_tokens에서 잘렸습니다.")
 
     text = next(b.text for b in response.content if b.type == "text")
-    data = json.loads(text)
-    data["language"] = lang
-    data["theme"] = theme
-    data["hashtags"] = _hashtags(lang, data.pop("extra_hashtags"))
-    if len(data["threads_text"]) > 500:  # Threads 한도 500자
-        data["threads_text"] = data["threads_text"][:497] + "…"
-    return data
+    out = []
+    for data in json.loads(text)["candidates"][:n]:
+        data["language"] = lang
+        data["theme"] = theme
+        data["hashtags"] = _hashtags(lang, data.pop("extra_hashtags"))
+        if len(data["threads_text"]) > 500:  # Threads 한도 500자
+            data["threads_text"] = data["threads_text"][:497] + "…"
+        out.append(data)
+    return out
 
 
 def _hashtags(lang: str, extra: list[str]) -> list[str]:
