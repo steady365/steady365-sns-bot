@@ -13,6 +13,7 @@ import sys
 import requests
 
 GRAPH = "https://graph.facebook.com/v23.0"
+META_APP_ID = "1704096311103715"  # Steady365 Auto Post
 THREADS = "https://graph.threads.net"
 
 
