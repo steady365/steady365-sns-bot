@@ -75,12 +75,9 @@ def main():
         set_secret(repo, "IG_USER_ID", ig_id)
         set_secret(repo, "IG_ACCESS_TOKEN", page["access_token"])  # 장기 사용자 토큰에서 나온 페이지 토큰은 만료 없음
 
-    print("\n[3/4] 쓰레드 — Threads 사용 사례의 앱 시크릿, User Token Generator에서 만든 토큰")
-    th_secret = ask("Threads 앱 시크릿")
-    if th_secret:
-        short = ask("Threads 사용자 토큰")
-        long_tok = get(f"{THREADS}/access_token", grant_type="th_exchange_token",
-                       client_secret=th_secret, access_token=short)["access_token"]
+    print("\n[3/4] 쓰레드 — Threads 이용 사례 '설정' 화면의 사용자 토큰 생성기에서 만든 토큰 (60일짜리 장기 토큰)")
+    long_tok = ask("Threads 사용자 토큰")
+    if long_tok:
         me = get(f"{THREADS}/v1.0/me", fields="id,username", access_token=long_tok)
         print(f"  쓰레드 @{me.get('username')}")
         set_secret(repo, "THREADS_USER_ID", me["id"])
