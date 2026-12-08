@@ -1,8 +1,8 @@
-name: 매일 시안 생성 (게시 안 함)
+name: (예전 방식) 슬롯별 시안 자동 생성 (게시 안 함)
 
+# 2026-12-08부터 매일 아침은 '오늘의 레퍼 12'(refs-daily.yml) → 고른 레퍼로 시안(make-drafts.yml).
+# 이 방식(슬롯마다 자동 3개)은 필요할 때 손으로만 실행.
 on:
-  schedule:
-    - cron: "0 22 * * *"   # 매일 07:00 KST (UTC 22:00 전날) — 아침에 검수할 수 있게
   workflow_dispatch:
     inputs:
       date:

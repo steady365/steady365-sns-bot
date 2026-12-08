@@ -5,6 +5,8 @@
   python bot.py generate --sample        API 없이 예시 카드만 그려보기
   python bot.py publish 날짜 슬롯 번호    검수한 시안을 인스타·쓰레드에 게시 (사람이 직접 요청할 때만)
   python bot.py delete 날짜 슬롯          게시물 삭제
+  python bot.py refs [날짜]              오늘의 레퍼 12개 고르기 (경쟁 계정 여러 곳)
+  python bot.py make 날짜 3,7,9:ja       고른 레퍼 번호로 그 화면을 닮은 시안 만들기 (:슬롯 으로 언어 바꾸기)
   python bot.py index                    관리 화면용 목록 갱신
   python bot.py refresh-threads          쓰레드 토큰 연장 (새 토큰을 출력)
 슬롯: en(영어) ja(일본어) zh(중국어) news(오늘의 뉴스)
@@ -173,8 +175,10 @@ def build_index():
                               "format": fmt, "format_label": FORMAT_LABEL.get(fmt, fmt),
                               "status": slot_status(res), "chosen": res.get("chosen"),
                               "instagram": res.get("instagram"), "threads": res.get("threads"), "candidates": cands})
-        if slots:
-            days.append({"date": day.name, "slots": slots})
+        rf = day / "refs.json"
+        refs = json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else None
+        if slots or refs:
+            days.append({"date": day.name, "slots": slots, "refs": refs})
     (POSTS / "index.json").write_text(json.dumps(days, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(POSTS / "index.csv", "w", encoding="utf-8", newline="") as fp:
         w = csv.writer(fp)
@@ -292,6 +296,16 @@ if __name__ == "__main__":
         cmd_publish(args[1], args[2], int(args[3]))
     elif args[0] == "delete" and len(args) == 3:
         cmd_delete(args[1], args[2])
+    elif args[0] == "refs":  # 오늘의 레퍼 12 고르기
+        from ref_flow import pick_daily
+        pick_daily(_date.fromisoformat(args[1]) if len(args) > 1 else today())
+        build_index()
+    elif args[0] == "make" and len(args) == 3:  # 고른 레퍼로 시안: make 날짜 3,7,9:ja
+        from ref_flow import make
+        bad = make(_date.fromisoformat(args[1]), args[2], load_history())
+        build_index()
+        if bad:
+            sys.exit(f"만들지 못한 레퍼: {bad}")
     elif args[0] == "index":
         build_index()
     elif args[0] == "refresh-threads":

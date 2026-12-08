@@ -300,9 +300,9 @@ def _call(prompt: str, schema: dict, n: int) -> list[dict]:
     return json.loads(next(b.text for b in resp.content if b.type == "text"))["candidates"][:n]
 
 
-def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card") -> list[dict]:
+def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card", opts: list[dict] | None = None) -> list[dict]:
     theme = theme_for(lang, today)
-    opts = ref_options(lang, fmt)
+    opts = ref_options(lang, fmt) if opts is None else opts
     what = {"card": "표현 카드 1장", "reel": "세로 릴스(15~25초)", "carousel": "6장짜리 캐러셀(표지 + 문장 4장 + 마무리)"}[fmt]
     prompt = (
         f"오늘({today.isoformat()}) 올릴 {lang} {what} 시안을 정확히 {n}개 만들어 주세요. "
@@ -329,9 +329,10 @@ def research_news(today: date, recent: list[str]) -> str:
     """웹 검색으로 오늘 다룰 만한 뉴스 후보를 조사한다 (출처 URL 포함 메모)."""
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": (
-        f"오늘은 {today.isoformat()}입니다. 최근 24~48시간의 해외·국내 뉴스 중 '롱블랙·뉴닉' 독자가 좋아할 만한 "
-        "비즈니스·테크·트렌드·문화·라이프스타일 뉴스 후보 5개를 웹 검색으로 찾아 주세요. "
-        "정치·사건사고·전쟁·재난·특정인 비방은 제외. 영어권 매체 기사를 우선하세요(영어 학습과 연결하기 위해).\n"
+        f"오늘은 {today.isoformat()}입니다. 최근 24~48시간 뉴스 중 한국 2030 직장인이 궁금해할 "
+        "경제(금리·환율·주식·물가·월급), 부동산(집값·청약·전월세·대출), AI 트렌드(새 서비스·일자리·빅테크) 뉴스 후보 5개를 "
+        "웹 검색으로 찾아 주세요. 세 분야가 고르게 섞이게 하고, 내 돈·내 일에 어떤 영향이 있는지 말할 수 있는 뉴스를 고르세요. "
+        "정치·사건사고·전쟁·재난·특정인 비방은 제외. 국내·해외 매체 모두 좋아요(영어 문장은 나중에 직접 씁니다).\n"
         f"최근에 이미 다룬 주제(제외): {', '.join(recent[-20:]) or '(없음)'}\n"
         "후보마다: 제목, 매체, 날짜, URL, 핵심 사실 3줄, 왜 흥미로운지 1줄. 기사에서 확인한 사실만 쓰세요.")}]
     for _ in range(6):
@@ -347,9 +348,9 @@ def research_news(today: date, recent: list[str]) -> str:
     return "\n".join(b.text for b in resp.content if b.type == "text")
 
 
-def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel") -> list[dict]:
+def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel", opts: list[dict] | None = None) -> list[dict]:
     brief = research_news(today, recent)
-    opts = ref_options("뉴스", fmt)
+    opts = ref_options("뉴스", fmt) if opts is None else opts
     if fmt == "reel":
         shape = ("세로 릴스(20~30초) 시안. 구성: 훅 → 헤드라인 → 3단 설명(beats: 사실→맥락→의미) → 한 줄 인사이트 → "
                  "영어로 한 줄(원어민 음성) → 핵심 표현. 잘된 뉴스 릴스는 '사람 한 명'의 이야기와 얼굴이 보였어요 "

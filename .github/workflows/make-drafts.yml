@@ -1,0 +1,49 @@
+name: ② 고른 레퍼로 시안 만들기 (게시 안 함)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "날짜 (YYYY-MM-DD)"
+        required: true
+      picks:
+        description: "고른 레퍼 번호, 쉼표로 (예: 1,4,8,11 · 언어를 바꾸려면 4:ja)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sns-bot
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 폰트·영상 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+      - name: 패키지·브라우저 설치
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: 레퍼 화면을 보고 닮은 시안 만들기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python bot.py make ${{ inputs.date }} "${{ inputs.picks }}"
+      - name: 시안 저장
+        if: always()
+        run: |
+          git config user.name "steady365-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts
+          git diff --cached --quiet || git commit -m "draft: ${{ inputs.date }} 레퍼 ${{ inputs.picks }}번으로 시안"
+          git pull --rebase && git push

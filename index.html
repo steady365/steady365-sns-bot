@@ -90,6 +90,24 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .vsgrid .body{padding:0}
 .took{font-size:13.5px;line-height:1.55;background:light-dark(#f3f6ff,#18203a);border-radius:10px;padding:10px 12px}
 .took b{display:block;font-size:13px;margin-top:4px}.took b:first-child{margin-top:0}
+.pr{margin:18px 0 8px;border:2px solid #17171a;border-radius:18px;padding:16px}
+.pr h3{margin:0 0 4px}
+.prg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.prc{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.prc.on{outline:3px solid var(--o);outline-offset:-3px}
+.prc.done{opacity:.6}
+.prc .pt{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:13px;background:var(--panel)}
+.prc .pt b{font-size:18px;background:#17171a;color:#fff;border-radius:8px;padding:0 8px}
+.prc .pt .g{font-weight:800}
+.prc iframe{width:100%;height:470px;border:0;background:#fff}
+.prc .pi{font-size:12.5px;line-height:1.5;color:var(--sub);padding:8px 10px}
+.prc label{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800;padding:10px;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.prc label input{width:20px;height:20px;accent-color:var(--o)}
+.prbar{position:sticky;bottom:10px;z-index:5;margin-top:12px;background:#17171a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prbar span{flex:1;font-weight:700}
+.prbar a{color:var(--y);font-weight:700;font-size:14px}
+@media(max-width:1100px){.prg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.prg{grid-template-columns:1fr}}
 @media(max-width:900px){.cands.vsmode{grid-auto-columns:94%}.vsgrid{grid-template-columns:1fr 1fr}.vsgrid .arrow{display:none}.vsgrid .body{grid-column:1/-1}.vsgrid iframe{height:480px}}
 @media(max-width:900px){.cands{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cand{scroll-snap-align:start}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sub);font-size:13px;flex:none}}
@@ -97,12 +115,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div><h1>오늘의 시안 검수</h1><p class="lead">스티디365 인스타·쓰레드 · 매일 아침 7시, 영어·일본어·중국어·오늘의 뉴스 4개 슬롯에 시안이 3개씩 올라와요</p></div>
-  <div class="how">마음에 드는 시안의 <b>이 시안으로 게시</b>를 누르면 게시 요청 방법이 나와요. 요청하기 전에는 절대 자동으로 올라가지 않아요.</div>
+  <div><h1>오늘의 시안 검수</h1><p class="lead">스티디365 인스타·쓰레드 · 매일 아침 7시, 경쟁 계정 여러 곳의 잘된 게시물 12개가 올라와요 → 3~4개 고르면 그 화면을 닮은 시안을 만들어요</p></div>
+  <div class="how"><b>① 레퍼 고르기</b> → <b>② 레퍼 › 우리 비교</b> → 마음에 드는 시안의 <b>이 시안으로 게시</b>를 누르면 게시 요청 방법이 나와요. 요청하기 전에는 절대 자동으로 올라가지 않아요.</div>
 </div></header>
 
 <main class="band"><div class="wrap">
   <nav class="days" id="days" aria-label="날짜"></nav>
+  <section class="pr" id="pr" hidden></section>
   <div class="slots" id="slots" aria-label="슬롯"></div>
   <div class="meta" id="meta"></div>
   <section class="cands" id="cands"><div class="empty">시안을 불러오는 중…</div></section>
@@ -144,6 +163,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 {
 const REPO = "steady365/steady365-sns-bot";
 const ACTIONS = `https://github.com/${REPO}/actions/workflows/publish-approved.yml`;
+const MAKE = `https://github.com/${REPO}/actions/workflows/make-drafts.yml`;
+const SLOTNAME = {en:"영어", ja:"일본어", zh:"중국어", news:"오늘의 뉴스"};
+const FMTNAME = {reel:"릴스", carousel:"캐러셀", image:"이미지 1장"};
+let sel = new Set();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WD = "일월화수목금토";
 const fmt = d => { const [y,m,dd] = d.split("-").map(Number); const w = new Date(y, m-1, dd).getDay(); return `${m}월 ${dd}일 (${WD[w]})`; };
@@ -151,10 +174,10 @@ const chip = s => `<span class="chip ${s==="게시완료"?"s-done":s==="삭제"?
 let days = [], cur = null, slot = null;
 const $ = id => document.getElementById(id);
 $("csvf").textContent = `=IMPORTDATA("https://raw.githubusercontent.com/${REPO}/main/posts/index.csv")`;
-const waiting = d => d.slots.filter(s => s.status === "검수대기").length;
+const waiting = d => d.slots.filter(s => s.status === "검수대기").length + (d.refs && !(d.refs.picked||[]).length ? 1 : 0);
 
 function renderDays(){
-  $("days").innerHTML = days.map((d,i) => `<button class="day" data-i="${i}" aria-pressed="${d===cur}">${esc(fmt(d.date))}<small>${waiting(d) ? "검수대기 " + waiting(d) : "완료"}</small></button>`).join("");
+  $("days").innerHTML = days.map((d,i) => `<button class="day" data-i="${i}" aria-pressed="${d===cur}">${esc(fmt(d.date))}<small>${d.refs && !(d.refs.picked||[]).length ? "레퍼 고르기" : waiting(d) ? "검수대기 " + waiting(d) : "완료"}</small></button>`).join("");
 }
 function renderSlots(){
   $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.format_label || "")} · ${esc(s.status)}</small></button>`).join("") : "";
@@ -172,9 +195,29 @@ function refFig(r){
     <iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼런스 게시물 ${esc(r.username)}"></iframe>
     <a class="tags" href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 원본 보기 ↗</a></figure>`;
 }
+function renderPick(){
+  const R = cur && cur.refs;
+  $("pr").hidden = !R;
+  if (!R) return;
+  const picked = new Set(R.picked || []);
+  const say = () => `${fmt(cur.date)} 레퍼 ${[...sel].sort((a,b)=>a-b).join(", ")}번으로 시안 만들어줘`;
+  $("pr").innerHTML = `<h3>① 오늘의 레퍼 ${R.refs.length} — 3~4개 골라 주세요</h3>
+    <p class="note">경쟁 계정 ${new Set(R.refs.map(r=>r.username)).size}곳에서 잘된 게시물만 골랐어요(분야마다 3개, 계정은 모두 다르게). 고른 레퍼의 화면(배경·글씨 배치·크기·요소)을 그대로 닮게, 내용만 스티디365 것으로 만들어요.${picked.size ? ` <b>이미 만든 레퍼: ${[...picked].join(", ")}번</b>` : ""}</p>
+    <div class="prg">${R.refs.map(r => `<div class="prc ${sel.has(r.n)?"on":""} ${picked.has(r.n)?"done":""}">
+      <div class="pt"><b>${r.n}</b><span class="g">${esc(SLOTNAME[r.slot])}</span><span>${esc(FMTNAME[r.format]||r.format)}</span></div>
+      <iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼 ${r.n} ${esc(r.username)}"></iframe>
+      <div class="pi">@${esc(r.username)} · 좋아요 ${Number(r.like_count||0).toLocaleString()}${r.x_median ? ` · 평균의 ${r.x_median}배` : ""}<br>${esc(r.production||"")} · 사람: ${esc(r.people||"")}<br>${esc(r.why_it_works||"")}</div>
+      <label><input type="checkbox" data-n="${r.n}" ${sel.has(r.n)?"checked":""} ${picked.has(r.n)?"disabled":""}> ${picked.has(r.n)?"시안 만듦":"이걸로 만들기"}</label>
+    </div>`).join("")}</div>
+    <div class="prbar"><span id="prs">${sel.size ? say() : "만들고 싶은 레퍼에 체크하세요"}</span>
+      <button class="cp" id="prcp" ${sel.size?"":"disabled"}>복사해서 Claude에게 보내기</button>
+      <a href="${MAKE}" target="_blank" rel="noopener">또는 GitHub에서 직접 (날짜 ${esc(cur.date)}, 번호 ${[...sel].sort((a,b)=>a-b).join(",") || "-"})</a></div>`;
+}
+$("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
+$("pr").addEventListener("click", async e => { if(!e.target.closest("#prcp")) return; try { await navigator.clipboard.writeText($("prs").textContent); e.target.textContent = "복사됨"; } catch { e.target.textContent = "직접 복사해 주세요"; } });
 function renderDay(){
   const s = slot;
-  if (!s){ $("cands").innerHTML = `<div class="empty">아직 시안이 없어요. 매일 아침 7시에 만들어져요.</div>`; $("meta").innerHTML=""; return; }
+  if (!s){ $("cands").innerHTML = `<div class="empty">${cur && cur.refs ? "아직 시안이 없어요. 위에서 레퍼를 골라 주세요." : "아직 시안이 없어요. 매일 아침 7시에 만들어져요."}</div>`; $("meta").innerHTML=""; return; }
   $("meta").innerHTML = `<h2>${esc(fmt(cur.date))} · ${esc(s.label)} ${esc(s.format_label || "")}</h2>${chip(s.status)}<span>${esc(s.theme)}</span>`;
   const locked = s.status !== "검수대기";
   const vs = s.candidates.some(c => c.ref);
@@ -184,7 +227,7 @@ function renderDay(){
       <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
       ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}</figure>` : media(c)}
       <div class="body">
-        ${c.ref ? `<div class="took"><b>레퍼에서 가져온 것</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
+        ${c.ref ? `<div class="took">${c.ref_pick ? `<b>오늘의 레퍼 ${c.ref_pick}번</b>` : ""}${c.ref_copied ? `<b>레퍼 화면에서 옮긴 것</b>${esc(c.ref_copied)}` : ""}<b>레퍼에서 가져온 구성</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
         <div class="expr">${esc(c.expression)}</div>
         <div class="mean">${c.pron_ko ? esc(c.pron_ko) + " · " : ""}${esc(c.meaning)}</div>
         ${c.reference_note ? `<div class="ref"><b>참고 패턴</b>${esc(c.pattern_id || "")} — ${esc(c.reference_note)}</div>` : ""}
@@ -212,9 +255,10 @@ function openDlg(n){
   $("dlg").showModal();
 }
 function pick(d, s){
+  if (d !== cur) sel = new Set();
   cur = d; slot = s || (d && (d.slots.find(x => x.status === "검수대기") || d.slots[0])) || null;
-  if (cur && slot) location.hash = "d" + cur.date.replaceAll("-","") + "-" + slot.slot;
-  renderDays(); renderSlots(); renderDay();
+  if (cur) location.hash = "d" + cur.date.replaceAll("-","") + (slot ? "-" + slot.slot : "");
+  renderDays(); renderSlots(); renderPick(); renderDay();
 }
 $("days").addEventListener("click", e => { const b = e.target.closest(".day"); if(b) pick(days[+b.dataset.i]); });
 $("slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if(b) pick(cur, cur.slots[+b.dataset.i]); });
