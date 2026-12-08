@@ -105,7 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .prc label input{width:20px;height:20px;accent-color:var(--o)}
 .prbar{position:sticky;bottom:10px;z-index:5;margin-top:12px;background:#17171a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .prbar span{flex:1;font-weight:700}
-.prbar a{color:var(--y);font-weight:700;font-size:14px}
+.prbar a{color:var(--y);font-weight:700;font-size:14px}.prbar a.gobtn{background:var(--o);color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;text-decoration:none}
 @media(max-width:1100px){.prg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.prg{grid-template-columns:1fr}}
 @media(max-width:900px){.cands.vsmode{grid-auto-columns:94%}.vsgrid{grid-template-columns:1fr 1fr}.vsgrid .arrow{display:none}.vsgrid .body{grid-column:1/-1}.vsgrid iframe{height:480px}}
@@ -210,11 +210,18 @@ function renderPick(){
       <label><input type="checkbox" data-n="${r.n}" ${sel.has(r.n)?"checked":""} ${picked.has(r.n)?"disabled":""}> ${picked.has(r.n)?"시안 만듦":"이걸로 만들기"}</label>
     </div>`).join("")}</div>
     <div class="prbar"><span id="prs">${sel.size ? say() : "만들고 싶은 레퍼에 체크하세요"}</span>
-      <button class="cp" id="prcp" ${sel.size?"":"disabled"}>복사해서 Claude에게 보내기</button>
-      <a href="${MAKE}" target="_blank" rel="noopener">또는 GitHub에서 직접 (날짜 ${esc(cur.date)}, 번호 ${[...sel].sort((a,b)=>a-b).join(",") || "-"})</a></div>`;
+      ${sel.size ? `<a class="gobtn" href="https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`시안 만들기 ${cur.date} ${[...sel].sort((a,b)=>a-b).join(",")}`)}&body=${encodeURIComponent("아래 초록색 Create 버튼을 누르면 바로 시안 만들기가 시작돼요. (글·화면 → 힉스필드 그림 → 완성)")}" target="_blank" rel="noopener">바로 만들기 →</a>` : ""}
+      <button class="cp" id="prcp" ${sel.size?"":"disabled"}>Claude에게 보낼 문장 복사</button></div>
+    <p class="note">바로 만들기를 누르면 GitHub 창이 열려요 → 초록색 <b>Create</b> 버튼 한 번이면 시작돼요. 10~20분 뒤 대시보드에 올라와요.</p>`;
 }
 $("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
-$("pr").addEventListener("click", async e => { if(!e.target.closest("#prcp")) return; try { await navigator.clipboard.writeText($("prs").textContent); e.target.textContent = "복사됨"; } catch { e.target.textContent = "직접 복사해 주세요"; } });
+$("pr").addEventListener("click", async e => {
+  const b = e.target.closest("#prcp"); if(!b) return;
+  const text = $("prs").textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  b.textContent = "복사됨 ✓";
+});
 function renderDay(){
   const s = slot;
   if (!s){ $("cands").innerHTML = `<div class="empty">${cur && cur.refs ? "아직 시안이 없어요. 위에서 레퍼를 골라 주세요." : "아직 시안이 없어요. 매일 아침 7시에 만들어져요."}</div>`; $("meta").innerHTML=""; return; }
