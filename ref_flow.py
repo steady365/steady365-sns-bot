@@ -36,6 +36,8 @@ KO_VOICE = "ko-KR-SunHiNeural"
 PER_GROUP = 3
 NO_REPEAT_DAYS = 30
 MIN_X = 1.5  # 기준점: 그 계정 평소 좋아요의 1.5배 이상 받은 글만 후보로
+TOP_LIKES = 10000  # 좋아요 1만 개 이상을 먼저 채우고
+MIN_LIKES = 1000  # 모자라면 1천 개 이상으로 채움 (1천 개 미만은 뺌)
 
 
 # ───────────────────────── 1) 오늘의 레퍼 12 ─────────────────────────
@@ -63,18 +65,20 @@ def for_korean(r: dict) -> bool:
     # 그 언어를 가르치는 게시물만 (스페인어·화장품 이벤트 같은 건 빼기)
     return any(w in cap.lower() for w in {"영어": ("영어", "english"), "일본어": ("일본",), "중국어": ("중국",)}[r["group"]])
 
-def _pool(day: date, skip_ids: set = frozenset()) -> list[dict]:
+def _pool(day: date, skip_ids: set = frozenset(), min_likes: int = MIN_LIKES) -> list[dict]:
     refs = json.loads(VISUAL_REFS.read_text(encoding="utf-8"))
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     cutoff = (day - timedelta(days=NO_REPEAT_DAYS)).isoformat()
     recent = {k for k, v in hist.items() if v >= cutoff and v != day.isoformat()}
     return [r for r in refs if r.get("source") == "account" and r["automatable"] != "어려움" and r["id"] not in recent
             and r["id"] not in skip_ids and not (r["format"] == "reel" and r["people"] == "얼굴 나옴")
-            and (r.get("x_median") or 0) >= MIN_X and for_korean(r)]
+            and (r.get("x_median") or 0) >= MIN_X and (r.get("like_count") or 0) >= min_likes and for_korean(r)]
 
 
 def _score(rnd: random.Random):
-    return lambda r: min(r.get("x_median") or 1, 30) * 3 + min((r.get("like_count") or 0) / 20000, 30) + rnd.random() * 8
+    # 1만 개 이상이면 무조건 앞쪽, 그 안에서는 "평소보다 몇 배"가 큰 순
+    return lambda r: (1000 if (r.get("like_count") or 0) >= TOP_LIKES else 0) + min(r.get("x_median") or 1, 30) * 3 \
+        + min((r.get("like_count") or 0) / 20000, 30) + rnd.random() * 8
 
 
 REF_KEYS = ("id", "username", "group", "format", "like_count", "x_median", "permalink", "duration", "production", "people",
@@ -86,9 +90,11 @@ def pick_daily(day: date) -> list[dict]:
     ok = _pool(day)
     rnd = random.Random(day.toordinal())
     score = _score(rnd)
+    # 분야에 1천 개 넘는 글이 모자랄 때만, 그 분야의 1천 개 미만 중 좋은 것으로 빈칸을 채움 (추천은 안 됨)
+    backup = [r for r in _pool(day, min_likes=0) if r not in ok]
     used_users, out = set(), []
     for g in GROUP_SLOT:
-        pool = sorted([r for r in ok if r["group"] == g], key=score, reverse=True)
+        pool = sorted([r for r in ok if r["group"] == g], key=score, reverse=True)             + sorted([r for r in backup if r["group"] == g], key=score, reverse=True)
         got, fmts = [], set()
         for want_new_fmt in (True, False):  # 먼저 형식이 겹치지 않게, 모자라면 아무 형식이나
             for r in pool:
@@ -466,6 +472,7 @@ def swap(day: date, which: str) -> list[int]:
     shown_users = set(data.get("seen_users", [])) | {r["username"] for r in data["refs"]}
     rnd = random.Random(time.time())
     pool = sorted(_pool(day, seen), key=_score(rnd), reverse=True)
+    pool += sorted([r for r in _pool(day, seen, min_likes=0) if r not in pool], key=_score(rnd), reverse=True)
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     done = []
     for n in ns:

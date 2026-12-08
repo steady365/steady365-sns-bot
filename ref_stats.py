@@ -81,7 +81,10 @@ def enrich(items: list[dict]) -> None:
         s["score"] = score(s)
         r["stats"] = s
     # 추천: 기준 통과(S·A·B) 중 점수 높은 순, 분야가 겹치지 않게 먼저 → 최대 4개
-    ok = sorted([r for r in items if r["stats"]["grade"] != "C"], key=lambda r: -r["stats"]["score"])
+    # 추천도 같은 규칙: 좋아요 1천 개 미만은 빼고, 1만 개 이상을 먼저
+    lk = lambda r: r["stats"].get("likes") if r["stats"].get("likes") is not None else (r.get("like_count") or 0)
+    ok = sorted([r for r in items if r["stats"]["grade"] != "C" and lk(r) >= 1000],
+                key=lambda r: (lk(r) < 10000, -r["stats"]["score"]))
     rec, groups = [], set()
     for first in (True, False):
         for r in ok:
