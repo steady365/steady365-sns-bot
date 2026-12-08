@@ -74,7 +74,23 @@ def theme_for(lang: str, today: date) -> str:
     return themes[today.toordinal() % len(themes)]
 
 
+AD_INSIGHTS = ROOT / "research" / "ad_insights.json"
+
+
+def ad_text() -> str:
+    """광고 라이브러리에서 오래 살아남은 경쟁사 광고의 교훈 (훅·각도 참고용)."""
+    if not AD_INSIGHTS.exists():
+        return ""
+    ads = json.loads(AD_INSIGHTS.read_text(encoding="utf-8"))
+    return "\n[경쟁사 광고 라이브러리에서 오래 살아남은 소재의 교훈 — 훅·각도에 참고 (광고 문구처럼 팔지는 말 것)]\n" + \
+        "\n".join(f"- {x}" for x in ads["lessons"])
+
+
 def playbook_text(slot_label: str) -> str:
+    return _playbook_text(slot_label) + ad_text()
+
+
+def _playbook_text(slot_label: str) -> str:
     if not PLAYBOOK.exists():
         return ("(경쟁사 분석 플레이북 준비 중) 기본 원칙: 첫 줄에서 '틀리기 쉬운 것·몰랐던 것'으로 궁금증을 만들고, "
                 "저장하고 싶게 정보 밀도를 높이고, 댓글로 답하고 싶은 질문으로 끝낸다. pattern_id는 'basic'.")

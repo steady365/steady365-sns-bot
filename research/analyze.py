@@ -123,6 +123,9 @@ def analyze_with_claude(stats: dict, refs: list[dict], accounts: list[dict]) -> 
         f"수집 계정:\n" + "\n".join(acc) + "\n\n"
         f"통계:\n{json.dumps(stats, ensure_ascii=False, indent=1)}\n\n"
         f"기준을 통과한 레퍼런스 게시물(상위 {len(sample)}개):\n" + "\n".join(lines) + "\n\n"
+        + (f"참고 — Meta 광고 라이브러리에서 오래 게재 중인 경쟁 교육업체 광고 조사:\n"
+           f"{(HERE / 'ad_insights.json').read_text(encoding='utf-8')}\n\n" if (HERE / "ad_insights.json").exists() else "")
+        +
         "이 데이터를 근거로 스티디365가 따라 할 수 있는 플레이북을 만들어 주세요. "
         "추측이 아니라 위 게시물과 통계에서 보이는 것만 근거로 쓰고, 근거 링크는 위 목록에 있는 링크만 쓰세요. "
         "다른 계정의 문구를 그대로 베끼지 말고 '구조'를 가져오는 방향으로 정리하세요."
