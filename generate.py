@@ -239,10 +239,19 @@ def ref_options(group: str, fmt: str, k: int = 6) -> list[dict]:
     want = {"card": ["image", "carousel"], "carousel": ["carousel"], "reel": ["reel"]}[fmt]
     ok = [r for r in refs if r["format"] in want and r["automatable"] != "어려움"
           and (fmt != "reel" or r["people"] != "얼굴 나옴")]
-    rank = lambda r: (r["format"] != want[0], -(r.get("like_count") or 0))
+    if group == "뉴스":  # 뉴스는 노래·춤 애니 말고 글씨·사진·AI 화면 위주
+        ok = [r for r in ok if r["production"] in ("텍스트·모션그래픽", "실사 풍경·사물", "AI 생성 이미지·영상", "화면 녹화")
+              and not any(w in r["structure"] for w in ("가사", "노래", "춤"))]
+    rank = lambda r: (r["format"] != want[0], -min(r.get("x_median") or 1, 30) * 3000 - (r.get("like_count") or 0))
     mine = sorted([r for r in ok if r["group"] == group], key=rank)
     rest = sorted([r for r in ok if r["group"] != group], key=rank)
-    return (mine + rest)[:k]
+    out, per = [], {}
+    for r in mine + rest:  # 한 계정은 2개까지만 — 여러 계정의 방식을 섞어 보게
+        if per.get(r["username"], 0) < 2:
+            out.append(r); per[r["username"]] = per.get(r["username"], 0) + 1
+        if len(out) >= k:
+            break
+    return out
 
 
 def ref_text(opts: list[dict]) -> str:
