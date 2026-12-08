@@ -33,6 +33,13 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python research/collect.py
+      - name: 해시태그 인기 게시물 수집
+        if: ${{ !cancelled() && hashFiles('research/hashtags.py') != '' }}
+        continue-on-error: true   # 심사 전이라 권한이 없으면 실패해도 나머지는 진행
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python research/hashtags.py
       - name: 레퍼런스 기준 적용 + Claude 분석
         if: ${{ inputs.skip_analyze != 'true' && hashFiles('research/analyze.py') != '' }}
         env:

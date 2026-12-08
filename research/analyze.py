@@ -105,6 +105,20 @@ PLAYBOOK = {
 }
 
 
+def hashtag_text() -> str:
+    """해시태그 인기 게시물(research/hashtags.py 결과)이 있으면 프롬프트에 넣을 요약."""
+    p = HERE / "data" / "hashtag_posts.json"
+    if not p.exists():
+        return ""
+    rows = []
+    for tag, v in json.loads(p.read_text(encoding="utf-8")).items():
+        for m in v["posts"][:8]:
+            rows.append(f"#{tag} ({v['group']}) · {m.get('media_type')} · 좋아요 {m.get('like_count') or 0:,} · "
+                        f"댓글 {m.get('comments_count') or 0:,} · {m.get('permalink')}\n  캡션: "
+                        f"{(m.get('caption') or '').replace(chr(10), ' / ')[:200]}")
+    return ("해시태그 인기 게시물(지금 해당 해시태그 상위 노출 중, 계정 무관):\n" + "\n".join(rows) + "\n\n") if rows else ""
+
+
 def analyze_with_claude(stats: dict, refs: list[dict], accounts: list[dict]) -> dict:
     import anthropic
     from config import BRAND, MODEL
@@ -123,6 +137,7 @@ def analyze_with_claude(stats: dict, refs: list[dict], accounts: list[dict]) -> 
         f"수집 계정:\n" + "\n".join(acc) + "\n\n"
         f"통계:\n{json.dumps(stats, ensure_ascii=False, indent=1)}\n\n"
         f"기준을 통과한 레퍼런스 게시물(상위 {len(sample)}개):\n" + "\n".join(lines) + "\n\n"
+        + hashtag_text()
         + (f"참고 — Meta 광고 라이브러리에서 오래 게재 중인 경쟁 교육업체 광고 조사:\n"
            f"{(HERE / 'ad_insights.json').read_text(encoding='utf-8')}\n\n" if (HERE / "ad_insights.json").exists() else "")
         +

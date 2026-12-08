@@ -1,0 +1,40 @@
+name: 해시태그 검색 테스트
+
+# Meta 앱 심사 신청 전에 '성공한 API 호출' 기록을 남기고, 권한이 잘 붙었는지 확인하는 용도.
+# 결과는 저장하지 않고 로그로만 보여 줌.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "검색할 해시태그 (# 없이)"
+        required: true
+        default: "영어공부"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 해시태그 검색 + 인기 게시물 5개
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          python - <<'EOF'
+          import os, sys
+          sys.path.insert(0, "research")
+          from hashtags import get
+          uid, tag = os.environ["IG_USER_ID"], os.environ["TAG"]
+          hid = get("ig_hashtag_search", user_id=uid, q=tag)["data"][0]["id"]
+          print(f"#{tag} → hashtag id {hid}")
+          top = get(f"{hid}/top_media", user_id=uid, fields="like_count,comments_count,media_type,permalink", limit=5)["data"]
+          for m in top:
+              print(m.get("media_type"), "좋아요", m.get("like_count"), "댓글", m.get("comments_count"), m.get("permalink"))
+          print("성공: 해시태그 검색이 동작합니다.")
+          EOF
