@@ -108,8 +108,8 @@ def main():
     (DATA / "posts.json").write_text(json.dumps(all_posts, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA / "accounts.json").write_text(json.dumps({"accounts": accounts, "failed": failed},
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"
-수집 완료: 계정 {len(accounts)}개 · 게시물 {len(all_posts)}개 · 이번 실패 {len(failed)}개")
+    print()
+    print(f"수집 완료: 계정 {len(accounts)}개 · 게시물 {len(all_posts)}개 · 이번 실패 {len(failed)}개")
     if not all_posts:
         sys.exit("수집된 게시물이 없습니다.")
 
