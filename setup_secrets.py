@@ -89,9 +89,14 @@ def upload_pending():
     print("등록:", ", ".join(data), "" if ok else "(일부 실패)")
 
 
-def main():
+def main(only_ig: bool = False):
     repo = repo_name()
     print(f"\n저장소: {repo}\n")
+    if only_ig:  # 인스타 토큰만 새로 받기 (권한 추가 후)
+        PENDING.unlink(missing_ok=True)
+        setup_instagram(repo)
+        print("\n완료! 이 창은 닫아도 돼요. Claude에게 '완료'라고 알려 주세요.")
+        return
 
     print("[1/4] Claude API 키 (console.anthropic.com에서 만든 sk-ant-... 키)")
     if saved("ANTHROPIC_API_KEY"):
@@ -99,7 +104,12 @@ def main():
     elif key := ask("ANTHROPIC_API_KEY"):
         set_secret(repo, "ANTHROPIC_API_KEY", key)
 
-    print("\n[2/4] 인스타그램 — Meta 앱의 앱 ID·시크릿, 그래프 API 탐색기에서 만든 사용자 토큰")
+    setup_instagram(repo)
+    setup_rest(repo)
+
+
+def setup_instagram(repo: str):
+    print("\n[인스타그램] Meta 앱 시크릿 코드, 그래프 API 탐색기에서 만든 사용자 토큰")
     app_id = META_APP_ID
     app_secret = "" if saved("IG_ACCESS_TOKEN") else ask("① Meta 앱 시크릿 코드")
     if saved("IG_ACCESS_TOKEN"):
@@ -127,8 +137,16 @@ def main():
         ig_id = page["instagram_business_account"]["id"]
         ig = get(f"{GRAPH}/{ig_id}", fields="username", access_token=page["access_token"])
         print(f"  페이지 '{page['name']}' → 인스타 @{ig.get('username')}")
+        scopes = get(f"{GRAPH}/debug_token", input_token=page["access_token"],
+                     access_token=page["access_token"])["data"].get("scopes", [])
+        missing = [s for s in ("instagram_manage_insights", "instagram_manage_contents") if s not in scopes]
+        if missing:
+            print(f"  ⚠ 토큰에 {', '.join(missing)} 권한이 빠져 있어요. 탐색기에서 권한을 추가해 다시 만들어 주세요.")
         set_secret(repo, "IG_USER_ID", ig_id)
         set_secret(repo, "IG_ACCESS_TOKEN", page["access_token"])  # 장기 사용자 토큰에서 나온 페이지 토큰은 만료 없음
+
+
+def setup_rest(repo: str):
 
     print("\n[3/4] 쓰레드 — Threads 이용 사례 '설정' 화면의 사용자 토큰 생성기에서 만든 토큰 (60일짜리 장기 토큰)")
     long_tok = "" if saved("THREADS_ACCESS_TOKEN") else ask("Threads 사용자 토큰")
@@ -148,4 +166,4 @@ def main():
 
 
 if __name__ == "__main__":
-    upload_pending() if "--upload" in sys.argv else main()
+    upload_pending() if "--upload" in sys.argv else main("--ig" in sys.argv)
