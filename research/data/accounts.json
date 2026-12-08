@@ -1,0 +1,353 @@
+{
+ "accounts": [
+  {
+   "username": "yanadoo_official",
+   "name": "야 너두 할 수 있어, 야나두",
+   "biography": "🔔 영어 리터치 | 한정 특가 확인하기\n🎓 야나두 스쿨 | 2028 대입 개편 자료 받기",
+   "followers_count": 461485,
+   "media_count": 2920,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 2635.0,
+   "max_likes": 37683,
+   "likes_hidden": 0
+  },
+  {
+   "username": "siwonschool",
+   "name": "시원스쿨 영어 (Siwonschool English)",
+   "biography": "영어가 안 되면, 시원스쿨!",
+   "followers_count": 11719,
+   "media_count": 728,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 12,
+   "max_likes": 1095,
+   "likes_hidden": 5
+  },
+  {
+   "username": "engoo_korea",
+   "name": "엔구화상영어",
+   "biography": "무료 프리미엄 수강권 받기",
+   "followers_count": 2391,
+   "media_count": 1743,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 1.0,
+   "max_likes": 4,
+   "likes_hidden": 0
+  },
+  {
+   "username": "rachelenergyx",
+   "name": "RachelEnergy 레이첼에너지",
+   "biography": "📍Seoul, 🇰🇷\nAd 문의 💌 rachelenergy@naver.com",
+   "followers_count": 214187,
+   "media_count": 2812,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 135.5,
+   "max_likes": 9440,
+   "likes_hidden": 28
+  },
+  {
+   "username": "133.eddie",
+   "name": "Eddie 에디",
+   "biography": "비즈영어가 시급한 직장인은 지금 dm주세요!\n📍LA • 🧠 사모펀드 M&A 컨설팅 • 👨‍🚀 YT 400K",
+   "followers_count": 136177,
+   "media_count": 19,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 119,
+   "max_likes": 2921,
+   "likes_hidden": 7
+  },
+  {
+   "username": "iamheeapark",
+   "name": "Heea Park (희아 팍)",
+   "biography": "A Korean in England 🇬🇧 영국영어 쓰는 한국 사람\nFamily @london_daek Sandwich @victoria_3rdfloor \nBusiness DM or 📧heeainbritain@gmail.com\n⬇️영국 현지 영어회화 무작정 따라하기 구매",
+   "followers_count": 50431,
+   "media_count": 1696,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 105.5,
+   "max_likes": 4520,
+   "likes_hidden": 0
+  }
+ ],
+ "failed": [
+  {
+   "username": "siwonschool_official",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "speak.korea",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "speakenglish_kr",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "ringle.official",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "ringleplus",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "malhaeboca",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "realclass.official",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "cakeapp.official",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "ybm_official",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "hackers_english",
+   "group": "영어",
+   "error": "Invalid user id"
+  },
+  {
+   "username": "itsscottkress",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "englishwithlucy",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "speakenglishwithvanessa",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "learnenglishwithtiffani",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "mmmenglish_emma",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "linguamarina",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "bbclearningenglish",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "englishclass101",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "cambridgeenglish",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "duolingo",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "babbel",
+   "group": "영어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "japanesepod101",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "tofugu",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "siwonschool_jp",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "hackers_japan",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "nihongonomori",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "japanesewithshun",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "learnjapanesewithmisa",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "japanese_ammo",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "nhk_world",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "harumon.japanese",
+   "group": "일본어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "chineseclass101",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "mandarincorner",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "dongchinese",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "chinesewithjen",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "mandarinblueprint",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "everydaychinese",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "siwonschool_cn",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "hackers_china",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "goeastmandarin",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "hsk_standard_course",
+   "group": "중국어",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "longblack.co",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "longblack_official",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "newneek.official",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "newneek",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "uppity.co.kr",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "uppity.official",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "folin.official",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "careerly_official",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "eo.studio",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "morningbrew",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "theskimm",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "thehustle",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "axios",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  },
+  {
+   "username": "1440daily",
+   "group": "뉴스",
+   "error": "(#4) Application request limit reached"
+  }
+ ]
+}
