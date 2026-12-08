@@ -28,6 +28,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 다른 레퍼로 바꾸기
         env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           D: ${{ inputs.date }}
           W: ${{ inputs.which }}
         run: python bot.py swap "$D" "$W"

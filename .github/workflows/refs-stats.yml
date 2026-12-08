@@ -1,0 +1,35 @@
+name: ① 오늘의 레퍼 성적표 다시 계산
+
+on:
+  workflow_dispatch:
+    inputs:
+      date: {description: "날짜 (YYYY-MM-DD)", required: true}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swap-${{ inputs.date }}
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 좋아요·댓글·조회수·팔로워 다시 받기
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          D: ${{ inputs.date }}
+        run: python bot.py refstats "$D"
+      - name: 저장
+        env:
+          M: "refs: ${{ inputs.date }} 레퍼 성적표"
+        run: bash save.sh "$M" posts

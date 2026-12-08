@@ -118,6 +118,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .bar{height:8px;border-radius:4px;background:var(--line);min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--o)}
 .inl{font-size:14px;border-radius:10px;padding:10px 12px;background:light-dark(#fff8d6,#2a2610)}
 .inl.ok{background:#d7f5e1;color:#0f6b35}.inl.bad{background:#ffe1dc;color:#8a1c0b}
+.mine{position:relative}
+.edov{position:absolute;inset:28px 0 0 0;background:rgba(23,23,26,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;border-radius:12px}
+.edov b{font-size:22px}.edov span{font-size:14px;opacity:.9}.edov small{font-size:12.5px;opacity:.8}
+.cand.editing .top{background:#ff5722;color:#fff}
 .jobs{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
 .job{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;font-size:15px;background:light-dark(#fff8d6,#2a2610);color:var(--ink)}
 .job.ok{background:#d7f5e1;color:#0f6b35}.job.bad{background:#ffe1dc;color:#8a1c0b}
@@ -234,7 +238,7 @@ function renderSlots(){
   $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.format_label || "")} · ${esc(s.status)}</small></button>`).join("") : "";
 }
 function media(c0){
-  const q = u => u + (c0.v ? "?v=" + c0.v : "");
+  const q = u => BASE + u + (c0.v && !BASE ? "?v=" + c0.v : "");
   const c = {...c0, cards: c0.cards.map(q), cover: c0.cover && q(c0.cover)};
   if (c.cards.length === 1 && /\.mp4(\?|$)/.test(c.cards[0])) return `<video src="${esc(c.cards[0])}" ${c.cover ? `poster="${esc(c.cover)}"` : ""} controls playsinline preload="none" aria-label="시안 ${c.n} 릴스 영상" style="width:100%;aspect-ratio:9/16;background:#000;display:block"></video>`;
   if (c.cards.length === 0 && c.cover) return `<img src="${esc(c.cover)}" alt="시안 ${c.n} 커버 (영상은 게시 후 정리됨)" loading="lazy">`;
@@ -308,9 +312,10 @@ function renderDay(){
   const vs = s.candidates.some(c => c.ref);
   $("cands").classList.toggle("vsmode", vs);
   $("cands").innerHTML = s.candidates.map(c => `
-    <article class="cand ${s.chosen===c.n?"chosen":""}">
-      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}${c.art_status === "그림 대기" ? " · 🎨 그림 그리는 중 (지금은 미리보기)" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
-      ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}</figure>` : media(c)}
+    ${(() => { c._ej = jobs.find(j => j.where === edKey(c.n) && !j.end); return ""; })()}
+    <article class="cand ${s.chosen===c.n?"chosen":""} ${c._ej ? "editing" : ""}">
+      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}${c._ej ? ` · ✏️ 수정 중이에요 (${mins(c._ej.t)}분째)` : c.art_status === "그림 대기" ? " · 🎨 그림 그리는 중 (지금은 미리보기)" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
+      ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure class="mine"><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}${c._ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><span>“${esc(c._ej.req || "")}”</span><small>${esc(c._ej.state)} · ${mins(c._ej.t)}분째 · 다 되면 자동으로 바뀌어요</small></div>` : ""}</figure>` : `<div class="mine">${media(c)}${c._ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><small>${mins(c._ej.t)}분째</small></div>` : ""}</div>`}
       <div class="body">
         ${c.ref ? `<div class="took">${c.ref_pick ? `<b>오늘의 레퍼 ${c.ref_pick}번</b>` : ""}${c.ref_copied ? `<b>레퍼 화면에서 옮긴 것</b>${esc(c.ref_copied)}` : ""}<b>레퍼에서 가져온 구성</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
         <div class="expr">${esc(c.expression)}</div>
@@ -357,7 +362,7 @@ $("cands").addEventListener("click", e => {
   if (g) {
     const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }
-    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n)});
+    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req});
     delete drafts[edKey(n)]; ta.value = "";
   }
 });
@@ -391,8 +396,10 @@ fetch(`research/data/hashtag_posts.json?t=${Date.now()}`).then(r => r.ok ? r.jso
 });
 
 let lastText = "";
-async function load(keep){
-  const text = await fetch(`posts/index.json?t=${Date.now()}`).then(r => r.text());
+let BASE = "";  // 끝난 직후엔 새 커밋에서 바로 읽기 (GitHub Pages 반영을 기다리지 않음)
+async function load(keep, sha){
+  if (sha) BASE = `https://raw.githubusercontent.com/${REPO}/${sha}/`;
+  const text = await fetch(sha ? `${BASE}posts/index.json` : `posts/index.json?t=${Date.now()}`).then(r => r.text());
   if (keep && text === lastText) return false;
   lastText = text; days = JSON.parse(text);
   const h = location.hash.slice(2);
@@ -466,7 +473,8 @@ async function poll(){
   for (const j of live) {
     try {
       if (j.waitData) {  // 끝났고, 화면(GitHub Pages)에 새 결과가 올라오길 기다리는 중
-        if (await load(true) || Date.now() - j.doneT > 6*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
+        const head = await gh(`/commits/main`).then(r => r.json()).catch(() => ({}));
+        if ((head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
         continue;
       }
       const r = await gh(`/actions/workflows/${j.wf}/runs?event=workflow_dispatch&per_page=15`).then(r => r.json());
@@ -481,7 +489,7 @@ async function poll(){
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
         j.doneMsg = j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
-        j.state = "거의 다 됐어요 · 화면에 올리는 중 (1~2분)";
+        j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
       }
@@ -489,7 +497,7 @@ async function poll(){
   }
   saveJobs(); syncSets(); renderJobs(); renderPick();
   if (!(document.activeElement && document.activeElement.matches("textarea"))) renderDay();
-  polling = setTimeout(poll, 12000);
+  polling = setTimeout(poll, jobs.some(j => !j.end && j.waitData) ? 4000 : 8000);
 }
 renderConn(); syncSets(); renderJobs(); poll();
 }

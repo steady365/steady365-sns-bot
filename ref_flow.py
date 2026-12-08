@@ -210,11 +210,11 @@ def _client():
     return anthropic.Anthropic()
 
 
-def _ask(content: list, schema: dict) -> dict:
+def _ask(content: list, schema: dict, effort: str = "high") -> dict:
     with _client().beta.messages.stream(
         model=MODEL, max_tokens=48000, betas=["server-side-fallback-2026-07-01"], fallbacks="default",
         thinking={"type": "adaptive"},
-        output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         system="당신은 인스타그램 콘텐츠 디자이너입니다. 잘된 레퍼런스 게시물의 화면을 HTML/CSS로 아주 정확하게 재현하되, 내용은 우리 브랜드 것으로 바꿉니다.",
         messages=[{"role": "user", "content": content}],
     ) as s:
@@ -520,7 +520,7 @@ def edit(day: date, slot: str, stem: str, request: str):
         "해시태그는 요청이 없으면 지금 것을 그대로 주세요.\n\n"
         f"{RULES}\n\n[지금 HTML]\n{json.dumps(spec, ensure_ascii=False)}\n\n[지금 시안 내용]\n{_content_text(c)}\n"
         f"[인스타 캡션]\n{c.get('ig_caption')}\n[쓰레드 글]\n{c.get('threads_text')}\n[해시태그]\n{' '.join(c.get('hashtags') or [])}")})
-    out = _ask(content, _edit_schema(fmt))
+    out = _ask(content, _edit_schema(fmt), effort="medium")  # 수정은 빠르게
     for k in TEXT_FIELDS:
         c[k] = out[k]
     c["threads_text"] = c["threads_text"][:500]
