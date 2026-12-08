@@ -7,6 +7,9 @@ on:
       n_reels:
         description: "볼 릴스 수"
         default: "140"
+      extra:
+        description: "2차: 이미 본 것은 빼고 더 보기 (1=예)"
+        default: "0"
 
 permissions:
   contents: write
@@ -27,6 +30,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           N_REELS: ${{ inputs.n_reels }}
+          EXTRA: ${{ inputs.extra }}
         run: python research/visual_scan.py
       - uses: actions/upload-artifact@v4
         if: always()

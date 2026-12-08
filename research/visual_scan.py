@@ -58,7 +58,27 @@ def score(r):
     return min(r.get("x_median") or 1, 50) * 0.6 + (r.get("like_count") or 0) / 3000
 
 
+EXTRA = os.environ.get("EXTRA") == "1"
+
+
+def pick_extra() -> list[dict]:
+    refs = json.loads((HERE / "references.json").read_text(encoding="utf-8"))
+    done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+    seen = {x["id"] for x in done}
+    face = defaultdict(list)
+    for x in done:
+        if x["format"] == "reel":
+            face[x["username"]].append(x["people"] == "얼굴 나옴")
+    face_only = {u for u, v in face.items() if len(v) >= 2 and all(v)}
+    rs = sorted([r for r in refs if r["format"] == "릴스(영상)" and r["id"] not in seen and r["username"] not in face_only
+                 and r["like_count"] >= 150], key=score, reverse=True)
+    print(f"2차: 얼굴만 나오는 계정 {len(face_only)}개 제외 → 새로 볼 릴스 후보 {len(rs)}개")
+    return [{**r, "fmt": "reel", "source": "account"} for r in rs[:N_REELS]]
+
+
 def pick_refs() -> list[dict]:
+    if EXTRA:
+        return pick_extra()
     refs = json.loads((HERE / "references.json").read_text(encoding="utf-8"))
     out = []
     for fmt, n in (("릴스(영상)", N_REELS), ("캐러셀(여러 장)", N_FEED * 4 // 5), ("단일 이미지", N_FEED // 5)):
@@ -80,13 +100,16 @@ def tag_posts(uid: str) -> list[dict]:
     cfg = json.loads((HERE / "hashtags.json").read_text(encoding="utf-8"))
     tags = [(t, g) for g, ts in cfg.items() if not g.startswith("_") for t in ts]
     tags += [(t, g) for g, ts in REEL_TAGS.items() for t in ts]
-    fields = "id,media_type,media_url,thumbnail_url,permalink,like_count,comments_count,caption,children{media_type,media_url,thumbnail_url}"
+    fields = "id,media_type,media_url,permalink,like_count,comments_count,caption,children{media_type,media_url}"
     feed, reels = [], []
     for t, g in tags:
         try:
             if t not in ids:
                 ids[t] = hget("ig_hashtag_search", user_id=uid, q=t)["data"][0]["id"]
-            for m in hget(f"{ids[t]}/top_media", user_id=uid, fields=fields, limit=50).get("data", []):
+            got = hget(f"{ids[t]}/top_media", user_id=uid, fields=fields, limit=50).get("data", [])
+            got += [m for m in hget(f"{ids[t]}/recent_media", user_id=uid, fields=fields, limit=50).get("data", [])
+                    if m.get("media_type") == "VIDEO" and (m.get("like_count") or 0) >= 100]
+            for m in got:
                 p = {**m, "group": g, "username": f"#{t}", "fmt": FMT_KEY.get(m["media_type"], "image"),
                      "source": "hashtag", "x_median": None, "caption": m.get("caption") or ""}
                 (reels if p["fmt"] == "reel" else feed).append(p)
@@ -99,7 +122,11 @@ def tag_posts(uid: str) -> list[dict]:
         if p["id"] not in seen:
             seen.add(p["id"]); uniq.append(p)
     print(f"해시태그: 피드 {len(uniq)}개, 영상 {len(reels)}개")
-    return uniq[:N_TAG_FEED] + reels
+    seen, vids = set(), []
+    for p in sorted(reels, key=lambda p: -(p.get("like_count") or 0)):
+        if p["id"] not in seen:
+            seen.add(p["id"]); vids.append(p)
+    return (uniq[:N_TAG_FEED] if not EXTRA else []) + vids[:60]
 
 
 def sheet_reel(url: str, d: Path) -> Path | None:
@@ -212,6 +239,10 @@ def main():
                             "permalink": p["permalink"], "duration": p.get("duration"),
                             "caption": (p.get("caption") or "")[:200], "sheet": str(p["sheet"].relative_to(HERE / "visuals")), **it})
         print(f"분류 {min(i + 10, len(ready))}/{len(ready)}")
+    if EXTRA and OUT.exists():
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        ids = {x["id"] for x in out}
+        out = [x for x in old if x["id"] not in ids] + out
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "visuals" / "scan" / "index.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     fl = [x for x in out if x["format"] == "reel" and x["people"] in ("없음", "손·몸 일부", "목소리만")]
