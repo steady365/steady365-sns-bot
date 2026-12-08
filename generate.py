@@ -64,6 +64,98 @@ NEWS_ITEM = {
 }
 
 
+S = {"type": "string"}
+SCRIPT_FIELDS = {
+    "film_script": {"type": "array", "description": "사람이 직접 찍는 버전의 대본 4~8컷 (실제 사람·상황이 보일수록 잘 터짐)",
+                    "items": {"type": "object", "additionalProperties": False, "required": ["time", "shot", "line", "caption"],
+                              "properties": {"time": {"type": "string", "description": "예: 0~2초"},
+                                             "shot": {"type": "string", "description": "누가 어디서 무엇을 하는 장면인지"},
+                                             "line": {"type": "string", "description": "말하는 대사 (외국어면 한글 발음 병기)"},
+                                             "caption": {"type": "string", "description": "화면 자막"}}}},
+    "film_notes": {"type": "string", "description": "촬영 팁: 등장인물, 장소, 소품, 분위기 음악 종류 (2~3줄)"},
+}
+LANG_REEL = {
+    "type": "object", "additionalProperties": False,
+    "required": ["hook", "situation", "textbook", "expression", "reading", "pron_ko", "meaning", "example", "example_ko",
+                 "tip", "cover_text", *SCRIPT_FIELDS, "ig_caption", "threads_text", "extra_hashtags", *REF_FIELDS],
+    "properties": {
+        "hook": {"type": "string", "description": "첫 1.5초 화면 큰 글씨. 스크롤을 멈추게 (18자 이내). 예: '이 말 하면 일본인 놀라요'"},
+        "situation": {"type": "string", "description": "📍상황 한 줄. 구체적인 사람·장소 (30자 이내)"},
+        "textbook": {"type": "string", "description": "한국인이 흔히 쓰는 교과서식·틀린 표현 (외국어). 비교 구도가 아니면 빈 문자열"},
+        "expression": {"type": "string", "description": "정답 표현(외국어). 짧게 (영어 28자, 일본어·중국어 14자 이내)"},
+        "reading": {"type": "string", "description": "일본어 히라가나 / 중국어 병음 / 영어는 빈 문자열"},
+        "pron_ko": {"type": "string", "description": "한글 발음"},
+        "meaning": {"type": "string", "description": "한국어 뜻 (20자 이내)"},
+        "example": {"type": "string", "description": "짧은 대화 예문 (외국어, 60자 이내)"},
+        "example_ko": S,
+        "tip": {"type": "string", "description": "마지막 한 줄 팁 (35자 이내)"},
+        "cover_text": {"type": "string", "description": "릴스 커버(피드 썸네일) 문구 (14자 이내)"},
+        **SCRIPT_FIELDS,
+        "ig_caption": {"type": "string", "description": "릴스 캡션. 짧게 (한 줄 리액션 + 표현 + 저장 유도 + 부드러운 안내, 200자 이내). 해시태그 제외"},
+        "threads_text": {"type": "string", "description": "쓰레드 글. 대화하듯, 질문으로 끝. 300자 이하"},
+        "extra_hashtags": {"type": "array", "items": S},
+        **REF_FIELDS,
+    },
+}
+LANG_CAROUSEL = {
+    "type": "object", "additionalProperties": False,
+    "required": ["hook", "cover_title", "cover_sub", "items", "closing", "ig_caption", "threads_text", "extra_hashtags", *REF_FIELDS],
+    "properties": {
+        "hook": {"type": "string", "description": "캡션 첫 줄 훅 (30자 이내)"},
+        "cover_title": {"type": "string", "description": "표지 제목. 구체적 상황 + 궁금증 (예: '일본에서 환불받는 법', 20자 이내)"},
+        "cover_sub": {"type": "string", "description": "표지 부제 (28자 이내)"},
+        "items": {"type": "array", "description": "한 장에 하나씩, 정확히 4개",
+                  "items": {"type": "object", "additionalProperties": False,
+                            "required": ["situation", "expression", "reading", "pron_ko", "meaning", "note"],
+                            "properties": {"situation": {"type": "string", "description": "이럴 때 (16자 이내)"},
+                                           "expression": {"type": "string", "description": "외국어 문장 (일본어·중국어 20자, 영어 40자 이내)"},
+                                           "reading": {"type": "string", "description": "히라가나/병음, 영어는 빈 문자열"},
+                                           "pron_ko": S, "meaning": {"type": "string", "description": "뜻 (24자 이내)"},
+                                           "note": {"type": "string", "description": "뉘앙스·주의 한 줄 (30자 이내)"}}}},
+        "closing": {"type": "string", "description": "마지막 장 한 줄 (저장·공유 유도, 30자 이내)"},
+        "ig_caption": {"type": "string", "description": "캡션(첫 줄은 hook). 해시태그 제외. 200~450자"},
+        "threads_text": {"type": "string", "description": "쓰레드 글, 질문으로 끝. 350자 이하"},
+        "extra_hashtags": {"type": "array", "items": S},
+        **REF_FIELDS,
+    },
+}
+NEWS_REEL = {
+    "type": "object", "additionalProperties": False,
+    "required": ["hook", "headline", "beats", "takeaway", "source_name", "source_url", "en_sentence", "en_sentence_ko",
+                 "key_expression", "key_meaning", "cover_text", *SCRIPT_FIELDS, "ig_caption", "threads_text", "extra_hashtags", *REF_FIELDS],
+    "properties": {
+        "hook": {"type": "string", "description": "첫 1.5초 화면 문구 (18자 이내)"},
+        "headline": {"type": "string", "description": "무슨 뉴스인지 한 문장 (26자 이내)"},
+        "beats": {"type": "array", "items": S, "description": "정확히 3개. 사실→맥락→의미 순서, 각 40자 이내"},
+        "takeaway": {"type": "string", "description": "나에게 주는 한 줄 (30자 이내)"},
+        "source_name": S, "source_url": {"type": "string", "description": "리서치 메모에 있는 URL만"},
+        "en_sentence": {"type": "string", "description": "기사 내용 영어 한 문장 (90자 이내, 직접 작성)"},
+        "en_sentence_ko": S, "key_expression": {"type": "string", "description": "en_sentence 안에 그대로 들어 있는 표현"},
+        "key_meaning": {"type": "string", "description": "뜻과 쓰임 (30자 이내)"},
+        "cover_text": {"type": "string", "description": "커버 문구 (14자 이내)"},
+        **SCRIPT_FIELDS,
+        "ig_caption": {"type": "string", "description": "캡션 300~600자, 마지막 줄 출처. 해시태그 제외"},
+        "threads_text": {"type": "string", "description": "쓰레드 글, 질문으로 끝. 400자 이하"},
+        "extra_hashtags": {"type": "array", "items": S},
+        **REF_FIELDS,
+    },
+}
+
+# 형식별 제작 원칙 (docs/format-strategy.md — 경쟁 계정 6,153개 게시물 분석)
+FORMAT_GUIDE = {
+    "reel": ("[릴스 원칙] 릴스는 '새 사람에게 퍼지는 한 방'입니다. 좋아요 10만+ 게시물의 91%가 릴스였고, 터진 릴스는 모두 "
+             "'구체적인 사람 + 상황'이 보였습니다(외국인이 교과서를 꼽주는 POV, 현지인과의 대화, 오해 표현 경고, A vs B 비교 퀴즈, 덕질 한 줄). "
+             "첫 1.5초 훅에서 상황이나 반전을 던지고, 정답 공개를 늦추고, 캡션은 짧게(잘된 릴스 캡션 중간값 50~90자). "
+             "자동 영상은 '훅 → 상황 → (교과서식 표현) → 정답 + 원어민 발음 → 뜻 → 예문 → 팁' 순서로 만들어지고, "
+             "film_script는 사람이 직접 찍을 때 쓸 더 강한 상황극 버전입니다."),
+    "carousel": ("[캐러셀 원칙] 캐러셀은 '저장해 둘 가치'와 해시태그 검색 노출 담당입니다(#일본어공부 인기 게시물의 98%가 캐러셀). "
+                 "잘된 예: '야쿠자에게 잡혔을 때 생존 일본어', '일본에서 환불받는 법', '마라탕 먹을 때 무조건 쓰는 표현' — "
+                 "구체적이고 웃긴 상황 하나에 실전 문장 4개. 표지에서 상황을, 각 장에 한 문장씩."),
+    "card": ("[카드 원칙] 영어 단일 이미지는 좋아요 중간값이 가장 높은 형식(946)입니다. 잘된 예는 '이거 한 장으로 끝' 정리형 — "
+             "헷갈리는 걸 한 장에 정리해 저장하게 만드는 것. 표현 하나를 확실히 각인시키세요."),
+}
+
+
 def wrap(item: dict) -> dict:
     return {"type": "object", "additionalProperties": False, "required": ["candidates"],
             "properties": {"candidates": {"type": "array", "items": item}}}
@@ -86,8 +178,11 @@ def ad_text() -> str:
         "\n".join(f"- {x}" for x in ads["lessons"])
 
 
-def playbook_text(slot_label: str) -> str:
-    return _playbook_text(slot_label) + ad_text()
+def playbook_text(slot_label: str, fmt: str = "") -> str:
+    video = ""
+    if fmt == "reel" and PLAYBOOK.exists():
+        video = "\n[분석에서 나온 릴스 구성 가이드]\n" + json.loads(PLAYBOOK.read_text(encoding="utf-8")).get("video_guide", "")
+    return _playbook_text(slot_label) + video + ad_text()
 
 
 def _playbook_text(slot_label: str) -> str:
@@ -132,20 +227,24 @@ def _call(prompt: str, schema: dict, n: int) -> list[dict]:
     return json.loads(next(b.text for b in resp.content if b.type == "text"))["candidates"][:n]
 
 
-def generate_lang(today: date, lang: str, recent: list[str], n: int = 3) -> list[dict]:
+def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card") -> list[dict]:
     theme = theme_for(lang, today)
+    what = {"card": "표현 카드 1장", "reel": "세로 릴스(15~25초)", "carousel": "6장짜리 캐러셀(표지 + 문장 4장 + 마무리)"}[fmt]
     prompt = (
-        f"오늘({today.isoformat()}) 올릴 {lang} 게시물 시안을 정확히 {n}개 만들어 주세요. "
+        f"오늘({today.isoformat()}) 올릴 {lang} {what} 시안을 정확히 {n}개 만들어 주세요. "
         "담당자가 하나를 골라 게시하므로 시안마다 표현과 훅, 참고 패턴을 서로 다르게 하세요.\n"
         f"- 주제: {theme}\n- 최근에 이미 쓴 표현(겹치지 않게): {', '.join(recent[-60:]) or '(없음)'}\n\n"
-        f"{playbook_text(lang)}\n\n"
-        "인스타 캡션: hook → 표현과 뜻 → 예문과 해석 → 쓰임 팁 → 저장/공유를 부르는 한 줄 → "
+        f"{FORMAT_GUIDE[fmt]}\n\n{playbook_text(lang, fmt)}\n\n"
+        "인스타 캡션: hook으로 시작 → 핵심 → 저장/공유를 부르는 한 줄 → "
         f"'매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 {BRAND['name']}를 만나보세요' 같은 부드러운 안내.\n"
         "쓰레드 글: 더 가볍고 대화하듯, 질문으로 끝내서 댓글을 유도하세요."
     )
+    schema = {"card": LANG_ITEM, "reel": LANG_REEL, "carousel": LANG_CAROUSEL}[fmt]
     out = []
-    for c in _call(prompt, wrap(LANG_ITEM), n):
-        c.update(language=lang, theme=theme, hashtags=_hashtags(lang, c.pop("extra_hashtags")))
+    for c in _call(prompt, wrap(schema), n):
+        c.update(language=lang, theme=theme, format=fmt, hashtags=_hashtags(lang, c.pop("extra_hashtags")))
+        if fmt == "carousel":  # 목록·히스토리용 대표 표현
+            c["expression"], c["meaning"] = c["cover_title"], c["cover_sub"]
         c["threads_text"] = c["threads_text"][:500]
         out.append(c)
     return out
@@ -173,19 +272,25 @@ def research_news(today: date, recent: list[str]) -> str:
     return "\n".join(b.text for b in resp.content if b.type == "text")
 
 
-def generate_news(today: date, recent: list[str], n: int = 3) -> list[dict]:
+def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel") -> list[dict]:
     brief = research_news(today, recent)
+    if fmt == "reel":
+        shape = ("세로 릴스(20~30초) 시안. 구성: 훅 → 헤드라인 → 3단 설명(beats: 사실→맥락→의미) → 한 줄 인사이트 → "
+                 "영어로 한 줄(원어민 음성) → 핵심 표현. 잘된 뉴스 릴스는 '사람 한 명'의 이야기와 얼굴이 보였어요 "
+                 "(theSkimm 인터뷰 42만). 뉴스 속 인물 한 명에 초점을 맞추세요.\n" + FORMAT_GUIDE["reel"])
+    else:
+        shape = ("캐러셀 시안. 구성: 표지(headline·subhead) → 무슨 일이야?(what) → 왜 중요해?(why·takeaway) → "
+                 "영어로 한 줄(en_sentence·key_expression). 잘된 뉴스 캐러셀은 사람 한 명의 이야기(롱블랙), 세대 트렌드(캐릿)였어요.")
     prompt = (
-        f"아래 리서치 메모에서 서로 다른 뉴스 {n}개를 골라, '오늘의 뉴스' 캐러셀 시안을 {n}개 만들어 주세요.\n"
+        f"아래 리서치 메모에서 서로 다른 뉴스 {n}개를 골라, '오늘의 뉴스' {shape}\n시안을 {n}개 만들어 주세요.\n"
         "톤: 롱블랙·뉴닉처럼 — 어려운 뉴스를 친구에게 설명하듯 쉽게, 하지만 '왜 중요한지'는 한 단계 깊게. "
-        "캐러셀 구성: 표지(headline·subhead) → 무슨 일이야?(what) → 왜 중요해?(why·takeaway) → 영어로 한 줄(en_sentence·key_expression). "
         "사실은 리서치 메모에 있는 것만 쓰고, source_url도 메모에 있는 URL만 쓰세요. 기사 문장을 그대로 옮기지 말고 직접 쓰세요.\n\n"
-        f"{playbook_text('뉴스')}\n\n[리서치 메모]\n{brief}"
+        f"{playbook_text('뉴스', fmt)}\n\n[리서치 메모]\n{brief}"
     )
     out = []
-    for c in _call(prompt, wrap(NEWS_ITEM), n):
-        c.update(language="뉴스", theme="오늘의 뉴스", expression=c["headline"], meaning=c["subhead"],
-                 hashtags=_hashtags("뉴스", c.pop("extra_hashtags")))
+    for c in _call(prompt, wrap(NEWS_REEL if fmt == "reel" else NEWS_ITEM), n):
+        c.update(language="뉴스", theme="오늘의 뉴스", format=fmt, expression=c["headline"],
+                 meaning=c.get("subhead") or c["takeaway"], hashtags=_hashtags("뉴스", c.pop("extra_hashtags")))
         c["threads_text"] = c["threads_text"][:500]
         out.append(c)
     return out

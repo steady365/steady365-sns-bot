@@ -6,6 +6,8 @@
     "slot": "en",
     "label": "영어",
     "theme": "원어민이 자주 쓰는 짧은 리액션",
+    "format": "card",
+    "format_label": "카드",
     "status": "검수대기",
     "chosen": null,
     "instagram": null,
@@ -16,6 +18,7 @@
       "cards": [
        "posts/2026-12-08/en/c1.jpg"
       ],
+      "cover": null,
       "hook": "Tell me about it, '말해봐'가 아니에요",
       "expression": "Tell me about it.",
       "reading": "",
@@ -42,13 +45,15 @@
        "#미드영어",
        "#영어회화표현",
        "#직역하면안되는영어"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 2,
       "cards": [
        "posts/2026-12-08/en/c2.jpg"
       ],
+      "cover": null,
       "hook": "'I'm good' 했는데 커피가 안 나온 이유",
       "expression": "I'm good.",
       "reading": "",
@@ -74,13 +79,15 @@
        "#영어리액션",
        "#영어회화",
        "#헷갈리는영어"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 3,
       "cards": [
        "posts/2026-12-08/en/c3.jpg"
       ],
+      "cover": null,
       "hook": "No kidding, 말투 따라 뜻이 달라져요",
       "expression": "No kidding.",
       "reading": "",
@@ -105,7 +112,8 @@
        "#영어리액션",
        "#원어민표현",
        "#영어회화"
-      ]
+      ],
+      "format": "card"
      }
     ]
    },
@@ -113,6 +121,8 @@
     "slot": "ja",
     "label": "일본어",
     "theme": "비즈니스 일본어 표현",
+    "format": "card",
+    "format_label": "카드",
     "status": "검수대기",
     "chosen": null,
     "instagram": null,
@@ -123,6 +133,7 @@
       "cards": [
        "posts/2026-12-08/ja/c1.jpg"
       ],
+      "cover": null,
       "expression": "本年もお世話になりました",
       "reading": "ほんねんもおせわになりました",
       "pron_ko": "혼넨모 오세와니 나리마시타",
@@ -144,13 +155,15 @@
        "#비즈니스일본어",
        "#일본어메일",
        "#연말인사"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 2,
       "cards": [
        "posts/2026-12-08/ja/c2.jpg"
       ],
+      "cover": null,
       "expression": "お手すきの際に",
       "reading": "おてすきのさいに",
       "pron_ko": "오테스키노 사이니",
@@ -172,13 +185,15 @@
        "#비즈니스일본어",
        "#일본어메일",
        "#직장인일본어"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 3,
       "cards": [
        "posts/2026-12-08/ja/c3.jpg"
       ],
+      "cover": null,
       "expression": "承知いたしました",
       "reading": "しょうちいたしました",
       "pron_ko": "쇼-치 이타시마시타",
@@ -201,7 +216,8 @@
        "#일본어경어",
        "#직장인일본어",
        "#JPT"
-      ]
+      ],
+      "format": "card"
      }
     ]
    },
@@ -209,6 +225,8 @@
     "slot": "zh",
     "label": "중국어",
     "theme": "HSK 빈출 단어",
+    "format": "card",
+    "format_label": "카드",
     "status": "검수대기",
     "chosen": null,
     "instagram": null,
@@ -219,6 +237,7 @@
       "cards": [
        "posts/2026-12-08/zh/c1.jpg"
       ],
+      "cover": null,
       "hook": "差点儿 vs 差点儿没, 뜻이 같다고요?",
       "expression": "差点儿",
       "reading": "chàdiǎnr",
@@ -245,13 +264,15 @@
        "#중국어단어",
        "#差点儿",
        "#중국어문법"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 2,
       "cards": [
        "posts/2026-12-08/zh/c2.jpg"
       ],
+      "cover": null,
       "hook": "很合适你, 사실 틀린 문장이에요",
       "expression": "适合",
       "reading": "shìhé",
@@ -278,13 +299,15 @@
        "#중국어단어",
        "#适合",
        "#合适"
-      ]
+      ],
+      "format": "card"
      },
      {
       "n": 3,
       "cards": [
        "posts/2026-12-08/zh/c3.jpg"
       ],
+      "cover": null,
       "hook": "方便, '편리하다'로만 알면 아쉬워요",
       "expression": "方便的话",
       "reading": "fāngbiàn dehuà",
@@ -311,7 +334,8 @@
        "#방편",
        "#方便",
        "#비즈니스중국어"
-      ]
+      ],
+      "format": "card"
      }
     ]
    },
@@ -319,6 +343,8 @@
     "slot": "news",
     "label": "오늘의 뉴스",
     "theme": "오늘의 뉴스",
+    "format": "carousel",
+    "format_label": "캐러셀",
     "status": "검수대기",
     "chosen": null,
     "instagram": null,
@@ -332,6 +358,7 @@
        "posts/2026-12-08/news/c1-3.jpg",
        "posts/2026-12-08/news/c1-4.jpg"
       ],
+      "cover": null,
       "hook": "1,400억 달러를 모았다? 아니에요",
       "headline": "처음 문 연 우주기업, 100억 달러 모았다",
       "subhead": "Blue Origin 첫 외부 투자, 기업가치 1,400억 달러 인정",
@@ -364,7 +391,8 @@
        "#BlueOrigin",
        "#우주산업",
        "#투자용어"
-      ]
+      ],
+      "format": "carousel"
      },
      {
       "n": 2,
@@ -374,6 +402,7 @@
        "posts/2026-12-08/news/c2-3.jpg",
        "posts/2026-12-08/news/c2-4.jpg"
       ],
+      "cover": null,
       "hook": "미국 주식, 이제 밤샘 안 해도 돼요",
       "headline": "미국 주식, 하루 23시간 열린다",
       "subhead": "아시아에서 시작된 월가의 23시간 거래, 뭐가 달라질까",
@@ -405,7 +434,8 @@
        "#미국주식",
        "#경제영어",
        "#비즈니스영어"
-      ]
+      ],
+      "format": "carousel"
      },
      {
       "n": 3,
@@ -415,6 +445,7 @@
        "posts/2026-12-08/news/c3-3.jpg",
        "posts/2026-12-08/news/c3-4.jpg"
       ],
+      "cover": null,
       "hook": "합병을 '막던' EU가 방향을 틀었어요",
       "headline": "EU가 기업 합병 문턱을 낮춘 이유",
       "subhead": "미국·중국과 맞설 '유럽 챔피언' 키우기에 나선 EU",
@@ -446,7 +477,8 @@
        "#경제영어",
        "#EU",
        "#비즈니스영어"
-      ]
+      ],
+      "format": "carousel"
      }
     ]
    }
@@ -459,6 +491,8 @@
     "slot": "en",
     "label": "영어",
     "theme": "원어민이 자주 쓰는 짧은 리액션",
+    "format": "card",
+    "format_label": "카드",
     "status": "게시완료",
     "chosen": 1,
     "instagram": null,
@@ -469,6 +503,7 @@
       "cards": [
        "posts/2026-12-07/en/c1.jpg"
       ],
+      "cover": null,
       "expression": "Fair enough.",
       "reading": "",
       "pron_ko": "페어 이너프.",
@@ -492,7 +527,8 @@
        "#FairEnough",
        "#영어회화표현",
        "#원어민표현"
-      ]
+      ],
+      "format": "card"
      }
     ]
    }

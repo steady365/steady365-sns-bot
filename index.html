@@ -145,16 +145,18 @@ function renderDays(){
   $("days").innerHTML = days.map((d,i) => `<button class="day" data-i="${i}" aria-pressed="${d===cur}">${esc(fmt(d.date))}<small>${waiting(d) ? "검수대기 " + waiting(d) : "완료"}</small></button>`).join("");
 }
 function renderSlots(){
-  $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.status)}</small></button>`).join("") : "";
+  $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.format_label || "")} · ${esc(s.status)}</small></button>`).join("") : "";
 }
 function media(c){
+  if (c.cards.length === 1 && c.cards[0].endsWith(".mp4")) return `<video src="${esc(c.cards[0])}" ${c.cover ? `poster="${esc(c.cover)}"` : ""} controls playsinline preload="none" aria-label="시안 ${c.n} 릴스 영상" style="width:100%;aspect-ratio:9/16;background:#000;display:block"></video>`;
+  if (c.cards.length === 0 && c.cover) return `<img src="${esc(c.cover)}" alt="시안 ${c.n} 커버 (영상은 게시 후 정리됨)" loading="lazy">`;
   if (c.cards.length === 1) return `<img src="${esc(c.cards[0])}" alt="시안 ${c.n} 카드: ${esc(c.expression)}" loading="lazy">`;
   return `<div class="car" tabindex="0" aria-label="캐러셀 ${c.cards.length}장, 옆으로 넘겨 보기">${c.cards.map((u,i) => `<img src="${esc(u)}" alt="시안 ${c.n} ${i+1}번째 장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${c.cards.length}장 모두 보기 →</div>`;
 }
 function renderDay(){
   const s = slot;
   if (!s){ $("cands").innerHTML = `<div class="empty">아직 시안이 없어요. 매일 아침 7시에 만들어져요.</div>`; $("meta").innerHTML=""; return; }
-  $("meta").innerHTML = `<h2>${esc(fmt(cur.date))} · ${esc(s.label)}</h2>${chip(s.status)}<span>${esc(s.theme)}</span>`;
+  $("meta").innerHTML = `<h2>${esc(fmt(cur.date))} · ${esc(s.label)} ${esc(s.format_label || "")}</h2>${chip(s.status)}<span>${esc(s.theme)}</span>`;
   const locked = s.status !== "검수대기";
   $("cands").innerHTML = s.candidates.map(c => `
     <article class="cand ${s.chosen===c.n?"chosen":""}">
@@ -167,6 +169,7 @@ function renderDay(){
         ${c.source_url ? `<div class="tags">출처: <a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name || c.source_url)}</a></div>` : ""}
         <details open><summary>인스타 캡션</summary><div class="txt">${esc(c.ig_caption)}</div><div class="tags">${esc((c.hashtags||[]).join(" "))}</div></details>
         <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
+        ${c.film_script ? `<details><summary>직접 찍는 버전 대본</summary><div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>장면</th><th>대사</th><th>자막</th></tr></thead><tbody>${c.film_script.map(r => `<tr><td class="nw" data-l="시간">${esc(r.time)}</td><td data-l="장면">${esc(r.shot)}</td><td data-l="대사">${esc(r.line)}</td><td data-l="자막">${esc(r.caption)}</td></tr>`).join("")}</tbody></table></div><div class="tags">${esc(c.film_notes || "")}</div></details>` : ""}
         <div class="row"><button class="go" data-n="${c.n}" ${locked?"disabled":""}>${locked?(s.chosen===c.n?"게시됨":"선택 안 됨"):"이 시안으로 게시"}</button></div>
       </div>
     </article>`).join("");
@@ -180,7 +183,7 @@ function renderTable(){
 function openDlg(n){
   const c = slot.candidates.find(x => x.n === n);
   $("dt").textContent = `${fmt(cur.date)} ${slot.label} 시안 ${n} 게시`;
-  $("dd").textContent = `“${c.expression}” ${c.cards.length > 1 ? c.cards.length + "장 캐러셀" : "카드"}이 인스타그램 피드와 쓰레드에 동시에 올라가요.`;
+  $("dd").textContent = `“${c.expression}” ${c.cards.length > 1 ? c.cards.length + "장 캐러셀이" : (c.cards[0] || "").endsWith(".mp4") ? "릴스 영상이" : "카드가"} 인스타그램과 쓰레드에 동시에 올라가요.`;
   $("ds").textContent = `${cur.date} ${slot.label} 시안 ${n}번 게시해줘`;
   $("d1").textContent = cur.date; $("d2").textContent = n; $("d3").textContent = slot.slot;
   $("dlink").href = ACTIONS;

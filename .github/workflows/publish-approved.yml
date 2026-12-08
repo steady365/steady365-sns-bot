@@ -30,7 +30,7 @@ jobs:
   publish:
     if: inputs.confirm == '게시'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40   # 릴스 영상 처리 대기 포함
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

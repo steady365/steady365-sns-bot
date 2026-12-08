@@ -16,13 +16,19 @@ import traceback
 from datetime import date as _date, datetime, timedelta, timezone
 from pathlib import Path
 
-from config import SLOTS
+from config import FORMAT_LABEL, FORMAT_PLAN, SLOTS
 
 ROOT = Path(__file__).parent
 POSTS = ROOT / "posts"
 HISTORY = POSTS / "history.json"
 KST = timezone(timedelta(hours=9))
 REPO = "steady365/steady365-sns-bot"
+PAGES = "https://steady365.github.io/steady365-sns-bot"  # 영상은 올바른 형식(video/mp4)으로 주는 Pages 주소로 넘긴다
+
+
+def slot_format(slot: str, d: _date) -> str:
+    """오늘 이 슬롯의 형식 (FORMAT 환경변수로 덮어쓰기 가능: reel/card/carousel)."""
+    return os.environ.get("FORMAT") or FORMAT_PLAN[slot][d.weekday()]
 
 SAMPLE = {
     "language": "영어", "theme": "미드 속 생활 표현", "hook": "Yes 말고 이렇게 말해 보세요",
@@ -62,16 +68,24 @@ def save_history(items: list[dict]):
 
 
 def card_files(folder: Path, n: int) -> list[str]:
-    """시안 n번의 이미지 파일 이름들 (단일 카드 c1.jpg 또는 캐러셀 c1-1.jpg…)."""
-    if (folder / f"c{n}.jpg").exists():
-        return [f"c{n}.jpg"]
+    """시안 n번의 미디어 파일 (릴스 c1.mp4 / 단일 카드 c1.jpg / 캐러셀 c1-1.jpg…)."""
+    for one in (f"c{n}.mp4", f"c{n}.jpg"):
+        if (folder / one).exists():
+            return [one]
     return sorted((p.name for p in folder.glob(f"c{n}-*.jpg")), key=lambda x: int(x.split("-")[1].split(".")[0]))
 
 
 def render_candidate(c: dict, folder: Path, n: int, d: _date):
-    if c["language"] == "뉴스":
+    fmt = c.get("format") or ("carousel" if c["language"] == "뉴스" else "card")
+    if fmt == "reel":
+        from render_reel import render_reel
+        render_reel(c, folder, f"c{n}", d)
+    elif c["language"] == "뉴스":
         from render_news import render_news
         render_news(c, folder, f"c{n}", d)
+    elif fmt == "carousel":
+        from render_carousel import render_carousel
+        render_carousel(c, folder, f"c{n}", d)
     else:
         from render import render
         render(c, folder / f"c{n}.jpg", d)
@@ -96,8 +110,10 @@ def cmd_generate(slots: list[str], sample: bool):
         try:
             from generate import generate_lang, generate_news
             lang = SLOTS[slot]["language"]
+            fmt = slot_format(slot, d)
             recent = [h["expression"] for h in history if h.get("slot") == slot]
-            cands = generate_news(d, recent, n) if slot == "news" else generate_lang(d, lang, recent, n)
+            print(f"[{slot}] 오늘 형식: {FORMAT_LABEL[fmt]}")
+            cands = generate_news(d, recent, n, fmt) if slot == "news" else generate_lang(d, lang, recent, n, fmt)
             folder.mkdir(parents=True, exist_ok=True)
             for i, c in enumerate(cands, 1):
                 (folder / f"c{i}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -135,9 +151,13 @@ def build_index():
                 n = int(f.stem[1:])
                 c = json.loads(f.read_text(encoding="utf-8"))
                 cards = [f"posts/{day.name}/{slot}/{x}" for x in card_files(folder, n)]
-                cands.append({"n": n, "cards": cards, **c})
+                cover = folder / f"c{n}_cover.jpg"
+                c.setdefault("format", "carousel" if len(cards) > 1 else "reel" if cards and cards[0].endswith(".mp4") else "card")
+                cands.append({"n": n, "cards": cards, "cover": f"posts/{day.name}/{slot}/{cover.name}" if cover.exists() else None, **c})
             if cands:
+                fmt = cands[0]["format"]
                 slots.append({"slot": slot, "label": SLOTS[slot]["label"], "theme": cands[0]["theme"],
+                              "format": fmt, "format_label": FORMAT_LABEL.get(fmt, fmt),
                               "status": slot_status(res), "chosen": res.get("chosen"),
                               "instagram": res.get("instagram"), "threads": res.get("threads"), "candidates": cands})
         if slots:
@@ -177,11 +197,20 @@ def cmd_publish(d: str, slot: str, n: int):
         sys.exit(f"{d} {slot}에는 이미 시안 {result['chosen']}번이 게시돼 있어요.")
     result["chosen"] = n
 
-    urls = [image_url_for(f"posts/{d}/{slot}/{x}") for x in card_files(folder, n)]
+    files = card_files(folder, n)
     caption = content["ig_caption"].strip() + "\n\n" + " ".join(content["hashtags"])
+    if files[0].endswith(".mp4"):  # 릴스
+        from publish import post_instagram_reel, post_threads_video
+        video = f"{os.environ.get('VIDEO_BASE_URL', PAGES).rstrip('/')}/posts/{d}/{slot}/{files[0]}"
+        cover = image_url_for(f"posts/{d}/{slot}/c{n}_cover.jpg") if (folder / f"c{n}_cover.jpg").exists() else None
+        targets = [("instagram", lambda: post_instagram_reel(video, caption, cover)),
+                   ("threads", lambda: post_threads_video(video, content["threads_text"]))]
+    else:
+        urls = [image_url_for(f"posts/{d}/{slot}/{x}") for x in files]
+        targets = [("instagram", lambda: post_instagram(urls, caption)),
+                   ("threads", lambda: post_threads(urls, content["threads_text"]))]
     errors = []
-    for name, fn in [("instagram", lambda: post_instagram(urls, caption)),
-                     ("threads", lambda: post_threads(urls, content["threads_text"]))]:
+    for name, fn in targets:
         if result.get(name):
             print(f"{name}: 이미 게시됨 ({result[name]})")
             continue
@@ -195,6 +224,10 @@ def cmd_publish(d: str, slot: str, n: int):
             print(f"{name}: 실패 — {e}", file=sys.stderr)
 
     result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not errors:  # 저장소 용량 절약: 고르지 않은 릴스 영상은 지운다 (커버·대본은 남김)
+        for other in folder.glob("c*.mp4"):
+            if other.name != f"c{n}.mp4":
+                other.unlink()
     history = load_history()
     if not any(h["date"] == d and h.get("slot") == slot for h in history):
         history.append({"date": d, "slot": slot, "language": content["language"], "expression": content["expression"]})

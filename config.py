@@ -65,3 +65,19 @@ SLOTS = {
     "news": {"label": "오늘의 뉴스", "language": "뉴스"},
 }
 HASHTAGS_LANG["뉴스"] = ["#오늘의뉴스", "#영어뉴스", "#뉴스로영어공부", "#인사이트"]
+
+# 요일별 형식 편성 (0=월 … 6=일). docs/format-strategy.md 분석 근거:
+#   릴스 = 새 사람에게 퍼지는 '한 방'  /  카드·캐러셀 = 꾸준한 반응 + 해시태그 검색 노출
+#   reel: 세로 영상(자동 렌더 + 사람이 찍을 대본)   card: 표현 카드 1장   carousel: 여러 장 캐러셀
+# 주당 릴스 13 · 정적 15. 영어는 정리형 이미지가, 일본어는 캐러셀이, 중국어는 릴스가, 뉴스는 캐러셀이 강하다.
+FORMAT_PLAN = {
+    "en":   {0: "card", 1: "reel", 2: "card", 3: "reel", 4: "card", 5: "reel", 6: "card"},
+    "ja":   {0: "reel", 1: "carousel", 2: "reel", 3: "carousel", 4: "reel", 5: "carousel", 6: "carousel"},
+    "zh":   {0: "reel", 1: "reel", 2: "carousel", 3: "reel", 4: "reel", 5: "carousel", 6: "reel"},
+    "news": {0: "carousel", 1: "carousel", 2: "reel", 3: "carousel", 4: "carousel", 5: "reel", 6: "carousel"},
+}
+FORMAT_LABEL = {"reel": "릴스", "card": "카드", "carousel": "캐러셀"}
+
+# 자동 릴스의 원어민 음성 (Microsoft Edge 음성)
+TTS_VOICE = {"영어": "en-US-AvaNeural", "일본어": "ja-JP-NanamiNeural", "중국어": "zh-CN-XiaoxiaoNeural",
+             "뉴스": "en-US-AndrewNeural"}
