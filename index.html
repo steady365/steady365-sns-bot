@@ -103,6 +103,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <p class="note"><a id="rreport" target="_blank" rel="noopener">전체 분석 리포트 보기</a></p>
   </section>
 
+  <section style="margin-top:44px" id="htag" hidden>
+    <h3>해시태그 인기 게시물</h3>
+    <p class="note" id="hmeta"></p>
+    <div class="slots" id="htabs" role="tablist" aria-label="해시태그"></div>
+    <div class="refs" id="hrefs"></div>
+  </section>
+
   <section style="margin-top:44px">
     <h3>전체 기록</h3>
     <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>날짜</th><th>슬롯</th><th>상태</th><th>주제</th><th>게시한 시안</th><th>후보</th></tr></thead><tbody></tbody></table></div>
@@ -200,6 +207,20 @@ Promise.all([fetch(`research/playbook.json?t=${Date.now()}`).then(r => r.ok ? r.
     $("rrefs").innerHTML = refs.slice(0, 12).map(r => `<a href="${esc(r.permalink)}" target="_blank" rel="noopener"><b>${esc(r.grade)}</b> ${esc(r.group)} · @${esc(r.username)} · ${esc(r.format)}<br>좋아요 ${Number(r.like_count).toLocaleString()}<br><span class="note">${esc((r.caption||"").slice(0,60))}</span></a>`).join("");
     $("rreport").href = `https://github.com/${REPO}/blob/main/research/report.md`;
   });
+
+fetch(`research/data/hashtag_posts.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null).then(ht => {
+  const tags = ht ? Object.keys(ht).filter(t => ht[t].posts.length) : [];
+  if (!tags.length) return;
+  $("htag").hidden = false;
+  const show = t => {
+    const v = ht[t];
+    $("hmeta").textContent = `#${t} · ${v.group} · ${v.collected_at} 수집 · 지금 이 해시태그 상위에 노출 중인 게시물 (좋아요순)`;
+    $("htabs").innerHTML = tags.map(x => `<button class="slot" data-t="${esc(x)}" aria-pressed="${x===t}">#${esc(x)}<small>${esc(ht[x].group)}</small></button>`).join("");
+    $("hrefs").innerHTML = v.posts.slice(0, 12).map(m => `<a href="${esc(m.permalink)}" target="_blank" rel="noopener"><b>${esc(m.media_type === "VIDEO" ? "릴스/영상" : m.media_type === "CAROUSEL_ALBUM" ? "캐러셀" : "이미지")}</b> · 좋아요 ${Number(m.like_count||0).toLocaleString()} · 댓글 ${Number(m.comments_count||0).toLocaleString()}<br><span class="note">${esc((m.caption||"").slice(0,70))}</span></a>`).join("");
+  };
+  $("htabs").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) show(b.dataset.t); });
+  show(tags[0]);
+});
 
 fetch(`posts/index.json?t=${Date.now()}`).then(r => r.json()).then(data => {
   days = data;
