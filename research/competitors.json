@@ -27,7 +27,19 @@
     "englishclass101",
     "cambridgeenglish",
     "duolingo",
-    "babbel"
+    "babbel",
+    "speak_kr",
+    "speakable_today",
+    "dailycookie.official",
+    "dailykick.kr",
+    "studymini_official",
+    "studymini_english",
+    "podo_lang88",
+    "sayvoca",
+    "ringleedu",
+    "realclass_official",
+    "hackersenglish_official",
+    "cake.english.kr"
   ],
   "일본어": [
     "japanesepod101",
@@ -39,7 +51,12 @@
     "learnjapanesewithmisa",
     "japanese_ammo",
     "nhk_world",
-    "harumon.japanese"
+    "harumon.japanese",
+    "siwonjapanese",
+    "amori_japan",
+    "iroiro.jlpt",
+    "otani_kr_jp_",
+    "15dokak"
   ],
   "중국어": [
     "chineseclass101",
@@ -51,7 +68,11 @@
     "siwonschool_cn",
     "hackers_china",
     "goeastmandarin",
-    "hsk_standard_course"
+    "hsk_standard_course",
+    "siwonchina",
+    "ttaejang",
+    "banzhongguoren",
+    "haniruyin"
   ],
   "뉴스": [
     "longblack.co",
@@ -67,7 +88,8 @@
     "theskimm",
     "thehustle",
     "axios",
-    "1440daily"
+    "1440daily",
+    "careet.official"
   ],
   "_수집불가": [
     "siwonschool_official",
