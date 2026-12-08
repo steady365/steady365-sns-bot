@@ -228,6 +228,53 @@ def _system() -> str:
             "정치·종교·성별 갈등 등 논란 소재는 쓰지 않습니다.")
 
 
+VISUAL_REFS = ROOT / "research" / "visual_refs.json"
+
+
+def ref_options(group: str, fmt: str, k: int = 6) -> list[dict]:
+    """오늘 시안이 따라 할 실제 잘된 게시물 후보 (research/visual_scan.py가 화면을 보고 분류한 것)."""
+    if not VISUAL_REFS.exists():
+        return []
+    refs = json.loads(VISUAL_REFS.read_text(encoding="utf-8"))
+    want = {"card": ["image", "carousel"], "carousel": ["carousel"], "reel": ["reel"]}[fmt]
+    ok = [r for r in refs if r["format"] in want and r["automatable"] != "어려움"
+          and (fmt != "reel" or r["people"] != "얼굴 나옴")]
+    rank = lambda r: (r["format"] != want[0], -(r.get("like_count") or 0))
+    mine = sorted([r for r in ok if r["group"] == group], key=rank)
+    rest = sorted([r for r in ok if r["group"] != group], key=rank)
+    return (mine + rest)[:k]
+
+
+def ref_text(opts: list[dict]) -> str:
+    if not opts:
+        return ""
+    lines = ["[오늘 따라 할 실제 잘된 게시물 — 시안마다 서로 다른 것 하나를 골라 ref_id에 넣고, 그 화면 구성·장 순서를 그대로 따르세요. 문구는 베끼지 마세요]"]
+    for r in opts:
+        x = f", 계정 평균의 {r['x_median']}배" if r.get("x_median") else ""
+        lines.append(f"- ref_id {r['id']}: {r['username']} ({r['group']}·{r['format']}·좋아요 {r.get('like_count') or 0:,}{x}) "
+                     f"/ 제작: {r['production']}, 사람: {r['people']} / 화면: {r['layout']} / 구성: {r['structure']} / 가져올 것: {r['borrow']}")
+    return "\n".join(lines) + "\n"
+
+
+def with_ref(item: dict, opts: list[dict]) -> dict:
+    if not opts:
+        return item
+    item = json.loads(json.dumps(item))
+    item["properties"].update({
+        "ref_id": {"type": "string", "enum": [r["id"] for r in opts], "description": "따라 한 레퍼런스 ref_id"},
+        "ref_borrowed": {"type": "string", "description": "레퍼에서 그대로 가져온 구조 (검수자용, 한 문장)"},
+        "ref_changed": {"type": "string", "description": "우리 서비스에 맞게 바꾼 점 (검수자용, 한 문장)"}})
+    item["required"] = item["required"] + ["ref_id", "ref_borrowed", "ref_changed"]
+    return item
+
+
+def attach_ref(c: dict, opts: list[dict]):
+    r = next((r for r in opts if r["id"] == c.get("ref_id")), None)
+    if r:
+        c["ref"] = {k: r.get(k) for k in ("id", "username", "group", "format", "like_count", "x_median", "permalink",
+                                          "production", "people", "layout", "structure", "duration")}
+
+
 def _call(prompt: str, schema: dict, n: int) -> list[dict]:
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
@@ -246,19 +293,21 @@ def _call(prompt: str, schema: dict, n: int) -> list[dict]:
 
 def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card") -> list[dict]:
     theme = theme_for(lang, today)
+    opts = ref_options(lang, fmt)
     what = {"card": "표현 카드 1장", "reel": "세로 릴스(15~25초)", "carousel": "6장짜리 캐러셀(표지 + 문장 4장 + 마무리)"}[fmt]
     prompt = (
         f"오늘({today.isoformat()}) 올릴 {lang} {what} 시안을 정확히 {n}개 만들어 주세요. "
         "담당자가 하나를 골라 게시하므로 시안마다 표현과 훅, 참고 패턴을 서로 다르게 하세요.\n"
         f"- 주제: {theme}\n- 최근에 이미 쓴 표현(겹치지 않게): {', '.join(recent[-60:]) or '(없음)'}\n\n"
-        f"{FORMAT_GUIDE[fmt]}\n\n{playbook_text(lang, fmt)}\n\n"
+        f"{FORMAT_GUIDE[fmt]}\n\n{ref_text(opts)}\n{playbook_text(lang, fmt)}\n\n"
         "인스타 캡션: hook으로 시작 → 핵심 → 저장/공유를 부르는 한 줄 → "
         f"'매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 {BRAND['name']}를 만나보세요' 같은 부드러운 안내.\n"
         "쓰레드 글: 더 가볍고 대화하듯, 질문으로 끝내서 댓글을 유도하세요."
     )
     schema = {"card": LANG_ITEM, "reel": LANG_REEL, "carousel": LANG_CAROUSEL}[fmt]
     out = []
-    for c in _call(prompt, wrap(schema), n):
+    for c in _call(prompt, wrap(with_ref(schema, opts)), n):
+        attach_ref(c, opts)
         c.update(language=lang, theme=theme, format=fmt, hashtags=_hashtags(lang, c.pop("extra_hashtags")))
         if fmt == "carousel":  # 목록·히스토리용 대표 표현
             c["expression"], c["meaning"] = c["cover_title"], c["cover_sub"]
@@ -291,6 +340,7 @@ def research_news(today: date, recent: list[str]) -> str:
 
 def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel") -> list[dict]:
     brief = research_news(today, recent)
+    opts = ref_options("뉴스", fmt)
     if fmt == "reel":
         shape = ("세로 릴스(20~30초) 시안. 구성: 훅 → 헤드라인 → 3단 설명(beats: 사실→맥락→의미) → 한 줄 인사이트 → "
                  "영어로 한 줄(원어민 음성) → 핵심 표현. 잘된 뉴스 릴스는 '사람 한 명'의 이야기와 얼굴이 보였어요 "
@@ -302,10 +352,11 @@ def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carous
         f"아래 리서치 메모에서 서로 다른 뉴스 {n}개를 골라, '오늘의 뉴스' {shape}\n시안을 {n}개 만들어 주세요.\n"
         "톤: 롱블랙·뉴닉처럼 — 어려운 뉴스를 친구에게 설명하듯 쉽게, 하지만 '왜 중요한지'는 한 단계 깊게. "
         "사실은 리서치 메모에 있는 것만 쓰고, source_url도 메모에 있는 URL만 쓰세요. 기사 문장을 그대로 옮기지 말고 직접 쓰세요.\n\n"
-        f"{playbook_text('뉴스', fmt)}\n\n[리서치 메모]\n{brief}"
+        f"{ref_text(opts)}\n{playbook_text('뉴스', fmt)}\n\n[리서치 메모]\n{brief}"
     )
     out = []
-    for c in _call(prompt, wrap(NEWS_REEL if fmt == "reel" else NEWS_ITEM), n):
+    for c in _call(prompt, wrap(with_ref(NEWS_REEL if fmt == "reel" else NEWS_ITEM, opts)), n):
+        attach_ref(c, opts)
         c.update(language="뉴스", theme="오늘의 뉴스", format=fmt, expression=c["headline"],
                  meaning=c.get("subhead") or c["takeaway"], hashtags=_hashtags("뉴스", c.pop("extra_hashtags")))
         c["threads_text"] = c["threads_text"][:500]

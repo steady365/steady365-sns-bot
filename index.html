@@ -79,6 +79,18 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .say span{flex:1}
 .dl a{color:var(--o);font-weight:700}
 .note{font-size:13px;color:var(--sub)}
+.cands.vsmode{grid-template-columns:1fr}
+.vsgrid{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:14px;align-items:start}
+.vsgrid figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vsgrid figcaption{font-size:13px;line-height:1.45;color:var(--sub)}
+.vsgrid figcaption b{display:inline-block;font-size:14px;color:#17171a;background:var(--y);border-radius:6px;padding:1px 8px;margin-right:6px}
+.vsgrid .refcol figcaption b{background:#17171a;color:#fff}
+.vsgrid iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.vsgrid .arrow{align-self:center;font-size:30px;font-weight:800;color:var(--o);text-align:center}
+.vsgrid .body{padding:0}
+.took{font-size:13.5px;line-height:1.55;background:light-dark(#f3f6ff,#18203a);border-radius:10px;padding:10px 12px}
+.took b{display:block;font-size:13px;margin-top:4px}.took b:first-child{margin-top:0}
+@media(max-width:900px){.cands.vsmode{grid-auto-columns:94%}.vsgrid{grid-template-columns:1fr 1fr}.vsgrid .arrow{display:none}.vsgrid .body{grid-column:1/-1}.vsgrid iframe{height:480px}}
 @media(max-width:900px){.cands{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cand{scroll-snap-align:start}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sub);font-size:13px;flex:none}}
 </style>
@@ -153,16 +165,26 @@ function media(c){
   if (c.cards.length === 1) return `<img src="${esc(c.cards[0])}" alt="시안 ${c.n} 카드: ${esc(c.expression)}" loading="lazy">`;
   return `<div class="car" tabindex="0" aria-label="캐러셀 ${c.cards.length}장, 옆으로 넘겨 보기">${c.cards.map((u,i) => `<img src="${esc(u)}" alt="시안 ${c.n} ${i+1}번째 장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${c.cards.length}장 모두 보기 →</div>`;
 }
+function embedUrl(u){ return String(u||"").split("?")[0].replace(/\/?$/, "/") + "embed/"; }
+function refFig(r){
+  const x = r.x_median ? ` · 계정 평균의 ${r.x_median}배` : "";
+  return `<figure class="refcol"><figcaption><b>레퍼</b>${esc(r.username)} · 좋아요 ${Number(r.like_count||0).toLocaleString()}${x}<br>${esc(r.production||"")} · 사람: ${esc(r.people||"")}${r.duration ? " · " + esc(r.duration) + "초" : ""}</figcaption>
+    <iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼런스 게시물 ${esc(r.username)}"></iframe>
+    <a class="tags" href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 원본 보기 ↗</a></figure>`;
+}
 function renderDay(){
   const s = slot;
   if (!s){ $("cands").innerHTML = `<div class="empty">아직 시안이 없어요. 매일 아침 7시에 만들어져요.</div>`; $("meta").innerHTML=""; return; }
   $("meta").innerHTML = `<h2>${esc(fmt(cur.date))} · ${esc(s.label)} ${esc(s.format_label || "")}</h2>${chip(s.status)}<span>${esc(s.theme)}</span>`;
   const locked = s.status !== "검수대기";
+  const vs = s.candidates.some(c => c.ref);
+  $("cands").classList.toggle("vsmode", vs);
   $("cands").innerHTML = s.candidates.map(c => `
     <article class="cand ${s.chosen===c.n?"chosen":""}">
-      <div class="top"><span>시안 ${c.n}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
-      ${media(c)}
+      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
+      ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}</figure>` : media(c)}
       <div class="body">
+        ${c.ref ? `<div class="took"><b>레퍼에서 가져온 것</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
         <div class="expr">${esc(c.expression)}</div>
         <div class="mean">${c.pron_ko ? esc(c.pron_ko) + " · " : ""}${esc(c.meaning)}</div>
         ${c.reference_note ? `<div class="ref"><b>참고 패턴</b>${esc(c.pattern_id || "")} — ${esc(c.reference_note)}</div>` : ""}
@@ -171,7 +193,7 @@ function renderDay(){
         <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
         ${c.film_script ? `<details><summary>직접 찍는 버전 대본</summary><div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>장면</th><th>대사</th><th>자막</th></tr></thead><tbody>${c.film_script.map(r => `<tr><td class="nw" data-l="시간">${esc(r.time)}</td><td data-l="장면">${esc(r.shot)}</td><td data-l="대사">${esc(r.line)}</td><td data-l="자막">${esc(r.caption)}</td></tr>`).join("")}</tbody></table></div><div class="tags">${esc(c.film_notes || "")}</div></details>` : ""}
         <div class="row"><button class="go" data-n="${c.n}" ${locked?"disabled":""}>${locked?(s.chosen===c.n?"게시됨":"선택 안 됨"):"이 시안으로 게시"}</button></div>
-      </div>
+      </div>${c.ref ? "</div>" : ""}
     </article>`).join("");
 }
 function renderTable(){

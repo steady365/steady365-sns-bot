@@ -174,14 +174,15 @@ def build_index():
     (POSTS / "index.json").write_text(json.dumps(days, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(POSTS / "index.csv", "w", encoding="utf-8", newline="") as fp:
         w = csv.writer(fp)
-        w.writerow(["날짜", "슬롯", "상태", "주제", "시안", "선택", "제목/표현", "뜻/부제", "참고 패턴", "참고 이유",
+        w.writerow(["날짜", "슬롯", "상태", "주제", "시안", "선택", "제목/표현", "뜻/부제", "참고 패턴", "참고 이유", "레퍼 링크", "레퍼에서 가져온 것",
                     "인스타 캡션", "쓰레드 글", "해시태그", "카드 이미지"])
         for day in days:
             for s in day["slots"]:
                 for c in s["candidates"]:
                     w.writerow([day["date"], s["label"], s["status"], s["theme"], c["n"],
                                 "✅" if s["chosen"] == c["n"] else "", c["expression"], c["meaning"],
-                                c.get("pattern_id", ""), c.get("reference_note", ""), c["ig_caption"],
+                                c.get("pattern_id", ""), c.get("reference_note", ""),
+                                (c.get("ref") or {}).get("permalink", ""), c.get("ref_borrowed", ""), c["ig_caption"],
                                 c["threads_text"], " ".join(c["hashtags"]),
                                 " ".join(f"https://raw.githubusercontent.com/{REPO}/main/{x}" for x in c["cards"])])
 
