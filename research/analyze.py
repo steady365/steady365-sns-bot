@@ -80,8 +80,9 @@ PATTERN = {
 }
 SLOT_GUIDE = {
     "type": "object", "additionalProperties": False,
-    "required": ["angle", "recommended_format", "hook_rules", "caption_rules", "avoid", "pattern_ids"],
+    "required": ["slot", "angle", "recommended_format", "hook_rules", "caption_rules", "avoid", "pattern_ids"],
     "properties": {
+        "slot": {"type": "string", "enum": SLOTS},
         "angle": {"type": "string", "description": "이 슬롯 콘텐츠의 방향 (2~3문장)"},
         "recommended_format": {"type": "string", "description": "추천 형식과 이유"},
         "hook_rules": {"type": "array", "items": {"type": "string"}},
@@ -97,8 +98,7 @@ PLAYBOOK = {
         "summary": {"type": "array", "items": {"type": "string"}, "description": "핵심 인사이트 5~7개 (숫자 근거 포함)"},
         "format_insights": {"type": "array", "items": {"type": "string"}},
         "patterns": {"type": "array", "items": PATTERN, "description": "잘되는 콘텐츠 패턴 8~12개"},
-        "slot_guides": {"type": "object", "additionalProperties": False, "required": SLOTS,
-                        "properties": {s: SLOT_GUIDE for s in SLOTS}},
+        "slot_guides": {"type": "array", "items": SLOT_GUIDE, "description": "영어·일본어·중국어·뉴스 슬롯마다 1개씩, 총 4개"},
         "video_guide": {"type": "string", "description": "릴스로 만들 때 구성(초 단위 흐름, 자막, 길이) 가이드"},
         "posting_guide": {"type": "string", "description": "게시 시각·빈도·해시태그 운영 가이드"},
     },
@@ -138,7 +138,9 @@ def analyze_with_claude(stats: dict, refs: list[dict], accounts: list[dict]) -> 
     )
     if resp.stop_reason in ("refusal", "max_tokens"):
         raise RuntimeError(f"분석 실패: {resp.stop_reason}")
-    return json.loads(next(b.text for b in resp.content if b.type == "text"))
+    pb = json.loads(next(b.text for b in resp.content if b.type == "text"))
+    pb["slot_guides"] = {g.pop("slot"): g for g in pb["slot_guides"]}  # 슬롯 이름으로 찾기 쉽게
+    return pb
 
 
 def report_md(stats: dict, pb: dict, refs: list[dict], accounts: list[dict], failed: list[dict]) -> str:

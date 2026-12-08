@@ -39,6 +39,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python research/analyze.py
       - name: 결과 저장
+        if: always()
         run: |
           git config user.name "steady365-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
