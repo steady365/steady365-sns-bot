@@ -24,7 +24,7 @@ LANG_ITEM = {
     "required": ["hook", "expression", "reading", "pron_ko", "meaning", "example", "example_ko", "tip",
                  "ig_caption", "threads_text", "extra_hashtags", *REF_FIELDS],
     "properties": {
-        "hook": {"type": "string", "description": "캡션 첫 줄 훅 (스크롤을 멈추게, 30자 이내)"},
+        "hook": {"type": "string", "description": "카드 사진 위 2줄 제목 겸 캡션 첫 줄. 스크롤을 멈추게. 각 줄 13자 이내, 두 줄은 \n으로 나눔"},
         "expression": {"type": "string", "description": "카드에 크게 들어갈 외국어 표현. 짧을수록 좋음 (영어 최대 28자, 일본어·중국어 최대 12자)"},
         "reading": {"type": "string", "description": "일본어는 히라가나 읽기, 중국어는 병음, 영어는 빈 문자열"},
         "pron_ko": {"type": "string", "description": "표현의 한글 발음 표기 (예: 롱 타임 노 씨!)"},
@@ -89,7 +89,7 @@ LANG_REEL = {
         "example": {"type": "string", "description": "짧은 대화 예문 (외국어, 60자 이내)"},
         "example_ko": S,
         "tip": {"type": "string", "description": "마지막 한 줄 팁 (35자 이내)"},
-        "cover_text": {"type": "string", "description": "릴스 커버(피드 썸네일) 문구 (14자 이내)"},
+        "cover_text": {"type": "string", "description": "영상 내내 위 검은 띠에 고정되는 2줄 제목(=커버). '첫 줄\n둘째 줄', 각 12자 이내. 둘째 줄은 노란색 — 반전·결과를 둘째 줄에. 예: '일본어 못하는데\n쇼핑은 하고 싶을 때'"},
         **SCRIPT_FIELDS,
         "ig_caption": {"type": "string", "description": "릴스 캡션. 짧게 (한 줄 리액션 + 표현 + 저장 유도 + 부드러운 안내, 200자 이내). 해시태그 제외"},
         "threads_text": {"type": "string", "description": "쓰레드 글. 대화하듯, 질문으로 끝. 300자 이하"},
@@ -102,7 +102,7 @@ LANG_CAROUSEL = {
     "required": ["hook", "cover_title", "cover_sub", "items", "closing", "ig_caption", "threads_text", "extra_hashtags", *REF_FIELDS],
     "properties": {
         "hook": {"type": "string", "description": "캡션 첫 줄 훅 (30자 이내)"},
-        "cover_title": {"type": "string", "description": "표지 제목. 구체적 상황 + 궁금증 (예: '일본에서 환불받는 법', 20자 이내)"},
+        "cover_title": {"type": "string", "description": "사진 표지 왼쪽 아래 2줄 제목. 구체적 상황 + 궁금증, 두 줄은 \n으로 (예: '야쿠자에게 잡혔을 때\n필요한 일본어', 각 줄 12자 이내)"},
         "cover_sub": {"type": "string", "description": "표지 부제 (28자 이내)"},
         "items": {"type": "array", "description": "한 장에 하나씩, 정확히 4개",
                   "items": {"type": "object", "additionalProperties": False,
@@ -132,7 +132,7 @@ NEWS_REEL = {
         "en_sentence": {"type": "string", "description": "기사 내용 영어 한 문장 (90자 이내, 직접 작성)"},
         "en_sentence_ko": S, "key_expression": {"type": "string", "description": "en_sentence 안에 그대로 들어 있는 표현"},
         "key_meaning": {"type": "string", "description": "뜻과 쓰임 (30자 이내)"},
-        "cover_text": {"type": "string", "description": "커버 문구 (14자 이내)"},
+        "cover_text": {"type": "string", "description": "영상 내내 위에 고정되는 2줄 제목(=커버). '첫 줄\n둘째 줄', 각 12자 이내, 둘째 줄이 노란 강조"},
         **SCRIPT_FIELDS,
         "ig_caption": {"type": "string", "description": "캡션 300~600자, 마지막 줄 출처. 해시태그 제외"},
         "threads_text": {"type": "string", "description": "쓰레드 글, 질문으로 끝. 400자 이하"},
@@ -146,7 +146,7 @@ FORMAT_GUIDE = {
     "reel": ("[릴스 원칙] 릴스는 '새 사람에게 퍼지는 한 방'입니다. 좋아요 10만+ 게시물의 91%가 릴스였고, 터진 릴스는 모두 "
              "'구체적인 사람 + 상황'이 보였습니다(외국인이 교과서를 꼽주는 POV, 현지인과의 대화, 오해 표현 경고, A vs B 비교 퀴즈, 덕질 한 줄). "
              "첫 1.5초 훅에서 상황이나 반전을 던지고, 정답 공개를 늦추고, 캡션은 짧게(잘된 릴스 캡션 중간값 50~90자). "
-             "자동 영상은 '훅 → 상황 → (교과서식 표현) → 정답 + 원어민 발음 → 뜻 → 예문 → 팁' 순서로 만들어지고, "
+             "자동 영상은 잘된 레터박스형 릴스 구성(위에 2줄 제목 고정, 가운데 실사 화면, 아래 자막)으로 '상황 → (교과서식) → 원어민 표현 → 예문 → 저장' 순서, 15~25초입니다. 자막으로 읽히니 situation·meaning·example_ko는 짧게 끊어 쓰세요. "
              "film_script는 사람이 직접 찍을 때 쓸 더 강한 상황극 버전입니다."),
     "carousel": ("[캐러셀 원칙] 캐러셀은 '저장해 둘 가치'와 해시태그 검색 노출 담당입니다(#일본어공부 인기 게시물의 98%가 캐러셀). "
                  "잘된 예: '야쿠자에게 잡혔을 때 생존 일본어', '일본에서 환불받는 법', '마라탕 먹을 때 무조건 쓰는 표현' — "
@@ -182,7 +182,24 @@ def playbook_text(slot_label: str, fmt: str = "") -> str:
     video = ""
     if fmt == "reel" and PLAYBOOK.exists():
         video = "\n[분석에서 나온 릴스 구성 가이드]\n" + json.loads(PLAYBOOK.read_text(encoding="utf-8")).get("video_guide", "")
-    return _playbook_text(slot_label) + video + ad_text()
+    return _playbook_text(slot_label) + video + design_text(fmt) + ad_text()
+
+
+DESIGN = ROOT / "research" / "design_playbook.json"
+
+
+def design_text(fmt: str) -> str:
+    """잘된 게시물 화면을 직접 보고 뽑은 형식별 제목·구성 규칙 (research/design_analyze.py가 매주 갱신)."""
+    if not DESIGN.exists():
+        return ""
+    want = {"card": "image"}.get(fmt, fmt)
+    for r in json.loads(DESIGN.read_text(encoding="utf-8"))["formats"]:
+        if r["format"] == want:
+            lines = ["[잘된 게시물 화면 분석 — 제목·구성 규칙]", f"- 화면: {r['layout']}",
+                     *[f"- 제목: {x}" for x in r["title_rules"]], *[f"- 구성: {x}" for x in r["structure"]],
+                     *[f"- 피할 것: {x}" for x in r["avoid"]]]
+            return "\n" + "\n".join(lines) + "\n"
+    return ""
 
 
 def _playbook_text(slot_label: str) -> str:

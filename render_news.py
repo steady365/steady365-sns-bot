@@ -1,100 +1,76 @@
-"""'오늘의 뉴스' 4장 캐러셀(1080x1350)을 그린다: 표지 → 무슨 일이야? → 왜 중요해? → 영어로 한 줄."""
-import html
+"""'오늘의 뉴스' 캐러셀(1080x1350) — 국내에서 잘된 뉴스·지식 캐러셀 구조 그대로.
+
+1장 표지: 위 사진 + 아래 노란 블록에 제목 2줄, 브랜드는 작게              (longblack.co 표지)
+2~3장: 밝은 배경, 왼쪽 정렬 짧은 문단, 첫 문장 굵게, 금색 점·인용 강조      (longblack.co 본문 장)
+4장: 영어로 한 줄 — 핵심 표현 형광펜 + 해석 + 표현 박스 + 댓글 유도          (theskimm 정리 장 + longblack 마지막 장)
+"""
+import re
 from datetime import date
 from pathlib import Path
 
 from config import BRAND
+from design import ACCENT, CJK, FIT_JS, bg_photo, e, font_css, shoot, split_title, uri
 
-ROOT = Path(__file__).parent
-FONTS = ROOT / "assets" / "fonts"
 W, H = 1080, 1350
-WEEKDAYS = "월화수목금토일"
+GOLD = ACCENT["뉴스"][1]
 
 
-def e(s: str) -> str:
-    return html.escape(s or "").replace("\n", "<br>")
+def _sentences(t: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?요다])\s+", t or "") if s.strip()]
 
 
-def _page(body: str, dark: bool) -> str:
-    f = lambda n: (FONTS / n).resolve().as_uri()
-    bg, fg = ("#121212", "#fff") if dark else ("#f6f3ec", "#141414")
+def _doc(body: str) -> str:
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-@font-face{{font-family:'PD';font-weight:500;src:url({f('Pretendard-Medium.woff2')})}}
-@font-face{{font-family:'PD';font-weight:600;src:url({f('Pretendard-SemiBold.woff2')})}}
-@font-face{{font-family:'PD';font-weight:700;src:url({f('Pretendard-Bold.woff2')})}}
-@font-face{{font-family:'PD';font-weight:800;src:url({f('Pretendard-ExtraBold.woff2')})}}
+{font_css()}
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{bg};color:{fg};font-family:'PD',"Noto Sans CJK KR",sans-serif;word-break:keep-all}}
-.wrap{{position:absolute;inset:0;padding:96px 92px 0}}
-.top{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;opacity:.9}}
-.tag{{display:inline-block;background:#fde400;color:#121212;padding:10px 20px;border-radius:999px;font-size:30px;font-weight:800}}
-.foot{{position:absolute;left:92px;right:92px;bottom:76px;display:flex;justify-content:space-between;font-size:28px;font-weight:600;opacity:.6}}
-h1{{font-size:96px;font-weight:800;line-height:1.18;letter-spacing:-2px;margin-top:300px}}
-.sub{{font-size:42px;font-weight:600;line-height:1.45;margin-top:44px;opacity:.85}}
-.src{{font-size:28px;margin-top:56px;opacity:.6}}
-.label{{margin-top:120px;font-size:40px;font-weight:800}}
-.label span{{background:linear-gradient(transparent 55%,#fde400 55%);padding:0 6px}}
-.txt{{margin-top:56px;font-size:50px;font-weight:600;line-height:1.62;letter-spacing:-.5px}}
-.take{{margin-top:64px;padding:40px 44px;border-left:10px solid #fde400;background:rgba(0,0,0,.05);font-size:44px;font-weight:700;line-height:1.5}}
-.en{{margin-top:56px;font-size:58px;font-weight:700;line-height:1.38;letter-spacing:-.5px}}
-.en mark{{background:#fde400;color:#121212;padding:0 8px}}
-.ko{{margin-top:30px;font-size:38px;line-height:1.5;opacity:.75}}
-.key{{margin-top:64px;padding:36px 40px;border-radius:28px;background:#121212;color:#fff}}
-.key b{{display:block;font-size:52px;color:#fde400}} .key span{{display:block;margin-top:12px;font-size:36px;opacity:.9}}
-.cta{{margin-top:56px;font-size:34px;font-weight:700}}
-</style></head><body>{body}<script>
-document.fonts.ready.then(()=>{{
-  // 넘치면 본문 글자를 줄인다
-  for(const el of document.querySelectorAll('h1,.txt,.en')){{
-    let fs=parseFloat(getComputedStyle(el).fontSize);
-    const w=document.querySelector('.wrap');
-    const bottom=()=>Math.max(...[...w.children].map(c=>c.getBoundingClientRect().bottom));
-    while(bottom()>{H}-170&&fs>30){{fs-=2;el.style.fontSize=fs+'px';}}
-  }}
-  document.body.dataset.ready='1';
-}});
-</script></body></html>"""
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#fafaf8;color:#1b1b1b;font-family:'PD',{CJK};word-break:keep-all}}
+.ph{{position:absolute;left:0;top:0;width:{W}px;height:800px;background-size:cover;background-position:center}}
+.blk{{position:absolute;left:0;right:0;top:800px;bottom:0;background:#e8cd62;padding:70px 80px 0;text-align:center}}
+.blk .tag{{font-size:30px;font-weight:800;color:#6b5a17;letter-spacing:1px}}
+.blk h1{{margin-top:22px;font-family:'GM';font-weight:800;font-size:66px;line-height:1.3;letter-spacing:-1.5px}}
+.blk .src{{position:absolute;left:0;right:0;bottom:46px;font-size:26px;color:#6b5a17;font-weight:600}}
+.wm{{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-family:'GM';font-weight:500;font-size:34px;color:#cfcac0;letter-spacing:.5px}}
+.txt{{position:absolute;left:96px;right:96px;top:120px;bottom:170px}}
+.dot{{width:18px;height:18px;border-radius:50%;background:{GOLD};margin-bottom:44px}}
+.lb{{font-size:30px;font-weight:800;color:{GOLD};margin-bottom:30px}}
+.txt p{{font-size:46px;font-weight:500;line-height:1.72;margin-bottom:34px;letter-spacing:-.3px}}
+.txt p.b{{font-weight:800}}
+.q{{margin-top:20px;padding-left:34px;border-left:5px solid {GOLD};font-size:42px;font-weight:800;line-height:1.6;color:{GOLD}}}
+.en{{font-size:56px;font-weight:700;line-height:1.45;letter-spacing:-.5px;font-family:'PD',Georgia,serif}}
+.en mark{{background:linear-gradient(transparent 55%,#f3dd8a 55%);color:inherit;padding:0 4px}}
+.ko{{margin-top:30px;font-size:36px;line-height:1.6;color:#6b6760}}
+.key{{margin-top:56px;padding:34px 40px;border-radius:20px;background:#f1ecdf}}
+.key b{{display:block;font-size:46px;color:#1b1b1b}} .key span{{display:block;margin-top:12px;font-size:32px;color:#5e5a52;line-height:1.5}}
+.cta{{margin-top:48px;font-size:34px;font-weight:700;line-height:1.6;text-align:center;color:#3c3a35}}
+.cta em{{font-style:normal;color:{GOLD}}}
+</style></head><body>{body}{FIT_JS}</body></html>"""
 
 
-def slides(c: dict, d: date) -> list[tuple[str, bool]]:
-    date_label = f"{d.month}.{d.day} {WEEKDAYS[d.weekday()]}"
-    top = lambda: f'<div class="top"><span class="tag">오늘의 뉴스 한 입</span><span>{date_label}</span></div>'
-    foot = lambda i: f'<div class="foot"><span>{e(BRAND["name"])} · 카톡으로 받는 오늘의 외국어</span><span>{i}/4</span></div>'
+def slides(c: dict, d: date) -> list[str]:
+    t1, t2 = split_title(c["headline"])
+    wm = f'<div class="wm">{e(BRAND["name"])} News</div>'
+    what, why = _sentences(c["what"]), _sentences(c["why"])
+    para = lambda ss: "".join(f'<p class="{"b" if i == 0 else ""}">{e(s)}</p>' for i, s in enumerate(ss))
     en = e(c["en_sentence"])
     if c.get("key_expression") and c["key_expression"] in c["en_sentence"]:
         en = en.replace(e(c["key_expression"]), f"<mark>{e(c['key_expression'])}</mark>", 1)
     return [
-        (f'<div class="wrap">{top()}<h1>{e(c["headline"])}</h1><div class="sub">{e(c["subhead"])}</div>'
-         f'<div class="src">출처 · {e(c["source_name"])}</div></div>{foot(1)}', True),
-        (f'<div class="wrap">{top()}<div class="label"><span>01 무슨 일이야?</span></div>'
-         f'<div class="txt">{e(c["what"])}</div></div>{foot(2)}', False),
-        (f'<div class="wrap">{top()}<div class="label"><span>02 왜 중요해?</span></div>'
-         f'<div class="txt">{e(c["why"])}</div><div class="take">{e(c["takeaway"])}</div></div>{foot(3)}', False),
-        (f'<div class="wrap">{top()}<div class="label"><span>03 영어로 한 줄</span></div>'
-         f'<div class="en" lang="en">{en}</div><div class="ko">{e(c["en_sentence_ko"])}</div>'
-         f'<div class="key"><b lang="en">{e(c["key_expression"])}</b><span>{e(c["key_meaning"])}</span></div>'
-         f'<div class="cta">👉 매일 아침 카톡으로 받아보기 · 프로필 링크</div></div>{foot(4)}', False),
+        f'<div class="ph" style="background-image:url({uri(bg_photo(c))})"></div>'
+        f'<div class="blk"><div class="tag">{d.month}.{d.day} 오늘의 뉴스 한 입</div>'
+        f'<h1 data-fit="44">{e(t1)}<br>{e(t2)}</h1><div class="src">출처 · {e(c["source_name"])}</div></div>',
+        f'<div class="txt" data-box><div class="dot"></div><div class="lb">무슨 일이야?</div>{para(what)}</div>{wm}',
+        f'<div class="txt" data-box><div class="dot"></div><div class="lb">왜 중요해?</div>{para(why)}'
+        f'<div class="q">{e(c["takeaway"])}</div></div>{wm}',
+        f'<div class="txt" data-box><div class="dot"></div><div class="lb">영어 기사에선 이렇게 써요</div>'
+        f'<div class="en" lang="en">{en}</div><div class="ko">{e(c["en_sentence_ko"])}</div>'
+        f'<div class="key"><b lang="en">{e(c["key_expression"])}</b><span>{e(c["key_meaning"])}</span></div>'
+        f'<div class="cta">매일 아침 뉴스 한 입 + 영어 한 줄<br><em>프로필 링크</em>에서 받아보기</div></div>{wm}',
     ]
 
 
 def render_news(c: dict, folder: Path, stem: str, d: date) -> list[Path]:
     """folder/stem-1.jpg ~ stem-4.jpg 를 만들고 경로 목록을 돌려준다."""
-    from playwright.sync_api import sync_playwright
-
-    folder.mkdir(parents=True, exist_ok=True)
-    out = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-        for i, (body, dark) in enumerate(slides(c, d), 1):
-            tmp = folder / f"_{stem}-{i}.html"
-            tmp.write_text(_page(body, dark), encoding="utf-8")
-            page.goto(tmp.resolve().as_uri())
-            page.wait_for_function("document.body.dataset.ready==='1'")
-            page.wait_for_timeout(200)
-            path = folder / f"{stem}-{i}.jpg"
-            page.screenshot(path=str(path), type="jpeg", quality=92)
-            tmp.unlink()
-            out.append(path)
-        browser.close()
-    return out
+    pages = [_doc(b) for b in slides(c, d)]
+    paths = [folder / f"{stem}-{i}.jpg" for i in range(1, len(pages) + 1)]
+    shoot(pages, paths, W, H)
+    return paths

@@ -1,11 +1,15 @@
-"""세로 릴스(1080x1920) 자동 렌더: 장면별 화면(HTML → PNG) + 음성(원어민·한국어 TTS) → MP4.
+"""세로 릴스(1080x1920) 자동 렌더 — 잘된 릴스의 '레터박스' 구성 그대로.
 
-장면 순서 (언어):  훅 → 📍상황 → ❌교과서식 → ⭕정답(원어민 발음 2번) → 뜻 → 💬예문 → TIP·안내
-장면 순서 (뉴스):  훅 → 헤드라인 → 3단 설명 → 한 줄 인사이트 → 영어로 한 줄(원어민) → 핵심 표현 → 안내
-결과: folder/stem.mp4 (영상), folder/stem_cover.jpg (커버·썸네일)
+화면 구성 (k_taiyu 24.9만 · siizu9_ 20만 · ghungsong 61만 공통):
+  위 검은 띠: 영상 내내 고정되는 2줄 제목 (1줄 흰색, 2줄 노란색)
+  가운데: 실사 화면 (사진을 천천히 확대해 영상처럼 보이게)
+  화면 위: 표현이 한 단계씩 쌓이는 자막 상자 (siizu9_ '사과하는 법' 계단식)
+  아래: 말하는 내용을 그대로 따라가는 자막
+언어: 상황 → (어색한 말) → 원어민 표현(2번) → 예문 → 저장 유도      15~25초
+뉴스: 헤드라인 카드 → 3단 설명 → 영어 한 줄 → 핵심 표현 → 안내      25~35초
+결과: folder/stem.mp4, folder/stem_cover.jpg
 """
 import asyncio
-import html
 import json
 import shutil
 import subprocess
@@ -13,103 +17,108 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-from config import BRAND, THEME_BG, THEME_BG_BY_LANG, TTS_VOICE
+from config import BRAND, TTS_VOICE
+from design import ACCENT, CJK, FIT_JS, LANG_CODE, bg_photo, e, font_css, shoot, split_title, uri
 
 ROOT = Path(__file__).parent
-ASSETS = ROOT / "assets"
 W, H, FPS = 1080, 1920, 30
+TOP, MED = 420, 1080          # 위 띠 높이, 가운데 화면 높이
 KO_VOICE = "ko-KR-SunHiNeural"
-CJK = '"Noto Sans CJK JP","Noto Sans CJK SC","Yu Gothic","Microsoft YaHei","Malgun Gothic",sans-serif'
-LANG_ATTR = {"영어": "en", "일본어": "ja", "중국어": "zh-CN", "뉴스": "en"}
 
 
-def e(s: str) -> str:
-    return html.escape(s or "").replace("\n", "<br>")
+def step(sub="", speak=None, voice=KO_VOICE, base=1.8, chips=None, card=None) -> dict:
+    return dict(sub=sub, speak=speak, voice=voice, base=base, chips=chips or [], card=card)
 
 
-def scene(tag="", big="", read="", sub="", lang="ko", speak=None, voice=KO_VOICE, base=2.2, kind="") -> dict:
-    return dict(tag=tag, big=big, read=read, sub=sub, lang=lang, speak=speak, voice=voice, base=base, kind=kind)
-
-
-def lang_scenes(c: dict) -> list[dict]:
-    L, v = LANG_ATTR[c["language"]], TTS_VOICE[c["language"]]
+def lang_steps(c: dict) -> list[dict]:
+    L, v = LANG_CODE[c["language"]], TTS_VOICE[c["language"]]
     rep = "。" if L in ("ja", "zh-CN") else ". "
-    s = [scene(big=c["hook"], speak=c["hook"], base=1.8, kind="hook"),
-         scene("📍 상황", c["situation"], speak=c["situation"], base=2.2)]
-    if c.get("textbook"):
-        s.append(scene("❌ 이렇게 말하면 어색해요", c["textbook"], lang=L, speak=c["textbook"], voice=v, base=2.2, kind="wrong"))
-    s += [scene("⭕ 원어민은 이렇게", c["expression"], c.get("reading", ""), c.get("pron_ko", ""), L,
-                speak=c["expression"] + rep + c["expression"], voice=v, base=3.0, kind="answer"),
-          scene("뜻", c["meaning"], sub=c["expression"], speak=c["meaning"], base=2.0),
-          scene("💬 이렇게 써요", c["example"], sub=c["example_ko"], lang=L, speak=c["example"], voice=v, base=3.2),
-          scene("TIP", c["tip"], sub=f"저장해 두고 오늘 한 번 써먹기\n매일 카톡으로 받기 · {BRAND['handle']}.co", base=3.0, kind="cta")]
+    wrong = dict(kind="wrong", text=c["textbook"], lang=L, label="교과서식") if c.get("textbook") else None
+    right = dict(kind="right", text=c["expression"], lang=L, label="원어민", pron=c.get("pron_ko") or c.get("reading", ""))
+    ex = dict(kind="ex", text=c["example"], lang=L, label="예문", pron=c["example_ko"])
+    s, chips = [step(c["situation"], c["situation"], base=2.0)], []
+    if wrong:
+        chips = [wrong]
+        s.append(step("이렇게 말하면 어색해요", c["textbook"], v, 2.0, chips))
+    chips = chips + [right]
+    s.append(step(c["meaning"], c["expression"] + rep + c["expression"], v, 3.0, chips))
+    chips = chips + [ex]
+    s.append(step(c["example_ko"], c["example"], v, 3.0, chips))
+    s.append(step("📌 저장해 두고 오늘 한 번 써먹기", "저장해 두고 오늘 한 번 써먹어 보세요", base=2.2, chips=chips))
     return s
 
 
-def news_scenes(c: dict) -> list[dict]:
+def news_steps(c: dict) -> list[dict]:
+    card = dict(tag="오늘의 뉴스", text=c["headline"], src=c["source_name"])
+    s = [step(c["headline"], c["headline"], base=2.2, card=card)]
+    s += [step(b, b, base=2.4, card=card) for b in c["beats"][:3]]
+    s.append(step(c["takeaway"], c["takeaway"], base=2.2, card=card))
     en = e(c["en_sentence"])
     if c.get("key_expression") and c["key_expression"] in c["en_sentence"]:
         en = en.replace(e(c["key_expression"]), f"<mark>{e(c['key_expression'])}</mark>", 1)
-    s = [scene(big=c["hook"], speak=c["hook"], base=1.8, kind="hook"),
-         scene("오늘의 뉴스", c["headline"], sub=f"출처 · {c['source_name']}", speak=c["headline"], base=2.4)]
-    s += [scene(f"0{i}", b, speak=b, base=2.6) for i, b in enumerate(c["beats"][:3], 1)]
-    s += [scene("그래서?", c["takeaway"], speak=c["takeaway"], base=2.4),
-          scene("🇺🇸 영어로 한 줄", en, sub=c["en_sentence_ko"], lang="en", speak=c["en_sentence"], voice=TTS_VOICE["뉴스"], base=3.5, kind="html"),
-          scene("핵심 표현", c["key_expression"], sub=c["key_meaning"], lang="en", speak=c["key_expression"], voice=TTS_VOICE["뉴스"], base=2.4, kind="answer"),
-          scene("", "매일 아침 카톡으로\n오늘의 뉴스 + 영어 한 줄", sub=f"프로필 링크 · {BRAND['handle']}.co", base=2.6, kind="cta")]
+    en_card = dict(tag="영어 기사에선 이렇게", html=en, ko=c["en_sentence_ko"])
+    s.append(step(c["en_sentence_ko"], c["en_sentence"], TTS_VOICE["뉴스"], 3.2, card=en_card))
+    s.append(step(f"{c['key_expression']} = {c['key_meaning']}", c["key_expression"], TTS_VOICE["뉴스"], 2.4, card=en_card))
+    s.append(step("📌 매일 아침 뉴스 한 입 + 영어 한 줄", "매일 아침 뉴스 한 입, 프로필 링크에서 받아보세요", base=2.2, card=en_card))
     return s
 
 
-def _bg(c: dict) -> Path:
-    if c["language"] == "뉴스":
-        return ASSETS / "bg" / "business-english.jpg"
-    slug = THEME_BG_BY_LANG.get((c["language"], c["theme"])) or THEME_BG.get(c["theme"], "daily-english")
-    return ASSETS / "bg" / f"{slug}.jpg"
+def _chip(ch: dict) -> str:
+    pron = f'<i>{e(ch["pron"])}</i>' if ch.get("pron") else ""
+    return (f'<div class="chip {ch["kind"]}"><small>{e(ch["label"])}</small>'
+            f'<b lang="{ch["lang"]}">{e(ch["text"])}</b>{pron}</div>')
 
 
-def _page(sc: dict, c: dict, i: int, total: int, cover: bool = False) -> str:
-    f = lambda n: (ASSETS / "fonts" / n).resolve().as_uri()
-    big = sc["big"] if sc["kind"] == "html" else e(sc["big"])
-    label = "오늘의 뉴스" if c["language"] == "뉴스" else f"오늘의 {c['language']} 한 마디"
-    bar = "" if cover else f'<div class="bar"><i style="width:{(i + 1) / total * 100:.1f}%"></i></div>'
+def _card(cd: dict) -> str:
+    if cd.get("html"):
+        return (f'<div class="card"><small>{e(cd["tag"])}</small><b class="en" lang="en">{cd["html"]}</b>'
+                f'<span>{e(cd["ko"])}</span></div>')
+    return (f'<div class="card"><small>{e(cd["tag"])}</small><b>{e(cd["text"])}</b>'
+            f'<span>출처 · {e(cd["src"])}</span></div>')
+
+
+def _frame(c: dict, st: dict, photo: bool) -> str:
+    """한 단계의 화면. photo=False면 가운데를 투명하게 남겨 영상 위에 얹는다."""
+    band = ACCENT[c["language"]][0]
+    t1, t2 = split_title(c.get("cover_text") or c["hook"])
+    mid = f'background:url({uri(bg_photo(c))}) center/cover' if photo else "background:transparent"
+    chips = "".join(_chip(ch) for ch in st["chips"])
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-@font-face{{font-family:'GM';font-weight:800;src:url({f('GmarketSansBold.woff')})}}
-@font-face{{font-family:'GM';font-weight:500;src:url({f('GmarketSansMedium.woff')})}}
-@font-face{{font-family:'PD';font-weight:600;src:url({f('Pretendard-SemiBold.woff2')})}}
-@font-face{{font-family:'PD';font-weight:800;src:url({f('Pretendard-ExtraBold.woff2')})}}
+{font_css()}
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#111;color:#fff;font-family:'PD',{CJK},"Noto Color Emoji","Segoe UI Emoji";word-break:keep-all}}
-#bg{{position:absolute;inset:-20px;background:url({_bg(c).resolve().as_uri()}) center/cover;filter:blur(14px) brightness(.42) saturate(1.1)}}
-.bar{{position:absolute;left:70px;right:70px;top:110px;height:10px;border-radius:9px;background:rgba(255,255,255,.22)}}
-.bar i{{display:block;height:100%;border-radius:9px;background:#fde400}}
-.brand{{position:absolute;top:160px;left:0;right:0;text-align:center;font-family:'GM';font-weight:800;font-size:44px;letter-spacing:-.5px}}
-.brand small{{display:block;margin-top:10px;font-family:'GM';font-weight:500;font-size:34px;opacity:.85}}
-.stage{{position:absolute;left:80px;right:80px;top:360px;bottom:430px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}}
-.tag{{display:inline-block;padding:14px 30px;border-radius:999px;background:#fde400;color:#111;font-size:40px;font-weight:800;margin-bottom:46px}}
-.big{{font-size:104px;font-weight:800;line-height:1.22;letter-spacing:-1.5px;text-shadow:0 6px 30px rgba(0,0,0,.6)}}
-.big:lang(ja),.big:lang(zh-CN){{font-family:{CJK};font-weight:900;letter-spacing:0}}
-.big mark{{background:#fde400;color:#111;padding:0 10px;border-radius:8px}}
-.k-hook .big{{font-family:'GM';font-size:118px;color:#fde400}}
-.k-wrong .big{{color:#ff8a80;text-decoration:line-through;text-decoration-thickness:8px}}
-.k-answer .big{{color:#fde400}}
-.read{{margin-top:30px;font-size:52px;font-weight:600;opacity:.92;font-family:{CJK}}}
-.sub{{margin-top:40px;font-size:50px;font-weight:600;line-height:1.45;opacity:.92}}
-.cov .big{{font-family:'GM';font-size:132px;color:#fde400}}
-</style></head><body><div id="bg"></div>{bar}
-<div class="brand">{e(BRAND['name'])}<small>{e(label)}</small></div>
-<div class="stage k-{sc['kind']}{' cov' if cover else ''}">
-{f'<div class="tag">{e(sc["tag"])}</div>' if sc['tag'] else ''}
-<div class="big" lang="{sc['lang']}">{big}</div>
-{f'<div class="read" lang="{sc["lang"]}">{e(sc["read"])}</div>' if sc['read'] else ''}
-{f'<div class="sub">{e(sc["sub"])}</div>' if sc['sub'] else ''}
-</div><script>
-document.fonts.ready.then(()=>{{
-  const st=document.querySelector('.stage'), b=document.querySelector('.big');
-  let fs=parseFloat(getComputedStyle(b).fontSize);
-  while(st.scrollHeight>st.clientHeight+2&&fs>44){{fs-=4;b.style.fontSize=fs+'px';}}
-  document.body.dataset.ready='1';
-}});
-</script></body></html>"""
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent;font-family:'PD',{CJK};word-break:keep-all;color:#fff}}
+.top{{position:absolute;left:0;top:0;width:{W}px;height:{TOP}px;background:#000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 50px 46px;text-align:center}}
+.top h1{{font-family:'GM';font-weight:800;font-size:76px;line-height:1.25;letter-spacing:-1.5px}}
+.top h1 span{{color:#ffd400}}
+.mid{{position:absolute;left:0;top:{TOP}px;width:{W}px;height:{MED}px;{mid}}}
+.bot{{position:absolute;left:0;top:{TOP + MED}px;width:{W}px;bottom:0;background:#000;text-align:center;padding-top:70px}}
+.bot p{{font-size:30px;font-weight:600;color:#8c8c8c}}
+.chips{{position:absolute;left:56px;right:56px;top:{TOP + 60}px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}}
+.chip{{background:rgba(20,20,20,.78);border-radius:14px;padding:18px 28px 20px;max-width:968px}}
+.chip small{{display:block;font-size:26px;font-weight:700;color:#bdbdbd;margin-bottom:6px}}
+.chip b{{display:block;font-size:56px;font-weight:800;line-height:1.3}}
+.chip b:lang(ja),.chip b:lang(zh-CN){{font-family:{CJK};font-weight:900}}
+.chip i{{display:block;font-style:normal;font-size:32px;font-weight:600;color:#e6e6e6;margin-top:6px}}
+.chip.wrong b{{font-size:44px;color:#ff8a80;text-decoration:line-through;text-decoration-thickness:5px}}
+.chip.right{{background:#fff;color:#111}} .chip.right small{{color:#888}} .chip.right i{{color:#555}}
+.chip.right b{{display:inline;background:linear-gradient(transparent 55%,{band} 55%);font-size:68px}}
+.chip.ex b{{font-size:40px}} .chip.ex i{{font-size:30px}}
+.card{{position:absolute;left:70px;right:70px;top:{TOP + 70}px;background:#fff;color:#111;border-radius:22px;padding:34px 40px 36px;box-shadow:0 18px 50px rgba(0,0,0,.35)}}
+.card small{{display:block;font-size:28px;font-weight:800;color:#b8902a;margin-bottom:12px}}
+.card b{{display:block;font-family:'GM';font-weight:800;font-size:58px;line-height:1.3;letter-spacing:-1px}}
+.card b.en{{font-family:'PD';font-size:50px;font-weight:700;letter-spacing:-.5px}}
+.card mark{{background:linear-gradient(transparent 55%,#f3dd8a 55%);color:inherit}}
+.card span{{display:block;margin-top:16px;font-size:28px;color:#666;line-height:1.45}}
+.sub{{position:absolute;left:60px;right:60px;top:{TOP + MED - 250}px;height:220px;display:flex;align-items:flex-end;justify-content:center;text-align:center}}
+.sub p{{font-size:50px;font-weight:800;line-height:1.35;paint-order:stroke;-webkit-text-stroke:10px rgba(0,0,0,.85);text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+</style></head><body>
+<div class="mid"></div>
+<div class="top"><h1 data-fit="50">{e(t1)}<br><span>{e(t2)}</span></h1></div>
+{f'<div class="chips">{chips}</div>' if chips else ''}
+{_card(st['card']) if st.get('card') else ''}
+{f'<div class="sub" data-box><p data-fit="34">{e(st["sub"])}</p></div>' if st['sub'] else ''}
+<div class="bot"><p>{e(BRAND['name'])} · 매일 아침 실전 외국어</p></div>
+{FIT_JS}</body></html>"""
 
 
 async def _tts_all(jobs: list[tuple[str, str, Path]]):
@@ -117,7 +126,6 @@ async def _tts_all(jobs: list[tuple[str, str, Path]]):
     for text, voice, path in jobs:
         for _ in range(2):
             try:
-                # 한국어 내레이션은 조금 빠르게(릴스 템포), 외국어는 학습용이라 기본 속도
                 await edge_tts.Communicate(text, voice, rate="+15%" if voice == KO_VOICE else "+0%").save(str(path))
                 break
             except Exception as ex:  # 음성 서비스가 잠깐 안 되면 한 번 더, 그래도 안 되면 무음
@@ -131,48 +139,36 @@ def _dur(p: Path) -> float:
 
 
 def render_reel(c: dict, folder: Path, stem: str, d: date) -> Path:
-    from playwright.sync_api import sync_playwright
-
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg가 필요해요")
-    scenes = news_scenes(c) if c["language"] == "뉴스" else lang_scenes(c)
+    steps = news_steps(c) if c["language"] == "뉴스" else lang_steps(c)
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        # 1) 장면 화면 + 커버
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            page = b.new_page(viewport={"width": W, "height": H})
-            shots = [(sc, i, False) for i, sc in enumerate(scenes)]
-            shots.append((scene(big=c.get("cover_text") or c["hook"], kind="hook"), 0, True))
-            for sc, i, cover in shots:
-                h = tmp / "s.html"
-                h.write_text(_page(sc, c, i, len(scenes), cover), encoding="utf-8")
-                page.goto(h.resolve().as_uri())
-                page.wait_for_function("document.body.dataset.ready==='1'")
-                page.wait_for_timeout(150)
-                if cover:
-                    page.screenshot(path=str(folder / f"{stem}_cover.jpg"), type="jpeg", quality=90)
-                else:
-                    page.screenshot(path=str(tmp / f"{i:02d}.png"))
-            b.close()
+        # 1) 단계별 겹침 화면(가운데 투명) + 커버(첫 단계, 사진 포함, 자막 없이)
+        shoot([_frame(c, st, False) for st in steps], [tmp / f"o{i:02d}.png" for i in range(len(steps))], W, H, transparent=True)
+        shoot([_frame(c, {**steps[0], "sub": ""}, True)], [folder / f"{stem}_cover.jpg"], W, H)
         # 2) 음성
-        asyncio.run(_tts_all([(sc["speak"], sc["voice"], tmp / f"{i:02d}.mp3")
-                              for i, sc in enumerate(scenes) if sc["speak"]]))
-        # 3) 장면별 영상 조각 → 이어 붙이기
-        segs = []
-        for i, sc in enumerate(scenes):
+        asyncio.run(_tts_all([(st["speak"], st["voice"], tmp / f"{i:02d}.mp3") for i, st in enumerate(steps) if st["speak"]]))
+        # 3) 단계별 조각: 사진을 이어서 천천히 확대 + 겹침 화면 + 음성
+        photo, segs, off = bg_photo(c), [], 0
+        for i, st in enumerate(steps):
             a = tmp / f"{i:02d}.mp3"
             has_a = a.exists() and a.stat().st_size > 0
-            dur = max(sc["base"], _dur(a) + 0.45 if has_a else 0)
+            dur = max(st["base"], _dur(a) + 0.35 if has_a else 0)
+            n = int(dur * FPS)
             seg = tmp / f"seg{i:02d}.mp4"
             audio_in = ["-i", str(a)] if has_a else ["-f", "lavfi", "-t", f"{dur:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}",
-                            "-i", str(tmp / f"{i:02d}.png"), *audio_in,
-                            "-vf", "fade=t=in:st=0:d=0.18,format=yuv420p", "-af", "apad,aresample=44100",
-                            "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "26",
+            vf = (f"[0:v]scale=1620:1620:force_original_aspect_ratio=increase,crop=1620:1620,"
+                  f"zoompan=z='1.0+0.00045*(on+{off})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{MED}:fps={FPS},"
+                  f"pad={W}:{H}:0:{TOP}:black[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", str(photo),
+                            "-loop", "1", "-t", f"{dur:.2f}", "-i", str(tmp / f"o{i:02d}.png"), *audio_in,
+                            "-filter_complex", vf, "-map", "[v]", "-map", "2:a", "-af", "apad,aresample=44100",
+                            "-t", f"{dur:.2f}", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
                             "-r", str(FPS), "-c:a", "aac", "-b:a", "96k", "-ac", "2", str(seg)], check=True)
             segs.append(seg)
+            off += n
         lst = tmp / "list.txt"
         lst.write_text("".join(f"file '{s.as_posix()}'\n" for s in segs), encoding="utf-8")
         out = folder / f"{stem}.mp4"
@@ -182,7 +178,7 @@ def render_reel(c: dict, folder: Path, stem: str, d: date) -> Path:
     return out
 
 
-if __name__ == "__main__":  # 예시: python render_reel.py sample.json
+if __name__ == "__main__":  # 예시: python render_reel.py posts/2026-12-09/ja/c1.json
     import sys
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     render_reel(data, ROOT / "sample", "reel", date.today())

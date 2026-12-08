@@ -11,6 +11,10 @@ on:
       slots:
         description: "만들 슬롯 (비우면 전부: en ja zh news)"
         required: false
+      rerender:
+        description: "이미 있는 시안의 글은 두고 화면만 새 템플릿으로 다시 그리기 (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -40,6 +44,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRAFT_DATE: ${{ inputs.date }}
           SLOTS: ${{ inputs.slots }}
+          RERENDER: ${{ inputs.rerender }}
         run: python bot.py generate
       - name: 시안 저장
         if: always()

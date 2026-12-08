@@ -105,7 +105,16 @@ def cmd_generate(slots: list[str], sample: bool):
     for slot in slots:
         folder = POSTS / d.isoformat() / slot
         if list(folder.glob("c*.json")):
-            print(f"[{slot}] 이미 시안 있음")
+            if os.environ.get("RERENDER") == "true":  # 글은 그대로 두고 화면만 새 템플릿으로 다시 그리기
+                for j in sorted(folder.glob("c*.json")):
+                    i = int(j.stem[1:])
+                    for old in [*folder.glob(f"c{i}.*"), *folder.glob(f"c{i}-*"), *folder.glob(f"c{i}_cover.*")]:
+                        if old.suffix != ".json":
+                            old.unlink()
+                    render_candidate(json.loads(j.read_text(encoding="utf-8")), folder, i, d)
+                print(f"[{slot}] 새 템플릿으로 다시 그림")
+            else:
+                print(f"[{slot}] 이미 시안 있음")
             continue
         try:
             from generate import generate_lang, generate_news
