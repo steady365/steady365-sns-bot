@@ -112,10 +112,10 @@ def cmd_generate(slots: list[str], sample: bool):
 
 
 def slot_status(res: dict) -> str:
+    if res.get("instagram") or res.get("threads"):
+        return "게시완료"  # 한쪽이라도 아직 올라가 있으면
     if res.get("deleted"):
         return "삭제"
-    if res.get("instagram") or res.get("threads"):
-        return "게시완료"
     return "검수대기"
 
 
