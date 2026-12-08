@@ -1,73 +1,90 @@
 {
-  "hook": "내가 만든 앱이 3월에 사라진다",
-  "headline": "1억 달러 AI 앱 빌더, 1년 만에 문 닫는다",
+  "hook": "주식앱 열자마자 -10%",
+  "headline": "테슬라·스페이스X 합병 협상 결렬",
   "beats": [
-    "AI 앱 빌더 Anything이 12월 11일 편집기, 1월 4일 호스팅을 멈춰요",
-    "1억 달러 가치를 인정받은 지 1년 남짓, 사이트엔 사용자 150만 명",
-    "남의 플랫폼에 지은 집이라면, 데이터 출구부터 챙겨야 해요"
+    "테슬라와 스페이스X가 합병 조건에 합의하지 못해 협상이 끝났어요",
+    "테슬라 주가는 하루 약 10%↓. AI 고평가 우려로 시장도 약세였어요",
+    "기대가 컸던 만큼 '무산' 한 단어에 더 크게 흔들린 거예요"
   ],
-  "takeaway": "내 데이터의 '출구'는 미리 챙겨 두기",
-  "source_name": "TechCrunch",
-  "source_url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
-  "en_sentence": "Users have until March 4 to export their data before it's gone for good.",
-  "en_sentence_ko": "사용자들은 데이터가 영영 사라지기 전, 3월 4일까지 내보내야 해요.",
-  "key_expression": "for good",
-  "key_meaning": "영원히, 완전히 (다시 돌아오지 않게)",
-  "cover_text": "150만 명의 앱이 멈춘다",
+  "takeaway": "주가는 결과보다 '기대'에 먼저 반응해요",
+  "source_name": "The Open Press",
+  "source_url": "https://theopenpress.in/article/us-stock-market-today-8-december-2026",
+  "en_sentence": "Tesla shares sank about 10% after merger talks with SpaceX fell through.",
+  "en_sentence_ko": "스페이스X와의 합병 협상이 무산된 뒤 테슬라 주가가 약 10% 떨어졌어요.",
+  "key_expression": "fell through",
+  "key_meaning": "(계획·협상이) 무산되다, 틀어지다",
+  "cover_text": "테슬라 하루 10%↓\n합병이 무산된 날",
   "film_script": [
     {
       "time": "0~2초",
-      "shot": "카페에서 노트북 메일을 보던 1인 창업자(가상 인물)가 얼어붙는 클로즈업",
-      "line": "…내 앱이 3월이면 없어진다고?",
-      "caption": "POV: 내 앱을 만든 플랫폼이 문을 닫는다"
+      "shot": "출근길 지하철, 직장인 김 대리(가상)가 주식앱을 열고 얼어붙는 표정 클로즈업",
+      "line": "어… 테슬라 왜 이래?",
+      "caption": "테슬라 주주 김 대리의 아침"
     },
     {
-      "time": "2~7초",
-      "shot": "노트북 화면 인서트 + 달력에 날짜 동그라미 3개",
-      "line": "12월 11일 편집 중단, 1월 4일 호스팅 종료, 3월 4일 내보내기 마감.",
-      "caption": "AI 앱 빌더 Anything, 서비스 종료 일정"
+      "time": "2~6초",
+      "shot": "폰 화면 위에 뉴스 헤드라인 카드가 떠오름",
+      "line": "스페이스X랑 합병 얘기, 결국 끝났대.",
+      "caption": "합병 협상 결렬 → 주가 약 10%↓"
     },
     {
-      "time": "7~12초",
-      "shot": "창업자가 손가락으로 숫자를 세며 한숨",
-      "line": "1억 달러 가치 받은 지 1년 남짓인데… 사용자 150만 명이라던 곳이.",
-      "caption": "회사는 '새로운 방향'이라고만 밝혔어요"
+      "time": "6~12초",
+      "shot": "카톡 퀴즈처럼 생긴 2×2 카드: ① 넘어졌다 ② 무산됐다 ③ 통과됐다 ④ 바닥이 뚫렸다",
+      "line": "영어 기사엔 이렇게 나와요. fell through, 무슨 뜻일까요?",
+      "caption": "fell through 뜻은? (정답은 잠시 후)"
     },
     {
-      "time": "12~18초",
-      "shot": "원어민 친구와 영상통화 화면",
-      "line": "Users have until March 4 to export their data before it's gone for good. (유저스 해브 언틸 마치 포쓰 투 익스포트 데어 데이터 비포 잇츠 곤 포 굿)",
-      "caption": "3월 4일까지 내보내야 해요, 영영 사라지기 전에"
+      "time": "12~16초",
+      "shot": "카드를 한 장씩 손가락으로 넘기며 오답에 X 표시, 0.5초 멈춤 후 ②에 초록 하이라이트",
+      "line": "정답은 ② 무산됐다!",
+      "caption": "✅ fell through = (계획이) 무산되다"
     },
     {
-      "time": "18~23초",
-      "shot": "창업자가 멈칫, 0.5초 정적 후 친구 단호한 표정",
-      "line": "For good? (포 굿?) / For good. (포 굿.)",
-      "caption": "for good = 영원히, 완전히"
+      "time": "16~22초",
+      "shot": "원어민 음성과 함께 영어 문장 자막, 아래 연두색 칩으로 뜻 분리",
+      "line": "Tesla shares sank about 10% after merger talks with SpaceX fell through. (테슬라 셰어즈 쌩크 어바웃 텐 퍼센트 애프터 머저 톡스 위드 스페이스엑스 펠 쓰루)",
+      "caption": "합병 협상이 무산된 뒤 테슬라 주가 약 10%↓"
     },
     {
-      "time": "23~27초",
-      "shot": "창업자가 '내보내기' 버튼을 누르고 외장 하드를 꺼냄",
-      "line": "백업부터 하자.",
-      "caption": "내 데이터의 '출구'는 미리 챙겨 두기"
+      "time": "22~27초",
+      "shot": "김 대리가 동료에게 말하는 장면",
+      "line": "My weekend plans fell through, too. (마이 위켄드 플랜즈 펠 쓰루, 투)",
+      "caption": "내 주말 약속도 무산됐어 ㅋㅋ"
     },
     {
       "time": "27~30초",
-      "shot": "요약 카드",
-      "line": "",
-      "caption": "오늘의 표현 for good · 내일 아침 카톡으로 이어서, 스티디365"
+      "shot": "완료 카드 + 스티디365 로고",
+      "line": "오늘 표현 하나, 챙겨가요.",
+      "caption": "내일 아침 카톡으로 이어서 📩"
     }
   ],
-  "film_notes": "등장인물: 1인 창업자 역 배우 1명 + 원어민 친구(영상통화). 실존 인물이 아닌 상황극임을 첫 컷에 'POV' 표기. 장소: 카페, 소품: 노트북·달력·외장 하드. 음악: 잔잔한 로파이 → 정적 → 짧은 비트.",
-  "ig_caption": "AI로 앱을 만들어 주던 Anything이 문을 닫아요.\n왜 중요하냐면, 플랫폼이 사라지면 그 위에 만든 앱과 데이터도 같이 사라지기 때문이에요.\n\n1억 달러 기업가치를 인정받은 지 1년 남짓. 웹사이트에 적힌 사용자는 150만 명이었어요. 12월 11일 편집기가 멈추고, 1월 4일 호스팅이 끝나고, 3월 4일이 지나면 데이터는 영구 삭제돼요. 회사는 '새로운 방향'으로 간다고만 했고요 🤔\n\n쓰는 툴이 편할수록, 데이터를 밖으로 꺼낼 수 있는지 한 번쯤 확인해 두면 좋겠어요 💾\n\n📌 오늘의 뉴스 단어\nfor good = 영원히, 완전히\nIt's gone for good. 영영 사라졌어요.\n\n출처: TechCrunch",
-  "threads_text": "AI로 앱 만들어 주던 스타트업 Anything이 서비스를 접어요. 1억 달러 가치를 받은 지 1년 남짓, 사이트엔 사용자 150만 명이라고 적혀 있던 곳이에요.\n\n3월 4일이 지나면 데이터는 영구 삭제. 영어로는 gone for good, '영영 사라진다'예요.\n\n편한 툴일수록 '나가는 문'을 확인하게 되네요. 여러분은 지금 쓰는 앱, 데이터 백업 해 두셨나요?",
+  "film_notes": "등장인물: 정장 차림 직장인 1명+동료 1명. 장소: 지하철·사무실 탕비실. 소품: 주식앱 화면(모자이크 처리), 퀴즈 카드 그래픽. 음악: 긴장감 있는 미니멀 비트 → 정답 공개 때 밝은 효과음.",
+  "ig_caption": "테슬라와 스페이스X의 합병 협상이 결렬됐어요.\n테슬라 주가는 하루 만에 약 10% 떨어졌고요(매체마다 10.3~10.8%로 조금씩 달라요).\n\n왜 이렇게 크게 흔들렸을까요? 주가에는 '앞으로 이렇게 될 거야'라는 기대가 먼저 담겨요. 기대가 컸던 만큼, 무산 소식 한 줄에 반응도 컸던 거죠. 마침 AI 종목이 너무 비싸다는 우려로 시장 전체도 약세였던 때였어요.\n\n영어 기사에서는 이 '무산'을 fell through로 써요. 약속이 취소됐을 때도 똑같이 쓸 수 있어서 일상에서도 바로 써먹을 수 있어요 🙂\n\n📌 오늘의 뉴스 단어\nfall through = (계획·협상이) 무산되다\n\n퀴즈 정답 맞히셨다면 댓글로 ②번 남겨 주세요!\n\n출처: The Open Press",
+  "threads_text": "테슬라·스페이스X 합병 협상이 결렬되고, 테슬라 주가가 하루에 약 10% 빠졌어요.\n\n영어 기사에선 이걸 이렇게 써요.\n\"merger talks fell through\"\n\nfall through = 계획이 무산되다.\n주말 약속이 깨졌을 때도 \"My plans fell through.\"라고 하면 돼요.\n\n여러분이 최근에 'fell through' 된 계획은 뭐였나요?",
   "pattern_id": "news-human-angle",
-  "reference_note": "news-human-angle: 사건 대신 '내 앱이 사라지는 창업자' 한 명의 POV로 압축, 정답(for good) 공개를 0.5초 정적 뒤로 늦춤. 원문 확인된 유일한 후보지만 발행 시점이 48시간 기준을 약간 벗어남.",
+  "reference_note": "4지선다 카드에 엉뚱한 오답을 섞고 한 장씩 넘기며 공개하는 듀오링고 퀴즈 구조가 댓글 참여를 끌어내서 참고했어요.",
+  "ref_id": "18016799288755168",
+  "ref_borrowed": "2×2 선택지 카드 제시 → 오답 섞기 → 한 장씩 넘김 → 정답 초록 하이라이트 순서를 그대로 따랐어요.",
+  "ref_changed": "스마일 그림 대신 뉴스 속 영어 표현의 뜻 4지선다로 바꾸고, 앞뒤에 주주 직장인의 상황과 원어민 예문을 붙였어요.",
+  "ref": {
+    "id": "18016799288755168",
+    "username": "duolingo",
+    "group": "영어",
+    "format": "reel",
+    "like_count": 46038,
+    "x_median": 0.8,
+    "permalink": "https://www.instagram.com/reel/DfaI-TAxKDo/",
+    "production": "화면 녹화",
+    "people": "없음",
+    "layout": "듀오링고 '그림 고르기' 문제 UI를 흰 배경에 그대로 재현했고, 2×2 스마일 카드 아래 회색 작은 글씨로 단어가 붙어 있음.",
+    "structure": "4지선다 문제 제시 → 한 칸이 기괴한 얼굴로 바뀌는 반전 → 카드 하나씩 확대 → 정답 초록 하이라이트",
+    "duration": "11.9"
+  },
   "language": "뉴스",
   "theme": "오늘의 뉴스",
   "format": "reel",
-  "expression": "1억 달러 AI 앱 빌더, 1년 만에 문 닫는다",
-  "meaning": "내 데이터의 '출구'는 미리 챙겨 두기",
+  "expression": "테슬라·스페이스X 합병 협상 결렬",
+  "meaning": "주가는 결과보다 '기대'에 먼저 반응해요",
   "hashtags": [
     "#스티디365",
     "#외국어공부",
@@ -76,9 +93,10 @@
     "#영어뉴스",
     "#뉴스로영어공부",
     "#인사이트",
-    "#AI뉴스",
-    "#바이브코딩",
+    "#테슬라",
+    "#스페이스X",
+    "#경제영어",
     "#뉴스영어",
-    "#영어표현"
+    "#fallthrough"
   ]
 }

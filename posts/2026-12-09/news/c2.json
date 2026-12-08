@@ -1,73 +1,90 @@
 {
-  "hook": "김 대리, 선물을 AI에게 묻다",
-  "headline": "연말 쇼핑, 검색 대신 AI·후불결제가 이끈다",
+  "hook": "말 한마디에 하이닉스 -5.7%",
+  "headline": "올트먼 한마디 뒤 메모리 반도체 약세",
   "beats": [
-    "AI 거쳐 쇼핑몰에 온 방문, 8월에 1년 새 127% 늘었어요",
-    "연말엔 약 130% 증가 예상, 후불결제는 213억 달러 전망이에요",
-    "쇼핑 첫 화면이 검색창에서 AI 대화창으로 옮겨 가는 중이에요"
+    "올트먼이 주말에 '데이터센터 부족은 곧 풀린다'고 말했어요",
+    "메모리주 전체 약세, 마이크론은 '가격 정점' 전망에 하향까지",
+    "SK하이닉스 5.7%↓, AI 붐 최대 수혜주에 고점 신호가 켜졌어요"
   ],
-  "takeaway": "편해진 만큼, 결제 버튼 앞에선 한 번 더",
-  "source_name": "Stacker (KESQ 게재, Adobe 자료 인용)",
-  "source_url": "https://kesq.com/stacker-business-economy/2026/12/07/christmas-2026-economics-how-does-the-holiday-season-affect-global-markets",
-  "en_sentence": "Buy now, pay later spending could hit a record $21.3 billion this season.",
-  "en_sentence_ko": "선구매 후결제 이용액이 이번 시즌 사상 최대인 213억 달러에 이를 수도 있어요.",
-  "key_expression": "buy now, pay later",
-  "key_meaning": "BNPL, 먼저 사고 나중에 나눠 내는 결제",
-  "cover_text": "연말 AI 쇼핑 130%↑",
+  "takeaway": "부족이 풀린다는 말은 곧 '덜 팔린다'는 신호예요",
+  "source_name": "Newsquawk (stocknow.ai)",
+  "source_url": "https://stocknow.ai/en/breaking-news/lm42fk72kv5aweuowpyoi0as/newsquawk-daily-european-opening-news-8th-december-2026",
+  "en_sentence": "Memory chip stocks slid after Sam Altman said the data center crunch would ease.",
+  "en_sentence_ko": "샘 올트먼이 데이터센터 부족이 완화될 거라고 말한 뒤 메모리 반도체 주가가 미끄러졌어요.",
+  "key_expression": "crunch",
+  "key_meaning": "(공급·돈·시간의) 심한 부족, 압박",
+  "cover_text": "올트먼 한마디에\n하이닉스 5.7%↓",
   "film_script": [
     {
       "time": "0~2초",
-      "shot": "점심시간 사무실, 직장인 김 대리(가상 인물)가 휴대폰에 대고 말함",
-      "line": "친구 선물, 5만 원 이하로 추천해 줘.",
-      "caption": "POV: 검색 대신 AI한테 묻는 연말"
+      "shot": "카페에서 2030 직장인이 폰을 보다가 '헉' 하는 표정, 옆에서 친구가 마이크를 쓱 내밂",
+      "line": "잠깐, 인터뷰 좀 할게요!",
+      "caption": "반도체 주주 2030, 긴급 인터뷰"
     },
     {
-      "time": "2~7초",
-      "shot": "휴대폰 화면 인서트 + 숫자 그래픽",
-      "line": "AI 거쳐 쇼핑몰 들어온 방문, 1년 새 127% 늘었대요.",
-      "caption": "Adobe: 연말엔 약 130% 증가 예상"
+      "time": "2~6초",
+      "shot": "친구(인터뷰어)가 한국어로 질문, 상단 검은 띠에 흰 질문 문구 고정",
+      "line": "Q. 무슨 일이 있었나요?",
+      "caption": "Q. 무슨 일이에요?"
     },
     {
-      "time": "7~13초",
-      "shot": "원어민 동료가 옆자리에서 화면을 들여다보며",
-      "line": "Just buy now, pay later! (저스트 바이 나우, 페이 레이터!)",
-      "caption": "선구매 후결제, 영어로는?"
+      "time": "6~11초",
+      "shot": "주주가 마이크 앞에서 영어로 답, 노란 영어 자막",
+      "line": "Sam Altman said the data center crunch would ease. (쌤 올트먼 세드 더 데이터 센터 크런치 우드 이즈)",
+      "caption": "올트먼: 데이터센터 부족, 곧 풀린다"
     },
     {
-      "time": "13~18초",
-      "shot": "화면 분할 퀴즈 A/B, 정답 직전 0.5초 정지",
-      "line": "A. Buy first, pay after? B. Buy now, pay later?",
-      "caption": "A. Buy first, pay after (x) / B. Buy now, pay later (o)"
+      "time": "11~15초",
+      "shot": "인터뷰어 두 번째 질문",
+      "line": "Q. 그래서 주가는요?",
+      "caption": "Q. 그래서 어떻게 됐어요?"
     },
     {
-      "time": "18~23초",
-      "shot": "원어민 동료가 또박또박 말하는 클로즈업",
-      "line": "Buy now, pay later spending could hit a record $21.3 billion this season. (바이 나우 페이 레이터 스펜딩 쿠드 힛 어 레코드 트웬티원 포인트 쓰리 빌리언 디스 시즌)",
-      "caption": "후불결제 이용액, 이번 시즌 사상 최대 213억 달러 가능"
+      "time": "15~20초",
+      "shot": "주주가 한숨 쉬며 영어로 답",
+      "line": "Memory chip stocks slid. (메모리 칩 스탁스 슬리드)",
+      "caption": "메모리주 하락, 하이닉스 5.7%↓"
     },
     {
-      "time": "23~27초",
-      "shot": "김 대리가 결제 버튼 앞에서 손가락을 멈춤",
-      "line": "…일단 장바구니에만 담아 둘게요.",
-      "caption": "편해진 만큼, 결제 버튼 앞에선 한 번 더"
+      "time": "20~25초",
+      "shot": "인터뷰어 마지막 질문 → 'crunch' 단어 칩 클로즈업",
+      "line": "Q. crunch가 과자 씹는 소리 아니었어요?",
+      "caption": "crunch = 심한 부족·압박 (time crunch = 시간에 쫓김)"
     },
     {
-      "time": "27~30초",
-      "shot": "요약 카드",
-      "line": "",
-      "caption": "오늘의 표현 buy now, pay later · 내일 아침 카톡으로 이어서, 스티디365"
+      "time": "25~30초",
+      "shot": "주주가 시계를 보며 일어남, 완료 카드",
+      "line": "I'm in a time crunch. Gotta go! (아임 인 어 타임 크런치. 가라 고!)",
+      "caption": "나 지금 시간 없어, 가야 해! / 내일 아침 카톡으로 이어서"
     }
   ],
-  "film_notes": "등장인물: 직장인 김 대리 역 1명 + 원어민 동료 1명(상황극 표기). 장소: 사무실 책상, 소품: 휴대폰·작은 선물 상자·크리스마스 소품. 음악: 가벼운 캐럴풍 재즈 인스트루멘털.",
-  "ig_caption": "올 연말, 선물은 검색 말고 AI에게 물어보는 사람이 늘고 있어요.\n왜 중요하냐면, 쇼핑의 '첫 화면'이 바뀌고 있다는 신호라서요.\n\nAdobe 자료로는 AI를 거쳐 쇼핑몰에 들어온 방문이 8월에 1년 전보다 127% 늘었고, 연말엔 약 130% 늘 거래요. 11~12월 후불결제(BNPL) 이용액도 213억 달러로 사상 최대가 될 수 있다는 전망이에요 🎁\n\n추천은 AI가 해 줘도, 지갑 사정은 내가 제일 잘 아니까요. 결제 버튼 앞에서 한 번만 더 🙂\n\n📌 오늘의 뉴스 단어\nbuy now, pay later = 먼저 사고 나중에 결제\n\n출처: Stacker(KESQ 게재), Adobe 자료 인용",
-  "threads_text": "연말 선물, 요즘은 검색창 대신 AI한테 물어보죠. Adobe 자료로는 AI를 거쳐 쇼핑몰에 온 방문이 1년 새 127% 늘었대요.\n\n후불결제 전망도 213억 달러로 사상 최대 가능성. 영어로는 buy now, pay later예요. 'buy first, pay after'라고 하면 어색하고요.\n\n여러분은 올해 선물, AI한테 추천받아 보셨어요?",
+  "film_notes": "등장인물: 주주 역 1명, 마이크 든 인터뷰어 1명. 장소: 카페나 회사 라운지. 소품: 장난감 인터뷰 마이크, 폰(주가 화면은 그래픽 처리). 음악: 경쾌한 뉴스 인트로풍 비트.",
+  "ig_caption": "올트먼의 주말 발언 하나에 메모리 반도체가 흔들렸어요.\nAI 붐의 최대 수혜주에 '고점일 수 있다'는 신호가 처음 켜졌다는 점이 중요해요.\n\n샘 올트먼은 세계가 이미 데이터센터를 많이 지어서 용량 부족이 완화될 거라고 말했어요. 그 뒤 메모리 종목 전체가 약세였고, 마이크론은 번스타인이 '메모리 가격이 12개월 안에 정점'이라며 의견을 낮춰 더 떨어졌어요. SK하이닉스도 5.7% 내렸고요.\n\n부족하다는 건 비싸게 팔린다는 뜻이었죠. 그 부족이 풀린다는 말이 왜 악재인지, 이제 보이실 거예요 🙂\n\n📌 오늘의 뉴스 단어\ncrunch = 심한 부족, 압박 (time crunch: 시간에 쫓기는 상황)\n\n출처: Newsquawk (stocknow.ai)",
+  "threads_text": "올트먼이 '데이터센터 부족이 곧 풀린다'고 하자 메모리 반도체 주가가 빠졌어요. SK하이닉스는 5.7%↓.\n\n영어 기사 속 단어 하나만 챙겨요.\ncrunch = 심한 부족, 압박\n- data center crunch: 데이터센터 부족\n- time crunch: 시간에 쫓김\n\n과자 씹는 소리로만 알았던 단어가 뉴스에선 이렇게 쓰여요.\n여러분은 요즘 어떤 crunch에 쫓기고 계세요?",
   "pattern_id": "news-human-angle",
-  "reference_note": "news-human-angle + 릴스 가이드의 A vs B 퀴즈 구조(bbc 퀴즈형)를 결합해 '선물 고르는 직장인 김 대리' 한 장면으로 숫자 뉴스를 풀고 댓글 유도. 수치는 미국 시장 기준 Adobe 전망임을 유의.",
+  "reference_note": "마이크 앞 Q&A 반복 포맷이 질문-영어 답의 리듬으로 표현을 자연스럽게 반복시켜서 참고했어요.",
+  "ref_id": "18060437264325223",
+  "ref_borrowed": "상단 검은 띠 고정 제목 → 한국어 질문 → 노란 자막 영어 답 → 다음 질문 반복 구성을 따랐어요.",
+  "ref_changed": "AI 강아지 대신 실제 주주 역 인물을 인터뷰하고, 질문 흐름을 뉴스 사실→결과→핵심 단어 순으로 짰어요.",
+  "ref": {
+    "id": "18060437264325223",
+    "username": "yanadoo_official",
+    "group": "영어",
+    "format": "reel",
+    "like_count": 4204,
+    "x_median": 2.4,
+    "permalink": "https://www.instagram.com/reel/DUDNvvXkQVa/",
+    "production": "AI 생성 이미지·영상",
+    "people": "손·몸 일부",
+    "layout": "상단 검은 띠에 흰 질문 문구와 노란 따옴표 주제, 중앙 택시 운전석 강아지, 화면 중앙에 흰 한국어 질문과 노란 영어 답 자막.",
+    "structure": "주제 제목 → 한국어 질문 → 강아지가 영어로 답 → 다음 상황 표현 반복",
+    "duration": "20.0"
+  },
   "language": "뉴스",
   "theme": "오늘의 뉴스",
   "format": "reel",
-  "expression": "연말 쇼핑, 검색 대신 AI·후불결제가 이끈다",
-  "meaning": "편해진 만큼, 결제 버튼 앞에선 한 번 더",
+  "expression": "올트먼 한마디 뒤 메모리 반도체 약세",
+  "meaning": "부족이 풀린다는 말은 곧 '덜 팔린다'는 신호예요",
   "hashtags": [
     "#스티디365",
     "#외국어공부",
@@ -76,9 +93,10 @@
     "#영어뉴스",
     "#뉴스로영어공부",
     "#인사이트",
-    "#연말쇼핑",
-    "#AI쇼핑",
+    "#SK하이닉스",
+    "#메모리반도체",
+    "#샘올트먼",
     "#경제영어",
-    "#영어퀴즈"
+    "#crunch"
   ]
 }
