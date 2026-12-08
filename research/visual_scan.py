@@ -76,7 +76,38 @@ def pick_extra() -> list[dict]:
     return [{**r, "fmt": "reel", "source": "account"} for r in rs[:N_REELS]]
 
 
+USERS = [u.strip() for u in os.environ.get("USERS", "").split(",") if u.strip()]  # "계정:그룹,계정:그룹"
+
+
+def pick_users() -> list[dict]:
+    """지정한 계정(우리 목록 밖, 예: 사람 없이 AI로 만드는 계정)의 최근 게시물 중 잘된 릴스."""
+    import requests as rq
+    from fetch_visuals import GRAPH
+    uid, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    f = "id,media_type,media_url,thumbnail_url,permalink,like_count,comments_count,caption,timestamp,children{media_type,media_url}"
+    out = []
+    for spec in USERS:
+        u, _, g = spec.partition(":")
+        d = rq.get(f"{GRAPH}/{uid}", params={"fields": f"business_discovery.username({u}){{media.limit(50){{{f}}}}}",
+                                            "access_token": token}, timeout=60).json()
+        if "error" in d:
+            print(f"@{u}: {d['error'].get('message')}"); continue
+        ms = d["business_discovery"].get("media", {}).get("data", [])
+        likes = sorted(m.get("like_count") or 0 for m in ms) or [1]
+        med = max(likes[len(likes) // 2], 1)
+        vids = sorted([m for m in ms if m.get("media_type") == "VIDEO"], key=lambda m: -(m.get("like_count") or 0))[:8]
+        feed = sorted([m for m in ms if m.get("media_type") != "VIDEO"], key=lambda m: -(m.get("like_count") or 0))[:3]
+        for m in vids + feed:
+            out.append({**m, "username": u, "group": g or "영어", "fmt": FMT_KEY.get(m["media_type"], "image"), "source": "account",
+                        "x_median": round((m.get("like_count") or 0) / med, 1), "caption": m.get("caption") or ""})
+        print(f"@{u}: 릴스 {len(vids)} · 피드 {len(feed)}")
+        time.sleep(2)
+    return out
+
+
 def pick_refs() -> list[dict]:
+    if USERS:
+        return pick_users()
     if EXTRA:
         return pick_extra()
     refs = json.loads((HERE / "references.json").read_text(encoding="utf-8"))
@@ -206,14 +237,15 @@ def main():
     for p in posts:
         by_user[p["username"]].add(p["id"])
     media = {}
-    for u, ids in by_user.items():
+    for u, ids in ({} if USERS else by_user).items():
         try:
             media.update(fetch_media(u, ids))
         except RuntimeError as ex:
             print(f"@{u}: {ex}")
     for p in posts:
         p.update({k: v for k, v in media.get(p["id"], {}).items() if k in ("media_url", "thumbnail_url", "children", "media_type")})
-    posts += tag_posts(uid)
+    if not USERS:
+        posts += tag_posts(uid)
     ready = []
     for p in posts:
         d = SHEETS / p["fmt"] / p["id"]
@@ -239,7 +271,7 @@ def main():
                             "permalink": p["permalink"], "duration": p.get("duration"),
                             "caption": (p.get("caption") or "")[:200], "sheet": str(p["sheet"].relative_to(HERE / "visuals")), **it})
         print(f"분류 {min(i + 10, len(ready))}/{len(ready)}")
-    if EXTRA and OUT.exists():
+    if (EXTRA or USERS) and OUT.exists():
         old = json.loads(OUT.read_text(encoding="utf-8"))
         ids = {x["id"] for x in out}
         out = [x for x in old if x["id"] not in ids] + out

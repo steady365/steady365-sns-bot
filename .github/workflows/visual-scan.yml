@@ -10,6 +10,9 @@ on:
       extra:
         description: "2차: 이미 본 것은 빼고 더 보기 (1=예)"
         default: "0"
+      users:
+        description: "이 계정들만 보기 (계정:그룹, 쉼표로)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +34,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           N_REELS: ${{ inputs.n_reels }}
           EXTRA: ${{ inputs.extra }}
+          USERS: ${{ inputs.users }}
         run: python research/visual_scan.py
       - uses: actions/upload-artifact@v4
         if: always()
