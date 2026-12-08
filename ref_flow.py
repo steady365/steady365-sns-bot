@@ -42,6 +42,10 @@ BLOCK = ("선거", "정치", "대통령", "민주당", "국민의힘", "트럼�
          "멘헤라", "집착", "야쿠자", "조폭", "19금", "섹시", "음주", "도박")
 
 
+NEWS_TOPIC = ("경제", "금리", "환율", "주식", "증시", "코스피", "부동산", "집값", "아파트", "청약", "전세", "월세", "대출",
+              "ai", "인공지능", "챗gpt", "투자", "물가", "월급", "연봉", "재테크", "금융", "반도체", "빅테크", "창업", "스타트업")
+
+
 def for_korean(r: dict) -> bool:
     cap = r.get("caption") or ""
     letters = [ch for ch in cap if ch.isalpha()]
@@ -49,7 +53,13 @@ def for_korean(r: dict) -> bool:
     if not letters or hangul / len(letters) < 0.35:  # 캡션이 한국어가 아니면 한국인 대상이 아님
         return False
     text = (cap + " " + (r.get("structure") or "")).lower()
-    return not any(w in text for w in BLOCK)
+    if any(w in text for w in BLOCK) or any(w in cap for w in ("#광고", "광고]", "[광고", "협찬", "제작지원", "유료광고")):
+        return False
+    if r["group"] == "뉴스":  # 오늘의 뉴스는 경제·부동산·AI 트렌드만
+        import re
+        return any(w in text for w in NEWS_TOPIC if w != "ai") or bool(re.search(r"(?<![a-z])ai(?![a-z])", text))
+    # 그 언어를 가르치는 게시물만 (스페인어·화장품 이벤트 같은 건 빼기)
+    return any(w in cap.lower() for w in {"영어": ("영어", "english"), "일본어": ("일본",), "중국어": ("중국",)}[r["group"]])
 
 def pick_daily(day: date) -> list[dict]:
     refs = json.loads(VISUAL_REFS.read_text(encoding="utf-8"))
@@ -145,10 +155,17 @@ FEED_SCHEMA = {
         "slides": {"type": "array", "description": "장마다 HTML (<style>와 body 안 내용). 레퍼 장 수와 비슷하게, 1~8장",
                    "items": {"type": "object", "additionalProperties": False, "required": ["html"], "properties": {"html": {"type": "string"}}}},
     }}
+ART = {"type": "array", "description": "새로 그릴 그림 0~3개 (힉스필드로 그림). 레퍼에 일러스트·장면 그림·사진이 있으면 꼭 쓰세요. HTML에서 {{ART:id}}로 넣습니다",
+       "items": {"type": "object", "additionalProperties": False, "required": ["id", "prompt", "aspect", "transparent"],
+                 "properties": {"id": {"type": "string", "description": "a1, a2, a3"},
+                                "prompt": {"type": "string", "description": "영어 그림 지시문. 우리 초록 캐릭터(참고 이미지로 따로 줌)가 이 게시물 상황 속에 있는 장면. 레퍼 그림체·색감·조명·구도를 구체적으로 묘사. 글씨가 올라갈 자리는 비우라고 쓰고, 'No text, no letters' 포함"},
+                                "aspect": {"type": "string", "enum": ["4:5", "1:1", "9:16", "16:9", "3:4"]},
+                                "transparent": {"type": "boolean", "description": "캐릭터만 배경 없이(본문 장에 올릴 포즈) 그릴 때 true"}}}}
+FEED_SCHEMA["required"].append("art"); FEED_SCHEMA["properties"]["art"] = ART
 REEL_SCHEMA = {
-    "type": "object", "additionalProperties": False, "required": ["copied", "scenes"],
+    "type": "object", "additionalProperties": False, "required": ["copied", "art", "scenes"],
     "properties": {
-        "copied": FEED_SCHEMA["properties"]["copied"],
+        "copied": FEED_SCHEMA["properties"]["copied"], "art": ART,
         "scenes": {"type": "array", "description": "장면 4~9개. 장면마다 1080x1920 한 화면(HTML) + 읽어 줄 말. 전체 15~30초",
                    "items": {"type": "object", "additionalProperties": False, "required": ["html", "say", "voice", "seconds"],
                              "properties": {"html": {"type": "string"},
@@ -161,8 +178,10 @@ RULES = f"""[화면 HTML 규칙]
 - 각 장(장면)은 완성된 한 화면입니다. <style>…</style> 다음에 body 안에 들어갈 요소를 쓰세요. <html>/<head>/<body> 태그는 쓰지 마세요.
 - body 크기는 정확히 지정된 크기(px)이고 넘치면 잘립니다. 글씨가 길면 줄여서라도 안에 넣으세요. 길 수 있는 글 요소에는 data-fit="32"(최소 글자 크기)를 붙이면 상자를 넘칠 때 자동으로 줄어듭니다.
 - 쓸 수 있는 글꼴: 'GM'(지마켓 산스, 굵은 제목용 800/500), 'PD'(프리텐다드, 본문 500~800), 일본어·중국어는 {CJK}.
-- 쓸 수 있는 그림: {{{{MASCOT}}}} = 스티디365 초록 캐릭터(투명 PNG, 정면, 서 있는 모습). {{{{PHOTO:이름}}}} = 실사 배경 사진 ({', '.join(PHOTOS)}).
-  레퍼에 캐릭터·일러스트가 있으면 MASCOT으로, 실사 사진이 있으면 PHOTO로 바꾸세요. 그 밖의 외부 이미지·URL은 쓰지 마세요. 아이콘·도형·버튼·말풍선·표는 HTML/CSS로 직접 그리세요.
+- 그림은 새로 그려서 씁니다: art 목록에 그릴 그림을 적고 HTML에서 {{{{ART:a1}}}}처럼 넣으세요(img src). 그림은 힉스필드 AI가 우리 초록 캐릭터(둥근 초록 몸, 점 눈, 등에 작은 주황 등껍질, 손에 휴대폰)를 넣어 그립니다.
+  레퍼에 장면 그림·일러스트·사진이 있으면 그 자리는 반드시 ART로: 이 게시물 상황 속 우리 캐릭터 장면(예: 마감날 밤 곰 부장님 책상 앞에서 떠는 캐릭터)을 레퍼 그림체·색감·조명으로. 같은 그림을 여러 장에 다시 써도 됩니다(최대 3개).
+  표지는 그림이 화면을 꽉 채우고 글씨는 그림의 빈 쪽(어두운 아래쪽 등)에 얹으세요. 본문 장 캐릭터 포즈는 transparent=true로.
+  보조로 {{{{MASCOT}}}}(기본 캐릭터 투명 PNG)과 {{{{PHOTO:이름}}}}(실사 배경 사진: {', '.join(PHOTOS)})도 쓸 수 있지만, 장면이 필요하면 ART가 우선입니다. 그 밖의 외부 이미지·URL은 쓰지 마세요. 아이콘·도형·버튼·말풍선·표는 HTML/CSS로 직접 그리세요.
 - 레퍼의 화면을 최대한 그대로 닮게: 배경색, 글씨 위치·정렬·크기 비율·굵기·색, 강조 방식(형광펜·밑줄·색 글자·칩·버튼), 여백, 요소 개수와 배치, 장 순서.
   글씨 크기는 레퍼 화면 폭 대비 글자 높이 비율을 그대로 맞추세요(레퍼가 화면을 크게 채우면 우리도 크게, 휴대폰에서 한눈에 읽히게). 레퍼에 없는 큰 빈 공간을 남기지 마세요.
   사진(PHOTO)은 내용과 어울리는 것만 쓰고, 어울리는 게 없으면 레퍼의 색감을 닮은 단색·그라데이션 배경으로 대신하세요.
@@ -217,7 +236,10 @@ def revise(c: dict, r: dict, imgs: list[Path], mine: list[Path], spec: dict, fmt
 
 
 # ───────────────────────── 4) 찍기 ─────────────────────────
-def _page(body: str, w: int, h: int) -> str:
+def _page(body: str, w: int, h: int, art: dict | None = None) -> str:
+    import re
+    art = art or {}
+    body = re.sub(r"\{\{ART:(\w+)\}\}", lambda m: uri(art[m.group(1)]) if m.group(1) in art else uri(ASSETS / "mascot.png"), body)
     body = body.replace("{{MASCOT}}", uri(ASSETS / "mascot.png"))
     for name in PHOTOS:
         body = body.replace("{{PHOTO:" + name + "}}", uri(ASSETS / "bg" / f"{name}.jpg"))
@@ -227,11 +249,18 @@ def _page(body: str, w: int, h: int) -> str:
             f"<body>{body}{FIT_JS}</body></html>")
 
 
+def art_files(folder: Path, stem: str, spec: dict) -> dict:
+    """그려 둔 그림 posts/날짜/슬롯/art/c1_a1.png …"""
+    return {a["id"]: folder / "art" / f"{stem}_{a['id']}.png" for a in spec.get("art", [])
+            if (folder / "art" / f"{stem}_{a['id']}.png").exists()}
+
+
 def shoot_feed(spec: dict, folder: Path, stem: str) -> list[Path]:
     w, h = map(int, spec["size"].split("x"))
     slides = spec["slides"]
+    art = art_files(folder, stem, spec)
     paths = [folder / f"{stem}.jpg"] if len(slides) == 1 else [folder / f"{stem}-{i + 1}.jpg" for i in range(len(slides))]
-    shoot([_page(s["html"], w, h) for s in slides], paths, w, h)
+    shoot([_page(s["html"], w, h, art) for s in slides], paths, w, h)
     return paths
 
 
@@ -256,7 +285,8 @@ def shoot_reel(spec: dict, folder: Path, stem: str, lang: str) -> list[Path]:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         frames = [tmp / f"f{i:02d}.jpg" for i in range(len(sc))]
-        shoot([_page(s["html"], W, H) for s in sc], frames, W, H)
+        art = art_files(folder, stem, spec)
+        shoot([_page(s["html"], W, H, art) for s in sc], frames, W, H)
         asyncio.run(_tts([(s["say"], KO_VOICE if s["voice"] == "ko" else TTS_VOICE[lang], tmp / f"a{i:02d}.mp3")
                           for i, s in enumerate(sc) if s["say"].strip()]))
         segs = []
@@ -287,6 +317,58 @@ def shoot_reel(spec: dict, folder: Path, stem: str, lang: str) -> list[Path]:
 
 
 # ───────────────────────── 5) 고른 레퍼로 시안 만들기 ─────────────────────────
+def _clear(folder: Path, stem: str):
+    for p in [*folder.glob(f"{stem}.*"), *folder.glob(f"{stem}-*.jpg"), *folder.glob(f"{stem}_cover.jpg"), *folder.glob(f"_{stem}_snap*.jpg")]:
+        if p.suffix != ".json":
+            p.unlink()
+
+
+def _render(spec: dict, folder: Path, stem: str, fmt: str, lang: str) -> list[Path]:
+    _clear(folder, stem)
+    return shoot_reel(spec, folder, stem, lang) if fmt == "reel" else shoot_feed(spec, folder, stem)
+
+
+def _polish(c: dict, r: dict, imgs: list[Path], spec: dict, folder: Path, stem: str, fmt: str, lang: str):
+    """찍어 보고 → 레퍼와 나란히 비교해 한 번 고치고 → 최종으로 찍기."""
+    mine = _render(spec, folder, stem, fmt, lang)
+    spec2 = revise(c, r, imgs, mine, spec, fmt)
+    spec2["art"] = spec.get("art", [])  # 그림은 이미 그렸으니 그대로
+    for p in _render(spec2, folder, stem, fmt, lang) if fmt == "reel" else []:
+        p.unlink()
+    if fmt != "reel":
+        _render(spec2, folder, stem, fmt, lang)
+    for p in folder.glob(f"_{stem}_snap*.jpg"):
+        p.unlink()
+    c["ref_copied"], c["art_status"] = spec2["copied"], "완료"
+    (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
+    (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def finish(day: date) -> list[str]:
+    """그림이 다 올라온 시안을 마무리: 그림 넣어 찍기 → 레퍼와 비교해 고치기 → 최종."""
+    failed = []
+    data = json.loads((POSTS / day.isoformat() / "refs.json").read_text(encoding="utf-8"))
+    refs = {r["n"]: r for r in data["refs"]}
+    for cj in sorted((POSTS / day.isoformat()).glob("*/c*.json")):
+        c = json.loads(cj.read_text(encoding="utf-8"))
+        if c.get("art_status") != "그림 대기":
+            continue
+        folder, stem = cj.parent, cj.stem
+        spec = json.loads((folder / f"design_{stem}.json").read_text(encoding="utf-8"))
+        missing = [a["id"] for a in spec["art"] if a["id"] not in art_files(folder, stem, spec)]
+        if missing:
+            print(f"{folder.name}/{stem}: 아직 없는 그림 {missing}"); failed.append(f"{folder.name}/{stem}"); continue
+        r = refs.get(c.get("ref_pick")) or c["ref"]
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                imgs = ref_images(r, Path(td))
+                _polish(c, r, imgs, spec, folder, stem, c["format"], SLOTS[folder.name]["language"])
+            print(f"{folder.name}/{stem}: 그림 넣어 마무리")
+        except Exception:
+            import traceback; traceback.print_exc(); failed.append(f"{folder.name}/{stem}")
+    return failed
+
+
 def parse_picks(s: str) -> list[tuple[int, str | None]]:
     out = []
     for tok in s.replace(" ", "").split(","):
@@ -324,24 +406,20 @@ def make(day: date, picks: str, history: list[dict]):
                 c["format"] = fmt
                 spec = design(c, r, imgs, fmt)
                 stem = f"c{k}"
-                mine = shoot_reel(spec, folder, stem, lang) if fmt == "reel" else shoot_feed(spec, folder, stem)
-                spec2 = revise(c, r, imgs, mine, spec, fmt)
-                for p in folder.glob(f"_{stem}_snap*.jpg"):
-                    p.unlink()
-                for p in [*folder.glob(f"{stem}.*"), *folder.glob(f"{stem}-*.jpg")]:
-                    if p.suffix != ".json":
-                        p.unlink()
-                if fmt == "reel":
-                    for p in shoot_reel(spec2, folder, stem, lang):
-                        p.unlink()
-                else:
-                    shoot_feed(spec2, folder, stem)
                 c["ref"] = {key: r.get(key) for key in ("id", "username", "group", "format", "like_count", "x_median", "permalink",
                                                         "production", "people", "layout", "structure", "duration")}
                 c["ref_pick"] = n
-                c["ref_copied"] = spec2["copied"]
-                (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
+                c["ref_copied"] = spec["copied"]
+                c["art_status"] = "그림 대기" if spec.get("art") else "완료"
+                (folder / f"design_{stem}.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
                 (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+                if spec.get("art"):  # 그림은 Claude 대화에서 힉스필드로 그려 art/ 에 올린 뒤 finish
+                    _render(spec, folder, stem, fmt, lang)  # 미리보기 (그림 자리에 기본 캐릭터)
+                    print(f"레퍼 {n}번 → {slot} 시안 {k}: 그림 {len(spec['art'])}개 필요")
+                    for a in spec["art"]:
+                        print(f"  ART {slot}/{stem}_{a['id']} [{a['aspect']}{', 투명' if a['transparent'] else ''}] {a['prompt']}")
+                else:
+                    _polish(c, r, imgs, spec, folder, stem, fmt, lang)
                 print(f"레퍼 {n}번(@{r['username']}) → {slot} 시안 {k}: {c.get('expression')}")
         except Exception as ex:
             import traceback; traceback.print_exc()

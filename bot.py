@@ -7,6 +7,7 @@
   python bot.py delete 날짜 슬롯          게시물 삭제
   python bot.py refs [날짜]              오늘의 레퍼 12개 고르기 (경쟁 계정 여러 곳)
   python bot.py make 날짜 3,7,9:ja       고른 레퍼 번호로 그 화면을 닮은 시안 만들기 (:슬롯 으로 언어 바꾸기)
+  python bot.py finish 날짜               힉스필드 그림(posts/날짜/슬롯/art/)을 넣어 시안 마무리
   python bot.py index                    관리 화면용 목록 갱신
   python bot.py refresh-threads          쓰레드 토큰 연장 (새 토큰을 출력)
 슬롯: en(영어) ja(일본어) zh(중국어) news(오늘의 뉴스)
@@ -306,6 +307,12 @@ if __name__ == "__main__":
         build_index()
         if bad:
             sys.exit(f"만들지 못한 레퍼: {bad}")
+    elif args[0] == "finish" and len(args) == 2:  # 힉스필드 그림을 올린 뒤 마무리
+        from ref_flow import finish
+        bad = finish(_date.fromisoformat(args[1]))
+        build_index()
+        if bad:
+            sys.exit(f"마무리 못 한 시안: {bad}")
     elif args[0] == "index":
         build_index()
     elif args[0] == "refresh-threads":

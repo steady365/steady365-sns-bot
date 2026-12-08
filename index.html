@@ -224,7 +224,7 @@ function renderDay(){
   $("cands").classList.toggle("vsmode", vs);
   $("cands").innerHTML = s.candidates.map(c => `
     <article class="cand ${s.chosen===c.n?"chosen":""}">
-      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
+      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}${c.art_status === "그림 대기" ? " · 🎨 그림 그리는 중 (지금은 미리보기)" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
       ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}</figure>` : media(c)}
       <div class="body">
         ${c.ref ? `<div class="took">${c.ref_pick ? `<b>오늘의 레퍼 ${c.ref_pick}번</b>` : ""}${c.ref_copied ? `<b>레퍼 화면에서 옮긴 것</b>${esc(c.ref_copied)}` : ""}<b>레퍼에서 가져온 구성</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
