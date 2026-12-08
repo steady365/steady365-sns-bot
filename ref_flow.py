@@ -443,6 +443,12 @@ def make(day: date, picks: str, history: list[dict]):
             import traceback; traceback.print_exc()
             failed.append(n)
     data["picked"] = sorted(set(data.get("picked", [])) | {n for n, _ in parse_picks(picks)} - set(failed))
+    try:  # 만들 때마다 오늘의 레퍼 성적표도 최신 숫자로
+        from ref_stats import enrich
+        if __import__("os").environ.get("IG_ACCESS_TOKEN"):
+            enrich(data["refs"])
+    except Exception as ex:
+        print(f"성적표 갱신 실패: {ex}")
     (folder_day / "refs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return failed
 
