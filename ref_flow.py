@@ -35,6 +35,7 @@ FMT_OF = {"reel": "reel", "carousel": "carousel", "image": "card"}
 KO_VOICE = "ko-KR-SunHiNeural"
 PER_GROUP = 3
 NO_REPEAT_DAYS = 30
+MIN_X = 1.5  # 기준점: 그 계정 평소 좋아요의 1.5배 이상 받은 글만 후보로
 
 
 # ───────────────────────── 1) 오늘의 레퍼 12 ─────────────────────────
@@ -68,7 +69,8 @@ def _pool(day: date, skip_ids: set = frozenset()) -> list[dict]:
     cutoff = (day - timedelta(days=NO_REPEAT_DAYS)).isoformat()
     recent = {k for k, v in hist.items() if v >= cutoff and v != day.isoformat()}
     return [r for r in refs if r.get("source") == "account" and r["automatable"] != "어려움" and r["id"] not in recent
-            and r["id"] not in skip_ids and not (r["format"] == "reel" and r["people"] == "얼굴 나옴") and for_korean(r)]
+            and r["id"] not in skip_ids and not (r["format"] == "reel" and r["people"] == "얼굴 나옴")
+            and (r.get("x_median") or 0) >= MIN_X and for_korean(r)]
 
 
 def _score(rnd: random.Random):
@@ -104,6 +106,8 @@ def pick_daily(day: date) -> list[dict]:
         if r["username"] not in used_users:
             out.append(r); used_users.add(r["username"])
     items = [{"n": i + 1, "slot": GROUP_SLOT[r["group"]], **{k: r.get(k) for k in REF_KEYS}} for i, r in enumerate(out)]
+    from ref_stats import enrich
+    enrich(items)
     folder = POSTS / day.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "refs.json").write_text(json.dumps({"date": day.isoformat(), "picked": [], "refs": items},
@@ -416,7 +420,7 @@ def make(day: date, picks: str, history: list[dict]):
                 else:
                     c = generate_lang(day, lang, recent, 1, fmt, opts=[ref_opt])[0]
                 c["format"] = fmt
-                from hashtags import apply as tag_apply
+                from tag_pick import apply as tag_apply
                 tag_apply(c, SLOT_GROUP[slot])
                 spec = design(c, r, imgs, fmt)
                 stem = f"c{k}"
@@ -475,6 +479,8 @@ def swap(day: date, which: str) -> list[int]:
         done.append(n)
         print(f"{n}번: @{old['username']} → @{new['username']} ({new['format']})")
     data["seen"], data["seen_users"] = sorted(seen), sorted(shown_users)
+    from ref_stats import enrich
+    enrich(data["refs"])
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8")
     return done
@@ -518,8 +524,10 @@ def edit(day: date, slot: str, stem: str, request: str):
         if keep != set(c["hashtags"]):
             c["hashtag_notes"] = [t for t in c["hashtag_notes"] if t["tag"] in c["hashtags"]] + \
                 [{"tag": t, "size": "요청 반영", "why": "수정 요청으로 추가"} for t in c["hashtags"] if t not in keep]
+        from tag_pick import attach
+        c["hashtag_notes"] = attach(c["hashtag_notes"], SLOT_GROUP[slot])
     if not c.get("hashtag_notes"):  # 예전 시안이면 해시태그 성과 분석도 같이
-        from hashtags import apply as tag_apply
+        from tag_pick import apply as tag_apply
         tag_apply(c, SLOT_GROUP[slot])
     spec2 = out["design"]
     have = art_files(folder, stem, spec2)
@@ -537,3 +545,16 @@ def edit(day: date, slot: str, stem: str, request: str):
     (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
     (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{slot}/{stem} 수정: {out['summary']}")
+
+
+def restat(day: date):
+    """오늘의 레퍼 숫자·등급·추천만 다시 계산."""
+    from ref_stats import enrich
+    f = POSTS / day.isoformat() / "refs.json"
+    data = json.loads(f.read_text(encoding="utf-8"))
+    enrich(data["refs"])
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    for r in data["refs"]:
+        st = r["stats"]
+        print(f"{r['n']:>2} @{r['username']:<20} {st['grade']} 점수 {st['score']:>5} 좋아요 {st.get('likes')} 댓글 {st.get('comments')} "
+              f"조회 {st.get('views')} 팔로워 {st.get('followers')} 평균의 {st.get('x_median')}배 반응률 {st.get('er')}% {'★추천' if r['recommend'] else ''}")

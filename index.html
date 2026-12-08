@@ -106,6 +106,18 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .prbar{position:sticky;bottom:10px;z-index:5;margin-top:12px;background:#17171a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .prbar span{flex:1;font-weight:700}
 .prbar a{color:var(--y);font-weight:700;font-size:14px}.prbar a.gobtn{background:var(--o);color:#fff;border-radius:12px;padding:12px 18px;font-size:16px;text-decoration:none}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st div{background:var(--bg);padding:6px 4px;text-align:center;font-size:11px;color:var(--sub);line-height:1.3}
+.st div b{display:block;font-size:15px;color:var(--ink)}
+.gr{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:auto}
+.gS{background:#ff5722;color:#fff}.gA{background:#fde400;color:#17171a}.gB{background:#d7f5e1;color:#0f6b35}.gC{background:#eee;color:#777}
+.rec{background:#17171a;color:#fde400;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px}
+.prc.recd{box-shadow:0 0 0 2px #17171a inset}
+.legend{font-size:12.5px;color:var(--sub);background:var(--panel);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.6}
+.hl{list-style:none;padding:0;margin:8px 0 0;counter-reset:h}.hl li{padding:7px 0;border-bottom:1px solid var(--line)}.hl .hr{display:flex;gap:8px;align-items:baseline}.hl .hr b{font-size:15px}.hl .sc{margin-left:auto;font-weight:800;font-size:14px}.hl .hd{font-size:12.5px;color:var(--sub);margin-top:3px}.hl .bar{margin-top:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--o)}
+.inl{font-size:14px;border-radius:10px;padding:10px 12px;background:light-dark(#fff8d6,#2a2610)}
+.inl.ok{background:#d7f5e1;color:#0f6b35}.inl.bad{background:#ffe1dc;color:#8a1c0b}
 .jobs{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
 .job{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;font-size:15px;background:light-dark(#fff8d6,#2a2610);color:var(--ink)}
 .job.ok{background:#d7f5e1;color:#0f6b35}.job.bad{background:#ffe1dc;color:#8a1c0b}
@@ -221,8 +233,10 @@ function renderDays(){
 function renderSlots(){
   $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.format_label || "")} · ${esc(s.status)}</small></button>`).join("") : "";
 }
-function media(c){
-  if (c.cards.length === 1 && c.cards[0].endsWith(".mp4")) return `<video src="${esc(c.cards[0])}" ${c.cover ? `poster="${esc(c.cover)}"` : ""} controls playsinline preload="none" aria-label="시안 ${c.n} 릴스 영상" style="width:100%;aspect-ratio:9/16;background:#000;display:block"></video>`;
+function media(c0){
+  const q = u => u + (c0.v ? "?v=" + c0.v : "");
+  const c = {...c0, cards: c0.cards.map(q), cover: c0.cover && q(c0.cover)};
+  if (c.cards.length === 1 && /\.mp4(\?|$)/.test(c.cards[0])) return `<video src="${esc(c.cards[0])}" ${c.cover ? `poster="${esc(c.cover)}"` : ""} controls playsinline preload="none" aria-label="시안 ${c.n} 릴스 영상" style="width:100%;aspect-ratio:9/16;background:#000;display:block"></video>`;
   if (c.cards.length === 0 && c.cover) return `<img src="${esc(c.cover)}" alt="시안 ${c.n} 커버 (영상은 게시 후 정리됨)" loading="lazy">`;
   if (c.cards.length === 1) return `<img src="${esc(c.cards[0])}" alt="시안 ${c.n} 카드: ${esc(c.expression)}" loading="lazy">`;
   return `<div class="car" tabindex="0" aria-label="캐러셀 ${c.cards.length}장, 옆으로 넘겨 보기">${c.cards.map((u,i) => `<img src="${esc(u)}" alt="시안 ${c.n} ${i+1}번째 장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${c.cards.length}장 모두 보기 →</div>`;
@@ -234,6 +248,12 @@ function refFig(r){
     <iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼런스 게시물 ${esc(r.username)}"></iframe>
     <a class="tags" href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 원본 보기 ↗</a></figure>`;
 }
+const num = n => n == null ? "-" : Number(n) >= 10000 ? (Number(n)/10000).toFixed(1).replace(/\.0$/,"") + "만" : Number(n).toLocaleString();
+function statGrid(r){
+  const st = r.stats || {likes: r.like_count, x_median: r.x_median};
+  const cell = (v, l) => `<div><b>${v}</b>${l}</div>`;
+  return `<div class="st">${cell(num(st.likes), "좋아요")}${cell(num(st.comments), "댓글")}${cell(st.views != null ? num(st.views) : "비공개", "조회수")}${cell(st.x_median != null ? st.x_median + "배" : "-", "계정 평균 대비")}${cell(st.er != null ? st.er + "%" : "-", "팔로워 반응률")}${cell(st.score != null ? st.score : "-", "추천 점수")}</div>`;
+}
 function renderPick(){
   if (typeof syncSets === "function") syncSets();
   const R = cur && cur.refs;
@@ -243,15 +263,20 @@ function renderPick(){
   const say = () => `${fmt(cur.date)} 레퍼 ${[...sel].sort((a,b)=>a-b).join(", ")}번으로 시안 만들어줘`;
   $("pr").innerHTML = `<h3>① 오늘의 레퍼 ${R.refs.length} — 3~4개 골라 주세요</h3>
     <p class="note">경쟁 계정 ${new Set(R.refs.map(r=>r.username)).size}곳에서 잘된 게시물만 골랐어요(분야마다 3개, 계정은 모두 다르게). 고른 레퍼의 화면(배경·글씨 배치·크기·요소)을 그대로 닮게, 내용만 스티디365 것으로 만들어요.${picked.size ? ` <b>이미 만든 레퍼: ${[...picked].join(", ")}번</b>` : ""}</p>
-    <div class="prg">${R.refs.map(r => `<div class="prc ${sel.has(r.n)?"on":""} ${picked.has(r.n)?"done":""} ${swapping.has(r.n)?"swapping":""}">
-      <div class="pt"><b>${r.n}</b><span class="g">${esc(SLOTNAME[r.slot])}</span><span>${esc(FMTNAME[r.format]||r.format)}</span></div>
+    <div class="prg">${R.refs.map(r => `<div class="prc ${r.recommend?"recd":""} ${sel.has(r.n)?"on":""} ${picked.has(r.n)?"done":""} ${swapping.has(r.n)?"swapping":""}">
+      <div class="pt"><b>${r.n}</b><span class="g">${esc(SLOTNAME[r.slot])}</span><span>${esc(FMTNAME[r.format]||r.format)}</span>${r.recommend ? `<span class="rec">★ 추천 ${r.rec_rank}</span>` : ""}${r.stats ? `<span class="gr g${r.stats.grade}" title="점수 ${r.stats.score}">${r.stats.grade === "C" ? "기준 미달" : r.stats.grade + "등급"}</span>` : ""}</div>
       <iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼 ${r.n} ${esc(r.username)}"></iframe>
-      <div class="pi">@${esc(r.username)} · 좋아요 ${Number(r.like_count||0).toLocaleString()}${r.x_median ? ` · 평균의 ${r.x_median}배` : ""}<br>${esc(r.production||"")} · 사람: ${esc(r.people||"")}<br>${esc(r.why_it_works||"")}</div>
+      ${statGrid(r)}
+      <div class="pi">@${esc(r.username)}${r.stats && r.stats.followers ? ` · 팔로워 ${num(r.stats.followers)}` : ""}${r.stats && r.stats.days_ago != null ? ` · ${r.stats.days_ago}일 전 게시` : ""}${r.stats && r.stats.rank ? ` · 이 계정 최근 ${r.stats.rank_of}개 중 ${r.stats.rank}위` : ""}<br>${esc(r.production||"")} · 사람: ${esc(r.people||"")}<br><b>잘된 이유</b> ${esc(r.why_it_works||"")}${r.borrow ? `<br><b>가져올 점</b> ${esc(r.borrow)}` : ""}</div>
       <label><input type="checkbox" data-n="${r.n}" ${sel.has(r.n)?"checked":""} ${picked.has(r.n)||making.has(r.n)?"disabled":""}> ${picked.has(r.n)?"시안 만듦":making.has(r.n)?"만드는 중…":"이걸로 만들기"}</label>
       ${picked.has(r.n)||making.has(r.n) ? "" : `<button class="sw" data-sw="${r.n}" ${swapping.has(r.n)?"disabled":""}>${swapping.has(r.n) ? "다른 레퍼 찾는 중…" : "↻ 마음에 안 들어요 · 다른 걸로"}</button>`}
     </div>`).join("")}</div>
+    <div class="legend"><b>기준점</b> 계정 평균 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
+      <b>S</b> 평균의 5배↑ 또는 반응률 5%↑ · <b>A</b> 3배↑ 또는 3%↑ · <b>B</b> 2배↑ 또는 1.5%↑ · <b>기준 미달</b> 그 아래 → ★추천은 기준 통과 중 점수 높은 순, 분야 골고루 4개<br>
+      공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요. 조회수도 인스타가 주는 게시물만 보여요.</div>
     <div class="prbar"><span id="prs">${sel.size ? say() : "만들고 싶은 레퍼에 체크하세요"}</span>
       <button class="gob" id="prgo" ${sel.size?"":"disabled"}>바로 만들기</button>
+      <button class="ghost" id="prrec">★추천만 체크</button>
       <button class="ghost" id="prall">체크 안 한 레퍼 전부 새로 받기</button></div>
     <p class="note">바로 만들기를 누르면 이 화면에서 바로 시작돼요. 진행 상황은 위에 보이고, 다 되면(10~20분) 아래에 시안이 자동으로 나타나요.</p>`;
 }
@@ -261,6 +286,10 @@ $("pr").addEventListener("click", e => {
     const picks = [...sel].sort((a,b)=>a-b);
     run("make-drafts.yml", {date: cur.date, picks: picks.join(",")}, `레퍼 ${picks.join(", ")}번으로 시안 만들기`, {make: picks, date: cur.date});
     sel = new Set(); return;
+  }
+  if (e.target.closest("#prrec")) {
+    const pk = new Set(cur.refs.picked || []);
+    sel = new Set(cur.refs.refs.filter(r => r.recommend && !pk.has(r.n) && !making.has(r.n)).map(r => r.n)); renderPick(); return;
   }
   if (e.target.closest("#prall")) {
     const R = cur.refs, picked = new Set(R.picked || []);
@@ -289,10 +318,11 @@ function renderDay(){
         ${c.reference_note ? `<div class="ref"><b>참고 패턴</b>${esc(c.pattern_id || "")} — ${esc(c.reference_note)}</div>` : ""}
         ${c.source_url ? `<div class="tags">출처: <a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name || c.source_url)}</a></div>` : ""}
         <details open><summary>인스타 캡션</summary><div class="txt">${esc(c.ig_caption)}</div>${c.hashtag_notes ? "" : `<div class="tags">${esc((c.hashtags||[]).join(" "))}</div>`}</details>
-        ${c.hashtag_notes ? `<details open><summary>해시태그 (성과 분석)</summary><p class="note">${esc(c.hashtag_summary || "")}</p><div class="htg">${c.hashtag_notes.map(t => `<span>${esc(t.tag)}<i>${esc(t.size)}</i></span>`).join("")}</div><ul class="htl">${c.hashtag_notes.map(t => `<li><b>${esc(t.tag)}</b> ${esc(t.why)}</li>`).join("")}</ul></details>` : ""}
+        ${c.hashtag_notes ? `<details open><summary>해시태그 성적표 (효과 순위)</summary><p class="note">${esc(c.hashtag_summary || "")}</p>
+          <ol class="hl">${c.hashtag_notes.map(t => `<li title="${esc(t.why)}"><div class="hr"><b>${esc(t.tag)}</b><span class="note">${esc(t.size)}</span><span class="sc">${t.score||0}점</span></div><div class="bar"><i style="width:${t.score||0}%"></i></div><div class="hd">${t.data ? `잘된 글 ${t.data.posts}개에 붙음 · 그 글 좋아요 ${num(t.data.median_likes)}${t.data.median_x != null ? ` · 평균의 ${Math.min(t.data.median_x, 99)}배` : ""}${t.data.top_median_likes ? ` · 상위 노출 좋아요 ${num(t.data.top_median_likes)}` : ""}` : esc(t.why)}</div></li>`).join("")}</ol><p class="note">효과 점수 = 경쟁 계정 잘된 글에 많이 붙을수록(40) + 그 글들이 계정 평균보다 잘될수록(40) + 인기 해시태그 목록에 있으면(20). 상위 노출 좋아요가 높을수록 경쟁이 세요. '자료 없음'은 이 게시물 주제에 맞춰 넣은 틈새 태그예요.</p></details>` : ""}
         <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
         ${c.film_script ? `<details><summary>직접 찍는 버전 대본</summary><div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>장면</th><th>대사</th><th>자막</th></tr></thead><tbody>${c.film_script.map(r => `<tr><td class="nw" data-l="시간">${esc(r.time)}</td><td data-l="장면">${esc(r.shot)}</td><td data-l="대사">${esc(r.line)}</td><td data-l="자막">${esc(r.caption)}</td></tr>`).join("")}</tbody></table></div><div class="tags">${esc(c.film_notes || "")}</div></details>` : ""}
-        ${locked ? "" : `<div class="edit"><b>고치고 싶은 점</b><textarea data-ed="${c.n}" placeholder="예: 표지 제목을 더 크게 / 캡션 더 짧고 친근하게 / 3번째 장에 토끼도 나오게 / 해시태그에 #재테크 추가">${esc(drafts[edKey(c.n)] || "")}</textarea><button class="cp" data-edgo="${c.n}">수정 요청 보내기</button>${(c.edits||[]).length ? `<ul class="hist">${c.edits.map(x => `<li>${esc(x.at)} · “${esc(x.request)}” → ${esc(x.summary)}</li>`).join("")}</ul>` : ""}</div>`}
+        ${locked ? "" : `<div class="edit"><b>고치고 싶은 점</b><textarea data-ed="${c.n}" placeholder="예: 표지 제목을 더 크게 / 캡션 더 짧고 친근하게 / 3번째 장에 토끼도 나오게 / 해시태그에 #재테크 추가">${esc(drafts[edKey(c.n)] || "")}</textarea>${(() => { const j = jobs.find(j => j.where === edKey(c.n) && (!j.end || Date.now() - j.endT < 10*60e3)); return j ? `<div class="inl ${j.end||""}">${j.end ? "" : "⏳ "}${esc(j.state)}${j.end ? "" : ` · ${mins(j.t)}분째 (보통 3~5분)`}</div>` : ""; })()}<button class="cp" data-edgo="${c.n}" ${jobs.some(j => j.where === edKey(c.n) && !j.end) ? "disabled" : ""}>${jobs.some(j => j.where === edKey(c.n) && !j.end) ? "고치는 중…" : "수정 요청 보내기"}</button>${(c.edits||[]).length ? `<ul class="hist">${c.edits.map(x => `<li>${esc(x.at)} · “${esc(x.request)}” → ${esc(x.summary)}</li>`).join("")}</ul>` : ""}</div>`}
         <div class="row"><button class="go" data-n="${c.n}" ${locked?"disabled":""}>${locked?(s.chosen===c.n?"게시됨":"선택 안 됨"):"이 시안으로 게시"}</button></div>
       </div>${c.ref ? "</div>" : ""}
     </article>`).join("");
@@ -327,7 +357,7 @@ $("cands").addEventListener("click", e => {
   if (g) {
     const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }
-    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date});
+    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n)});
     delete drafts[edKey(n)]; ta.value = "";
   }
 });
@@ -408,7 +438,7 @@ async function run(wf, inputs, label, extra = {}){
   if (!tok()) { pending = () => run(wf, inputs, label, extra); $("cdlg").showModal(); return; }
   const key = "k" + Math.random().toString(36).slice(2, 8);
   const job = {key, wf, label, t: Date.now(), state: "시작하는 중", ...extra};
-  jobs.unshift(job); saveJobs(); syncSets(); renderJobs(); renderPick();
+  jobs.unshift(job); saveJobs(); syncSets(); renderJobs(); renderPick(); renderDay();
   const r = await gh(`/actions/workflows/${wf}/dispatches`, {method: "POST", body: JSON.stringify({ref: "main", inputs: {...inputs, key}})}).catch(() => null);
   if (!r || r.status !== 204) {
     job.end = "bad"; job.state = r && (r.status === 401 || r.status === 403) ? "열쇠가 만료됐거나 권한이 없어요 → 위의 '대시보드 연결하기'로 다시 연결해 주세요" : "시작하지 못했어요. 잠시 후 다시 눌러 주세요";
@@ -458,6 +488,7 @@ async function poll(){
     } catch (e) { j.state = "상태 확인 중…"; }
   }
   saveJobs(); syncSets(); renderJobs(); renderPick();
+  if (!(document.activeElement && document.activeElement.matches("textarea"))) renderDay();
   polling = setTimeout(poll, 12000);
 }
 renderConn(); syncSets(); renderJobs(); poll();

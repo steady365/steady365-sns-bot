@@ -99,11 +99,36 @@ def pick_tags(c: dict, group: str) -> dict:
     return {"tags": tags[:15], "summary": out["summary"]}
 
 
+def tag_score(row: dict | None) -> int:
+    """효과 점수 0~100: 잘된 글에 많이 붙을수록(40) · 그 글들이 계정 평균보다 잘될수록(40) · 인기 해시태그 목록에 있을수록(20)."""
+    if not row:
+        return 0
+    return round(min(row["posts"], 30) / 30 * 40 + min(row.get("median_x") or 0, 10) / 10 * 40
+                 + (20 if row.get("top_median_likes") else 0))
+
+
+def attach(notes: list[dict], group: str) -> list[dict]:
+    """고른 태그마다 근거 숫자를 붙이고 효과 점수 순으로 정렬."""
+    table = {}
+    for g in [group] + [x for x in ("영어", "일본어", "중국어", "뉴스") if x != group]:  # 다른 분야 성적도 참고 (더 많이 쓰인 쪽)
+        for r in tag_table(g, limit=400):
+            k = r["tag"].lower()
+            if k not in table or r["posts"] > table[k]["posts"]:
+                table[k] = r
+    for t in notes:
+        row = table.get(t["tag"].lower())
+        t["data"] = {k: row.get(k) for k in ("posts", "median_likes", "median_x", "top_median_likes", "source")} if row else None
+        t["score"] = tag_score(row)
+    brand = [t for t in notes if t["size"] == "브랜드"]
+    rest = sorted([t for t in notes if t["size"] != "브랜드"], key=lambda t: -t["score"])
+    return rest + brand
+
+
 def apply(c: dict, group: str):
     try:
         res = pick_tags(c, group)
         c["hashtags"] = [t["tag"] for t in res["tags"]]
-        c["hashtag_notes"] = res["tags"]
+        c["hashtag_notes"] = attach(res["tags"], group)
         c["hashtag_summary"] = res["summary"]
     except Exception as ex:  # 해시태그 분석이 실패해도 시안은 살린다
         print(f"해시태그 분석 실패(기본 태그 유지): {ex}")

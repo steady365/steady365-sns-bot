@@ -169,7 +169,8 @@ def build_index():
                 cards = [f"posts/{day.name}/{slot}/{x}" for x in card_files(folder, n)]
                 cover = folder / f"c{n}_cover.jpg"
                 c.setdefault("format", "carousel" if len(cards) > 1 else "reel" if cards and cards[0].endswith(".mp4") else "card")
-                cands.append({"n": n, "cards": cards, "cover": f"posts/{day.name}/{slot}/{cover.name}" if cover.exists() else None, **c})
+                v = sum((folder / Path(x).name).stat().st_size for x in cards if (folder / Path(x).name).exists()) % 1000003
+                cands.append({"n": n, "v": v, "cards": cards, "cover": f"posts/{day.name}/{slot}/{cover.name}" if cover.exists() else None, **c})
             if cands:
                 fmt = cands[0]["format"]
                 slots.append({"slot": slot, "label": SLOTS[slot]["label"], "theme": cands[0]["theme"],
@@ -320,6 +321,10 @@ if __name__ == "__main__":
     elif args[0] == "edit" and len(args) == 4:  # 시안 고치기: edit 날짜 슬롯 c1 (요청 글은 EDIT_REQUEST 환경변수)
         from ref_flow import edit
         edit(_date.fromisoformat(args[1]), args[2], args[3], os.environ["EDIT_REQUEST"])
+        build_index()
+    elif args[0] == "refstats" and len(args) == 2:  # 오늘의 레퍼 성적표만 다시
+        from ref_flow import restat
+        restat(_date.fromisoformat(args[1]))
         build_index()
     elif args[0] == "index":
         build_index()
