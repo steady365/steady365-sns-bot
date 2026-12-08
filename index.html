@@ -276,7 +276,7 @@ function renderPick(){
       ${picked.has(r.n)||making.has(r.n) ? "" : `<button class="sw" data-sw="${r.n}" ${swapping.has(r.n)?"disabled":""}>${swapping.has(r.n) ? "다른 레퍼 찾는 중…" : "↻ 마음에 안 들어요 · 다른 걸로"}</button>`}
     </div>`).join("")}</div>
     <div class="legend"><b>기준점</b> 계정 평균 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
-      <b>S</b> 평균의 5배↑ 또는 반응률 5%↑ · <b>A</b> 3배↑ 또는 3%↑ · <b>B</b> 2배↑ 또는 1.5%↑ · <b>기준 미달</b> 그 아래 → ★추천은 기준 통과 중 점수 높은 순, 분야 골고루 4개<br>
+      <b>S</b> 평균의 20배↑ 또는 반응률 20%↑ · <b>A</b> 8배↑ 또는 5%↑ · <b>B</b> 2배↑ 또는 1.5%↑ · <b>기준 미달</b> 그 아래 → ★추천은 기준 통과 중 점수 높은 순, 분야 골고루 4개<br>
       공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요. 조회수도 인스타가 주는 게시물만 보여요.</div>
     <div class="prbar"><span id="prs">${sel.size ? say() : "만들고 싶은 레퍼에 체크하세요"}</span>
       <button class="gob" id="prgo" ${sel.size?"":"disabled"}>바로 만들기</button>

@@ -8,7 +8,7 @@
 기준점 (BASELINE)
 - 계정 평균 대비: 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배인지 → 계정 크기와 상관없이 '이 글이 특히 잘됐다'
 - 반응률: (좋아요+댓글) ÷ 팔로워 → 팔로워 대비 얼마나 반응했는지
-- 등급  S: 평균의 5배↑ 또는 반응률 5%↑ / A: 3배↑ 또는 3%↑ / B: 2배↑ 또는 1.5%↑ / C: 기준 미달
+- 등급  S: 평균의 20배↑ 또는 반응률 20%↑ / A: 8배↑ 또는 5%↑ / B: 2배↑ 또는 1.5%↑ / C: 기준 미달
 """
 import math
 import os
@@ -19,7 +19,7 @@ import requests
 
 GRAPH = f"https://graph.facebook.com/{os.environ.get('GRAPH_API_VERSION', 'v23.0')}"
 BASE_F = "id,permalink,like_count,comments_count,timestamp,media_type"
-BASELINE = {"S": (5, 5.0), "A": (3, 3.0), "B": (2, 1.5)}  # (평균 대비 배수, 반응률 %)
+BASELINE = {"S": (20, 20.0), "A": (8, 5.0), "B": (2, 1.5)}  # (평균 대비 배수, 반응률 %)
 
 
 def _discover(user: str) -> dict | None:
