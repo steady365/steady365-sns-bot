@@ -104,6 +104,10 @@ def cmd_generate(slots: list[str], sample: bool):
     failed = []
     for slot in slots:
         folder = POSTS / d.isoformat() / slot
+        if list(folder.glob("c*.json")) and os.environ.get("REGENERATE") == "true":  # 글부터 새로 (레퍼런스 붙여서)
+            for old in folder.glob("c*"):
+                old.unlink()
+            print(f"[{slot}] 기존 시안 지우고 새로 만듦")
         if list(folder.glob("c*.json")):
             if os.environ.get("RERENDER") == "true":  # 글은 그대로 두고 화면만 새 템플릿으로 다시 그리기
                 for j in sorted(folder.glob("c*.json")):

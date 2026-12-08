@@ -15,6 +15,10 @@ on:
         description: "이미 있는 시안의 글은 두고 화면만 새 템플릿으로 다시 그리기 (true/false)"
         required: false
         default: "false"
+      regenerate:
+        description: "이미 있는 시안을 지우고 글부터 새로 만들기 (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
           DRAFT_DATE: ${{ inputs.date }}
           SLOTS: ${{ inputs.slots }}
           RERENDER: ${{ inputs.rerender }}
+          REGENERATE: ${{ inputs.regenerate }}
         run: python bot.py generate
       - name: 시안 저장
         if: always()
