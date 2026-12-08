@@ -1,28 +1,124 @@
 {
  "accounts": [
   {
-   "username": "yanadoo_official",
-   "name": "야 너두 할 수 있어, 야나두",
-   "biography": "🔔 영어 리터치 | 한정 특가 확인하기\n🎓 야나두 스쿨 | 2028 대입 개편 자료 받기",
-   "followers_count": 461485,
-   "media_count": 2920,
+   "username": "133.eddie",
+   "name": "Eddie 에디",
+   "biography": "비즈영어가 시급한 직장인은 지금 dm주세요!\n📍LA • 🧠 사모펀드 M&A 컨설팅 • 👨‍🚀 YT 400K",
+   "followers_count": 136178,
+   "media_count": 19,
    "group": "영어",
    "collected": 100,
-   "median_likes": 2635.0,
-   "max_likes": 37683,
+   "median_likes": 119,
+   "max_likes": 2921,
+   "likes_hidden": 7
+  },
+  {
+   "username": "1440daily",
+   "name": "1440",
+   "biography": "A knowledge collective for the insatiably curious.",
+   "followers_count": 810945,
+   "media_count": 6128,
+   "group": "뉴스",
+   "collected": 100,
+   "median_likes": 108.0,
+   "max_likes": 1645,
    "likes_hidden": 0
   },
   {
-   "username": "siwonschool",
-   "name": "시원스쿨 영어 (Siwonschool English)",
-   "biography": "영어가 안 되면, 시원스쿨!",
-   "followers_count": 11719,
-   "media_count": 728,
+   "username": "axios",
+   "name": "Axios",
+   "biography": "🗞 Getting you smarter, faster with news & information that matters.",
+   "followers_count": 350083,
+   "media_count": 5075,
+   "group": "뉴스",
+   "collected": 100,
+   "median_likes": 381.5,
+   "max_likes": 32635,
+   "likes_hidden": 0
+  },
+  {
+   "username": "babbel",
+   "name": "Babbel",
+   "biography": "Speak a new language in 3 weeks\n⬇️ Download Babbel",
+   "followers_count": 459036,
+   "media_count": 2851,
    "group": "영어",
    "collected": 100,
-   "median_likes": 12,
-   "max_likes": 1095,
+   "median_likes": 454,
+   "max_likes": 71297,
    "likes_hidden": 5
+  },
+  {
+   "username": "bbclearningenglish",
+   "name": "BBC Learning English",
+   "biography": "Learn everyday English for work, study and friends.\nNew content every week. Follow us and leave a comment!\nHouse rules: https://bbc.in/2TnggMc",
+   "followers_count": 4967163,
+   "media_count": 5919,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 4464.0,
+   "max_likes": 592331,
+   "likes_hidden": 0
+  },
+  {
+   "username": "cambridgeenglish",
+   "name": "Learning English with Cambridge",
+   "biography": "Where your world grows.\nBringing together our global learning community. We help people learn English and prove their skills to the world.",
+   "followers_count": 848510,
+   "media_count": 2018,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 1401.0,
+   "max_likes": 7140,
+   "likes_hidden": 0
+  },
+  {
+   "username": "chineseclass101",
+   "name": "Innovative Language Learning",
+   "biography": "Real Lessons from Real Teachers 👩‍🏫 🧑‍🏫\nFinally Learn Chinese 👉 Sign up for a FREE Lifetime Account! 🔗⬇️",
+   "followers_count": 97417,
+   "media_count": 3327,
+   "group": "중국어",
+   "collected": 100,
+   "median_likes": 22.0,
+   "max_likes": 141,
+   "likes_hidden": 0
+  },
+  {
+   "username": "chinesewithjen",
+   "name": "Mandarin Teacher Jen",
+   "biography": "💁‍♀️ Certificated teacher living in #China\n👩‍💻 10 years online teaching\n⬇️ click to watch the full videos",
+   "followers_count": 86178,
+   "media_count": 1540,
+   "group": "중국어",
+   "collected": 100,
+   "median_likes": 494.5,
+   "max_likes": 7938,
+   "likes_hidden": 0
+  },
+  {
+   "username": "duolingo",
+   "name": "Duolingo",
+   "biography": "let your streak keep you warm this winter 🔥",
+   "followers_count": 5487347,
+   "media_count": 1206,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 56973.0,
+   "max_likes": 1226298,
+   "likes_hidden": 0
+  },
+  {
+   "username": "englishwithlucy",
+   "name": "English with Lucy",
+   "biography": "CYBER MONDAY SALE🚨 3 days only: 40% off any one challenge and 50% off all 12. Ends Monday!\nPLUS 45% off B1-C2 Programmes! 👇👇👇",
+   "followers_count": 1861698,
+   "media_count": 531,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 4625.5,
+   "max_likes": 52158,
+   "likes_hidden": 0
   },
   {
    "username": "engoo_korea",
@@ -34,6 +130,126 @@
    "collected": 100,
    "median_likes": 1.0,
    "max_likes": 4,
+   "likes_hidden": 0
+  },
+  {
+   "username": "goeastmandarin",
+   "name": "GoEast Mandarin School",
+   "biography": "∵ Premium Chinese School Online & Shanghai\n∵ 100+ Career Teachers.\n∵ Get your FREE trial lesson in the bio\n∵ For Kids @goeastkids",
+   "followers_count": 79497,
+   "media_count": 2073,
+   "group": "중국어",
+   "collected": 100,
+   "median_likes": 167.5,
+   "max_likes": 1043,
+   "likes_hidden": 0
+  },
+  {
+   "username": "harumon.japanese",
+   "name": "Belajar Bahasa & Kehidupan di Jepang",
+   "biography": "Mau Lolos JLPT N3 Desember?\n18x Live • Daily Challenge • Tryout\nEarly Bird Rp750K 🔥\n👇Daftar sebelum kehabisan slot",
+   "followers_count": 128327,
+   "media_count": 1396,
+   "group": "일본어",
+   "collected": 100,
+   "median_likes": 2887.0,
+   "max_likes": 4775,
+   "likes_hidden": 98
+  },
+  {
+   "username": "iamheeapark",
+   "name": "Heea Park (희아 팍)",
+   "biography": "A Korean in England 🇬🇧 영국영어 쓰는 한국 사람\nFamily @london_daek Sandwich @victoria_3rdfloor \nBusiness DM or 📧heeainbritain@gmail.com\n⬇️영국 현지 영어회화 무작정 따라하기 구매",
+   "followers_count": 50431,
+   "media_count": 1696,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 105.5,
+   "max_likes": 4520,
+   "likes_hidden": 0
+  },
+  {
+   "username": "itsscottkress",
+   "name": "Scott Kress",
+   "biography": "you look lost follow me, jk i’m lost too ♥️\nhost of @comeagainshow! \n📧 scott@palettemgmt.com",
+   "followers_count": 1407516,
+   "media_count": 427,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 80697,
+   "max_likes": 2922225,
+   "likes_hidden": 1
+  },
+  {
+   "username": "japanesepod101",
+   "name": "Innovative Language Learning",
+   "biography": "Real Lessons from Real Teachers 👩‍🏫 🧑‍🏫\n🇯🇵Finally Learn Japanese at JapanesePod101.com\n🔗 Sign up for a FREE Lifetime Account! ⬇️",
+   "followers_count": 314157,
+   "media_count": 4819,
+   "group": "일본어",
+   "collected": 100,
+   "median_likes": 106.0,
+   "max_likes": 8598,
+   "likes_hidden": 0
+  },
+  {
+   "username": "longblack.co",
+   "name": "롱블랙",
+   "biography": "읽는 사람들의 루틴, 롱블랙",
+   "followers_count": 191666,
+   "media_count": 1682,
+   "group": "뉴스",
+   "collected": 100,
+   "median_likes": 120,
+   "max_likes": 4277,
+   "likes_hidden": 37
+  },
+  {
+   "username": "mandarinblueprint",
+   "name": "Mandarin Blueprint",
+   "biography": "Go here to learn Chinese for free 👇",
+   "followers_count": 102409,
+   "media_count": 5311,
+   "group": "중국어",
+   "collected": 100,
+   "median_likes": 15.5,
+   "max_likes": 179,
+   "likes_hidden": 0
+  },
+  {
+   "username": "mmmenglish_emma",
+   "name": "Emma Jakobi",
+   "biography": "English Confidence Coach helping women to speak courageously at @hey_lady_community | Creating \n✨ One Billion Sparks ✨",
+   "followers_count": 137548,
+   "media_count": 325,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 772.5,
+   "max_likes": 11844,
+   "likes_hidden": 0
+  },
+  {
+   "username": "morningbrew",
+   "name": "Morning Brew",
+   "biography": "Everything you need to know about the world of business and the business of the world. \nLink in bio ⬇️",
+   "followers_count": 2301629,
+   "media_count": 10903,
+   "group": "뉴스",
+   "collected": 100,
+   "median_likes": 4240.5,
+   "max_likes": 69470,
+   "likes_hidden": 0
+  },
+  {
+   "username": "newneek.official",
+   "name": "뉴닉 | 당신이 궁금한 요즘 뉴스",
+   "biography": "궁금한 것도 참 많으시네요. 뉴닉처럼.",
+   "followers_count": 254313,
+   "media_count": 2314,
+   "group": "뉴스",
+   "collected": 100,
+   "median_likes": 135.5,
+   "max_likes": 4043,
    "likes_hidden": 0
   },
   {
@@ -49,305 +265,53 @@
    "likes_hidden": 28
   },
   {
-   "username": "133.eddie",
-   "name": "Eddie 에디",
-   "biography": "비즈영어가 시급한 직장인은 지금 dm주세요!\n📍LA • 🧠 사모펀드 M&A 컨설팅 • 👨‍🚀 YT 400K",
-   "followers_count": 136177,
-   "media_count": 19,
+   "username": "siwonschool",
+   "name": "시원스쿨 영어 (Siwonschool English)",
+   "biography": "영어가 안 되면, 시원스쿨!",
+   "followers_count": 11719,
+   "media_count": 728,
    "group": "영어",
    "collected": 100,
-   "median_likes": 119,
-   "max_likes": 2921,
-   "likes_hidden": 7
-  },
-  {
-   "username": "iamheeapark",
-   "name": "Heea Park (희아 팍)",
-   "biography": "A Korean in England 🇬🇧 영국영어 쓰는 한국 사람\nFamily @london_daek Sandwich @victoria_3rdfloor \nBusiness DM or 📧heeainbritain@gmail.com\n⬇️영국 현지 영어회화 무작정 따라하기 구매",
-   "followers_count": 50431,
-   "media_count": 1696,
-   "group": "영어",
-   "collected": 100,
-   "median_likes": 105.5,
-   "max_likes": 4520,
-   "likes_hidden": 0
-  }
- ],
- "failed": [
-  {
-   "username": "siwonschool_official",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "speak.korea",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "speakenglish_kr",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "ringle.official",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "ringleplus",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "malhaeboca",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "realclass.official",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "cakeapp.official",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "ybm_official",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "hackers_english",
-   "group": "영어",
-   "error": "Invalid user id"
-  },
-  {
-   "username": "itsscottkress",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "englishwithlucy",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "speakenglishwithvanessa",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "learnenglishwithtiffani",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "mmmenglish_emma",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "linguamarina",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "bbclearningenglish",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "englishclass101",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "cambridgeenglish",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "duolingo",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "babbel",
-   "group": "영어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "japanesepod101",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "tofugu",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "siwonschool_jp",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "hackers_japan",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "nihongonomori",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "japanesewithshun",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "learnjapanesewithmisa",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "japanese_ammo",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "nhk_world",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "harumon.japanese",
-   "group": "일본어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "chineseclass101",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "mandarincorner",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "dongchinese",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "chinesewithjen",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "mandarinblueprint",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "everydaychinese",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "siwonschool_cn",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "hackers_china",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "goeastmandarin",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "hsk_standard_course",
-   "group": "중국어",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "longblack.co",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "longblack_official",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "newneek.official",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "newneek",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "uppity.co.kr",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "uppity.official",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "folin.official",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "careerly_official",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "eo.studio",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "morningbrew",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
+   "median_likes": 12,
+   "max_likes": 1095,
+   "likes_hidden": 5
   },
   {
    "username": "theskimm",
+   "name": "theSkimm",
+   "biography": "Did you get our email?\nSports and culture @wellplayedbytheskimm \nSmarter shopping recs @skimmshopping\nPro-science, anti-boring  @iamwellandgood",
+   "followers_count": 972567,
+   "media_count": 12317,
    "group": "뉴스",
-   "error": "(#4) Application request limit reached"
+   "collected": 100,
+   "median_likes": 1304,
+   "max_likes": 423884,
+   "likes_hidden": 1
   },
   {
-   "username": "thehustle",
+   "username": "uppity.official",
+   "name": "UPPITY 어피티",
+   "biography": "❤️돈 앞에 당당(uppity)해지기\n💌 어피티 구독하기!\n❗️어피티는 별도의 리딩방을 운영하지 않습니다.",
+   "followers_count": 62592,
+   "media_count": 591,
    "group": "뉴스",
-   "error": "(#4) Application request limit reached"
+   "collected": 100,
+   "median_likes": 67.0,
+   "max_likes": 1632,
+   "likes_hidden": 0
   },
   {
-   "username": "axios",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
-  },
-  {
-   "username": "1440daily",
-   "group": "뉴스",
-   "error": "(#4) Application request limit reached"
+   "username": "yanadoo_official",
+   "name": "야 너두 할 수 있어, 야나두",
+   "biography": "🔔 영어 리터치 | 한정 특가 확인하기\n🎓 야나두 스쿨 | 2028 대입 개편 자료 받기",
+   "followers_count": 461476,
+   "media_count": 2920,
+   "group": "영어",
+   "collected": 100,
+   "median_likes": 2635.0,
+   "max_likes": 37683,
+   "likes_hidden": 0
   }
- ]
+ ],
+ "failed": []
 }
