@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1640px;margin:0 auto}
 header{background:var(--y);color:#17171a}
 header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
@@ -141,6 +141,31 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sw2{width:46px;font:inherit;font-size:20px;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:12px;cursor:pointer}
 .pkd{flex:1;text-align:center;font-weight:700;color:var(--sub);padding:12px 0}
 details.legend summary{font-weight:700;min-height:28px}
+.split{display:grid;grid-template-columns:minmax(360px,44%) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.pane{position:sticky;top:8px;height:calc(100vh - 16px);overflow:auto;border:1px solid var(--line);border-radius:18px;padding:14px 14px 0;background:var(--bg);overscroll-behavior:contain}
+.pl .prg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.pl .prbar{bottom:0;margin:12px -14px 0;border-radius:0 0 18px 18px}
+.pr2 .meta{margin:0 0 10px;align-items:baseline}.pr2 .meta h3{margin:0}
+.dc{border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;background:var(--bg);scroll-margin-top:8px}
+.dc.ghost{padding:18px;display:flex;flex-direction:column;gap:4px;background:light-dark(#fff8d6,#2a2610)}
+.dc.flash{outline:3px solid var(--o)}
+.dc.chosen{outline:3px solid #0f6b35;outline-offset:-3px}
+.dh{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--y);color:#17171a;font-size:14px}
+.dh b{font-size:16px}.dst{margin-left:auto;font-weight:800;font-size:13px;background:#fff;border-radius:999px;padding:2px 10px}
+.dst.ed{background:#ff5722;color:#fff}.dst.ok{background:#d7f5e1;color:#0f6b35}
+.dc.editing .dh{background:#ff5722;color:#fff}
+.dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:12px 14px 0;align-items:start}
+.dv.solo{grid-template-columns:1fr}
+.dv figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dv figcaption{font-size:12.5px;font-weight:700;color:var(--sub)}
+.dv .rm{border-radius:12px}
+.dv .mine img,.dv .mine .car img{border-radius:12px}
+.db{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.db .edit{border:0;padding:0}.db .edit textarea{min-height:52px}
+.db details{border-top:1px solid var(--line);padding-top:6px}
+.pk.seen{border-color:var(--line);color:var(--ink)}
+@media(max-width:1000px){.split{grid-template-columns:1fr}.pane{position:static;height:auto;overflow:visible;border:0;padding:0}.pl .prbar{margin:12px 0 0;border-radius:14px;bottom:10px}}
+@media(max-width:600px){.dv{grid-template-columns:1fr 1fr}}
 .jobs{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
 .job{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;font-size:15px;background:light-dark(#fff8d6,#2a2610);color:var(--ink)}
 .job.ok{background:#d7f5e1;color:#0f6b35}.job.bad{background:#ffe1dc;color:#8a1c0b}
@@ -179,10 +204,14 @@ details.legend summary{font-weight:700;min-height:28px}
   <nav class="days" id="days" aria-label="날짜"></nav>
   <div class="conn" id="conn"></div>
   <div class="jobs" id="jobs" aria-live="polite"></div>
-  <section class="pr" id="pr" hidden></section>
-  <div class="slots" id="slots" aria-label="슬롯"></div>
-  <div class="meta" id="meta"></div>
-  <section class="cands" id="cands"><div class="empty">시안을 불러오는 중…</div></section>
+  <div class="split">
+    <section class="pane pl" aria-label="오늘의 레퍼"><div id="pr"></div></section>
+    <section class="pane pr2" aria-label="우리 시안">
+      <div class="meta" id="meta"></div>
+      <div class="slots" id="slots" aria-label="분야" hidden></div>
+      <div id="cands"><div class="empty">시안을 불러오는 중…</div></div>
+    </section>
+  </div>
 
   <section style="margin-top:44px" id="research" hidden>
     <h3>경쟁사 레퍼런스 분석</h3>
@@ -240,7 +269,7 @@ const SLOTNAME = {en:"영어", ja:"일본어", zh:"중국어", news:"오늘의 �
 const FMTNAME = {reel:"릴스", carousel:"캐러셀", image:"이미지 1장"};
 let sel = new Set();
 const drafts = {};  // 적다 만 수정사항 (다시 그려도 유지)
-const edKey = n => `${cur.date}-${slot.slot}-${n}`;
+const edKey = (n, sl = slot && slot.slot) => `${cur.date}-${sl}-${n}`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WD = "일월화수목금토";
 const fmt = d => { const [y,m,dd] = d.split("-").map(Number); const w = new Date(y, m-1, dd).getDay(); return `${m}월 ${dd}일 (${WD[w]})`; };
@@ -280,13 +309,12 @@ function statGrid(r){
 function renderPick(){
   if (typeof syncSets === "function") syncSets();
   const R = cur && cur.refs;
-  $("pr").hidden = !R;
-  if (!R) return;
+  if (!R) { setHTML("pr", `<div class="empty">이 날은 오늘의 레퍼가 없어요</div>`); return; }
   const picked = new Set(R.picked || []);
   const say = () => `${fmt(cur.date)} 레퍼 ${[...sel].sort((a,b)=>a-b).join(", ")}번으로 시안 만들어줘`;
   const badge = r => r.recommend ? `<span class="rb rec">★ 추천</span>` : r.stats && r.stats.grade === "C" ? `<span class="rb low">기준 미달</span>` : "";
   const st = r => r.stats || {likes: r.like_count, x_median: r.x_median};
-  $("pr").innerHTML = `<div class="prh"><div><h3>오늘의 레퍼 — 3~4개 골라 주세요</h3>
+  setHTML("pr", `<div class="prh"><div><h3>오늘의 레퍼 — 3~4개 골라 주세요</h3>
       <p class="note">경쟁 계정에서 평소보다 훨씬 잘된 게시물만 모았어요. ★추천은 숫자가 가장 좋은 것들이에요.${picked.size ? ` 이미 만든 레퍼: ${[...picked].join(", ")}번` : ""}</p></div>
       <button class="lk" id="prall">↻ 안 고른 레퍼 전부 바꾸기</button></div>
     <div class="prg">${R.refs.map(r => {
@@ -303,7 +331,7 @@ function renderPick(){
         ${r.borrow ? `<p><b>가져올 점</b> ${esc(r.borrow)}</p>` : ""}
         <p><a href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 보기 ↗</a></p>
       </details>
-      <div class="ra">${done ? `<span class="pkd">✓ 시안 만듦</span>` : mk ? `<span class="pkd">만드는 중…</span>` :
+      <div class="ra">${done ? `<button class="pk seen" data-see="${r.n}">시안 보기 →</button>` : mk ? `<span class="pkd">만드는 중…</span>` :
         `<button class="pk" data-pk="${r.n}" aria-pressed="${on}" ${sw?"disabled":""}>${on ? "✓ 선택됨" : "이걸로 만들기"}</button><button class="sw2" data-sw="${r.n}" ${sw?"disabled":""} title="마음에 안 들면 다른 레퍼로 바꾸기" aria-label="${r.n}번 다른 레퍼로 바꾸기">${sw ? "…" : "↻"}</button>`}</div>
     </article>`; }).join("")}</div>
     <details class="legend"><summary>추천 기준 보기</summary>평소 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
@@ -311,7 +339,7 @@ function renderPick(){
       공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요.</details>
     <div class="prbar"><span id="prs">${sel.size ? `${[...sel].sort((a,b)=>a-b).join(", ")}번 선택됨` : "만들고 싶은 레퍼를 골라 주세요"}</span>
       <button class="ghost" id="prrec">★추천 고르기</button>
-      <button class="gob" id="prgo" ${sel.size?"":"disabled"}>바로 만들기</button></div>`;
+      <button class="gob" id="prgo" ${sel.size?"":"disabled"}>바로 만들기</button></div>`);
 }
 $("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
 $("pr").addEventListener("click", e => {
@@ -330,38 +358,53 @@ $("pr").addEventListener("click", e => {
     if (ns.length) queueSwap(ns);
     return;
   }
+  const see = e.target.closest("button[data-see]");
+  if (see) { const n = +see.dataset.see; for (const s of cur.slots) { const c = s.candidates.find(c => c.ref_pick === n); if (c) { const el = $(`dc-${s.slot}-${c.n}`); if (el) { el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } break; } } return; }
   const pk = e.target.closest("button[data-pk]");
   if (pk) { const n = +pk.dataset.pk; sel.has(n) ? sel.delete(n) : sel.add(n); renderPick(); return; }
   const sw = e.target.closest("button[data-sw]");
   if (sw) { sel.delete(+sw.dataset.sw); queueSwap([+sw.dataset.sw]); }
 });
+const _last = {};
+function setHTML(id, h){ if (_last[id] !== h) { _last[id] = h; $(id).innerHTML = h; } }  // 바뀐 게 없으면 다시 그리지 않음 (인스타 미리보기가 깜빡이지 않게)
+const mm = t => `<span class="mm" data-t="${t}">${mins(t)}</span>`;
+setInterval(() => document.querySelectorAll(".mm").forEach(x => x.textContent = mins(+x.dataset.t)), 20000);
+function refThumb(r){
+  return `<div class="rm"><iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼 @${esc(r.username)}"></iframe></div>`;
+}
+function draftCard(s, c){
+  const k = edKey(c.n, s.slot), locked = s.status !== "검수대기";
+  const ej = jobs.find(j => j.where === k && !j.end), jl = jobs.find(j => j.where === k && j.end && Date.now() - j.endT < 10*60e3);
+  const tags = c.hashtag_notes ? `<ol class="hl">${c.hashtag_notes.map(t => `<li title="${esc(t.why)}"><div class="hr"><b>${esc(t.tag)}</b><span class="note">${esc(t.size)}</span><span class="sc">${t.score||0}점</span></div><div class="bar"><i style="width:${t.score||0}%"></i></div><div class="hd">${t.data ? `잘된 글 ${t.data.posts}개에 붙음 · 그 글 좋아요 ${num(t.data.median_likes)}${t.data.top_median_likes ? ` · 상위 노출 좋아요 ${num(t.data.top_median_likes)}` : ""}` : esc(t.why)}</div></li>`).join("")}</ol><p class="note">효과 점수 = 잘된 글에 많이 붙을수록(40) + 그 글들이 평소보다 잘될수록(40) + 인기 해시태그 목록에 있으면(20)</p>` : `<div class="tags">${esc((c.hashtags||[]).join(" "))}</div>`;
+  return `<article class="dc ${s.chosen===c.n?"chosen":""} ${ej?"editing":""}" id="dc-${s.slot}-${c.n}" data-slot="${s.slot}">
+    <div class="dh"><b>${esc(s.label)}</b><span>${esc(s.format_label || "")}${c.ref_pick ? ` · 레퍼 ${c.ref_pick}번 따라 만듦` : ""}</span>${ej ? `<span class="dst ed">✏️ 수정 중이에요</span>` : c.art_status === "그림 대기" ? `<span class="dst">🎨 그림 기다리는 중</span>` : s.chosen===c.n ? `<span class="dst ok">게시됨</span>` : ""}</div>
+    <div class="dv ${c.ref ? "" : "solo"}">
+      ${c.ref ? `<figure><figcaption>레퍼 @${esc(c.ref.username)}</figcaption>${refThumb(c.ref)}</figure>` : ""}
+      <figure class="mine"><figcaption>우리 시안</figcaption>${media(c)}${ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><span>“${esc(ej.req || "")}”</span><small>${mm(ej.t)}분째 · 다 되면 자동으로 바뀌어요</small></div>` : ""}</figure>
+    </div>
+    <div class="db">
+      <div class="expr">${esc(c.expression)}</div>
+      <div class="mean">${c.pron_ko ? esc(c.pron_ko) + " · " : ""}${esc(c.meaning)}</div>
+      ${locked ? "" : `<div class="edit"><textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="고치고 싶은 점을 적어 주세요 (예: 표지 제목 더 크게 / 캡션 더 짧게 / 토끼도 나오게)">${esc(drafts[k] || "")}</textarea>
+        ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
+        <div class="row"><button class="cp" data-edgo="${c.n}" data-slot="${s.slot}" ${ej ? "disabled" : ""}>${ej ? `고치는 중… ${mm(ej.t)}분째` : "수정 요청"}</button><button class="go" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}
+      ${locked ? `<div class="row"><button class="go" disabled>${s.chosen===c.n ? "게시됨" : "선택 안 됨"}</button></div>` : ""}
+      <details><summary>인스타 캡션</summary><div class="txt">${esc(c.ig_caption)}</div></details>
+      <details><summary>해시태그 성적표</summary>${tags}</details>
+      <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
+      ${c.ref ? `<details><summary>레퍼에서 옮긴 것</summary><div class="took">${c.ref_copied ? `<b>화면</b>${esc(c.ref_copied)}` : ""}<b>구성</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}</div></details>` : ""}
+      ${(c.edits||[]).length ? `<details><summary>수정 기록 ${c.edits.length}</summary><ul class="hist">${c.edits.map(x => `<li>${esc(x.at)} · “${esc(x.request)}” → ${esc(x.summary)}</li>`).join("")}</ul></details>` : ""}
+      ${c.film_script ? `<details><summary>직접 찍는 버전 대본</summary><div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>장면</th><th>대사</th><th>자막</th></tr></thead><tbody>${c.film_script.map(r => `<tr><td class="nw" data-l="시간">${esc(r.time)}</td><td data-l="장면">${esc(r.shot)}</td><td data-l="대사">${esc(r.line)}</td><td data-l="자막">${esc(r.caption)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+      ${c.source_url ? `<div class="tags">출처: <a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name || c.source_url)}</a></div>` : ""}
+    </div></article>`;
+}
 function renderDay(){
-  const s = slot;
-  if (!s){ $("cands").innerHTML = `<div class="empty">${cur && cur.refs ? "아직 시안이 없어요. 위에서 레퍼를 골라 주세요." : "아직 시안이 없어요. 매일 아침 7시에 만들어져요."}</div>`; $("meta").innerHTML=""; return; }
-  $("meta").innerHTML = `<h2>${esc(fmt(cur.date))} · ${esc(s.label)} ${esc(s.format_label || "")}</h2>${chip(s.status)}<span>${esc(s.theme)}</span>`;
-  const locked = s.status !== "검수대기";
-  const vs = s.candidates.some(c => c.ref);
-  $("cands").classList.toggle("vsmode", vs);
-  $("cands").innerHTML = s.candidates.map(c => `
-    ${(() => { c._ej = jobs.find(j => j.where === edKey(c.n) && !j.end); return ""; })()}
-    <article class="cand ${s.chosen===c.n?"chosen":""} ${c._ej ? "editing" : ""}">
-      <div class="top"><span>시안 ${c.n}${c.ref ? " · 레퍼 › 우리" : ""}${c._ej ? ` · ✏️ 수정 중이에요 (${mins(c._ej.t)}분째)` : c.art_status === "그림 대기" ? " · 🎨 그림 그리는 중 (지금은 미리보기)" : ""}</span><span>${s.chosen===c.n?"게시한 시안":""}</span></div>
-      ${c.ref ? `<div class="vsgrid">${refFig(c.ref)}<div class="arrow" aria-hidden="true">›</div><figure class="mine"><figcaption><b>우리</b>시안 ${c.n} · ${esc(s.format_label || "")}</figcaption>${media(c)}${c._ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><span>“${esc(c._ej.req || "")}”</span><small>${esc(c._ej.state)} · ${mins(c._ej.t)}분째 · 다 되면 자동으로 바뀌어요</small></div>` : ""}</figure>` : `<div class="mine">${media(c)}${c._ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><small>${mins(c._ej.t)}분째</small></div>` : ""}</div>`}
-      <div class="body">
-        ${c.ref ? `<div class="took">${c.ref_pick ? `<b>오늘의 레퍼 ${c.ref_pick}번</b>` : ""}${c.ref_copied ? `<b>레퍼 화면에서 옮긴 것</b>${esc(c.ref_copied)}` : ""}<b>레퍼에서 가져온 구성</b>${esc(c.ref_borrowed || "")}<b>우리에 맞게 바꾼 것</b>${esc(c.ref_changed || "")}<b>레퍼 구성</b>${esc(c.ref.structure || "")}</div>` : ""}
-        <div class="expr">${esc(c.expression)}</div>
-        <div class="mean">${c.pron_ko ? esc(c.pron_ko) + " · " : ""}${esc(c.meaning)}</div>
-        ${c.reference_note ? `<div class="ref"><b>참고 패턴</b>${esc(c.pattern_id || "")} — ${esc(c.reference_note)}</div>` : ""}
-        ${c.source_url ? `<div class="tags">출처: <a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name || c.source_url)}</a></div>` : ""}
-        <details open><summary>인스타 캡션</summary><div class="txt">${esc(c.ig_caption)}</div>${c.hashtag_notes ? "" : `<div class="tags">${esc((c.hashtags||[]).join(" "))}</div>`}</details>
-        ${c.hashtag_notes ? `<details open><summary>해시태그 성적표 (효과 순위)</summary><p class="note">${esc(c.hashtag_summary || "")}</p>
-          <ol class="hl">${c.hashtag_notes.map(t => `<li title="${esc(t.why)}"><div class="hr"><b>${esc(t.tag)}</b><span class="note">${esc(t.size)}</span><span class="sc">${t.score||0}점</span></div><div class="bar"><i style="width:${t.score||0}%"></i></div><div class="hd">${t.data ? `잘된 글 ${t.data.posts}개에 붙음 · 그 글 좋아요 ${num(t.data.median_likes)}${t.data.median_x != null ? ` · 평균의 ${Math.min(t.data.median_x, 99)}배` : ""}${t.data.top_median_likes ? ` · 상위 노출 좋아요 ${num(t.data.top_median_likes)}` : ""}` : esc(t.why)}</div></li>`).join("")}</ol><p class="note">효과 점수 = 경쟁 계정 잘된 글에 많이 붙을수록(40) + 그 글들이 계정 평균보다 잘될수록(40) + 인기 해시태그 목록에 있으면(20). 상위 노출 좋아요가 높을수록 경쟁이 세요. '자료 없음'은 이 게시물 주제에 맞춰 넣은 틈새 태그예요.</p></details>` : ""}
-        <details><summary>쓰레드 글</summary><div class="txt">${esc(c.threads_text)}</div></details>
-        ${c.film_script ? `<details><summary>직접 찍는 버전 대본</summary><div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>장면</th><th>대사</th><th>자막</th></tr></thead><tbody>${c.film_script.map(r => `<tr><td class="nw" data-l="시간">${esc(r.time)}</td><td data-l="장면">${esc(r.shot)}</td><td data-l="대사">${esc(r.line)}</td><td data-l="자막">${esc(r.caption)}</td></tr>`).join("")}</tbody></table></div><div class="tags">${esc(c.film_notes || "")}</div></details>` : ""}
-        ${locked ? "" : `<div class="edit"><b>고치고 싶은 점</b><textarea data-ed="${c.n}" placeholder="예: 표지 제목을 더 크게 / 캡션 더 짧고 친근하게 / 3번째 장에 토끼도 나오게 / 해시태그에 #재테크 추가">${esc(drafts[edKey(c.n)] || "")}</textarea>${(() => { const j = jobs.find(j => j.where === edKey(c.n) && (!j.end || Date.now() - j.endT < 10*60e3)); return j ? `<div class="inl ${j.end||""}">${j.end ? "" : "⏳ "}${esc(j.state)}${j.end ? "" : ` · ${mins(j.t)}분째 (보통 3~5분)`}</div>` : ""; })()}<button class="cp" data-edgo="${c.n}" ${jobs.some(j => j.where === edKey(c.n) && !j.end) ? "disabled" : ""}>${jobs.some(j => j.where === edKey(c.n) && !j.end) ? "고치는 중…" : "수정 요청 보내기"}</button>${(c.edits||[]).length ? `<ul class="hist">${c.edits.map(x => `<li>${esc(x.at)} · “${esc(x.request)}” → ${esc(x.summary)}</li>`).join("")}</ul>` : ""}</div>`}
-        <div class="row"><button class="go" data-n="${c.n}" ${locked?"disabled":""}>${locked?(s.chosen===c.n?"게시됨":"선택 안 됨"):"이 시안으로 게시"}</button></div>
-      </div>${c.ref ? "</div>" : ""}
-    </article>`).join("");
+  const list = cur ? cur.slots.flatMap(s => s.candidates.map(c => [s, c])) : [];
+  $("meta").innerHTML = `<h3>우리 시안 ${list.length ? list.length + "개" : ""}</h3>${cur && list.length ? `<span class="note">${esc(fmt(cur.date))} · 왼쪽 레퍼로 만든 시안이 여기에 모여요</span>` : ""}`;
+  if (!list.length) { setHTML("cands", `<div class="empty">아직 시안이 없어요.<br>왼쪽에서 레퍼를 골라 <b>바로 만들기</b>를 눌러 주세요.</div>`); return; }
+  const mk = jobs.filter(j => j.make && j.date === cur.date && !j.end);
+  setHTML("cands", mk.map(j => `<div class="dc ghost"><b>⏳ 레퍼 ${j.make.join(", ")}번으로 시안 만드는 중</b><span class="note">${esc(j.state)} · ${mm(j.t)}분째 · 다 되면 여기에 나타나요</span></div>`).join("")
+    + list.map(([s, c]) => draftCard(s, c)).join(""));
 }
 function renderTable(){
   $("tbl").tBodies[0].innerHTML = days.flatMap(d => d.slots.map(s => {
@@ -388,16 +431,17 @@ function pick(d, s, keep){
 $("days").addEventListener("click", e => { const b = e.target.closest(".day"); if(b) pick(days[+b.dataset.i]); });
 $("slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if(b) pick(cur, cur.slots[+b.dataset.i]); });
 $("cands").addEventListener("click", e => {
+  const sl = e.target.closest("[data-slot]"); if (sl && cur) slot = cur.slots.find(x => x.slot === sl.dataset.slot) || slot;
   const b = e.target.closest("button.go"); if(b && !b.disabled) return openDlg(+b.dataset.n);
   const g = e.target.closest("button[data-edgo]");
   if (g) {
-    const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"]`), req = ta.value.trim();
+    const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"][data-slot="${slot.slot}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }
     run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req});
     delete drafts[edKey(n)]; ta.value = "";
   }
 });
-$("cands").addEventListener("input", e => { const t = e.target.closest("textarea[data-ed]"); if (t) drafts[edKey(+t.dataset.ed)] = t.value; });
+$("cands").addEventListener("input", e => { const t = e.target.closest("textarea[data-ed]"); if (t) drafts[edKey(+t.dataset.ed, t.dataset.slot)] = t.value; });
 $("dclose").addEventListener("click", () => $("dlg").close());
 $("dcp").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ds").textContent); $("dcp").textContent = "복사됨"; setTimeout(()=>$("dcp").textContent="복사",1500); } catch { $("dcp").textContent = "직접 복사해 주세요"; } });
 
