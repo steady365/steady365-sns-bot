@@ -37,13 +37,27 @@ NO_REPEAT_DAYS = 30
 
 
 # ───────────────────────── 1) 오늘의 레퍼 12 ─────────────────────────
+# 우리 고객은 한국인 — 한국어로 한국인에게 말하는 게시물만, 정치·자극적인 소재는 빼기
+BLOCK = ("선거", "정치", "대통령", "민주당", "국민의힘", "트럼프", "democrat", "republican", "election", "vote", "trump",
+         "멘헤라", "집착", "야쿠자", "조폭", "19금", "섹시", "음주", "도박")
+
+
+def for_korean(r: dict) -> bool:
+    cap = r.get("caption") or ""
+    letters = [ch for ch in cap if ch.isalpha()]
+    hangul = sum("가" <= ch <= "힣" for ch in letters)
+    if not letters or hangul / len(letters) < 0.35:  # 캡션이 한국어가 아니면 한국인 대상이 아님
+        return False
+    text = (cap + " " + (r.get("structure") or "")).lower()
+    return not any(w in text for w in BLOCK)
+
 def pick_daily(day: date) -> list[dict]:
     refs = json.loads(VISUAL_REFS.read_text(encoding="utf-8"))
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     cutoff = (day - timedelta(days=NO_REPEAT_DAYS)).isoformat()
     recent = {k for k, v in hist.items() if v >= cutoff and v != day.isoformat()}
     ok = [r for r in refs if r.get("source") == "account" and r["automatable"] != "어려움" and r["id"] not in recent
-          and not (r["format"] == "reel" and r["people"] == "얼굴 나옴")]
+          and not (r["format"] == "reel" and r["people"] == "얼굴 나옴") and for_korean(r)]
     rnd = random.Random(day.toordinal())
     score = lambda r: min(r.get("x_median") or 1, 30) * 3 + min((r.get("like_count") or 0) / 20000, 30) + rnd.random() * 8
     used_users, out = set(), []

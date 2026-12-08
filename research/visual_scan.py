@@ -96,7 +96,7 @@ def pick_users() -> list[dict]:
         likes = sorted(m.get("like_count") or 0 for m in ms) or [1]
         med = max(likes[len(likes) // 2], 1)
         vids = sorted([m for m in ms if m.get("media_type") == "VIDEO"], key=lambda m: -(m.get("like_count") or 0))[:8]
-        feed = sorted([m for m in ms if m.get("media_type") != "VIDEO"], key=lambda m: -(m.get("like_count") or 0))[:3]
+        feed = sorted([m for m in ms if m.get("media_type") != "VIDEO"], key=lambda m: -(m.get("like_count") or 0))[:8]
         for m in vids + feed:
             out.append({**m, "username": u, "group": g or "영어", "fmt": FMT_KEY.get(m["media_type"], "image"), "source": "account",
                         "x_median": round((m.get("like_count") or 0) / med, 1), "caption": m.get("caption") or ""})
