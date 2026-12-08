@@ -117,7 +117,8 @@ async def _tts_all(jobs: list[tuple[str, str, Path]]):
     for text, voice, path in jobs:
         for _ in range(2):
             try:
-                await edge_tts.Communicate(text, voice).save(str(path))
+                # 한국어 내레이션은 조금 빠르게(릴스 템포), 외국어는 학습용이라 기본 속도
+                await edge_tts.Communicate(text, voice, rate="+15%" if voice == KO_VOICE else "+0%").save(str(path))
                 break
             except Exception as ex:  # 음성 서비스가 잠깐 안 되면 한 번 더, 그래도 안 되면 무음
                 print(f"TTS 실패({voice}): {ex}")
