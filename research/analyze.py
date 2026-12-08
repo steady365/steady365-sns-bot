@@ -131,14 +131,16 @@ def analyze_with_claude(stats: dict, refs: list[dict], accounts: list[dict]) -> 
         "다른 계정의 문구를 그대로 베끼지 말고 '구조'를 가져오는 방향으로 정리하세요."
     )
     client = anthropic.Anthropic()
-    resp = client.beta.messages.create(
-        model=MODEL, max_tokens=20000,
+    # 레퍼런스가 많아 생각+출력이 길어지므로 넉넉한 한도 + 스트리밍(타임아웃 방지)
+    with client.beta.messages.stream(
+        model=MODEL, max_tokens=64000,
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
         thinking={"type": "adaptive"},
         output_config={"effort": "high", "format": {"type": "json_schema", "schema": PLAYBOOK}},
         system="당신은 교육 브랜드의 인스타그램 성장 전략가입니다. 데이터에 근거해 간결하고 실행 가능하게 씁니다.",
         messages=[{"role": "user", "content": prompt}],
-    )
+    ) as stream:
+        resp = stream.get_final_message()
     if resp.stop_reason in ("refusal", "max_tokens"):
         raise RuntimeError(f"분석 실패: {resp.stop_reason}")
     pb = json.loads(next(b.text for b in resp.content if b.type == "text"))
