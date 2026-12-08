@@ -42,7 +42,16 @@ def fetch_account(username: str, per_account: int) -> tuple[dict, list[dict]]:
     return profile, posts[:per_account]
 
 
+def token_check():
+    """토큰 권한 진단 (토큰 값은 출력하지 않음)."""
+    t = os.environ["IG_ACCESS_TOKEN"]
+    d = requests.get(f"{GRAPH}/debug_token", params={"input_token": t, "access_token": t}, timeout=30).json()
+    info = d.get("data", d)
+    print("토큰 진단:", {k: info.get(k) for k in ("type", "app_id", "is_valid", "scopes", "error")})
+
+
 def main():
+    token_check()
     per_account = int(os.environ.get("PER_ACCOUNT", "100"))
     groups = json.loads((HERE / "competitors.json").read_text(encoding="utf-8"))
     DATA.mkdir(parents=True, exist_ok=True)

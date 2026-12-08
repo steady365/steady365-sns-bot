@@ -1,0 +1,9 @@
+{
+  "_설명": "레퍼런스로 쓸 게시물 기준. 숫자를 바꾸면 다음 분석부터 반영됩니다.",
+  "recent_days": 365,
+  "S_min_likes": 100000,
+  "A_min_likes": 10000,
+  "B_min_likes": 1000,
+  "B_vs_account_median": 3,
+  "exclude_caption_words": ["giveaway", "이벤트", "추첨", "경품", "증정", "댓글 남기면", "#광고", "#ad", "협찬"]
+}
