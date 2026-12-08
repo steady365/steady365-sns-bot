@@ -1,0 +1,31 @@
+name: 잘된 게시물 화면 수집 (디자인 분석용)
+
+# 다른 계정 이미지라 저장소에 올리지 않고, 7일짜리 아티팩트로만 보관.
+on:
+  workflow_dispatch:
+    inputs:
+      per_cell:
+        description: "분야×형식마다 몇 개"
+        default: "6"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests
+      - name: 화면 수집
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PER_CELL: ${{ inputs.per_cell }}
+        run: python research/fetch_visuals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visuals
+          path: research/visuals
+          retention-days: 7
