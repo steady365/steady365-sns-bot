@@ -1,0 +1,47 @@
+name: ③ 시안 고치기 (대시보드 수정사항, 게시 안 함)
+run-name: 시안 고치기 ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} ${{ inputs.key }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "대시보드 작업 번호 (비워 둬도 됨)", required: false, default: ""}
+      date: {description: "날짜 (YYYY-MM-DD)", required: true}
+      slot: {description: "슬롯 (en/ja/zh/news)", required: true}
+      stem: {description: "시안 (c1, c2 …)", required: true}
+      request: {description: "수정사항", required: true}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edit-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.stem }}
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 폰트·영상 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+      - name: 패키지·브라우저 설치
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: 수정사항 반영
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EDIT_REQUEST: ${{ inputs.request }}
+          D: ${{ inputs.date }}
+          S: ${{ inputs.slot }}
+          C: ${{ inputs.stem }}
+        run: python bot.py edit "$D" "$S" "$C"
+      - name: 저장
+        env:
+          M: "edit: ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} 수정"
+        run: bash save.sh "$M" posts

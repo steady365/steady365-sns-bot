@@ -1,4 +1,5 @@
 name: ② 고른 레퍼로 시안 만들기 (게시 안 함)
+run-name: 시안 만들기 ${{ inputs.date }} ${{ inputs.picks }} ${{ inputs.key }}${{ github.event.issue.title }}
 
 # 대시보드 '바로 만들기' → '시안 만들기 2026-12-09 4,10' 제목의 이슈가 열리면 자동 실행 (저장소 주인만)
 on:
@@ -6,6 +7,7 @@ on:
     types: [opened]
   workflow_dispatch:
     inputs:
+      key: {description: "대시보드 작업 번호 (비워 둬도 됨)", required: false, default: ""}
       date:
         description: "날짜 (YYYY-MM-DD)"
         required: true
@@ -18,7 +20,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: sns-bot
+  group: make-${{ inputs.date || github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
@@ -59,12 +61,9 @@ jobs:
         run: python bot.py make ${{ steps.in.outputs.date }} "${{ steps.in.outputs.picks }}"
       - name: 시안 저장
         if: always()
-        run: |
-          git config user.name "steady365-bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts
-          git diff --cached --quiet || git commit -m "draft: ${{ steps.in.outputs.date }} 레퍼 ${{ steps.in.outputs.picks }}번으로 시안"
-          git pull --rebase && git push
+        env:
+          M: "draft: ${{ steps.in.outputs.date }} 레퍼 ${{ steps.in.outputs.picks }}번으로 시안"
+        run: bash save.sh "$M" posts
       - name: 요청 이슈 닫기
         if: always() && github.event_name == 'issues'
         env:

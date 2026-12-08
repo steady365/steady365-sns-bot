@@ -313,6 +313,14 @@ if __name__ == "__main__":
         build_index()
         if bad:
             sys.exit(f"마무리 못 한 시안: {bad}")
+    elif args[0] == "swap" and len(args) == 3:  # 레퍼 바꾸기: swap 날짜 3,5 | all
+        from ref_flow import swap
+        swap(_date.fromisoformat(args[1]), args[2])
+        build_index()
+    elif args[0] == "edit" and len(args) == 4:  # 시안 고치기: edit 날짜 슬롯 c1 (요청 글은 EDIT_REQUEST 환경변수)
+        from ref_flow import edit
+        edit(_date.fromisoformat(args[1]), args[2], args[3], os.environ["EDIT_REQUEST"])
+        build_index()
     elif args[0] == "index":
         build_index()
     elif args[0] == "refresh-threads":

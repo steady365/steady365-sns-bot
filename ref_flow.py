@@ -30,6 +30,7 @@ POSTS = ROOT / "posts"
 VISUAL_REFS = ROOT / "research" / "visual_refs.json"
 HISTORY = ROOT / "research" / "data" / "ref_history.json"
 GROUP_SLOT = {"영어": "en", "일본어": "ja", "중국어": "zh", "뉴스": "news"}
+SLOT_GROUP = {v: k for k, v in GROUP_SLOT.items()}
 FMT_OF = {"reel": "reel", "carousel": "carousel", "image": "card"}
 KO_VOICE = "ko-KR-SunHiNeural"
 PER_GROUP = 3
@@ -61,15 +62,28 @@ def for_korean(r: dict) -> bool:
     # 그 언어를 가르치는 게시물만 (스페인어·화장품 이벤트 같은 건 빼기)
     return any(w in cap.lower() for w in {"영어": ("영어", "english"), "일본어": ("일본",), "중국어": ("중국",)}[r["group"]])
 
-def pick_daily(day: date) -> list[dict]:
+def _pool(day: date, skip_ids: set = frozenset()) -> list[dict]:
     refs = json.loads(VISUAL_REFS.read_text(encoding="utf-8"))
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     cutoff = (day - timedelta(days=NO_REPEAT_DAYS)).isoformat()
     recent = {k for k, v in hist.items() if v >= cutoff and v != day.isoformat()}
-    ok = [r for r in refs if r.get("source") == "account" and r["automatable"] != "어려움" and r["id"] not in recent
-          and not (r["format"] == "reel" and r["people"] == "얼굴 나옴") and for_korean(r)]
+    return [r for r in refs if r.get("source") == "account" and r["automatable"] != "어려움" and r["id"] not in recent
+            and r["id"] not in skip_ids and not (r["format"] == "reel" and r["people"] == "얼굴 나옴") and for_korean(r)]
+
+
+def _score(rnd: random.Random):
+    return lambda r: min(r.get("x_median") or 1, 30) * 3 + min((r.get("like_count") or 0) / 20000, 30) + rnd.random() * 8
+
+
+REF_KEYS = ("id", "username", "group", "format", "like_count", "x_median", "permalink", "duration", "production", "people",
+            "layout", "structure", "why_it_works", "borrow", "automatable", "caption")
+
+
+def pick_daily(day: date) -> list[dict]:
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
+    ok = _pool(day)
     rnd = random.Random(day.toordinal())
-    score = lambda r: min(r.get("x_median") or 1, 30) * 3 + min((r.get("like_count") or 0) / 20000, 30) + rnd.random() * 8
+    score = _score(rnd)
     used_users, out = set(), []
     for g in GROUP_SLOT:
         pool = sorted([r for r in ok if r["group"] == g], key=score, reverse=True)
@@ -89,9 +103,7 @@ def pick_daily(day: date) -> list[dict]:
             break
         if r["username"] not in used_users:
             out.append(r); used_users.add(r["username"])
-    keys = ("id", "username", "group", "format", "like_count", "x_median", "permalink", "duration", "production", "people",
-            "layout", "structure", "why_it_works", "borrow", "automatable", "caption")
-    items = [{"n": i + 1, "slot": GROUP_SLOT[r["group"]], **{k: r.get(k) for k in keys}} for i, r in enumerate(out)]
+    items = [{"n": i + 1, "slot": GROUP_SLOT[r["group"]], **{k: r.get(k) for k in REF_KEYS}} for i, r in enumerate(out)]
     folder = POSTS / day.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "refs.json").write_text(json.dumps({"date": day.isoformat(), "picked": [], "refs": items},
@@ -404,6 +416,8 @@ def make(day: date, picks: str, history: list[dict]):
                 else:
                     c = generate_lang(day, lang, recent, 1, fmt, opts=[ref_opt])[0]
                 c["format"] = fmt
+                from hashtags import apply as tag_apply
+                tag_apply(c, SLOT_GROUP[slot])
                 spec = design(c, r, imgs, fmt)
                 stem = f"c{k}"
                 c["ref"] = {key: r.get(key) for key in ("id", "username", "group", "format", "like_count", "x_median", "permalink",
@@ -427,3 +441,99 @@ def make(day: date, picks: str, history: list[dict]):
     data["picked"] = sorted(set(data.get("picked", [])) | {n for n, _ in parse_picks(picks)} - set(failed))
     (folder_day / "refs.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return failed
+
+
+# ───────────────────────── 레퍼 바꾸기 (마음에 안 드는 레퍼 → 다른 계정의 다른 게시물) ─────────────────────────
+def swap(day: date, which: str) -> list[int]:
+    """which: '3,5' 또는 'all'(아직 시안을 안 만든 레퍼 전부). 같은 분야에서, 오늘 목록에 없는 계정으로 바꾼다."""
+    import time
+    f = POSTS / day.isoformat() / "refs.json"
+    data = json.loads(f.read_text(encoding="utf-8"))
+    picked = set(data.get("picked", []))
+    ns = [r["n"] for r in data["refs"] if r["n"] not in picked] if which.strip() == "all" else \
+        [int(x) for x in which.replace(" ", "").split(",") if x]
+    seen = set(data.get("seen", [])) | {r["id"] for r in data["refs"]}  # 오늘 한 번이라도 보여 준 건 다시 안 냄
+    shown_users = set(data.get("seen_users", [])) | {r["username"] for r in data["refs"]}
+    rnd = random.Random(time.time())
+    pool = sorted(_pool(day, seen), key=_score(rnd), reverse=True)
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
+    done = []
+    for n in ns:
+        i = next((k for k, r in enumerate(data["refs"]) if r["n"] == n), None)
+        if i is None or n in picked:
+            continue
+        old = data["refs"][i]
+        users = {r["username"] for r in data["refs"]}
+        same = [r for r in pool if r["group"] == old["group"] and r["id"] not in seen]
+        new = next((r for r in same if r["username"] not in users | shown_users), None) \
+            or next((r for r in same if r["username"] not in users), None) or next(iter(same), None)
+        if not new:
+            print(f"{n}번: 같은 분야에 바꿀 레퍼가 더 없어요"); continue
+        seen.add(new["id"]); shown_users.add(new["username"])
+        data["refs"][i] = {"n": n, "slot": old["slot"], **{k: new.get(k) for k in REF_KEYS}}
+        hist[new["id"]] = day.isoformat()
+        done.append(n)
+        print(f"{n}번: @{old['username']} → @{new['username']} ({new['format']})")
+    data["seen"], data["seen_users"] = sorted(seen), sorted(shown_users)
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8")
+    return done
+
+
+# ───────────────────────── 시안 고치기 (대시보드에 적은 수정사항) ─────────────────────────
+TEXT_FIELDS = ("expression", "meaning", "ig_caption", "threads_text")
+
+
+def _edit_schema(fmt: str) -> dict:
+    d = REEL_SCHEMA if fmt == "reel" else FEED_SCHEMA
+    return {"type": "object", "additionalProperties": False,
+            "required": ["summary", "expression", "meaning", "ig_caption", "threads_text", "hashtags", "design"],
+            "properties": {"summary": {"type": "string", "description": "무엇을 어떻게 고쳤는지 쉬운 말로 1~2문장"},
+                           "expression": {"type": "string"}, "meaning": {"type": "string"},
+                           "ig_caption": {"type": "string"}, "threads_text": {"type": "string", "description": "500자 이하"},
+                           "hashtags": {"type": "array", "items": {"type": "string"}}, "design": d}}
+
+
+def edit(day: date, slot: str, stem: str, request: str):
+    folder = POSTS / day.isoformat() / slot
+    c = json.loads((folder / f"{stem}.json").read_text(encoding="utf-8"))
+    spec = json.loads((folder / f"design_{stem}.json").read_text(encoding="utf-8"))
+    fmt, lang = c["format"], SLOTS[slot]["language"]
+    mine = sorted(folder.glob(f"{stem}-*.jpg")) or sorted(folder.glob(f"{stem}.jpg")) or sorted(folder.glob(f"{stem}_cover.jpg"))
+    content = [{"type": "text", "text": "[지금 시안 화면]"}] + [_img(p, 560) for p in mine[:10]]
+    content.append({"type": "text", "text": (
+        f"담당자가 이 시안을 이렇게 고쳐 달라고 했어요:\n「{request}」\n\n"
+        "요청한 부분만 고치고 나머지(디자인·문장·사실)는 그대로 두세요. 요청이 글이면 글을, 화면이면 HTML을 고치세요. "
+        "새 그림이 필요하면 design.art에 새 id로 추가하세요(기존 그림 id는 그대로 쓰면 그 그림이 유지돼요). "
+        "해시태그는 요청이 없으면 지금 것을 그대로 주세요.\n\n"
+        f"{RULES}\n\n[지금 HTML]\n{json.dumps(spec, ensure_ascii=False)}\n\n[지금 시안 내용]\n{_content_text(c)}\n"
+        f"[인스타 캡션]\n{c.get('ig_caption')}\n[쓰레드 글]\n{c.get('threads_text')}\n[해시태그]\n{' '.join(c.get('hashtags') or [])}")})
+    out = _ask(content, _edit_schema(fmt))
+    for k in TEXT_FIELDS:
+        c[k] = out[k]
+    c["threads_text"] = c["threads_text"][:500]
+    c["hashtags"] = ["#" + t.lstrip("#").replace(" ", "") for t in out["hashtags"]][:15]
+    if c.get("hashtag_notes"):
+        keep = {t["tag"] for t in c["hashtag_notes"]}
+        if keep != set(c["hashtags"]):
+            c["hashtag_notes"] = [t for t in c["hashtag_notes"] if t["tag"] in c["hashtags"]] + \
+                [{"tag": t, "size": "요청 반영", "why": "수정 요청으로 추가"} for t in c["hashtags"] if t not in keep]
+    if not c.get("hashtag_notes"):  # 예전 시안이면 해시태그 성과 분석도 같이
+        from hashtags import apply as tag_apply
+        tag_apply(c, SLOT_GROUP[slot])
+    spec2 = out["design"]
+    have = art_files(folder, stem, spec2)
+    missing = [a for a in spec2.get("art", []) if a["id"] not in have]
+    _render(spec2, folder, stem, fmt, lang)
+    for p in folder.glob(f"_{stem}_snap*.jpg"):
+        p.unlink()
+    if missing:
+        c["art_status"] = "그림 대기"
+        for a in missing:
+            print(f"  ART {slot}/{stem}_{a['id']} [{a['aspect']}{', 투명' if a['transparent'] else ''}] {a['prompt']}")
+    from datetime import datetime, timezone, timedelta as td
+    c.setdefault("edits", []).append({"request": request, "summary": out["summary"],
+                                      "at": datetime.now(timezone(td(hours=9))).strftime("%m-%d %H:%M")})
+    (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
+    (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{slot}/{stem} 수정: {out['summary']}")
