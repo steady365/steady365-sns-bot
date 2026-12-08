@@ -37,7 +37,7 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:
 .cand.chosen{outline:3px solid var(--o);outline-offset:-3px}
 .cand .top{display:flex;justify-content:space-between;align-items:center;background:var(--y);color:#17171a;padding:10px 14px;font-weight:800}
 .cand img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--panel)}
-.car{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory}.car img{scroll-snap-align:start}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;min-width:0}.car img{scroll-snap-align:start;width:100%;height:auto;display:block;min-width:0}
 .carn{font-size:12px;color:var(--sub);text-align:center;padding:4px 0 0}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .slot{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
