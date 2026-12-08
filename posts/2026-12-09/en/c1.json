@@ -1,0 +1,31 @@
+{
+  "hook": "맞혀보세요, 고장일까요 품절일까요?",
+  "expression": "Out of order",
+  "reading": "",
+  "pron_ko": "아웃 오브 오더",
+  "meaning": "고장 난, 작동하지 않는",
+  "example": "The elevator is out of order, so please use the stairs.",
+  "example_ko": "엘리베이터가 고장 났으니 계단을 이용해 주세요.",
+  "tip": "고장은 out of order, 품절은 out of stock! 토익 단골 함정",
+  "ig_caption": "맞혀보세요, 고장일까요 품절일까요? 🤔\n\n자판기에 붙은 종이 한 장.\n'Out of order'라고 쓰여 있다면, 음료가 다 팔린 걸까요? 아니면 기계가 고장 난 걸까요?\n\n정답은 '고장'이에요.\n\nOut of order : 고장 난, 작동 안 하는\nOut of stock : 재고 없는, 품절된\n\n토익 Part 1 사진 문제나 Part 7 공지문에서 이 둘을 바꿔 끼워 오답을 만드는 경우가 정말 많아요. 'order'를 '주문'으로만 떠올리면 품절로 착각하기 쉽거든요. 여기서 order는 '정상 상태, 질서'라는 뜻이라, 그 상태에서 벗어났다 = 고장이라고 기억하면 끝이에요.\n\n예문 하나만 챙겨가요.\nThe elevator is out of order, so please use the stairs.\n(엘리베이터가 고장 났으니 계단을 이용해 주세요.)\n\n시험 전에 다시 보려면 저장해 두세요 📌\n매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 스티디365를 만나보세요.\n\n처음에 고장 vs 품절, 어느 쪽 골랐는지 댓글로 알려주세요!",
+  "threads_text": "퀴즈 하나 낼게요.\n자판기에 'Out of order'라고 붙어 있으면 무슨 뜻일까요?\n\n① 품절\n② 고장\n\n정답은 ②번 고장이에요. 품절은 out of stock이고요.\norder를 '주문'으로만 알면 딱 걸리는 함정이라 토익에서도 자주 나와요.\n\n솔직히 처음 봤을 때 몇 번 고르셨어요?",
+  "pattern_id": "compare-quiz",
+  "reference_note": "bbc 미국vs영국 퀴즈처럼 A vs B 두 선택지를 맞히게 하고 '어느 쪽 골랐는지' 댓글 유도하는 구조만 차용",
+  "language": "영어",
+  "theme": "토익 빈출 단어",
+  "format": "card",
+  "hashtags": [
+    "#스티디365",
+    "#외국어공부",
+    "#하루10분",
+    "#영어공부",
+    "#영어표현",
+    "#생활영어",
+    "#토익빈출",
+    "#토익단어",
+    "#영어퀴즈",
+    "#outoforder",
+    "#토익Part1",
+    "#헷갈리는영어"
+  ]
+}

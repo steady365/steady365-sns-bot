@@ -1,0 +1,84 @@
+{
+  "hook": "김 대리, 선물을 AI에게 묻다",
+  "headline": "연말 쇼핑, 검색 대신 AI·후불결제가 이끈다",
+  "beats": [
+    "AI 거쳐 쇼핑몰에 온 방문, 8월에 1년 새 127% 늘었어요",
+    "연말엔 약 130% 증가 예상, 후불결제는 213억 달러 전망이에요",
+    "쇼핑 첫 화면이 검색창에서 AI 대화창으로 옮겨 가는 중이에요"
+  ],
+  "takeaway": "편해진 만큼, 결제 버튼 앞에선 한 번 더",
+  "source_name": "Stacker (KESQ 게재, Adobe 자료 인용)",
+  "source_url": "https://kesq.com/stacker-business-economy/2026/12/07/christmas-2026-economics-how-does-the-holiday-season-affect-global-markets",
+  "en_sentence": "Buy now, pay later spending could hit a record $21.3 billion this season.",
+  "en_sentence_ko": "선구매 후결제 이용액이 이번 시즌 사상 최대인 213억 달러에 이를 수도 있어요.",
+  "key_expression": "buy now, pay later",
+  "key_meaning": "BNPL, 먼저 사고 나중에 나눠 내는 결제",
+  "cover_text": "연말 AI 쇼핑 130%↑",
+  "film_script": [
+    {
+      "time": "0~2초",
+      "shot": "점심시간 사무실, 직장인 김 대리(가상 인물)가 휴대폰에 대고 말함",
+      "line": "친구 선물, 5만 원 이하로 추천해 줘.",
+      "caption": "POV: 검색 대신 AI한테 묻는 연말"
+    },
+    {
+      "time": "2~7초",
+      "shot": "휴대폰 화면 인서트 + 숫자 그래픽",
+      "line": "AI 거쳐 쇼핑몰 들어온 방문, 1년 새 127% 늘었대요.",
+      "caption": "Adobe: 연말엔 약 130% 증가 예상"
+    },
+    {
+      "time": "7~13초",
+      "shot": "원어민 동료가 옆자리에서 화면을 들여다보며",
+      "line": "Just buy now, pay later! (저스트 바이 나우, 페이 레이터!)",
+      "caption": "선구매 후결제, 영어로는?"
+    },
+    {
+      "time": "13~18초",
+      "shot": "화면 분할 퀴즈 A/B, 정답 직전 0.5초 정지",
+      "line": "A. Buy first, pay after? B. Buy now, pay later?",
+      "caption": "A. Buy first, pay after (x) / B. Buy now, pay later (o)"
+    },
+    {
+      "time": "18~23초",
+      "shot": "원어민 동료가 또박또박 말하는 클로즈업",
+      "line": "Buy now, pay later spending could hit a record $21.3 billion this season. (바이 나우 페이 레이터 스펜딩 쿠드 힛 어 레코드 트웬티원 포인트 쓰리 빌리언 디스 시즌)",
+      "caption": "후불결제 이용액, 이번 시즌 사상 최대 213억 달러 가능"
+    },
+    {
+      "time": "23~27초",
+      "shot": "김 대리가 결제 버튼 앞에서 손가락을 멈춤",
+      "line": "…일단 장바구니에만 담아 둘게요.",
+      "caption": "편해진 만큼, 결제 버튼 앞에선 한 번 더"
+    },
+    {
+      "time": "27~30초",
+      "shot": "요약 카드",
+      "line": "",
+      "caption": "오늘의 표현 buy now, pay later · 내일 아침 카톡으로 이어서, 스티디365"
+    }
+  ],
+  "film_notes": "등장인물: 직장인 김 대리 역 1명 + 원어민 동료 1명(상황극 표기). 장소: 사무실 책상, 소품: 휴대폰·작은 선물 상자·크리스마스 소품. 음악: 가벼운 캐럴풍 재즈 인스트루멘털.",
+  "ig_caption": "올 연말, 선물은 검색 말고 AI에게 물어보는 사람이 늘고 있어요.\n왜 중요하냐면, 쇼핑의 '첫 화면'이 바뀌고 있다는 신호라서요.\n\nAdobe 자료로는 AI를 거쳐 쇼핑몰에 들어온 방문이 8월에 1년 전보다 127% 늘었고, 연말엔 약 130% 늘 거래요. 11~12월 후불결제(BNPL) 이용액도 213억 달러로 사상 최대가 될 수 있다는 전망이에요 🎁\n\n추천은 AI가 해 줘도, 지갑 사정은 내가 제일 잘 아니까요. 결제 버튼 앞에서 한 번만 더 🙂\n\n📌 오늘의 뉴스 단어\nbuy now, pay later = 먼저 사고 나중에 결제\n\n출처: Stacker(KESQ 게재), Adobe 자료 인용",
+  "threads_text": "연말 선물, 요즘은 검색창 대신 AI한테 물어보죠. Adobe 자료로는 AI를 거쳐 쇼핑몰에 온 방문이 1년 새 127% 늘었대요.\n\n후불결제 전망도 213억 달러로 사상 최대 가능성. 영어로는 buy now, pay later예요. 'buy first, pay after'라고 하면 어색하고요.\n\n여러분은 올해 선물, AI한테 추천받아 보셨어요?",
+  "pattern_id": "news-human-angle",
+  "reference_note": "news-human-angle + 릴스 가이드의 A vs B 퀴즈 구조(bbc 퀴즈형)를 결합해 '선물 고르는 직장인 김 대리' 한 장면으로 숫자 뉴스를 풀고 댓글 유도. 수치는 미국 시장 기준 Adobe 전망임을 유의.",
+  "language": "뉴스",
+  "theme": "오늘의 뉴스",
+  "format": "reel",
+  "expression": "연말 쇼핑, 검색 대신 AI·후불결제가 이끈다",
+  "meaning": "편해진 만큼, 결제 버튼 앞에선 한 번 더",
+  "hashtags": [
+    "#스티디365",
+    "#외국어공부",
+    "#하루10분",
+    "#오늘의뉴스",
+    "#영어뉴스",
+    "#뉴스로영어공부",
+    "#인사이트",
+    "#연말쇼핑",
+    "#AI쇼핑",
+    "#경제영어",
+    "#영어퀴즈"
+  ]
+}
