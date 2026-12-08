@@ -50,37 +50,66 @@ def token_check():
     print("토큰 진단:", {k: info.get(k) for k in ("type", "app_id", "is_valid", "scopes", "error")})
 
 
+def fetch_with_retry(name: str, per_account: int):
+    """요청 한도(#4)에 걸리면 15분씩 기다렸다가 다시 시도한다 (최대 75분)."""
+    for attempt in range(6):
+        try:
+            return fetch_account(name, per_account)
+        except RuntimeError as e:
+            if "request limit" not in str(e) or attempt == 5:
+                raise
+            print(f"  … 요청 한도 도달 — 15분 쉬고 다시 시도 ({attempt + 1}/5)", flush=True)
+            time.sleep(900)
+
+
 def main():
     token_check()
     per_account = int(os.environ.get("PER_ACCOUNT", "100"))
+    fresh_days = float(os.environ.get("FRESH_DAYS", "6"))  # 이 기간 안에 모은 계정은 다시 안 부름
     groups = json.loads((HERE / "competitors.json").read_text(encoding="utf-8"))
-    DATA.mkdir(parents=True, exist_ok=True)
-    all_posts, accounts, failed = [], [], []
+    cache_dir = DATA / "accounts"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    skip = set(groups.get("_수집불가", []))
+    failed = []
     for group, names in groups.items():
         if group.startswith("_"):
             continue
         for name in names:
+            if name in skip:
+                continue
+            cache = cache_dir / f"{name}.json"
+            if cache.exists() and time.time() - cache.stat().st_mtime < fresh_days * 86400:
+                print(f"  · {name}: 최근에 모아 둔 데이터 사용")
+                continue
             try:
-                profile, posts = fetch_account(name, per_account)
+                profile, posts = fetch_with_retry(name, per_account)
             except Exception as e:
                 failed.append({"username": name, "group": group, "error": str(e)[:160]})
-                print(f"  ✗ {name}: {str(e)[:100]}")
+                print(f"  ✗ {name}: {str(e)[:100]}", flush=True)
                 continue
-            likes = [p["like_count"] for p in posts if p.get("like_count") is not None]
-            median = statistics.median(likes) if likes else 0
-            for p in posts:
-                p.update(username=profile["username"], group=group, followers=profile["followers_count"],
-                         account_median_likes=median)
-            all_posts += posts
-            accounts.append({**profile, "group": group, "collected": len(posts),
-                             "median_likes": median, "max_likes": max(likes) if likes else None,
-                             "likes_hidden": len(posts) - len(likes)})
-            print(f"  ✓ {name}: 팔로워 {profile['followers_count']:,} · 게시물 {len(posts)}개 · 좋아요 중간값 {median:,.0f}")
-            time.sleep(1)
+            cache.write_text(json.dumps({"group": group, "profile": profile, "posts": posts},
+                                        ensure_ascii=False), encoding="utf-8")
+            print(f"  ✓ {name}: 팔로워 {profile['followers_count']:,} · 게시물 {len(posts)}개", flush=True)
+            time.sleep(2)
+
+    # 계정별로 모아 둔 데이터를 합친다
+    all_posts, accounts = [], []
+    for f in sorted(cache_dir.glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        profile, posts, group = c["profile"], c["posts"], c["group"]
+        likes = [p["like_count"] for p in posts if p.get("like_count") is not None]
+        median = statistics.median(likes) if likes else 0
+        for p in posts:
+            p.update(username=profile["username"], group=group, followers=profile["followers_count"],
+                     account_median_likes=median)
+        all_posts += posts
+        accounts.append({**profile, "group": group, "collected": len(posts), "median_likes": median,
+                         "max_likes": max(likes) if likes else None, "likes_hidden": len(posts) - len(likes)})
     (DATA / "posts.json").write_text(json.dumps(all_posts, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA / "accounts.json").write_text(json.dumps({"accounts": accounts, "failed": failed},
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n수집 완료: 계정 {len(accounts)}개 · 게시물 {len(all_posts)}개 · 실패 {len(failed)}개")
+    print(f"
+수집 완료: 계정 {len(accounts)}개 · 게시물 {len(all_posts)}개 · 이번 실패 {len(failed)}개")
     if not all_posts:
         sys.exit("수집된 게시물이 없습니다.")
 
