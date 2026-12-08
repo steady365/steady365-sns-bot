@@ -56,3 +56,12 @@ HASHTAGS_LANG = {
 }
 
 MODEL = "claude-opus-5-5"
+
+# 하루 4개 슬롯 (키는 폴더 이름)
+SLOTS = {
+    "en": {"label": "영어", "language": "영어"},
+    "ja": {"label": "일본어", "language": "일본어"},
+    "zh": {"label": "중국어", "language": "중국어"},
+    "news": {"label": "오늘의 뉴스", "language": "뉴스"},
+}
+HASHTAGS_LANG["뉴스"] = ["#오늘의뉴스", "#영어뉴스", "#뉴스로영어공부", "#인사이트"]

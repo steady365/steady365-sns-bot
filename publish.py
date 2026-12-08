@@ -29,24 +29,39 @@ def _wait_ready(base: str, container_id: str, token: str, field: str, ready: str
     raise TimeoutError("미디어 처리 대기 시간 초과")
 
 
-def post_instagram(image_url: str, caption: str) -> str:
+def post_instagram(image_urls: list[str], caption: str) -> str:
+    """이미지 1장이면 일반 게시물, 여러 장이면 캐러셀로 올린다."""
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
-    container = _check(requests.post(f"{IG_GRAPH}/{user_id}/media", data={
-        "image_url": image_url, "caption": caption, "access_token": token,
-    }, timeout=60))["id"]
+    post = lambda data: _check(requests.post(f"{IG_GRAPH}/{user_id}/media", data={**data, "access_token": token}, timeout=60))["id"]
+    if len(image_urls) == 1:
+        container = post({"image_url": image_urls[0], "caption": caption})
+    else:
+        children = []
+        for url in image_urls:
+            cid = post({"image_url": url, "is_carousel_item": "true"})
+            _wait_ready(IG_GRAPH, cid, token, "status_code", "FINISHED")
+            children.append(cid)
+        container = post({"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})
     _wait_ready(IG_GRAPH, container, token, "status_code", "FINISHED")
     return _check(requests.post(f"{IG_GRAPH}/{user_id}/media_publish", data={
         "creation_id": container, "access_token": token,
     }, timeout=60))["id"]
 
 
-def post_threads(image_url: str, text: str) -> str:
+def post_threads(image_urls: list[str], text: str) -> str:
     user_id = os.environ["THREADS_USER_ID"]
     token = os.environ["THREADS_ACCESS_TOKEN"]
-    container = _check(requests.post(f"{THREADS_GRAPH}/{user_id}/threads", data={
-        "media_type": "IMAGE", "image_url": image_url, "text": text, "access_token": token,
-    }, timeout=60))["id"]
+    post = lambda data: _check(requests.post(f"{THREADS_GRAPH}/{user_id}/threads", data={**data, "access_token": token}, timeout=60))["id"]
+    if len(image_urls) == 1:
+        container = post({"media_type": "IMAGE", "image_url": image_urls[0], "text": text})
+    else:
+        children = []
+        for url in image_urls:
+            cid = post({"media_type": "IMAGE", "image_url": url, "is_carousel_item": "true"})
+            _wait_ready(THREADS_GRAPH, cid, token, "status", "FINISHED")
+            children.append(cid)
+        container = post({"media_type": "CAROUSEL", "children": ",".join(children), "text": text})
     _wait_ready(THREADS_GRAPH, container, token, "status", "FINISHED")
     return _check(requests.post(f"{THREADS_GRAPH}/{user_id}/threads_publish", data={
         "creation_id": container, "access_token": token,

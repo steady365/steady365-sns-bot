@@ -1,18 +1,22 @@
-"""스티디365 인스타·쓰레드 자동 게시 봇.
+"""스티디365 인스타·쓰레드 게시 봇 — 하루 4개 슬롯(영어·일본어·중국어·오늘의 뉴스).
 
 사용법:
-  python bot.py generate            오늘 시안 3개 생성 → posts/YYYY-MM-DD/c1~c3 (게시 안 함)
-  python bot.py generate --sample   API 호출 없이 예시 콘텐츠로 카드만 그려보기
-  python bot.py publish 날짜 번호    검수한 시안을 인스타·쓰레드에 게시 (직접 실행할 때만)
-  python bot.py delete 날짜          게시물 삭제
-  python bot.py index               관리 화면용 목록 갱신
-  python bot.py refresh-threads     쓰레드 토큰 연장 (새 토큰을 출력)
+  python bot.py generate [슬롯...]       오늘 시안 생성 → posts/날짜/슬롯/c1~c3 (게시 안 함)
+  python bot.py generate --sample        API 없이 예시 카드만 그려보기
+  python bot.py publish 날짜 슬롯 번호    검수한 시안을 인스타·쓰레드에 게시 (사람이 직접 요청할 때만)
+  python bot.py delete 날짜 슬롯          게시물 삭제
+  python bot.py index                    관리 화면용 목록 갱신
+  python bot.py refresh-threads          쓰레드 토큰 연장 (새 토큰을 출력)
+슬롯: en(영어) ja(일본어) zh(중국어) news(오늘의 뉴스)
 """
 import json
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+import traceback
+from datetime import date as _date, datetime, timedelta, timezone
 from pathlib import Path
+
+from config import SLOTS
 
 ROOT = Path(__file__).parent
 POSTS = ROOT / "posts"
@@ -21,20 +25,32 @@ KST = timezone(timedelta(hours=9))
 REPO = "steady365/steady365-sns-bot"
 
 SAMPLE = {
-    "language": "영어", "theme": "미드 속 생활 표현",
+    "language": "영어", "theme": "미드 속 생활 표현", "hook": "Yes 말고 이렇게 말해 보세요",
     "expression": "I'm down.", "reading": "", "pron_ko": "아임 다운!",
     "meaning": "나 콜! / 좋아, 할래",
     "example": "Pizza and a movie tonight? — I'm down.",
     "example_ko": "오늘 밤 피자 먹고 영화 볼래? — 좋아, 콜!",
     "tip": "친구 제안에 가볍게 찬성할 때. 격식 있는 자리에선 피하세요.",
-    "ig_caption": "친구가 뭐 하자고 할 때, 'Yes' 말고 이렇게 말해 보세요 👀\n\n✔ I'm down.\n= 나 콜! / 좋아, 할래\n\n...",
-    "threads_text": "친구가 '오늘 치맥?' 하면 영어로는 딱 세 단어면 돼요. I'm down. 여러분은 요즘 어떤 제안에 I'm down 하고 싶나요?",
-    "hashtags": ["#스티디365", "#영어공부"],
+    "ig_caption": "친구가 뭐 하자고 할 때, 'Yes' 말고 이렇게 말해 보세요 👀", "threads_text": "I'm down.",
+    "hashtags": ["#스티디365", "#영어공부"], "pattern_id": "basic", "reference_note": "예시",
 }
+SAMPLE_NEWS = {
+    "language": "뉴스", "theme": "오늘의 뉴스", "hook": "회의가 사라지는 회사들",
+    "headline": "회의 없는 수요일, 진짜 효과 있을까?", "subhead": "글로벌 기업들이 '노 미팅 데이'를 늘리는 이유",
+    "source_name": "Example News", "source_url": "https://example.com",
+    "what": "여러 글로벌 기업이 일주일에 하루, 사내 회의를 모두 없애는 '노 미팅 데이'를 도입하고 있어요.",
+    "why": "회의가 줄면 몰입 시간이 늘어요. 핵심은 회의를 없애는 게 아니라 '꼭 필요한 회의만 남기는 기준'을 만드는 데 있어요.",
+    "takeaway": "내 캘린더에도 '집중 블록' 하나 만들어 볼까요?",
+    "en_sentence": "More companies are blocking out meeting-free days to protect deep work.",
+    "en_sentence_ko": "더 많은 회사가 깊이 몰입하는 시간을 지키려고 회의 없는 날을 정하고 있어요.",
+    "key_expression": "blocking out", "key_meaning": "block out: (일정을) 비워 두다, 확보하다",
+    "ig_caption": "예시", "threads_text": "예시", "hashtags": ["#스티디365"], "pattern_id": "basic", "reference_note": "예시",
+}
+SAMPLE_NEWS["expression"], SAMPLE_NEWS["meaning"] = SAMPLE_NEWS["headline"], SAMPLE_NEWS["subhead"]
 
 
-def today() -> datetime:
-    return datetime.now(KST)
+def today() -> _date:
+    return datetime.now(KST).date()
 
 
 def load_history() -> list[dict]:
@@ -45,66 +61,100 @@ def save_history(items: list[dict]):
     HISTORY.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def cmd_generate(sample: bool, d=None):
-    """시안 후보 N개를 만든다. 게시는 하지 않는다 (검수 후 publish로 직접 게시)."""
-    from render import render
+def card_files(folder: Path, n: int) -> list[str]:
+    """시안 n번의 이미지 파일 이름들 (단일 카드 c1.jpg 또는 캐러셀 c1-1.jpg…)."""
+    if (folder / f"c{n}.jpg").exists():
+        return [f"c{n}.jpg"]
+    return sorted((p.name for p in folder.glob(f"c{n}-*.jpg")), key=lambda x: int(x.split("-")[1].split(".")[0]))
 
-    if not d and os.environ.get("DRAFT_DATE"):
-        from datetime import date as _date
-        d = _date.fromisoformat(os.environ["DRAFT_DATE"])
-    d = d or today().date()
-    folder = ROOT / "sample" if sample else POSTS / d.isoformat()
-    if not sample and list(folder.glob("c*.json")):
-        print(f"이미 시안 있음: {folder}")
-        return
-    if sample:
-        cands = [SAMPLE]
+
+def render_candidate(c: dict, folder: Path, n: int, d: _date):
+    if c["language"] == "뉴스":
+        from render_news import render_news
+        render_news(c, folder, f"c{n}", d)
     else:
-        from generate import generate
-        recent = [h["expression"] for h in load_history()]
-        cands = generate(d, recent, int(os.environ.get("CANDIDATES", "3")))
+        from render import render
+        render(c, folder / f"c{n}.jpg", d)
 
-    folder.mkdir(parents=True, exist_ok=True)
-    for i, c in enumerate(cands, 1):
-        (folder / f"c{i}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
-        render(c, folder / f"c{i}.jpg", d)
-        print(f"시안 {i}: {c['expression']} — {c['meaning']}")
+
+def cmd_generate(slots: list[str], sample: bool):
+    """슬롯별 시안 후보를 만든다. 게시는 하지 않는다 (검수 후 publish로 직접 게시)."""
+    d = _date.fromisoformat(os.environ["DRAFT_DATE"]) if os.environ.get("DRAFT_DATE") else today()
+    n = int(os.environ.get("CANDIDATES", "3"))
+    if sample:
+        render_candidate(SAMPLE, ROOT / "sample", 1, d)
+        render_candidate(SAMPLE_NEWS, ROOT / "sample", 2, d)
+        print("sample/ 에 예시 카드를 그렸어요.")
+        return
+    history = load_history()
+    failed = []
+    for slot in slots:
+        folder = POSTS / d.isoformat() / slot
+        if list(folder.glob("c*.json")):
+            print(f"[{slot}] 이미 시안 있음")
+            continue
+        try:
+            from generate import generate_lang, generate_news
+            lang = SLOTS[slot]["language"]
+            recent = [h["expression"] for h in history if h.get("slot") == slot]
+            cands = generate_news(d, recent, n) if slot == "news" else generate_lang(d, lang, recent, n)
+            folder.mkdir(parents=True, exist_ok=True)
+            for i, c in enumerate(cands, 1):
+                (folder / f"c{i}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+                render_candidate(c, folder, i, d)
+                print(f"[{slot}] 시안 {i}: {c['expression']} — {c['meaning']} ({c.get('pattern_id')})")
+        except Exception:  # 한 슬롯이 실패해도 나머지는 계속
+            traceback.print_exc()
+            failed.append(slot)
     build_index()
+    if failed:
+        sys.exit(f"시안 생성 실패 슬롯: {', '.join(failed)}")
+
+
+def slot_status(res: dict) -> str:
+    if res.get("deleted"):
+        return "삭제"
+    if res.get("instagram") or res.get("threads"):
+        return "게시완료"
+    return "검수대기"
 
 
 def build_index():
     """관리 화면·시트가 읽는 목록 (posts/index.json, posts/index.csv)."""
     import csv
     days = []
-    for folder in sorted((p for p in POSTS.iterdir() if p.is_dir()), reverse=True):
-        res = json.loads((folder / "result.json").read_text(encoding="utf-8")) if (folder / "result.json").exists() else {}
-        cands = []
-        for f in sorted(folder.glob("c*.json"), key=lambda x: int(x.stem[1:])):
-            c = json.loads(f.read_text(encoding="utf-8"))
-            cands.append({"n": int(f.stem[1:]), "card": f"posts/{folder.name}/{f.stem}.jpg", **c})
-        if not cands:
-            continue
-        if res.get("deleted"):
-            status = "삭제"
-        elif res.get("instagram") or res.get("threads"):
-            status = "게시완료"
-        else:
-            status = "검수대기"
-        days.append({"date": folder.name, "language": cands[0]["language"], "theme": cands[0]["theme"],
-                     "status": status, "chosen": res.get("chosen"), "instagram": res.get("instagram"),
-                     "threads": res.get("threads"), "candidates": cands})
+    for day in sorted((p for p in POSTS.iterdir() if p.is_dir()), reverse=True):
+        slots = []
+        for slot in SLOTS:
+            folder = day / slot
+            if not folder.is_dir():
+                continue
+            res = json.loads((folder / "result.json").read_text(encoding="utf-8")) if (folder / "result.json").exists() else {}
+            cands = []
+            for f in sorted(folder.glob("c*.json"), key=lambda x: int(x.stem[1:])):
+                n = int(f.stem[1:])
+                c = json.loads(f.read_text(encoding="utf-8"))
+                cards = [f"posts/{day.name}/{slot}/{x}" for x in card_files(folder, n)]
+                cands.append({"n": n, "cards": cards, **c})
+            if cands:
+                slots.append({"slot": slot, "label": SLOTS[slot]["label"], "theme": cands[0]["theme"],
+                              "status": slot_status(res), "chosen": res.get("chosen"),
+                              "instagram": res.get("instagram"), "threads": res.get("threads"), "candidates": cands})
+        if slots:
+            days.append({"date": day.name, "slots": slots})
     (POSTS / "index.json").write_text(json.dumps(days, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(POSTS / "index.csv", "w", encoding="utf-8", newline="") as fp:
         w = csv.writer(fp)
-        w.writerow(["날짜", "상태", "언어", "주제", "시안", "선택", "표현", "발음", "뜻", "예문", "예문 해석", "팁",
+        w.writerow(["날짜", "슬롯", "상태", "주제", "시안", "선택", "제목/표현", "뜻/부제", "참고 패턴", "참고 이유",
                     "인스타 캡션", "쓰레드 글", "해시태그", "카드 이미지"])
         for day in days:
-            for c in day["candidates"]:
-                w.writerow([day["date"], day["status"], day["language"], day["theme"], c["n"],
-                            "✅" if day["chosen"] == c["n"] else "", c["expression"], c.get("pron_ko", ""),
-                            c["meaning"], c["example"], c["example_ko"], c["tip"], c["ig_caption"],
-                            c["threads_text"], " ".join(c["hashtags"]),
-                            f"https://raw.githubusercontent.com/{REPO}/main/{c['card']}"])
+            for s in day["slots"]:
+                for c in s["candidates"]:
+                    w.writerow([day["date"], s["label"], s["status"], s["theme"], c["n"],
+                                "✅" if s["chosen"] == c["n"] else "", c["expression"], c["meaning"],
+                                c.get("pattern_id", ""), c.get("reference_note", ""), c["ig_caption"],
+                                c["threads_text"], " ".join(c["hashtags"]),
+                                " ".join(f"https://raw.githubusercontent.com/{REPO}/main/{x}" for x in c["cards"])])
 
 
 def image_url_for(rel_path: str) -> str:
@@ -115,24 +165,23 @@ def image_url_for(rel_path: str) -> str:
     return f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', REPO)}/{sha}/{rel_path}"
 
 
-def cmd_publish(d: str, n: int):
-    """검수한 시안 n번을 게시한다. 사람이 날짜·번호를 정해 직접 실행할 때만 호출된다."""
+def cmd_publish(d: str, slot: str, n: int):
+    """검수한 시안 n번을 게시한다. 사람이 날짜·슬롯·번호를 정해 직접 요청할 때만 호출된다."""
     from publish import post_instagram, post_threads
 
-    folder = POSTS / d
+    folder = POSTS / d / slot
     content = json.loads((folder / f"c{n}.json").read_text(encoding="utf-8"))
     result_path = folder / "result.json"
     result = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
     if result.get("chosen") and result["chosen"] != n and (result.get("instagram") or result.get("threads")):
-        sys.exit(f"{d}에는 이미 시안 {result['chosen']}번이 게시돼 있어요.")
+        sys.exit(f"{d} {slot}에는 이미 시안 {result['chosen']}번이 게시돼 있어요.")
     result["chosen"] = n
 
-    url = image_url_for(f"posts/{d}/c{n}.jpg")
+    urls = [image_url_for(f"posts/{d}/{slot}/{x}") for x in card_files(folder, n)]
     caption = content["ig_caption"].strip() + "\n\n" + " ".join(content["hashtags"])
     errors = []
-    targets = [("instagram", lambda: post_instagram(url, caption)),
-               ("threads", lambda: post_threads(url, content["threads_text"]))]
-    for name, fn in targets:
+    for name, fn in [("instagram", lambda: post_instagram(urls, caption)),
+                     ("threads", lambda: post_threads(urls, content["threads_text"]))]:
         if result.get(name):
             print(f"{name}: 이미 게시됨 ({result[name]})")
             continue
@@ -147,17 +196,17 @@ def cmd_publish(d: str, n: int):
 
     result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     history = load_history()
-    if not any(h["date"] == d for h in history):
-        history.append({"date": d, "language": content["language"], "expression": content["expression"]})
+    if not any(h["date"] == d and h.get("slot") == slot for h in history):
+        history.append({"date": d, "slot": slot, "language": content["language"], "expression": content["expression"]})
         save_history(history)
     build_index()
     if errors:
         sys.exit("게시 실패:" + chr(10) + chr(10).join(errors))
 
 
-def cmd_delete(d: str):
+def cmd_delete(d: str, slot: str):
     from publish import delete_instagram, delete_threads
-    result_path = POSTS / d / "result.json"
+    result_path = POSTS / d / slot / "result.json"
     result = json.loads(result_path.read_text(encoding="utf-8"))
     errors = []
     for name, fn in [("instagram", delete_instagram), ("threads", delete_threads)]:
@@ -173,6 +222,7 @@ def cmd_delete(d: str):
             errors.append(f"{name}: {e}")
             print(f"{name}: 삭제 실패 — {e}", file=sys.stderr)
     result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    build_index()
     if errors:
         sys.exit(chr(10).join(errors))
 
@@ -180,8 +230,7 @@ def cmd_delete(d: str):
 def cmd_refresh_threads():
     from publish import refresh_threads_token
     data = refresh_threads_token(os.environ["THREADS_ACCESS_TOKEN"])
-    days = int(data.get("expires_in", 0)) // 86400
-    print(f"새 토큰 유효기간: {days}일", file=sys.stderr)
+    print(f"새 토큰 유효기간: {int(data.get('expires_in', 0)) // 86400}일", file=sys.stderr)
     print(data["access_token"])
 
 
@@ -190,15 +239,14 @@ if __name__ == "__main__":
     if not args:
         sys.exit(__doc__)
     if args[0] == "generate":
-        cmd_generate("--sample" in args)
-    elif args[0] == "publish":
-        if len(args) < 3:
-            sys.exit("사용법: python bot.py publish YYYY-MM-DD 시안번호")
-        cmd_publish(args[1], int(args[2]))
+        chosen = [a for a in args[1:] if a in SLOTS] or (os.environ.get("SLOTS", "").split() or list(SLOTS))
+        cmd_generate(chosen, "--sample" in args)
+    elif args[0] == "publish" and len(args) == 4 and args[2] in SLOTS:
+        cmd_publish(args[1], args[2], int(args[3]))
+    elif args[0] == "delete" and len(args) == 3:
+        cmd_delete(args[1], args[2])
     elif args[0] == "index":
         build_index()
-    elif args[0] == "delete":
-        cmd_delete(args[1])
     elif args[0] == "refresh-threads":
         cmd_refresh_threads()
     else:

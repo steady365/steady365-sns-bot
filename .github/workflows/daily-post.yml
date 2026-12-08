@@ -8,6 +8,9 @@ on:
       date:
         description: "시안 만들 날짜 (비우면 오늘, YYYY-MM-DD)"
         required: false
+      slots:
+        description: "만들 슬롯 (비우면 전부: en ja zh news)"
+        required: false
 
 permissions:
   contents: write
@@ -19,7 +22,7 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,15 +35,18 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-      - name: 시안 3개 생성
+      - name: 슬롯별 시안 3개씩 생성 (영어·일본어·중국어·뉴스)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRAFT_DATE: ${{ inputs.date }}
+          SLOTS: ${{ inputs.slots }}
         run: python bot.py generate
       - name: 시안 저장
+        if: always()
         run: |
           git config user.name "steady365-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add posts
           git diff --cached --quiet || git commit -m "draft: $(TZ=Asia/Seoul date +%F) 시안"
+          git pull --rebase
           git push

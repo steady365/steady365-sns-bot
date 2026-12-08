@@ -7,6 +7,11 @@ on:
       date:
         description: "게시할 날짜 (YYYY-MM-DD)"
         required: true
+      slot:
+        description: "슬롯 (en=영어, ja=일본어, zh=중국어, news=오늘의 뉴스)"
+        required: true
+        type: choice
+        options: [en, ja, zh, news]
       candidate:
         description: "게시할 시안 번호 (1, 2, 3)"
         required: true
@@ -38,11 +43,11 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-        run: python bot.py publish "${{ inputs.date }}" "${{ inputs.candidate }}"
+        run: python bot.py publish "${{ inputs.date }}" "${{ inputs.slot }}" "${{ inputs.candidate }}"
       - name: 게시 결과 기록
         if: always()
         run: |
           git config user.name "steady365-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add posts
-          git diff --cached --quiet || (git commit -m "post: ${{ inputs.date }} 시안 ${{ inputs.candidate }} 게시" && git push)
+          git diff --cached --quiet || (git commit -m "post: ${{ inputs.date }} ${{ inputs.slot }} 시안 ${{ inputs.candidate }} 게시" && git push)
