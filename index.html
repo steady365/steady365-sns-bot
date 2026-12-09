@@ -214,6 +214,18 @@ details.legend summary{font-weight:700;min-height:28px}
 .mc.news{background:#fff;color:#111;justify-content:flex-start;padding-top:0}.mc.news .brk{align-self:stretch;background:#d11;color:#fff;font-weight:900;padding:6px;margin:0 -16px 12px}
 .mc.kakao{background:#b2c7da;justify-content:flex-start;align-items:stretch;gap:8px;text-align:left}.bub{background:#fff;border-radius:12px;padding:6px 10px;max-width:80%;font-size:13px}.bub.r{background:#ffeb33;align-self:flex-end}
 .mlogo{position:absolute;bottom:10px;font-size:11px;font-weight:900;opacity:.6;letter-spacing:.08em}
+.bmgrid{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+.tph2{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:sticky;top:52px;z-index:5;background:var(--bg);padding:8px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.bmrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.bmo{display:flex;flex-direction:column;gap:8px}.bmh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bmh h4{margin:0;font-size:18px}.bmh .k{background:var(--panel);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.bposts{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.bpost{margin:0;flex:0 0 300px}.bpost figcaption{font-size:13px;margin-bottom:4px}
+.bpost .rm{border-radius:12px;border:1px solid var(--line)}
+.tmv.short{aspect-ratio:9/12}.thv iframe{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}.bpost .twitter-tweet{margin:0!important}
+.bnopost{font-size:13px;background:var(--panel);border-radius:10px;padding:8px 10px}
+.bmr{display:flex;flex-direction:column;gap:12px}.bmd{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:200px 1fr;background:light-dark(#fffcf0,#1d1b10)}
+.bmd .mc{aspect-ratio:4/5;font-size:11px;padding:12px 10px}.bmd .mc p:first-child{font-size:15px}.bmd .tcb{padding:10px 12px}
+details.lessons summary{cursor:pointer}
+@media(max-width:1000px){.bmrow,.tph2{grid-template-columns:1fr}.tph2{display:none}.bmd{grid-template-columns:1fr}}
 .tsub{display:flex;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
 .tsub button{border:0;background:none;color:var(--sub);font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tsub button[aria-pressed=true]{background:var(--y);color:#17171a}.tsub small{opacity:.65}
@@ -817,28 +829,56 @@ function renderTrend(){
     const card = d => d.card_style === "카톡 대화"
       ? `<div class="mc kakao">${d.card.map((l, i) => `<div class="bub ${i % 2 ? "r" : ""}">${bold(l)}</div>`).join("")}</div>`
       : `<div class="mc ${({"검정 공지": "black", "흰 공지": "white", "노랑 브랜드": "yellow", "뉴스 속보": "news", "메모장": "memo"})[d.card_style] || "black"}">${d.card_style === "뉴스 속보" ? `<div class="brk">속보</div>` : ""}${d.card.map(l => `<p>${bold(l)}</p>`).join("")}<div class="mlogo">🐢 STEADY365</div></div>`;
-    $("tbody").innerHTML = subBar + (!(BM.formats || []).length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : `
-      <h3 class="sh">🏷️ 브랜드들이 지금 따라 하는 밈 형식 <small class="note">하나의 틀을 여러 브랜드가 자기 이야기로 바꿔 올리는 것</small></h3>
-      <div class="tgrid">${BM.formats.map(f => `<article class="tcard bm"><div class="tcb">
-        <h4>${esc(f.name)}</h4>
-        <div class="tmeta"><span class="ht">${"🔥".repeat(f.heat)}</span><span class="k">우리와 맞음 ${"★".repeat(f.fit)}${"☆".repeat(5 - f.fit)}</span></div>
-        <p class="tw"><b>시작</b> ${esc(f.origin)}</p><p class="tw"><b>방식</b> ${esc(f.how)}</p>
-        <div class="tpl-box"><b>따라 할 틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div>
-        <div class="note">⏱ ${esc(f.fresh)}</div>
-        ${f.brands.length ? `<div class="bms"><b>이미 한 곳</b>${f.brands.map(b => `<div>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>` : `<b>${esc(b.name)}</b>`} <span class="note">${esc(b.what)}</span></div>`).join("")}</div>` : ""}
-        ${f.caution ? `<div class="cau">⚠️ ${esc(f.caution)}</div>` : ""}
-      </div></article>`).join("")}</div>
-      ${(BM.lessons || []).length ? `<div class="lessons"><b>💡 교육 브랜드가 재밌게 퍼지는 법 (오늘 사례에서)</b><ul>${BM.lessons.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
-      <h3 class="sh">🐢 우리 스티디 초안 ${OD.length}개 <small class="note">바로 올릴 수 있게 완성한 글 · 마음에 드는 걸 말씀해 주시면 인스타 시안으로 만들어요</small></h3>
-      <div class="tgrid od">${OD.map(d => `<article class="tcard">${card(d)}<div class="tcb">
+    const fmts = BM.formats || [], norm = x => String(x || "").replace(/\s|[〈〉<>'"‘’“”·:]/g, "");
+    const mine = (d, name) => norm(d.format) === norm(name) || norm(d.format).includes(norm(name)) || norm(name).includes(norm(d.format));
+    const draftCard = d => `<article class="bmd">${card(d)}<div class="tcb">
         <h4>${esc(d.title)}</h4>
-        <div class="tmeta"><span class="chit">${esc(d.slot)}</span><span class="k">${esc(d.kind)}</span><span class="k">${esc(d.format)}</span></div>
+        <div class="tmeta"><span class="chit">${esc(d.slot)}</span><span class="k">${esc(d.kind)}</span></div>
         <div class="tidea"><b>📚 배울 거리</b><div>${esc(d.lesson)}</div><b>🚀 왜 퍼질까</b><div>${esc(d.why_viral)}</div></div>
         <div class="note">🛠 ${esc(d.effort)}</div>
-        <details class="tmore"><summary>인스타 캡션 · 쓰레드 글 보기</summary>
+        <details class="tmore"><summary>인스타 캡션 · 쓰레드 글</summary>
           <p><b>인스타 캡션</b> ${cpBtn(d.caption)}</p><div class="tpt">${esc(d.caption)}</div>
-          <p><b>쓰레드</b> ${cpBtn(d.threads)}</p><div class="tpt">${esc(d.threads)}</div></details>
-      </div></article>`).join("")}</div>`);
+          <p><b>쓰레드</b> ${cpBtn(d.threads)}</p><div class="tpt">${esc(d.threads)}</div></details></div></article>`;
+    const brandPost = b => {
+      const u = b.url || "", head = `<figcaption><b>${esc(b.name)}</b>${b.post && b.post.likes != null ? ` <span class="note">❤️ ${num(b.post.likes)} · 💬 ${num(b.post.comments)}${b.post.at ? " · " + esc(b.post.at) : ""}</span>` : ""}<div class="note">${esc(b.what)}</div></figcaption>`;
+      const ig = (b.post && b.post.permalink) || (u.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel)\/[\w-]+/) ? u : "");
+      const yt = (u.match(/(?:youtu\.be\/|shorts\/|[?&]v=)([\w-]{11})/) || [])[1];
+      const x = u.match(/(?:x|twitter)\.com\/\w+\/status\/\d+/);
+      const th = u.match(/threads\.(?:com|net)\/@[\w.]+\/post\/[\w-]+/);
+      if (ig) return `<figure class="bpost">${head}<div class="rm"><iframe src="${esc(embedUrl(ig))}" loading="lazy" scrolling="no" title="${esc(b.name)} 게시물"></iframe></div></figure>`;
+      if (yt) return `<figure class="bpost">${head}<div class="tmed"><button class="tmv ${u.includes("shorts") ? "short" : ""}" data-yt="${esc(yt)}" style="background-image:url('https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg')"><span>▶</span></button></div><a class="note" href="${esc(u)}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></figure>`;
+      if (x) return `<figure class="bpost">${head}<blockquote class="twitter-tweet" data-lang="ko" data-dnt="true"><a href="https://twitter.com/${esc(x[0].split("/").slice(1).join("/"))}">게시물 불러오는 중… (X에서 보기 ↗)</a></blockquote></figure>`;
+      if (th) return `<figure class="bpost">${head}<div class="thv"><iframe src="https://www.${esc(th[0])}/embed" loading="lazy" title="${esc(b.name)} 쓰레드"></iframe></div></figure>`;
+      return `<div class="bnopost"><b>${esc(b.name)}</b> <span class="note">${esc(b.what)}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">보러 가기 ↗</a>` : ""}</div>`;
+    };
+    const bd = OD.filter(d => (d.based_on || "브랜드 밈") === "브랜드 밈"), td = OD.filter(d => d.based_on === "오늘 트렌드");
+    const rows = [];
+    if (bmode === "brand") {
+      fmts.forEach(f => rows.push([`<div class="bmo"><div class="bmh"><h4>${esc(f.name)}</h4><span class="ht">${"🔥".repeat(f.heat)}</span><span class="k">우리와 맞음 ${"★".repeat(f.fit)}</span></div>
+          <p class="tw">${esc(f.how)}</p>
+          <details class="tmore"><summary>어디서 시작됐나 · 따라 할 틀 · 조심할 점</summary><p><b>시작</b> ${esc(f.origin)}</p><div class="tpl-box"><b>따라 할 틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div><p class="note">⏱ ${esc(f.fresh)}</p>${f.caution ? `<p class="cau">⚠️ ${esc(f.caution)}</p>` : ""}</details>
+          ${f.brands.length ? `<div class="bposts">${f.brands.map(brandPost).join("")}</div>` : `<div class="note">아직 확인한 브랜드 게시물이 없어요</div>`}</div>`,
+        bd.filter(d => mine(d, f.name))]));
+      const used = new Set(rows.flatMap(r => r[1]));
+      const rest = bd.filter(d => !used.has(d)); if (rest.length) rows.push([`<div class="bmo"><h4>그 밖의 형식</h4></div>`, rest]);
+    } else {
+      const items = trend.items;
+      const groups = [];
+      td.forEach(d => { const it = items.find(i => mine(d, i.title)); const g = groups.find(x => x.it === it); g ? g.ds.push(d) : groups.push({it, ds: [d]}); });
+      groups.forEach(({it, ds}) => { const v = it && ((it.media || {}).videos || [])[0];
+        rows.push([it ? `<div class="bmo"><div class="bmh"><h4>${esc(it.title)}</h4><span class="ht">${"🔥".repeat(it.heat)}</span><span class="k">${esc(it.kind)}</span></div>
+          ${v ? `<div class="tmed"><button class="tmv" data-yt="${esc(v.id)}" style="background-image:url('${esc(v.thumb)}')"><span>▶</span></button></div>` : ""}
+          <p class="tw">${esc(it.what)}</p><p class="note">${esc(it.why_hot)}</p></div>` : `<div class="bmo"><h4>${esc(ds[0].format)}</h4></div>`, ds]); });
+    }
+    $("tbody").innerHTML = subBar + (!fmts.length && !OD.length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : `
+      <div class="tfil">${[["brand", `🏷️ 브랜드들이 하는 밈 따라하기 ${bd.length}`], ["trend", `🔥 오늘 트렌드로 직접 만들기 ${td.length}`]].map(([k, l]) => `<button data-bmode="${k}" aria-pressed="${bmode === k}">${l}</button>`).join("")}</div>
+      ${(BM.lessons || []).length ? `<details class="lessons"><summary><b>💡 교육 브랜드가 재밌게 퍼지는 법</b> (오늘 사례에서)</summary><ul>${BM.lessons.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}
+      <div class="bmgrid"><div class="tph2"><b>${bmode === "brand" ? "원본 — 브랜드들이 실제로 올린 것" : "원본 — 오늘의 트렌드"}</b><b>우리 스티디 버전</b></div>
+      ${rows.map(([l, ds]) => `<div class="bmrow"><div>${l}</div><div class="bmr">${ds.length ? ds.map(draftCard).join("") : `<div class="empty">이 원본으로 만든 초안이 아직 없어요</div>`}</div></div>`).join("")}</div>`);
+    if (document.querySelector("#tbody .twitter-tweet")) {
+      if (window.twttr && twttr.widgets) twttr.widgets.load($("tbody"));
+      else if (!document.getElementById("twjs")) { const sc = document.createElement("script"); sc.id = "twjs"; sc.async = true; sc.src = "https://platform.twitter.com/widgets.js"; document.head.appendChild(sc); }
+    }
     return;
   }
   if (tsub === "google") {
@@ -888,12 +928,13 @@ function renderTrend(){
       </div></article>`).join("")}</div>
     `;
 }
-let tkind = "전체", tsub = "meme";
+let tkind = "전체", tsub = "meme", bmode = "brand";
 $("tbody").addEventListener("click", e => {
   const k = e.target.closest("button[data-tk]"); if (k) { tkind = k.dataset.tk; renderTrend(); return; }
   const sb = e.target.closest("button[data-tsub]"); if (sb) { tsub = sb.dataset.tsub; renderTrend(); return; }
+  const bmb = e.target.closest("button[data-bmode]"); if (bmb) { bmode = bmb.dataset.bmode; renderTrend(); return; }
   const y = e.target.closest("[data-yt]"); if (!y) return;
-  const box = y.closest(".tcard").querySelector(".tmed") || y.parentElement;
+  const box = (y.closest(".tcard") || y.closest(".bmo") || y.parentElement).querySelector(".tmed") || y.parentElement;
   box.innerHTML = `<div class="tplay"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe></div><button class="tback" data-back>✕ 닫기</button>`;
 });
 $("tbody").addEventListener("click", e => { if (e.target.closest("[data-back]")) renderTrend(); });
