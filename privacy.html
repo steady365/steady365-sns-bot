@@ -26,6 +26,7 @@ nav a{margin-right:14px}
 <ul>
 <li><b>회사 계정 정보</b>: 회사 인스타그램·쓰레드 계정의 ID와 접근 토큰. 게시물 발행과 자사 계정 성과 확인에만 씁니다. 토큰은 암호화된 저장소(GitHub Secrets)에 보관하며 공개하지 않습니다.</li>
 <li><b>공개 게시물 정보</b>: Instagram 그래프 API(해시태그 검색, 비즈니스 계정 조회)로 받은 <u>공개된</u> 게시물의 링크, 캡션, 좋아요·댓글 수, 게시 형식, 게시 시각. 콘텐츠 기획을 위한 통계와 참고 자료로만 씁니다.</li>
+<li><b>쓰레드 공개 글 정보</b>: Threads API 키워드 검색(threads_keyword_search)으로 받은 <u>공개된</u> 쓰레드 글의 링크, 본문, 작성 계정 아이디, 게시 형식, 게시 시각. 어학·경제 분야에서 어떤 글이 반응이 좋은지 집계하는 데만 씁니다. 회사 관리자만 보는 내부 대시보드에만 표시하고 외부에 다시 게시하지 않습니다.</li>
 </ul>
 <p>해시태그 검색 결과에는 게시자의 아이디·이름·프로필 사진 같은 개인 식별 정보가 포함되지 않으며, 회사도 이를 따로 수집하지 않습니다. 개인 사용자에게 연락하거나, 개인을 추적·프로파일링하거나, 데이터를 판매·제공하지 않습니다.</p>
 
@@ -62,6 +63,7 @@ nav a{margin-right:14px}
 <ul>
 <li><b>Our own account data</b>: the ID and access token of our Instagram/Threads accounts, used only to publish our posts and read our own insights. Tokens are stored in encrypted secrets (GitHub Secrets) and never published.</li>
 <li><b>Public media data</b>: for <u>public</u> posts returned by the Instagram Graph API (Hashtag Search and Business Discovery): permalink, caption, like and comment counts, media type and timestamp. Used only for aggregate statistics and as content-planning references.</li>
+<li><b>Public Threads posts</b>: for <u>public</u> Threads posts returned by the Threads API Keyword Search (threads_keyword_search): permalink, text, author username, media type and timestamp. Used only to aggregate which language-learning and economy posts get strong engagement, shown only on our internal dashboard for our administrators, and never republished.</li>
 </ul>
 <p>Hashtag Search results do not include the poster’s username, name or profile picture, and we do not collect them separately. We never contact, track or profile individual users, and we never sell or share this data.</p>
 
