@@ -1,0 +1,2879 @@
+{
+ "summary": "연말 분위기 속 산타 카리나·베스티 역주행·틱톡 결산 등 SNS 놀이거리가 뜨겁고, 경제·AI 쪽에서는 연준 매파 금리 인상과 '슈퍼 목요일', 기대수명 84세, AI 커닝 이슈가 화제예요.",
+ "items": [
+  {
+   "title": "산타 카리나",
+   "kind": "인물·화제",
+   "what": "에스파 카리나가 11/28 팬미팅에서 빨간 벨벳 산타 드레스를 입고 무대에 섰어요. 이 의상은 프리오더로 정식 판매돼요.",
+   "why_hot": "직캠이 950만 회를 넘었고 커뮤니티에 각도별 영상과 움짤이 밤새 올라왔어요. 기사 제목에 증시 용어 '산타랠리'까지 쓰였어요.",
+   "where": "직캠(유튜브·X) → 커뮤니티 → 기사",
+   "when": "11월 28일부터",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.osen.co.kr/article/G1112916656",
+     "site": "osen.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.hankyung.com/article/2026120115517",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://economist.co.kr/article/view/ecn202612060007",
+     "site": "economist.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "산타랠리(Santa Claus rally)가 진짜 무슨 뜻? — 토끼 '카리나 랠리?', 거북이가 연말 주가 상승을 뜻하는 경제 용어라고 설명"
+    },
+    {
+     "slot": "영어",
+     "idea": "Santa Claus rally 한 표현으로 영어+경제 지식 함께 배우기 캐러셀"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "연예인 사진·영상 사용 금지. 성희롱 댓글 논란도 보도됐으니(엑스포츠뉴스) 노출 중심 2차 활용은 피하기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "hgQBFi5iYxY",
+      "title": "게임캐릭터 같다며 반응 폭발한 토끼귀 산타 카리나",
+      "channel": "차트충",
+      "thumb": "https://i.ytimg.com/vi/hgQBFi5iYxY/hqdefault.jpg",
+      "at": "2026-11-29"
+     },
+     {
+      "id": "g4kW17AX3fk",
+      "title": "카리나 산타복, 17만원이면 사겠다? | 아이돌 플래닛",
+      "channel": "아이돌플래닛",
+      "thumb": "https://i.ytimg.com/vi/g4kW17AX3fk/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "GcycM79uD5M",
+      "title": "에스파 산타카리나 세로직캠 \"KISS N TELL\" 팬미팅 aespa KARINA FANCAM [MY 보고싶다 ae가] 261128",
+      "channel": "사악키",
+      "thumb": "https://i.ytimg.com/vi/GcycM79uD5M/hqdefault.jpg",
+      "at": "2026-11-28"
+     },
+     {
+      "id": "IrTQmdQVmew",
+      "title": "남녀 다 홀린 산타 카리나",
+      "channel": "핫티",
+      "thumb": "https://i.ytimg.com/vi/IrTQmdQVmew/hqdefault.jpg",
+      "at": "2026-12-02"
+     }
+    ],
+    "images": [
+     {
+      "src": "http://file.osen.co.kr/article_thumb/2026/11/29/202611291823775183_6b0befa7e9c4d_300x.png",
+      "link": "https://www.osen.co.kr/article/G1112916656",
+      "site": "osen.co.kr"
+     },
+     {
+      "src": "https://img.hankyung.com/photo/202612/01.46600067.1.jpg",
+      "link": "https://www.hankyung.com/article/2026120115517",
+      "site": "hankyung.com"
+     },
+     {
+      "src": "https://economist.co.kr/data/ecn/image/2026/12/06/ecn20261206000008.800x.0.png",
+      "link": "https://economist.co.kr/article/view/ecn202612060007",
+      "site": "economist.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "베스티 '연애의 조건' 13년 만의 역주행",
+   "kind": "노래·춤",
+   "what": "2013년 곡 '연애의 조건'이 다시 떠서 베스티 멤버들이 완전체로 다시 모였어요. 내년 3월 신보를 잠정 목표로 하고 있어요.",
+   "why_hot": "하츠투하츠가 역주행을 이끌었고 빌보드 글로벌 200에 3주 연속 올랐어요. 유퀴즈 출연으로 12월 1주차 예능 출연자 화제성 1위를 했고, '인당 1억 빚, 카레집 알바' 사연도 화제예요.",
+   "where": "유튜브·커뮤니티·예능(유퀴즈)",
+   "when": "12월 초",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.news1.kr/entertain/music/6377114",
+     "site": "news1.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.tenasia.co.kr/article/2026120258064",
+     "site": "tenasia.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024276",
+     "site": "spotvnews.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "13년 버틴 꾸준함 — '13년 전 오늘 내가 외운 단어는?' 거북이 꾸준함 챌린지 릴스"
+    },
+    {
+     "slot": "영어",
+     "idea": "역주행을 영어로? — chart comeback 표현 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "연예인 사진·영상 사용 금지, 음원 사용 시 저작권 주의. 빚 사연은 조롱 없이 다루기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "Nh2XM0j3TD0",
+      "title": "베스티, 성공의 조건 찾았다..'연애의 조건' 13년 만에 역주행 / 굿모닝연예 / SBS 모닝와이드",
+      "channel": "SBS 뉴스",
+      "thumb": "https://i.ytimg.com/vi/Nh2XM0j3TD0/hqdefault.jpg",
+      "at": "2026-11-09"
+     },
+     {
+      "id": "eNt_CEtjfp0",
+      "title": "비운의 걸그룹 베스티, '연애의 조건'으로 13년 만에 역주행 [자막뉴스] / 채널A",
+      "channel": "채널A News",
+      "thumb": "https://i.ytimg.com/vi/eNt_CEtjfp0/hqdefault.jpg",
+      "at": "2026-11-10"
+     },
+     {
+      "id": "PXvE0DKRTD4",
+      "title": "[#유퀴즈온더블럭] 13년 만의 〈연애의 조건〉 역주행 신화✨ 해체 후에도 놓지 않았던 꿈을 향한 베스티의 진심💗",
+      "channel": "tvN D ENT",
+      "thumb": "https://i.ytimg.com/vi/PXvE0DKRTD4/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "3WaZ2PVHOdk",
+      "title": "베스티 연애의 조건 l 13년 만에 떡상한 역주행 이유 정리 #베스티 #연애의조건 #역주행",
+      "channel": "후이톡",
+      "thumb": "https://i.ytimg.com/vi/3WaZ2PVHOdk/hqdefault.jpg",
+      "at": "2026-11-05"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.tenasia.co.kr/photo/202612/BF.46617492.1.jpg",
+      "link": "https://www.tenasia.co.kr/article/2026120258064",
+      "site": "tenasia.co.kr"
+     },
+     {
+      "src": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1024276_2051709_3112.jpg",
+      "link": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024276",
+      "site": "spotvnews.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "어벤져스: 둠스데이",
+   "kind": "인물·화제",
+   "what": "마블 영화로 12월 16일 한국에서 전 세계 최초로 개봉해요(북미는 12/18). 예매는 3일부터 시작했어요.",
+   "why_hot": "새 예고편 클립 분석 영상과 공식 영상이 유튜브 급상승 2위·11위(677만 회)에 올랐어요.",
+   "where": "유튜브·영화 커뮤니티",
+   "when": "12월 3일 예매 시작 이후",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://news.jkn.co.kr/post/1142205",
+     "site": "news.jkn.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://muko.kr/movietalk/21738791",
+     "site": "muko.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "Doomsday 뜻 + 마블 대사로 영어 공부 릴스"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "세계 최초 개봉국 한국 — 개봉일(12/16) 맞춤 뉴스 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 2,
+     "title": "와.. 이건 진짜 소름 돋았습니다... ≪어벤져스: 둠스데이≫ 새로운 예고편 클립 분석 & 떡밥 총정리",
+     "detail": "조회 1,623,382",
+     "url": "https://www.youtube.com/watch?v=Tu6vheGR9e4"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 11,
+     "title": "Avengers: Doomsday | In Theaters December 18",
+     "detail": "조회 6,770,574",
+     "url": "https://www.youtube.com/watch?v=iUmHyeNfcXo"
+    }
+   ],
+   "caution": "영화 스틸·예고편·배우 사진 사용 금지, 대사 인용은 짧게.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "iUmHyeNfcXo",
+      "title": "Avengers: Doomsday | In Theaters December 18",
+      "channel": "유튜브 인급동 11위",
+      "thumb": "https://i.ytimg.com/vi/iUmHyeNfcXo/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "Oae1ZnQ15gQ",
+      "title": "[어벤져스: 둠스데이] 메인 예고편",
+      "channel": "MarvelKorea",
+      "thumb": "https://i.ytimg.com/vi/Oae1ZnQ15gQ/hqdefault.jpg",
+      "at": "2026-11-23"
+     },
+     {
+      "id": "M8Xl79IdOTc",
+      "title": "둠스데이 속 유일한 희망이라는 의외의 어벤져스 멤버",
+      "channel": "무비체인",
+      "thumb": "https://i.ytimg.com/vi/M8Xl79IdOTc/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "Tu6vheGR9e4",
+      "title": "와.. 이건 진짜 소름 돋았습니다... ≪어벤져스: 둠스데이≫ 새로운 예고편 클립 분석 & 떡밥 총정리",
+      "channel": "무비띵크_Movie Think",
+      "thumb": "https://i.ytimg.com/vi/Tu6vheGR9e4/hqdefault.jpg",
+      "at": "2026-12-06"
+     }
+    ],
+    "images": []
+   }
+  },
+  {
+   "title": "연준 '매파' 금리 인상 + 슈퍼 목요일",
+   "kind": "경제·AI",
+   "what": "시장은 연준의 12월 0.25%p 인상을 사실상 확정으로 보며, 인상 시 기준금리는 4.00~4.25%가 돼요. FOMC 결과는 10일(현지시간) 발표돼요.",
+   "why_hot": "설문에서 84%가 12월 인상, 71%가 내년 1월 추가 인상을 예상했어요. 코스피는 9일 5,260.88(-1.27%)로 마감했고, 원·달러 환율은 12/8 기준 1,320.20원이에요.",
+   "where": "경제 기사·구글 검색",
+   "when": "12월 초",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://view.asiae.co.kr/article/2026120812255716697",
+     "site": "view.asiae.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.dt.co.kr/article/12099793",
+     "site": "dt.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000091718",
+     "site": "jnilbo.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "매파 hawk vs 비둘기파 dove — 거북이·토끼가 매·비둘기 가면 쓴 동물 캐릭터 카드"
+    },
+    {
+     "slot": "영어",
+     "idea": "25bp 인상을 영어로? — rate hike 표현 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 2,
+     "title": "매파",
+     "detail": "검색 100+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    },
+    {
+     "chart": "구글 트렌드",
+     "rank": 8,
+     "title": "미국",
+     "detail": "검색 200+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "투자 권유로 읽히지 않게 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "snZh0XRmzyo",
+      "title": "“금리 올리면 주가도 집값도 폭락?”…‘슈퍼 목요일’ 주목 [잇슈 머니] / KBS 2026.11.23.",
+      "channel": "KBS News",
+      "thumb": "https://i.ytimg.com/vi/snZh0XRmzyo/hqdefault.jpg",
+      "at": "2026-11-22"
+     },
+     {
+      "id": "ch3CX6JF7TE",
+      "title": "[이슈&피플] 한은, 추가 금리 인상 시사…'매파적 점도표' 시장 영향은? / 강인수 / 숙명여대 경제학부 교수",
+      "channel": "매일경제TV",
+      "thumb": "https://i.ytimg.com/vi/ch3CX6JF7TE/hqdefault.jpg",
+      "at": "2026-11-26"
+     },
+     {
+      "id": "Mk0UgWMPtc8",
+      "title": "12월 10일 슈퍼 목요일, 주식·대출이자 갈린다 #Shorts",
+      "channel": "머니버스",
+      "thumb": "https://i.ytimg.com/vi/Mk0UgWMPtc8/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "ArW7I0hsUGE",
+      "title": "오픈AI발 악재에 \"아시아 시장 길들이려는 의심도\"…미 연준, 내년 초 공격적인 금리 인상 가능성은? / 머니버스 / SBS / 뉴스브리핑",
+      "channel": "SBS 뉴스",
+      "thumb": "https://i.ytimg.com/vi/ArW7I0hsUGE/hqdefault.jpg",
+      "at": "2026-12-07"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cphoto.asiae.co.kr/listimglink/1/2026071504434646114_1784058227.jpg",
+      "link": "https://view.asiae.co.kr/article/2026120812255716697",
+      "site": "view.asiae.co.kr"
+     },
+     {
+      "src": "https://wimg.dt.co.kr/news/cms/2026/12/09/rcv.YNA.20261209.PYH2026120918010001300_R.jpg",
+      "link": "https://www.dt.co.kr/article/12099793",
+      "site": "dt.co.kr"
+     },
+     {
+      "src": "https://cdn.jnilbo.com/news/photo/202612/90000091718_629501_1810.jpg",
+      "link": "https://www.jnilbo.com/news/articleView.html?idxno=90000091718",
+      "site": "jnilbo.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "내 새끼의 연애3",
+   "kind": "드라마·예능",
+   "what": "연예인 자녀들이 나오는 연애 예능이에요. 이번 회에는 이재시·임혜인·전지우가 이승훈 한 명에게 몰려 '선착순 데이트'가 벌어졌고, 이준수는 데이트 중 잠들었어요.",
+   "why_hot": "세 출연자가 한 명에게 몰린 '선착순 데이트' 전개가 화제가 돼 구글 트렌드 3위에 올랐어요.",
+   "where": "구글 검색·기사·커뮤니티",
+   "when": "12월 초",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16297034",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://news.jkn.co.kr/post/1154391",
+     "site": "news.jkn.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.starnewskorea.com/broadcast-show/2026/12/03/2026120221053453948",
+     "site": "starnewskorea.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "'선착순'을 영어로? — first come, first served"
+    },
+    {
+     "slot": "일본어",
+     "idea": "先着順(せんちゃくじゅん) 읽기 카드 — 토끼가 거북이를 두고 선착순 데이트 패러디 컷"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 3,
+     "title": "내 새끼의 연애",
+     "detail": "검색 500+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "출연자(연예인 자녀) 사진·영상 사용 금지, 특정 출연자 비하 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "mA_DzKfs95Q",
+      "title": "💞5회 선공개ㅣ1:1 대화의 여파?! 헛헛한 내 새끼 3인방의 침묵의 먹방 [내 새끼의 연애3] 매주 (수) 저녁 8시 E채널 본방송",
+      "channel": "E채널",
+      "thumb": "https://i.ytimg.com/vi/mA_DzKfs95Q/hqdefault.jpg",
+      "at": "2026-12-04"
+     },
+     {
+      "id": "cQRk761SLho",
+      "title": "💞5회 예고ㅣ가까워진 줄 알았는데... 엇갈리는 내 새끼들의 마음?! [내 새끼의 연애3] 매주 (수) 저녁 8시 E채널 본방송",
+      "channel": "E채널",
+      "thumb": "https://i.ytimg.com/vi/cQRk761SLho/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "sOyUg9NkWH4",
+      "title": "[#내새끼의연애3] (선공개) 하필이면 룸메끼리..😢 어쩐지 생각이 많은 밤을 보내는 내 새끼들🌠",
+      "channel": "디글 :Diggle",
+      "thumb": "https://i.ytimg.com/vi/sOyUg9NkWH4/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "RX6W9DQN4G8",
+      "title": "[#내새끼의연애3] 능글美 상문 VS. 진중美 승훈💥 상반된 매력을 가진 두 남자 중 재시의 마음이 향하는 곳은⁉",
+      "channel": "디글 :Diggle",
+      "thumb": "https://i.ytimg.com/vi/RX6W9DQN4G8/hqdefault.jpg",
+      "at": "2026-12-03"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16297034_2112186_956_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16297034",
+      "site": "topstarnews.net"
+     },
+     {
+      "src": "https://image.starnewskorea.com/i/og169/21/2026/12/2026120221053453948_1.jpg",
+      "link": "https://www.starnewskorea.com/broadcast-show/2026/12/03/2026120221053453948",
+      "site": "starnewskorea.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "굿파트너2",
+   "kind": "드라마·예능",
+   "what": "장나라가 12월 1주차 드라마 출연자 화제성 1위(6.30%)를 했고 작품 화제성도 1위예요. '외도녀 응징 이혼쇼' 전개가 화제예요.",
+   "why_hot": "이혼쇼 전개가 화제고, 김혜윤 캐릭터를 두고 시청자 평가가 갈려요.",
+   "where": "기사·커뮤니티",
+   "when": "12월 1주차",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.mt.co.kr/entertainment/2026/12/08/2026120810097248233",
+     "site": "mt.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16296358",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.sportsworldi.com/newsView/20261208507120?OutUrl=google",
+     "site": "sportsworldi.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "드라마로 배우는 법정 영어 — alimony, custody, settlement"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "배우 사진·드라마 장면 사용 금지. 캐릭터 평가가 갈리니 한쪽 편들기 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "BB4q7GAa_3k",
+      "title": "차은경 사랑해 김재희 사랑해 김지상 끔찍해 #굿파트너2 #GoodPartner2 #sbsdrama",
+      "channel": "SBS 스브스 Drama",
+      "thumb": "https://i.ytimg.com/vi/BB4q7GAa_3k/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "Rj0X17QGktg",
+      "title": "49금 부부 은밀한 ㅅ생활의 속사정, ≪굿파트너2≫ 1~2화 몰아보기 🔥 이혼 전문 변호사 \"장나라, 이혼의 신\"이 각종 빌런 남편 아내를 '이혼의 기술'로 참교육시켜버리는 띵작",
+      "channel": "김시선",
+      "thumb": "https://i.ytimg.com/vi/Rj0X17QGktg/hqdefault.jpg",
+      "at": "2026-11-22"
+     },
+     {
+      "id": "TzVSsmKwCYc",
+      "title": "[6회 예고] \"미쳤어, 네가 제정신이야?\" 결국 김지상의 이혼 사건을 맡게 된 차은경 그리고 딸 재희를 지키기 위한 본격적인 반격🔥 | 굿파트너2 | SBS",
+      "channel": "SBS ",
+      "thumb": "https://i.ytimg.com/vi/TzVSsmKwCYc/hqdefault.jpg",
+      "at": "2026-12-04"
+     },
+     {
+      "id": "ap22aOM7hog",
+      "title": "인과응보 제대로 당한 지승현과 딸을 지키려는 장나라🔥 #굿파트너2 #GoodPartner2 #sbsdrama",
+      "channel": "SBS 스브스 Drama",
+      "thumb": "https://i.ytimg.com/vi/ap22aOM7hog/hqdefault.jpg",
+      "at": "2026-12-05"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=1770,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026120810097248233_1.jpg",
+      "link": "https://www.mt.co.kr/entertainment/2026/12/08/2026120810097248233",
+      "site": "mt.co.kr"
+     },
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16296358_2111296_5232_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16296358",
+      "site": "topstarnews.net"
+     },
+     {
+      "src": "https://www.sportsworldi.com/content/image/2026/12/08/20261208507119.png",
+      "link": "https://www.sportsworldi.com/newsView/20261208507120?OutUrl=google",
+      "site": "sportsworldi.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "코드 쿤스트 'Love is Blind (Feat. 정국)'",
+   "kind": "노래·춤",
+   "what": "12/3에 나온 코드 쿤스트 정규 6집 'Prankstar'의 더블 타이틀곡이에요. 김고은이 비주얼 아트워크 영상에 출연했어요.",
+   "why_hot": "BTS 정국 피처링으로 유튜브 급상승 15위(924만 회)에 올랐어요.",
+   "where": "유튜브·음원 사이트",
+   "when": "12월 3일부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16294134",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://music.bugs.co.kr/track/6520369",
+     "site": "music.bugs.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "일본어",
+     "idea": "Love is blind를 일본어로? — 恋は盲目 비교 카드"
+    },
+    {
+     "slot": "중국어",
+     "idea": "情人眼里出西施 — 'Love is blind'와 닮은 중국어 속담"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 15,
+     "title": "Love is Blind (Feat. Jung Kook of BTS)",
+     "detail": "조회 9,243,443",
+     "url": "https://www.youtube.com/watch?v=12s3TIigzeI"
+    }
+   ],
+   "caution": "음원·뮤직비디오·연예인 사진 사용 금지, 가사 인용 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "12s3TIigzeI",
+      "title": "Love is Blind (Feat. Jung Kook of BTS)",
+      "channel": "CODE KUNST - Topic",
+      "thumb": "https://i.ytimg.com/vi/12s3TIigzeI/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "mDox3GWjhuQ",
+      "title": "CODE KUNST 'Love Is Blind (feat. Jung Kook)' Lyrics (정국 Love Is Blind 가사) [Color Coded_Eng]",
+      "channel": "ShadowByYoongi",
+      "thumb": "https://i.ytimg.com/vi/mDox3GWjhuQ/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "8FoTb2KZGK0",
+      "title": "정국님이 피처링할 줄 모르고 작업했던 곡  | 코드쿤스트 - Love Is Blind (Feat. Jung Kook of BTS) 비하인드 (Eng Sub)",
+      "channel": "CHILL THE WORLD",
+      "thumb": "https://i.ytimg.com/vi/8FoTb2KZGK0/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "92wDWBoOJuw",
+      "title": "방송 한 번 없이 70개 나라 1위…정국이 부른 코드 쿤스트 'Love is Blind'가 이렇게 퍼진 이유",
+      "channel": "신비한 외계인사전",
+      "thumb": "https://i.ytimg.com/vi/92wDWBoOJuw/hqdefault.jpg",
+      "at": "2026-12-05"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16294134_2109132_83_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16294134",
+      "site": "topstarnews.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "SLL (SOOP 스트리머 롤 리그)",
+   "kind": "인물·화제",
+   "what": "SOOP 스트리머들이 하는 롤 리그예요. T1에서 롤드컵 3연속 우승을 함께한 '톰' 임재현이 김민교 팀 감독을 맡았어요.",
+   "why_hot": "'칸·클리드·톰의 미드가 페이커에서 김민교가 됐다'는 드립이 커뮤니티에 돌고, 관련 영상이 유튜브 급상승 3·6·12위 등에 올랐어요. 참가팀은 9일 확정됐어요.",
+   "where": "유튜브·SOOP·에펨코리아",
+   "when": "12월 초",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.gameple.co.kr/news/articleView.html?idxno=217198",
+     "site": "gameple.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.fmkorea.com/10625954613",
+     "site": "fmkorea.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "내 단어장이 토익에서 ○○가 됨 — '미드가 페이커에서 김민교가 됨' 문장 틀 밈 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 3,
+     "title": "미드가 페이커에서 김민교가 된 톰 감독님｜SLL EP.01",
+     "detail": "조회 839,676",
+     "url": "https://www.youtube.com/watch?v=VKgM3TR0bds"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 6,
+     "title": "찐텐 싸움 후.. 확 달라진 경기력, \"싸워야 강해지는 팀\"  | 2026 SLL WINTER EP.05",
+     "detail": "조회 428,477",
+     "url": "https://www.youtube.com/watch?v=9cFAjZBQCT8"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 12,
+     "title": "\"이게 팀이야?!!\" 취임 하루만에 단장님 폭발 ㄷㄷㄷ│2026 SLL EP.04",
+     "detail": "조회 254,930",
+     "url": "https://www.youtube.com/watch?v=B-DUoTNNjv8"
+    }
+   ],
+   "caution": "스트리머·선수 사진·영상 사용 금지. 특정 인물 조롱으로 읽히지 않게.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "B-DUoTNNjv8",
+      "title": "\"이게 팀이야?!!\" 취임 하루만에 단장님 폭발 ㄷㄷㄷ│2026 SLL EP.04",
+      "channel": "유튜브 인급동 12위",
+      "thumb": "https://i.ytimg.com/vi/B-DUoTNNjv8/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "9cFAjZBQCT8",
+      "title": "찐텐 싸움 후.. 확 달라진 경기력, \"싸워야 강해지는 팀\"  | 2026 SLL WINTER EP.05",
+      "channel": "유튜브 인급동 6위",
+      "thumb": "https://i.ytimg.com/vi/9cFAjZBQCT8/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "VKgM3TR0bds",
+      "title": "미드가 페이커에서 김민교가 된 톰 감독님｜SLL EP.01",
+      "channel": "유튜브 인급동 3위",
+      "thumb": "https://i.ytimg.com/vi/VKgM3TR0bds/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "TMoc-Z0FUDQ",
+      "title": "SOOP SLL대회 이 정도면 LCK 아님?",
+      "channel": "롤잘알 한컷",
+      "thumb": "https://i.ytimg.com/vi/TMoc-Z0FUDQ/hqdefault.jpg",
+      "at": "2026-12-05"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.gameple.co.kr/news/photo/202612/217198_251875_550.jpg",
+      "link": "https://www.gameple.co.kr/news/articleView.html?idxno=217198",
+      "site": "gameple.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "이어 온 틱톡 2026",
+   "kind": "사건·이슈",
+   "what": "틱톡이 12/7에 올해 결산을 발표했어요. 국내 인기곡 1위 코르티스 'REDRED', 2위 최예나 'Catch Catch', 3위 에이티즈 'BAD'이고 10곡 중 7곡이 K팝이에요.",
+   "why_hot": "글로벌 아티스트 1위도 코르티스였고, 두쫀쿠(두바이 쫀득 쿠키) 열풍과 '윤정아 챌린지'·'영크크' 밈도 결산에 들어갔어요.",
+   "where": "틱톡·기사",
+   "when": "12월 7일",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.econovill.com/news/articleView.html?idxno=759779",
+     "site": "econovill.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.ddaily.co.kr/page/view/2026120717002725919",
+     "site": "ddaily.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://platum.kr/archives/300399",
+     "site": "platum.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "2026 밈으로 배우는 영어 — 토끼가 올해 밈 소개, 거북이가 영어로 번역하는 연말 결산 캐러셀"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "아티스트 사진·음원 사용 금지.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 1곳) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "9CihVfSfvpk",
+      "title": "틱톡으로 본 올해 우리나라 최고 유행은? [잇슈 컬처] / KBS 2026.12.08.",
+      "channel": "KBS News",
+      "thumb": "https://i.ytimg.com/vi/9CihVfSfvpk/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "2HNjSxE4Yjs",
+      "title": "틱톡 세계 1위·스포티파이 3억! 뉴욕·베를린 거리 점령한 신예 코르티스 #코르티스 #CORTIS #REDRED #스포티파이3억 #빌보드",
+      "channel": "셀럽꾸울",
+      "thumb": "https://i.ytimg.com/vi/2HNjSxE4Yjs/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "uNXHtQfsIWA",
+      "title": "1분안에 2026년 핫했던 노래들을 다 부른다고?!🔥",
+      "channel": "동갑쀼 ",
+      "thumb": "https://i.ytimg.com/vi/uNXHtQfsIWA/hqdefault.jpg",
+      "at": "2026-11-19"
+     },
+     {
+      "id": "KzHwBHesggM",
+      "title": "네이선 에번스 ‘웰러맨’｜첫 틱톡 영상부터 파리 라이브까지",
+      "channel": "そら",
+      "thumb": "https://i.ytimg.com/vi/KzHwBHesggM/hqdefault.jpg",
+      "at": "2026-12-03"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.econovill.com/news/thumbnail/202612/759779_738475_3829_v150.jpg",
+      "link": "https://www.econovill.com/news/articleView.html?idxno=759779",
+      "site": "econovill.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "한국인 기대수명 84세, 역대 최고",
+   "kind": "경제·AI",
+   "what": "국가데이터처가 9일 발표한 2025년 생명표에서 기대수명이 84.0년(+0.3년)으로 역대 최고예요. 남성 81.2년, 여성 86.9년이에요.",
+   "why_hot": "여성 기대수명이 OECD 2위이고, 여아 20명 중 1명은 100세까지 산다는 전망이 나와 구글 트렌드 4위에 올랐어요.",
+   "where": "기사·구글 검색",
+   "when": "12월 9일",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.fnnews.com/news/202612091109570116",
+     "site": "fnnews.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.dailian.co.kr/news/view/1725106/",
+     "site": "dailian.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950248.html",
+     "site": "biz.newdaily.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "84년 인생, 외국어 하루 10분이면 ○○시간 — 장수 동물 거북이와 계산 카드"
+    },
+    {
+     "slot": "영어",
+     "idea": "life expectancy 표현 배우기 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 4,
+     "title": "기대수명",
+     "detail": "검색 500+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "yaUE0VhurSI",
+      "title": "한국인 기대수명 84세 '역대 최고'…여성 OECD 2위·남성 7위 (2025년 생명표) #Shorts",
+      "channel": "실검반장",
+      "thumb": "https://i.ytimg.com/vi/yaUE0VhurSI/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "h_k3ftABMKQ",
+      "title": "지난해 출생아 기대수명 84년 '역대 최고' / YTN 사이언스",
+      "channel": "YTN 사이언스 투데이",
+      "thumb": "https://i.ytimg.com/vi/h_k3ftABMKQ/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "OA9FiRRm15s",
+      "title": "기대수명 84세, 노후가 길어졌다",
+      "channel": "1%의마법",
+      "thumb": "https://i.ytimg.com/vi/OA9FiRRm15s/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "if7f-Nhk03k",
+      "title": "기대수명 84세, 노후가 길어졌다 #Shorts",
+      "channel": "1%의마법",
+      "thumb": "https://i.ytimg.com/vi/if7f-Nhk03k/hqdefault.jpg",
+      "at": "2026-12-09"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://image.fnnews.com/resource/media/image/2026/11/29/202611290602530124_e.jpg",
+      "link": "https://www.fnnews.com/news/202612091109570116",
+      "site": "fnnews.com"
+     },
+     {
+      "src": "https://cdnimage.dailian.co.kr/news/202612/news_1796785650593_1725106_m_1.png",
+      "link": "https://www.dailian.co.kr/news/view/1725106/",
+      "site": "dailian.co.kr"
+     },
+     {
+      "src": "https://image.newdaily.co.kr/site/data/img/2026/12/09/2026120950248_0.jpg?u=20261209141220",
+      "link": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950248.html",
+      "site": "biz.newdaily.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "데블스 플랜3",
+   "kind": "드라마·예능",
+   "what": "이미 끝난 넷플릭스 예능인데도 비드라마 화제성 4주 연속 1위예요(12월 1주차 점유율 6.17%).",
+   "why_hot": "정답 판정 논란이 있었고, 오마이뉴스가 이 프로그램을 대학가 'AI 커닝' 이슈와 엮어 다뤘어요.",
+   "where": "넷플릭스·기사·커뮤니티",
+   "when": "4주 전부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.wikitree.co.kr/articles/1181504",
+     "site": "wikitree.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16297371",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003291273",
+     "site": "ohmynews.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI 없이 풀어보는 두뇌 퀴즈 — 영어 수수께끼 캐러셀, 토끼가 AI 찬스 쓰다 거북이에게 들킴"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "출연자 사진·영상 사용 금지. 정답 판정 논란은 단정하지 않기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "2c0W7SNMUKc",
+      "title": "플레이어도 처음 보는 공간들! 세트 투어 with 현경렬 & 장동민 | 데블스 플랜: 데드 어게인 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아",
+      "thumb": "https://i.ytimg.com/vi/2c0W7SNMUKc/hqdefault.jpg",
+      "at": "2026-12-02"
+     },
+     {
+      "id": "vYWj3yRc_9I",
+      "title": "재재씨, 신의 시험에 통과하셨습니다. | 데블스 플랜 시즌3, 11~14화",
+      "channel": "애매티지",
+      "thumb": "https://i.ytimg.com/vi/vYWj3yRc_9I/hqdefault.jpg",
+      "at": "2026-11-26"
+     },
+     {
+      "id": "eIwxOYmTPHk",
+      "title": "0승에 좌절한 장동민  [데블스플랜3]",
+      "channel": "윸팁",
+      "thumb": "https://i.ytimg.com/vi/eIwxOYmTPHk/hqdefault.jpg",
+      "at": "2026-11-25"
+     },
+     {
+      "id": "pjwr23iRyGc",
+      "title": "넷플릭스 데블스플랜3 정현규 쌉T 모먼트 모음",
+      "channel": "핫이글",
+      "thumb": "https://i.ytimg.com/vi/pjwr23iRyGc/hqdefault.jpg",
+      "at": "2026-11-12"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16297371_2112499_3058_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16297371",
+      "site": "topstarnews.net"
+     },
+     {
+      "src": "https://ojsfile.ohmynews.com/CRI_T_IMG/2026/1204/A0003291273_T.jpg",
+      "link": "https://ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003291273",
+      "site": "ohmynews.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "유령열차 (TRAP CHICK, 하츠네 미쿠·카사네 테토)",
+   "kind": "노래·춤",
+   "what": "한국 보카로 프로듀서 TRAP CHICK이 12/5에 올린 곡이에요. 하츠네 미쿠·카사네 테토 음성으로 만들었어요.",
+   "why_hot": "공개 나흘 만에 300만 회를 넘었고 커버도 바로 나오고 있어요. 유튜브 급상승 25위(306만 회). [확인 필요: 언론 기사 없음]",
+   "where": "유튜브·X",
+   "when": "12월 5일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://namu.wiki/w/%EC%9C%A0%EB%A0%B9%EC%97%B4%EC%B0%A8(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EC%97%94%EC%A7%84%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)",
+     "site": "namu.wiki",
+     "kind": "커뮤니티·SNS"
+    },
+    {
+     "url": "https://vocadb.net/S/1077504",
+     "site": "vocadb.net",
+     "kind": "기타"
+    },
+    {
+     "url": "https://x.com/tp_chick",
+     "site": "x.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "일본어",
+     "idea": "幽霊列車(ゆうれいれっしゃ) 읽어볼까? — 일본어 제목 읽기 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 25,
+     "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+     "detail": "조회 3,061,778",
+     "url": "https://www.youtube.com/watch?v=Vt-iCfowxfI"
+    }
+   ],
+   "caution": "언론 기사 없이 나무위키·VocaDB·작곡가 X만 근거라 확인 필요. 음원·일러스트·캐릭터 이미지 저작권 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "Vt-iCfowxfI",
+      "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+      "channel": "TRAP CHICK 트랩칙",
+      "thumb": "https://i.ytimg.com/vi/Vt-iCfowxfI/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "36R5CmgOUM8",
+      "title": "유령열차 [Ghost Train] - TRAP CHICK 한국어 [가사/발음/해석]",
+      "channel": "우타이노",
+      "thumb": "https://i.ytimg.com/vi/36R5CmgOUM8/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "vCSSVLph8HA",
+      "title": "💀 죽어버렸어? 어 떡 해~ | 유령열차 (Ghost Train) - TRAP CHICK feat. 하츠네 미쿠 & 카사네 테토",
+      "channel": "챠무치",
+      "thumb": "https://i.ytimg.com/vi/vCSSVLph8HA/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "f3FhzF59n1U",
+      "title": "유령열차 (幽霊列車 / Ghost Train) - 하츠네 미쿠 × 카사네 테토 l TRAP CHICK [자막/가사]",
+      "channel": "Lighthappy-r2w",
+      "thumb": "https://i.ytimg.com/vi/f3FhzF59n1U/hqdefault.jpg",
+      "at": "2026-12-05"
+     }
+    ],
+    "images": []
+   }
+  },
+  {
+   "title": "영크크 / 늙크크",
+   "kind": "유행어",
+   "what": "코르티스 'YOUNGCREATORCREW'에서 나온 말로 '젊고 트렌디함'이라는 뜻으로 넓어졌어요.",
+   "why_hot": "최근 반대말 '늙크크'가 퍼지면서 세대 비하라는 비판 칼럼(세명일보 12/8)까지 나왔어요.",
+   "where": "SNS·칼럼",
+   "when": "최근(12월 초 '늙크크' 확산)",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://smnews.co.kr/default/index_view_page.php?idx=309784&part_idx=47",
+     "site": "smnews.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.mt.co.kr/society/2026/06/15/2026061510180293457",
+     "site": "mt.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://namu.wiki/w/%EC%98%81%ED%81%AC%ED%81%AC",
+     "site": "namu.wiki",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "영크크를 영어로? — Gen Z slang 'slay', 'it's giving' 비교 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "'늙크크'는 세대 비하 비판이 있어 쓰지 않기. 아티스트 사진 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "JG_w_cIWLHo",
+      "title": "영크크 VS 늙크크",
+      "channel": "김켈리 Kellyfornia",
+      "thumb": "https://i.ytimg.com/vi/JG_w_cIWLHo/hqdefault.jpg",
+      "at": "2026-12-04"
+     },
+     {
+      "id": "SLjgam6vSFY",
+      "title": "'영크크 vs 늙크크' 뇌절 노래 2탄",
+      "channel": "왕클세종",
+      "thumb": "https://i.ytimg.com/vi/SLjgam6vSFY/hqdefault.jpg",
+      "at": "2026-11-03"
+     },
+     {
+      "id": "4mbOiGweKFk",
+      "title": "늙크크vs영크크 테스트?!🐸 너희는 어떤 잼민이야?ㅋㅋㅋ",
+      "channel": "옐언니",
+      "thumb": "https://i.ytimg.com/vi/4mbOiGweKFk/hqdefault.jpg",
+      "at": "2026-11-16"
+     },
+     {
+      "id": "4zRwFmPaGuo",
+      "title": "당신은 늙크크? 영크크?",
+      "channel": "수마일_soomile",
+      "thumb": "https://i.ytimg.com/vi/4zRwFmPaGuo/hqdefault.jpg",
+      "at": "2026-12-07"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/06/2026061510180293457_1.jpg",
+      "link": "https://www.mt.co.kr/society/2026/06/15/2026061510180293457",
+      "site": "mt.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "난 여기서… 이런 선택을 해버려",
+   "kind": "밈",
+   "what": "웹예능 '예능의 기원'(710house) 2화(11/18 공개)의 PD 대사예요.",
+   "why_hot": "LG트윈스 같은 공식 계정들도 이 말을 쓰고 있어요. [확인 필요: 캐릿 1곳만 근거]",
+   "where": "SNS 공식 계정",
+   "when": "11월 18일 이후",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.careet.net/2057",
+     "site": "careet.net",
+     "kind": "트렌드 매체"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "난 여기서… 오늘도 단어 10개를 외워버려 — 거북이가 뜸 들이는 릴스"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "출처가 캐릿 한 곳뿐이라 확인 필요. 원본 영상·출연자 이미지 사용 금지.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요",
+   "media": {
+    "videos": [
+     {
+      "id": "40NFn0IJj40",
+      "title": "난 여기서 이런 선택을 해버려 #스케치코미디",
+      "channel": "D라인",
+      "thumb": "https://i.ytimg.com/vi/40NFn0IJj40/hqdefault.jpg",
+      "at": "2026-11-28"
+     },
+     {
+      "id": "TRMD-zSxN_0",
+      "title": "[케인] 나는 여기서 이런 선택을 해버려",
+      "channel": "케인 TV",
+      "thumb": "https://i.ytimg.com/vi/TRMD-zSxN_0/hqdefault.jpg",
+      "at": "2026-12-06"
+     },
+     {
+      "id": "jvReyIIao1s",
+      "title": "선배님, 이럴 땐 어떻게 해요…? “난 여기서 이런 선택을 해버려~” | 프로학개론 : 붐싹이편",
+      "channel": "KT소닉붐_tv",
+      "thumb": "https://i.ytimg.com/vi/jvReyIIao1s/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "EGBG1uEet-o",
+      "title": "방송에서 편집으로 주작하는 법",
+      "channel": "710house",
+      "thumb": "https://i.ytimg.com/vi/EGBG1uEet-o/hqdefault.jpg",
+      "at": "2026-11-18"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png",
+      "link": "https://www.careet.net/2057",
+      "site": "careet.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "2027 수능 성적표 발표",
+   "kind": "사건·이슈",
+   "what": "2027 수능 성적표가 12월 11일(금) 오전 9시 이후 학교에서 배부돼요. 연말 수험생 시즌 이슈예요.",
+   "why_hot": "성적표 발표를 앞둔 수험생 시즌이에요. 참고로 구글 트렌드 9위 '시험'은 수능이 아니라 교원 임용시험 관련이에요.",
+   "where": "기사·수험생 커뮤니티",
+   "when": "12월 11일 발표",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.veritas-a.com/news/articleView.html?idxno=637846",
+     "site": "veritas-a.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://v.daum.net/v/3OgcWkTs8m",
+     "site": "v.daum.net",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "수능 끝! 이제 진짜 영어 시작 — 거북이 응원 카드"
+    },
+    {
+     "slot": "일본어",
+     "idea": "'수고했어' 3개 국어 카드 — 성적표 받는 날 맞춰 업로드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "성적 비교·서열화로 읽히지 않게 주의.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "P-QNYQapfD8",
+      "title": "🤓12월 11일 수능 성적 발표! 수능 성적표 받고 해야 할 일은?✔️",
+      "channel": "나무아카데미NamuAcademy",
+      "thumb": "https://i.ytimg.com/vi/P-QNYQapfD8/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "TYNOpCxunSQ",
+      "title": "2027 대학수학능력시험 실시간 등급컷 분석 방송 LIVE #이지영 #이규철 #김민정 #김동환 #김범구",
+      "channel": "이지영 렉쳐_수능입시채널 Lecture",
+      "thumb": "https://i.ytimg.com/vi/TYNOpCxunSQ/hqdefault.jpg",
+      "at": "2026-11-19"
+     },
+     {
+      "id": "d6-mjm3DI3E",
+      "title": "수능 성적 발표 12월 11일 | 성적표 받는 방법과 확인 순서",
+      "channel": "본수학",
+      "thumb": "https://i.ytimg.com/vi/d6-mjm3DI3E/hqdefault.jpg",
+      "at": "2026-12-04"
+     },
+     {
+      "id": "dX-A3Y6rHmY",
+      "title": "“2027 수능 가채점 분석! 내 점수로 SKY 가능?” 입시 전문가가 2027 수능 총평 및 예상 등급컷·표준점수 모두 분석해드립니다 (김세민 부소장)",
+      "channel": "공부의신 파인만",
+      "thumb": "https://i.ytimg.com/vi/dX-A3Y6rHmY/hqdefault.jpg",
+      "at": "2026-11-20"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.veritas-a.com/news/thumbnail/202611/637846_552001_2819_v150.jpg",
+      "link": "https://www.veritas-a.com/news/articleView.html?idxno=637846",
+      "site": "veritas-a.com"
+     },
+     {
+      "src": "https://img1.daumcdn.net/thumb/S800x400/?fname=https://t1.daumcdn.net/news/202611/27/552753-LNkZ68j/20261127060413862grrr.png",
+      "link": "https://v.daum.net/v/3OgcWkTs8m",
+      "site": "v.daum.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "크리스마스 케이크 대전",
+   "kind": "사건·이슈",
+   "what": "호텔 케이크 최고가는 60만 원(서울신라호텔), 프랜차이즈 케이크는 3만~4만 원대예요. 사전예약 시 최대 23% 싸고, 1만 원 미만 가성비 케이크도 나왔어요.",
+   "why_hot": "연말 시즌에 가격 양극화가 화제예요. 유튜브 급상승에도 CHUU 'Christmas Tree', 'Sleigh Ride' 같은 연말 곡이 올라 있어요.",
+   "where": "기사·SNS",
+   "when": "11월 말부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.etoday.co.kr/news/view/2655912",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://zdnet.co.kr/view/?no=20261120165250",
+     "site": "zdnet.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.fnnews.com/news/202612041614020260",
+     "site": "fnnews.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "60만 원 케이크 vs 1만 원 케이크 — 양극화 소비 'K자 소비'를 영어 표현과 함께 설명"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 29,
+     "title": "Christmas Tree",
+     "detail": "조회 19,376",
+     "url": "https://www.youtube.com/watch?v=K3iYsyx_cgY"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 41,
+     "title": "[한글 가사] 더 로네츠 (The Ronettes) -  Sleigh Ride",
+     "detail": "조회 13,868",
+     "url": "https://www.youtube.com/watch?v=JQYjEaxAQaM"
+    }
+   ],
+   "caution": "브랜드 제품 사진·로고 무단 사용 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "JQYjEaxAQaM",
+      "title": "[한글 가사] 더 로네츠 (The Ronettes) -  Sleigh Ride",
+      "channel": "유튜브 인급동 41위",
+      "thumb": "https://i.ytimg.com/vi/JQYjEaxAQaM/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "K3iYsyx_cgY",
+      "title": "Christmas Tree",
+      "channel": "유튜브 인급동 29위",
+      "thumb": "https://i.ytimg.com/vi/K3iYsyx_cgY/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "YdKf7OWM3Vo",
+      "title": "크리스마스 케이크 사기전에 잠시만요!!",
+      "channel": "놀먹대전",
+      "thumb": "https://i.ytimg.com/vi/YdKf7OWM3Vo/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "NPARoYao0kc",
+      "title": "2026 호텔 크리스마스 케이크 가격 근황 #크리스마스 #크리스마스케이크",
+      "channel": "RANK News",
+      "thumb": "https://i.ytimg.com/vi/NPARoYao0kc/hqdefault.jpg",
+      "at": "2026-11-27"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/12/20261202151242_2427320_1200_17836.jpg",
+      "link": "https://www.etoday.co.kr/news/view/2655912",
+      "site": "etoday.co.kr"
+     },
+     {
+      "src": "https://image.zdnet.co.kr/2026/11/20/b99ce89589867bfe44f3ac1555c983fe.png",
+      "link": "https://zdnet.co.kr/view/?no=20261120165250",
+      "site": "zdnet.co.kr"
+     },
+     {
+      "src": "https://image.fnnews.com/resource/media/image/2026/12/04/202612041630599394_e.jpg",
+      "link": "https://www.fnnews.com/news/202612041614020260",
+      "site": "fnnews.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "2026 KBO 골든글러브",
+   "kind": "인물·화제",
+   "what": "12/8 시상식에서 곽빈이 투수 부문 첫 수상, 박민우는 6년 만에 수상하며 흰 정장을 입고 왔어요.",
+   "why_hot": "김도영의 소감 '아직 보여드리고 싶은 야구가 더 많습니다'가 화제예요.",
+   "where": "기사·야구 커뮤니티",
+   "when": "12월 8일",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024320",
+     "site": "spotvnews.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://sports.khan.co.kr/article/202612091442003/",
+     "site": "sports.khan.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.wikitree.co.kr/articles/1181558",
+     "site": "wikitree.co.kr",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "수상 소감 3개 국어 — '아직 보여드리고 싶은 야구가 더 많습니다' 영어로"
+    },
+    {
+     "slot": "일본어",
+     "idea": "수상 소감을 일본어로 옮겨 보기 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "선수 사진·중계 영상 사용 금지(초상권).",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "LkEvVbG2YPE",
+      "title": "2026 KBO 리그, 황금 장갑을 거머쥔 영광의 주인공들🏆 | 2026 신한 SOL KBO 골든글러브",
+      "channel": "KBO",
+      "thumb": "https://i.ytimg.com/vi/LkEvVbG2YPE/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "iPs8Kb1eiBY",
+      "title": "[2026 골든글러브] 3루수 부문 김도영",
+      "channel": "스탐",
+      "thumb": "https://i.ytimg.com/vi/iPs8Kb1eiBY/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "uKRIi27OB0U",
+      "title": "[2026 골든글러브] 유격수 부문 박성한",
+      "channel": "스탐",
+      "thumb": "https://i.ytimg.com/vi/uKRIi27OB0U/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "Qrneykbf87Y",
+      "title": "2026 신한 SOL 골든글러브 수상자☠️💔",
+      "channel": "히어로북 Hero_Book",
+      "thumb": "https://i.ytimg.com/vi/Qrneykbf87Y/hqdefault.jpg",
+      "at": "2026-12-08"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1024320_2051789_1495.jpg",
+      "link": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024320",
+      "site": "spotvnews.co.kr"
+     },
+     {
+      "src": "https://images.khan.co.kr/article/2026/12/09/rcv.YNA.20261208.PYH2026120818860001300_P1.jpg",
+      "link": "https://sports.khan.co.kr/article/202612091442003/",
+      "site": "sports.khan.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "뮤지컬 배우 송은혜 '팬텀' 신랑신부 입장",
+   "kind": "인물·화제",
+   "what": "뮤지컬 배우 송은혜의 8월 결혼식 영상이 12/7에 올라왔어요. 일반인 신랑이 'The Phantom of the Opera'를 불렀어요.",
+   "why_hot": "신랑신부 입장 영상이 유튜브 급상승 10위(83만 회)에 올랐어요.",
+   "where": "유튜브",
+   "when": "12월 7일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://tvreport.co.kr/entertainment/article/1072197/",
+     "site": "tvreport.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g",
+     "site": "youtube.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "The Phantom of the Opera 속 단어 3개 배우기 — 가사 대신 단어만"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 10,
+     "title": "뮤지컬배우 송은혜 레전드 신랑신부 입장 | The phantom of the opera",
+     "detail": "조회 827,399",
+     "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g"
+    }
+   ],
+   "caution": "일반인 신랑 초상권 주의, 영상·사진 사용 금지. 가사는 저작권 때문에 단어만 쓰기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "EOuNoYhI-7g",
+      "title": "뮤지컬배우 송은혜 레전드 신랑신부 입장 | The phantom of the opera",
+      "channel": "송은혜 LUCY",
+      "thumb": "https://i.ytimg.com/vi/EOuNoYhI-7g/hqdefault.jpg",
+      "at": "2026-12-07"
+     }
+    ],
+    "images": []
+   }
+  },
+  {
+   "title": "주가 누르기 방지법 국회 통과 (PBR)",
+   "kind": "경제·AI",
+   "what": "12/2 본회의를 통과했어요. PBR 0.8배 미만 상장사는 상속세 평가가 강화되고 2028년 1월 1일 이후 상속·증여분부터 적용되며, 영향받는 곳은 311곳이에요.",
+   "why_hot": "지주사 저평가 해소 기대감이 커지며 구글 트렌드 7위(주가순자산비율)에 올랐어요.",
+   "where": "경제 기사·구글 검색",
+   "when": "12월 2일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.news1.kr/politics/assembly/6374045",
+     "site": "news1.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.dt.co.kr/article/12098836",
+     "site": "dt.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733509",
+     "site": "ebn.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "PBR을 붕어빵으로 설명하기 — 초보자용 캐러셀"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 7,
+     "title": "주가순자산비율",
+     "detail": "검색 200+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "특정 종목 언급·투자 권유 피하기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "TYfLMWITBV4",
+      "title": "[현장] \"상속세 줄이려 고의로 주가 누르던 대주주 꼼수 막혔다!\" PBR 0.8배 미만 주가 누르기 방지법 전격 통과",
+      "channel": "춘천MBC뉴스",
+      "thumb": "https://i.ytimg.com/vi/TYfLMWITBV4/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "_KqSuDnNyCg",
+      "title": "'PBR 0.8배 미만' 주가누르기 방지법 국회 통과.. 개미투자자 '환호' / KNN",
+      "channel": "KNN NEWS",
+      "thumb": "https://i.ytimg.com/vi/_KqSuDnNyCg/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "ZpujZ4Ip-_s",
+      "title": "[마켓뉴스NOW] 주가 누르기 방지법 국회 통과, 저평가 주식 이제 오를까? | Market Now 1 (20261203)",
+      "channel": "이데일리TV",
+      "thumb": "https://i.ytimg.com/vi/ZpujZ4Ip-_s/hqdefault.jpg",
+      "at": "2026-12-02"
+     },
+     {
+      "id": "LBAL_hswNK4",
+      "title": "'주가 누르기 방지법' 통과…저PBR 기업 상속세 뛸 듯 [12월 1일 뉴스11]",
+      "channel": "SBS Biz 뉴스",
+      "thumb": "https://i.ytimg.com/vi/LBAL_hswNK4/hqdefault.jpg",
+      "at": "2026-12-01"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://wimg.dt.co.kr/news/cms/2026/12/03/news-p.v1.20261203.79221d8d83644f299c5e656e3c94610a_R.png",
+      "link": "https://www.dt.co.kr/article/12098836",
+      "site": "dt.co.kr"
+     },
+     {
+      "src": "https://cdn.ebn.co.kr/news/thumbnail/202611/1733509_770155_246_v150.jpg",
+      "link": "https://www.ebn.co.kr/news/articleView.html?idxno=1733509",
+      "site": "ebn.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "대학가 'AI 커닝' 비상",
+   "kind": "경제·AI",
+   "what": "첫 전수조사에서 대학 AI 부정행위가 최소 19건 확인됐고 서울대·연대도 포함됐어요. 기말고사를 앞두고 'AI 커닝 잡는 교탁'이 등장했어요.",
+   "why_hot": "전북대 의대에서 AI 안경을 쓴 부정행위가 적발되며 이슈가 커졌어요.",
+   "where": "기사",
+   "when": "11월 중순부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.ytn.co.kr/_cs/_ln_0101_202611171144023411_005.html",
+     "site": "ytn.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.hankookilbo.com/news/article/A2026111716060004678",
+     "site": "hankookilbo.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://m.news.nate.com/view/20261202n37210",
+     "site": "m.news.nate.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI는 커닝 말고 이렇게 쓰자 — 학습용 프롬프트 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "특정 학생·학교 비난으로 흐르지 않게 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "hLyu-EubqGE",
+      "title": "\"앞치마 입고 개인 필기구 금지\"…대학도 AI 커닝 비상 / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV",
+      "thumb": "https://i.ytimg.com/vi/hLyu-EubqGE/hqdefault.jpg",
+      "at": "2026-11-21"
+     },
+     {
+      "id": "NqOQEEOroDs",
+      "title": "논술시험 볼 때 앞치마 입는다 AI 커닝 막으려 대학가 '초강수' ｜ TJB 대전·세종·충남뉴스",
+      "channel": "TJB NEWS",
+      "thumb": "https://i.ytimg.com/vi/NqOQEEOroDs/hqdefault.jpg",
+      "at": "2026-11-20"
+     },
+     {
+      "id": "UwbPahNCVa0",
+      "title": "\"앞치마 입고 논술 봤어요\"…'AI커닝 논란'에 대학도 비상 / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV",
+      "thumb": "https://i.ytimg.com/vi/UwbPahNCVa0/hqdefault.jpg",
+      "at": "2026-11-21"
+     },
+     {
+      "id": "6-s6D7XW5X8",
+      "title": "수능 끝나도 'AI 커닝' 비상…대학 논술·면접에 앞치마·가운까지",
+      "channel": "세상사",
+      "thumb": "https://i.ytimg.com/vi/6-s6D7XW5X8/hqdefault.jpg",
+      "at": "2026-11-21"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://www.ytn.co.kr/img/comm/ytn_sns_default.jpg",
+      "link": "https://www.ytn.co.kr/_cs/_ln_0101_202611171144023411_005.html",
+      "site": "ytn.co.kr"
+     },
+     {
+      "src": "https://newsimg.hankookilbo.com/2026/11/17/81a01c02-bc62-4b2d-94d1-fd0e777e49c0.jpg",
+      "link": "https://www.hankookilbo.com/news/article/A2026111716060004678",
+      "site": "hankookilbo.com"
+     },
+     {
+      "src": "https://news.nateimg.co.kr/orgImg/ny/2026/12/02/1626039_1796213826.jpg",
+      "link": "https://m.news.nate.com/view/20261202n37210",
+      "site": "m.news.nate.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "보스턴다이내믹스, 미 의회 'AI 군비 경쟁' 청문회",
+   "kind": "경제·AI",
+   "what": "현대차 계열 보스턴다이내믹스가 미 하원 'AI 군비' 청문회에 로봇 기업으로는 유일하게 증인으로 나서요. 브렌던 슐먼 부사장이 출석해요.",
+   "why_hot": "'국가 로봇 전략'을 촉구하며 구글 트렌드 6위에 올랐어요.",
+   "where": "기사·구글 검색",
+   "when": "12월 초",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.theguru.co.kr/news/article.html?no=110799",
+     "site": "theguru.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.creditnews.kr/news/articleView.html?idxno=33511",
+     "site": "creditnews.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "arms race 뜻은? — 로봇개 스팟과 거북이·토끼 달리기 경주 이미지 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 6,
+     "title": "보스턴다이내믹스",
+     "detail": "검색 200+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "로봇 공식 이미지 무단 사용 금지, 미중 갈등 정치적 해석은 피하기.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 1곳) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [],
+    "images": [
+     {
+      "src": "https://www.theguru.co.kr/data/photos/20261250/art_17967689929725_6b2c1a.jpg",
+      "link": "https://www.theguru.co.kr/news/article.html?no=110799",
+      "site": "theguru.co.kr"
+     },
+     {
+      "src": "https://cdn.creditnews.kr/news/photo/202612/33511_4682_4010.png",
+      "link": "https://www.creditnews.kr/news/articleView.html?idxno=33511",
+      "site": "creditnews.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "챗GPT 기존 음성 모드 종료 → GPT-Live 통합",
+   "kind": "경제·AI",
+   "what": "챗GPT의 기존 어드밴스드·스탠다드 음성 모드가 12/11에 끝나고 새 음성 모델 GPT-Live로 합쳐져요.",
+   "why_hot": "새 음성 모델 GPT-Live가 나왔고, 종료 날짜가 보도됐어요. [확인 필요: 종료 날짜는 디지털포커스 1곳만 근거]",
+   "where": "IT 기사",
+   "when": "12월 초(12/11 종료)",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.digitalfocus.news/news/articleView.html?idxno=25116",
+     "site": "digitalfocus.news",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.aitimes.com/news/articleView.html?idxno=213129",
+     "site": "aitimes.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.inven.co.kr/webzine/news/?news=318303",
+     "site": "inven.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI랑 영어 회화 연습하는 법 — 음성 모드 활용 릴스"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "종료 날짜는 한 곳만 보도해 확인 필요. 앱 화면 캡처 시 상표 사용 주의.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [],
+    "images": [
+     {
+      "src": "https://cdn.digitalfocus.news/news/photo/202611/25116_26960_472.jpg",
+      "link": "https://www.digitalfocus.news/news/articleView.html?idxno=25116",
+      "site": "digitalfocus.news"
+     },
+     {
+      "src": "https://cdn.aitimes.com/news/photo/202607/213129_216533_4233.jpg",
+      "link": "https://www.aitimes.com/news/articleView.html?idxno=213129",
+      "site": "aitimes.com"
+     },
+     {
+      "src": "https://static.inven.co.kr/column/2026/07/09/news/i1446698183.jpg",
+      "link": "https://www.inven.co.kr/webzine/news/?news=318303",
+      "site": "inven.co.kr"
+     }
+    ]
+   }
+  }
+ ],
+ "notes": "12월 9일 기준으로 최근 1~2주 안에 뜨거운 것만 22개 골랐어요(SNS 놀이거리 16개 + 경제·AI 6개). 순서는 화제성 순서가 아니라 주제별로 묶은 거예요.\n\n**먼저 알려드릴 점**\n- **검색 횟수 한도에 걸려 조사가 중간에 끊겼어요.** 그래서 ⑫ '이런 선택을 해버려'는 2차 출처를 찾지 못했고, 같은 캐릿 글에 나온 나머지 밈 4개(바나나 54000개, Huss Huss Huss, New Romantics, 라우럴)는 아예 확인하지 못했어요. 다음에 먼저 찾아볼 것들이에요.\n- 링크는 직접 확인했지만, 이번 작업 환경에서는 기사 문장 단위 인용 표시를 붙일 수 없었어요. 숫자는 기사에 나온 그대로 적었어요.\n- 출처가 약한 항목은 **[확인 필요]**로 표시했어요.\n\n---\n\n## A. SNS 놀이거리 (16개)\n\n**① 산타 카리나**\n- **무엇:** 에스파 카리나가 11/28 팬미팅에서 빨간 벨벳 산타 드레스를 입고 무대에 섰어요.\n- **왜 뜨나:** 직캠이 950만 회를 넘었고, 커뮤니티에서는 각도별 영상과 움짤이 밤새 올라왔어요. 기사 제목에 증시 용어 '산타랠리'까지 쓰였고, 결국 이 의상이 프리오더로 정식 판매돼요.\n- **어디서:** 직캠(유튜브·X) → 커뮤니티 → 기사\n- **근거:** [OSEN](https://www.osen.co.kr/article/G1112916656) · [한국경제](https://www.hankyung.com/article/2026120115517) · [이코노미스트(판매 소식)](https://economist.co.kr/article/view/ecn202612060007) · [트위그24](https://www.twig24.com/news/entertainments/celebrity/2026/12/08/20261208500103)\n- **주의:** 성희롱 댓글 논란도 함께 보도됐어요([엑스포츠뉴스](https://www.xportsnews.com/article/2224621)). 노출 중심 2차 활용은 피하는 게 좋아요.\n- **아이디어:** \"산타랠리(Santa Claus rally)가 진짜 무슨 뜻?\" 캐러셀. 토끼는 산타 모자를 쓰고 \"카리나 랠리?\", 거북이는 \"원래는 연말 주가 상승을 뜻하는 경제 용어야\"라고 설명해요. 영어 표현 하나와 경제 지식 하나를 같이 알려주는 구성이에요.\n\n**② 베스티 '연애의 조건' 13년 만의 역주행**\n- **무엇:** 2013년 곡이 다시 떠서 멤버들이 완전체로 다시 모였어요.\n- **왜 뜨나:** 하츠투하츠가 역주행을 이끌었고, 곡이 빌보드 글로벌 200에 3주 연속 올랐어요. 12월 1주차 예능 출연자 화제성에서는 '유퀴즈' 출연으로 1위를 했고, 그 덕에 유퀴즈 화제성도 전주보다 42.4% 올랐어요. \"인당 1억 빚, 카레집 알바\" 같은 사연도 화제예요. 내년 3월 신보를 잠정 목표로 하고 있어요.\n- **근거:** [뉴스1](https://www.news1.kr/entertain/music/6377114) · [텐아시아](https://www.tenasia.co.kr/article/2026120258064) · [스포티비뉴스](https://www.spotvnews.co.kr/news/articleView.html?idxno=1024276) · [OSEN](https://www.osen.co.kr/article/G1112911909)\n- **아이디어:** 거북이 캐릭터와 딱 맞는 '13년 버틴 꾸준함' 서사예요. 릴스로 \"13년 전 오늘 내가 외운 단어는?\" 같은 꾸준함 챌린지를 만들 수 있어요.\n\n**③ 내 새끼의 연애3** — 구글 트렌드 3위\n- **무엇:** 연예인 자녀들이 나오는 연애 예능이에요. 이번 회에는 이재시·임혜인·전지우가 이승훈 한 명에게 몰려 '선착순 데이트'가 벌어지고, 이준수는 데이트 중에 잠들어 버렸어요.\n- **근거:** [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16297034) · [재경일보](https://news.jkn.co.kr/post/1154391) · [스타뉴스](https://www.starnewskorea.com/broadcast-show/2026/12/03/2026120221053453948)\n- **아이디어:** \"선착순 = first come, first served / 先着順(せんちゃくじゅん)\" 3개 국어 카드. 토끼가 거북이를 두고 선착순 데이트를 하는 패러디 컷도 가능해요.\n\n**④ 굿파트너2**\n- **무엇:** 장나라가 12월 1주차 드라마 출연자 화제성 1위(6.30%)를 했고, 작품 화제성도 1위예요. '외도녀 응징 이혼쇼' 전개가 화제고, 김혜윤 캐릭터를 두고 시청자 평가가 갈려요.\n- **근거:** [머니투데이](https://www.mt.co.kr/entertainment/2026/12/08/2026120810097248233) · [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16296358) · [스포츠월드](https://www.sportsworldi.com/newsView/20261208507120?OutUrl=google)\n- **아이디어:** 법정·이혼 관련 영어 표현 카드(alimony, custody, settlement)\n\n**⑤ 데블스 플랜3** (넷플릭스)\n- **무엇:** 이미 끝난 예능인데도 비드라마 화제성 4주 연속 1위예요(12월 1주차 점유율 6.17%). 정답 판정 논란이 있었고, 오마이뉴스는 이 프로그램을 'AI 커닝'(아래 ⑳) 이슈와 엮어 다뤘어요.\n- **근거:** [위키트리](https://www.wikitree.co.kr/articles/1181504) · [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16297371) · [오마이뉴스](https://ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003291273)\n- **아이디어:** \"AI 없이 풀어보는 두뇌 퀴즈\" 영어 수수께끼 캐러셀. 토끼는 AI 찬스를 쓰려다 거북이에게 들키는 구성이에요.\n\n**⑥ 어벤져스: 둠스데이** — 유튜브 급상승 2위·11위(677만 회)\n- **무엇:** 12월 16일 한국에서 전 세계 최초로 개봉해요(북미는 12/18). 예매는 3일부터 시작했어요.\n- **근거:** [재경일보](https://news.jkn.co.kr/post/1142205) · [무코(커뮤니티)](https://muko.kr/movietalk/21738791)\n- **아이디어:** \"Doomsday 뜻 + 마블 대사 영어 공부\" 릴스. 개봉일에 맞춰 \"세계 최초 개봉국 한국\" 뉴스 카드로 올리면 좋아요.\n\n**⑦ 코드 쿤스트 'Love is Blind (Feat. 정국)'** — 유튜브 급상승 15위(924만 회)\n- **무엇:** 12/3에 나온 정규 6집 'Prankstar'의 더블 타이틀곡이에요. 김고은이 비주얼 아트워크 영상에 출연했어요.\n- **근거:** [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16294134) · [벅스](https://music.bugs.co.kr/track/6520369)\n- **아이디어:** \"Love is blind\" 속담의 뜻과 비슷한 일본어·중국어 표현(恋は盲目 / 情人眼里出西施) 비교 카드\n\n**⑧ 유령열차 (TRAP CHICK, 하츠네 미쿠·카사네 테토)** — 유튜브 급상승 25위(306만 회) **[확인 필요]**\n- **무엇:** 한국 보카로 프로듀서가 12/5에 올린 곡이에요. 공개 나흘 만에 300만 회를 넘었고, 커버도 바로 나오고 있어요.\n- **근거:** 언론 기사는 없어요. [나무위키](https://namu.wiki/w/%EC%9C%A0%EB%A0%B9%EC%97%B4%EC%B0%A8(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EC%97%94%EC%A7%84%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)) · [VocaDB](https://vocadb.net/S/1077504) · [작곡가 X](https://x.com/tp_chick)\n- **아이디어:** 일본어 제목 '幽霊列車(ゆうれいれっしゃ)' 읽기 카드. 일본어 학습자에게 잘 맞아요.\n\n**⑨ SLL (SOOP 스트리머 롤 리그)** — 유튜브 급상승 3·6·12·32위\n- **무엇:** T1에서 롤드컵 3연속 우승을 함께한 '톰' 임재현이 김민교 팀 감독을 맡았어요. 커뮤니티에서는 \"칸·클리드·톰의 미드가 페이커에서 김민교가 됐다\"는 드립이 돌아요. 참가팀은 9일 확정됐어요.\n- **근거:** [게임플](https://www.gameple.co.kr/news/articleView.html?idxno=217198) · [에펨코리아](https://www.fmkorea.com/10625954613)\n- **아이디어:** \"미드가 페이커에서 김민교가 됨\" 문장 틀을 빌려서 \"내 단어장이 토익에서 ○○가 됨\" 같은 밈 카드를 만들 수 있어요.\n\n**⑩ 이어 온 틱톡 2026 (올해 결산)**\n- **무엇:** 틱톡이 12/7에 올해 결산을 발표했어요.\n  - 국내 인기곡 1위: 코르티스 'REDRED', 2위: 최예나 'Catch Catch', 3위: 에이티즈 'BAD'\n  - 국내 인기곡 10곡 중 7곡이 K팝\n  - 글로벌 아티스트 1위: 코르티스\n  - 그 밖에 '두쫀쿠'(두바이 쫀득 쿠키) 열풍과 '윤정아 챌린지'·'영크크' 밈도 들어갔어요.\n- **근거:** [이코노믹리뷰](https://www.econovill.com/news/articleView.html?idxno=759779) · [디지털데일리](https://www.ddaily.co.kr/page/view/2026120717002725919) · [플래텀](https://platum.kr/archives/300399)\n- **아이디어:** \"2026 밈으로 배우는 영어\" 연말 결산 캐러셀. 토끼가 올해 밈을 하나씩 소개하고 거북이가 영어로 번역해요.\n\n**⑪ 영크크 / 늙크크**\n- **무엇:** 코르티스 'YOUNGCREATORCREW'에서 나온 말로, '젊고 트렌디함'이라는 뜻으로 넓어졌어요.\n- **왜 뜨나:** 최근에는 반대말 '늙크크'가 퍼지면서 세대 비하라는 비판 칼럼까지 나왔어요.\n- **근거:** [세명일보(12/8)](https://smnews.co.kr/default/index_view_page.php?idx=309784&part_idx=47) · [머니투데이](https://www.mt.co.kr/society/2026/06/15/2026061510180293457) · [나무위키](https://namu.wiki/w/%EC%98%81%ED%81%AC%ED%81%AC)\n- **아이디어:** \"영크크를 영어로? (Gen Z slang: 'slay', 'it's giving')\" 비교 카드. 비하 뉘앙스가 있는 '늙크크'는 빼는 걸 추천해요.\n\n**⑫ \"난 여기서… 이런 선택을 해버려\"** **[확인 필요]**\n- **무엇:** 웹예능 '예능의 기원'(710house) 2화(11/18 공개)의 PD 대사예요.\n- **왜 뜨나:** LG트윈스 같은 공식 계정들도 이 말을 쓰고 있어요.\n- **근거:** [캐릿 12/9](https://www.careet.net/2057) 한 곳뿐이에요.\n- **아이디어:** 거북이가 뜸을 들이다가 \"난 여기서… 오늘도 단어 10개를 외워버려\" 하는 릴스. 공식 계정들이 이미 쓰고 있는 문장이라 따라 하기 안전해요.\n\n**⑬ 2027 수능 성적표 발표 (12월 11일 금요일)**\n- **무엇:** 연말 수험생 시즌 이슈예요. 성적표는 11일 오전 9시 이후 학교에서 받을 수 있어요.\n- **참고:** 구글 트렌드 9위 '시험'은 수능이 아니라 교원 임용시험 관련이었어요.\n- **근거:** [베리타스알파](https://www.veritas-a.com/news/articleView.html?idxno=637846) · [다음](https://v.daum.net/v/3OgcWkTs8m)\n- **아이디어:** \"수능 끝! 이제 진짜 영어 시작\" 거북이 응원 카드. 성적표 받는 날 맞춰 '수고했어' 3개 국어 카드도 좋아요.\n\n**⑭ 크리스마스 케이크 대전**\n- **무엇:** 호텔 케이크 최고가는 60만 원(서울신라호텔)이고, 프랜차이즈 케이크는 3만~4만 원대예요. 사전예약을 하면 최대 23% 싸고, 1만 원 미만 가성비 케이크도 나왔어요.\n- **근거:** [이투데이](https://www.etoday.co.kr/news/view/2655912) · [한국경제](https://www.hankyung.com/article/202611261253i) · [ZDNet](https://zdnet.co.kr/view/?no=20261120165250) · [파이낸셜뉴스](https://www.fnnews.com/news/202612041614020260)\n- **같은 연말 분위기:** 유튜브 급상승에 CHUU 'Christmas Tree'(29위), 'Sleigh Ride'(41위)도 올라 있어요.\n- **아이디어:** \"60만 원 케이크 vs 1만 원 케이크\" 경제 캐러셀. 양극화 소비를 뜻하는 'K자 소비'를 영어 표현과 함께 설명할 수 있어요.\n\n**⑮ 2026 KBO 골든글러브 (12/8)**\n- **무엇:** 곽빈이 투수 부문에서 처음 수상했고, 박민우는 6년 만에 수상하면서 흰 정장을 입고 왔어요. 김도영의 소감은 \"아직 보여드리고 싶은 야구가 더 많습니다\"였어요.\n- **근거:** [스포티비뉴스](https://www.spotvnews.co.kr/news/articleView.html?idxno=1024320) · [스포츠경향](https://sports.khan.co.kr/article/202612091442003/) · [위키트리](https://www.wikitree.co.kr/articles/1181558)\n- **아이디어:** 수상 소감을 영어·일본어로 옮겨 보는 \"수상 소감 3개 국어\" 카드\n\n**⑯ 뮤지컬 배우 송은혜의 '팬텀' 신랑신부 입장** — 유튜브 급상승 10위(83만 회)\n- **무엇:** 8월 결혼식 영상이 12/7에 올라왔어요. 일반인 신랑이 'The Phantom of the Opera'를 불러서 화제예요.\n- **근거:** [TV리포트](https://tvreport.co.kr/entertainment/article/1072197/) · [유튜브 원본](https://www.youtube.com/watch?v=EOuNoYhI-7g)\n- **아이디어:** 'The Phantom of the Opera' 가사 속 단어 3개 배우기. 가사는 저작권 때문에 단어만 쓰는 게 안전해요.\n\n---\n\n## B. 경제·AI (6개, 모두 언론 기사 있음)\n\n**⑰ 연준 '매파' 금리 인상 + 내일 '슈퍼 목요일'** — 구글 트렌드 2위(매파)·8위(미국)\n- **무엇:** 시장은 12월에 0.25%p(25bp) 인상을 사실상 확정으로 보고 있어요. 인상하면 기준금리는 4.00~4.25%가 돼요.\n  - 설문에서는 84%가 12월 인상을, 71%가 내년 1월 추가 인상을 예상했어요.\n  - FOMC 결과는 10일(현지시간)에 발표돼요.\n- **오늘 코스피:** 9일 5,260.88(-67.53p, -1.27%)로 마감했어요. AI 관련주 투자심리가 약해진 데다 엔비디아 분기보고서 발표도 겹친 영향이에요.\n- **근거:** [아시아경제](https://view.asiae.co.kr/article/2026120812255716697) · [재경일보](https://news.jkn.co.kr/post/1149815) · [디지털타임스](https://www.dt.co.kr/article/12099793) · [진일보](https://www.jnilbo.com/news/articleView.html?idxno=90000091718)\n- **참고:** 원·달러 환율은 12/8 기준 1,320.20원(+5.8원)이에요([아시아경제](https://view.asiae.co.kr/article/2026120815411557797)).\n- **아이디어:** \"매파 hawk vs 비둘기파 dove\" 동물 캐릭터 카드예요. 거북이·토끼가 각각 매와 비둘기 가면을 써요.\n\n**⑱ '주가 누르기 방지법' 국회 통과 (PBR)** — 구글 트렌드 7위\n- **무엇:** 12/2 본회의를 통과했어요. PBR 0.8배 미만 상장사는 상속세 평가가 강화되고, 2028년 1월 1일 이후 상속·증여분부터 적용돼요. 영향받는 곳은 311곳이에요.\n- **근거:** [뉴스1](https://www.news1.kr/politics/assembly/6374045) · [디지털타임스](https://www.dt.co.kr/article/12098836) · [EBN](https://www.ebn.co.kr/news/articleView.html?idxno=1733509)\n- **아이디어:** \"PBR을 붕어빵으로 설명하기\" 초보자용 캐러셀\n\n**⑲ 한국인 기대수명 84세, 역대 최고** — 구글 트렌드 4위\n- **무엇:** 국가데이터처가 9일 발표한 2025년 생명표 결과예요.\n  - 기대수명 84.0년(전년보다 +0.3년), 남성 81.2년, 여성 86.9년\n  - 여성 기대수명은 OECD 2위\n  - 여아 20명 중 1명은 100세까지 산다는 전망\n- **근거:** [파이낸셜뉴스](https://www.fnnews.com/news/202612091109570116) · [데일리안](https://www.dailian.co.kr/news/view/1725106/) · [뉴데일리](https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950248.html)\n- **아이디어:** \"84년 인생, 외국어 하루 10분이면 ○○시간\" 계산 카드. 장수 동물 거북이 캐릭터와 연결하기 좋아요.\n\n**⑳ 대학가 'AI 커닝' 비상**\n- **무엇:** 첫 전수조사에서 최소 19건이 확인됐고, 서울대·연대도 포함됐어요. 기말고사를 앞두고 'AI 커닝 잡는 교탁'이 등장했고, 전북대 의대에서는 AI 안경을 쓴 부정행위가 적발됐어요.\n- **근거:** [YTN](https://www.ytn.co.kr/_cs/_ln_0101_202611171144023411_005.html) · [한국일보](https://www.hankookilbo.com/news/article/A2026111716060004678) · [네이트(12/2)](https://m.news.nate.com/view/20261202n37210)\n- **아이디어:** \"AI는 커닝 말고 이렇게 쓰자\"는 학습용 프롬프트 카드. 학습 계정 정체성과 딱 맞아요.\n\n**㉑ 보스턴다이내믹스, 미 의회 'AI 군비 경쟁' 청문회** — 구글 트렌드 6위\n- **무엇:** 미 하원 청문회에 로봇 기업으로는 유일하게 증인으로 나서요. 브렌던 슐먼 부사장이 출석하고, '국가 로봇 전략'을 촉구했어요.\n- **근거:** [더구루](https://www.theguru.co.kr/news/article.html?no=110799) · [한국신용신문](https://www.creditnews.kr/news/articleView.html?idxno=33511)\n- **아이디어:** 로봇개 '스팟'과 거북이·토끼가 달리기 경주를 하는 이미지 + 'arms race' 표현 카드\n\n**㉒ 챗GPT 기존 음성 모드 12/11 종료 → GPT-Live로 통합** **[확인 필요]**\n- **무엇:** 기존 어드밴스드·스탠다드 음성 모드가 12/11에 끝나고 새 음성 모델 GPT-Live로 합쳐져요.\n- **근거:** 종료 날짜는 [디지털포커스](https://www.digitalfocus.news/news/articleView.html?idxno=25116) 한 곳뿐이에요. GPT-Live 자체는 [AI타임스](https://www.aitimes.com/news/articleView.html?idxno=213129)·[인벤](https://www.inven.co.kr/webzine/news/?news=318303)에서 확인돼요.\n- **아이디어:** \"AI랑 영어 회화 연습하는 법\" 릴스. 외국어 학습 계정에 가장 잘 맞는 AI 이슈예요.\n\n---\n\n## 뺀 것 (참고용)\n- **닝닝(구글 트렌드 1위):** 뉴욕 폭행 사망 사건에 대한 추모·혐오 반대 메시지라서 사건·정치 이슈로 봤어요.\n- **압수수색(5위):** 범죄·정치라서 뺐어요.\n- **월미도(10위):** 한화 불꽃축제가 10년 만에 열린다는 지역 뉴스예요. 축제는 2027년 10월이라 지금 놀이거리로는 약해요.\n- **유튜브 급상승 중 게임 쪽:** 메이플 셀렉션 쇼케이스(12/12, 티켓 1분 매진, [인벤](https://www.inven.co.kr/webzine/news/?news=323317)), 수탉 '고시원' 공포게임, '당근 17000개' 게임은 우리 계정과 결이 멀어서 후보로만 남겼어요.\n- **원이 르센느, 윤정아 챌린지, 두쫀쿠:** 올해 상반기에 유행한 거라 단독 항목으로 넣지 않고 ⑩ 연말 결산에만 넣었어요.",
+ "charts": {
+  "google": [
+   {
+    "rank": 1,
+    "title": "닝닝",
+    "traffic": "500+",
+    "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTshYcI-VnmiUiSVJ3CdzDyefCDHzTy1OSNLjFn3SmYW25K4jX55LFS4herIkY",
+    "news": [
+     {
+      "title": "트럼프, ‘뉴욕 중국인 폭행 사망’ 12살 가해자에 “짐승... 더 큰 대가 치러야”",
+      "url": "https://www.chosun.com/international/us/2026/12/09/SX6R2ZOYNNDOHDQU3WJGHBML2E/",
+      "source": "조선일보",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTshYcI-VnmiUiSVJ3CdzDyefCDHzTy1OSNLjFn3SmYW25K4jX55LFS4herIkY"
+     },
+     {
+      "title": "뉴욕 지하철서 숨진 中 이민자…120억 기부 행렬에 머스크도 동참",
+      "url": "https://www.mt.co.kr/world/2026/12/09/2026120915463911120",
+      "source": "머니투데이",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeBZxjKcX5E1Xf-VaWhv6bIN4m3ayGqDTimU4rQrlyHMsvbrfrEdd7LCV1Lgw"
+     },
+     {
+      "title": "뉴욕에서 폭행당해 숨진 중국인 요리사…고향의 75세 어머니는 아들 사망 몰라",
+      "url": "https://www.khan.co.kr/article/202612091456001",
+      "source": "경향신문",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ4mQRBuQMDMlc10RgYg58SZY5vztGjA-hCRVBaMGDWSFEbWLB3742Drv-B1U0"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "title": "매파",
+    "traffic": "100+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRGRBIaZlItpyamobu-Z-75T-hGiQh5lwGLe1qEloalOiTI3Uf_9ia7W5PHc",
+    "news": [
+     {
+      "title": "트럼프, 금리 인상 앞둔 연준 겨냥…\"미국, 세계 최저 금리 돼야\"",
+      "url": "https://www.mt.co.kr/world/2026/12/09/2026120911071436384",
+      "source": "머니투데이",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuRGRBIaZlItpyamobu-Z-75T-hGiQh5lwGLe1qEloalOiTI3Uf_9ia7W5PHc"
+     },
+     {
+      "title": "월가 \"12월 25bp 인상\" 한목소리…관건은 내년 한 번이냐, 두 번이냐 [Fed 워치]",
+      "url": "https://www.hankyung.com/article/202612097780i",
+      "source": "한국경제",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT7XojekDN7Ae0xdCBhbURnFue2N7I9TLf3CjDFux2GcXc6IFgeVLGVeWg8RYA"
+     },
+     {
+      "title": "크레이머 \"美금리 인상으로 인플레 해결 못 해…소비자 부담만 가중\"",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448760",
+      "source": "연합인포맥스",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw73H8qnf7xzDBk0emLqW_ioZ9XNzgDhgT_vk6EJlYl__u45nEnaS3KWeSFKM"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "title": "내 새끼의 연애",
+    "traffic": "500+",
+    "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR2QO9ICYncyR3YEMdi9TplHaZG_9oRBSyMVq1iS5BWIHGw2M86QCivQ5lf5Vo",
+    "news": [
+     {
+      "title": "이재시 어쩌나…이승훈에게만 세 여자 몰렸다 (내새끼의연애3)",
+      "url": "https://sports.donga.com/ent/article/all/20261209/135167700/1",
+      "source": "스포츠동아",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR2QO9ICYncyR3YEMdi9TplHaZG_9oRBSyMVq1iS5BWIHGw2M86QCivQ5lf5Vo"
+     },
+     {
+      "title": "이종혁 子 이준수 어쩌나‥전지우 속마음 고백 청천벽력(내새연3)[오늘TV]",
+      "url": "https://m.newsen.com/news_view.php?uid=202612090924276710",
+      "source": "뉴스엔",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTdKjXOZN_e8O1O4mxP-pfbK9aSlcbV02EKLFrRRLErDvEEXNNFSIeYzZUcPhc"
+     },
+     {
+      "title": "‘내 새끼의 연애3’ 이승훈 두고 선착순 데이트",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16297034",
+      "source": "톱스타뉴스",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTMEMuRN7TdjqqzQLRnqGseY0wr-g65o7Wl0COiyWaCMjerVNe_z8y7Ovq_rxQ"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "title": "기대수명",
+    "traffic": "500+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYct95ciypGCuOJOLEz1PLqcTMaFsK-oFFGnxK7r-tOQsSgTXTMV0dqCqd2Og",
+    "news": [
+     {
+      "title": "한국인 기대수명 84세로 '역대 최고' 기록‥여성 기대수명 OECD 2위",
+      "url": "https://imnews.imbc.com/news/2026/econo/article/6872085_36932.html",
+      "source": "MBC 뉴스",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYct95ciypGCuOJOLEz1PLqcTMaFsK-oFFGnxK7r-tOQsSgTXTMV0dqCqd2Og"
+     },
+     {
+      "title": "작년 태어난 아이, 84세까지 산다…이 '병' 극복하면 87.7세",
+      "url": "https://www.mt.co.kr/economy/2026/12/09/2026120908024127182",
+      "source": "머니투데이",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSeo6puQM0V6s7VaVfOQ8IvKjiSAtb_xVNegvny4MChi4313oKkJ5cKZTJqLIA"
+     },
+     {
+      "title": "2025년 우리 국민 생명표 발표",
+      "url": "https://mobile.newsis.com/photo/NISI20261209_0021561430",
+      "source": "뉴시스",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt8RYtUayMBXKCNrtC5onvDdSwDTYZud_M3kb1w-zP1kKKC5JcIYxy_PWGPcM"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "title": "압수수색",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSfT4WlUVW3AQFUYkyQ0naBg2vdmJ7WbD3-tUC27x5mnT9X0lN1C1GwOy2WNlU",
+    "news": [
+     {
+      "title": "경찰, ‘금품수수 의혹’ 전진선 양평군수 주거지·군청 압수수색",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8733983",
+      "source": "KBS 뉴스",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSfT4WlUVW3AQFUYkyQ0naBg2vdmJ7WbD3-tUC27x5mnT9X0lN1C1GwOy2WNlU"
+     },
+     {
+      "title": "경찰, 전진선 양평군수 자택·양평군청 강제수사",
+      "url": "https://www.kyeongin.com/article/1776301",
+      "source": "경인일보",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ8F7HG3szBI6NjZ2_d0ZTW-Z92cUgi8T5gPUGEV-dPhcbus8lvoKbYGUTdK3A"
+     },
+     {
+      "title": "경찰, ‘관급공사 입찰 비리 의혹’ 전진선 양평군수 군수실 압수수색",
+      "url": "https://www.kyeonggi.com/article/20261209580058",
+      "source": "경기일보",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRCAg4w5E7uy_if0kDkrBCVO4cRPJSGB3hm983ipDEJng2ibLXxmpRD_81yIlU"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "title": "보스턴다이내믹스",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSMTl75FHWqXuVGrN-IF4crSkczYjqzirdtkiyMmBiETQNkhtvVXhxaWr0V2Kk",
+    "news": [
+     {
+      "title": "\"中 공습에 안보 뚫려\" 현대차 보스턴다이내믹스, 美 의회서 ’국가 로봇 전략’ 강력 촉구 By The Guru",
+      "url": "https://kr.investing.com/news/stock-market-news/article-2203829",
+      "source": "Investing.com 한국어",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSMTl75FHWqXuVGrN-IF4crSkczYjqzirdtkiyMmBiETQNkhtvVXhxaWr0V2Kk"
+     },
+     {
+      "title": "현대차, 美 'AI 군비' 청문회 유일 로봇 증인…中 통제 정면 돌파",
+      "url": "https://www.creditnews.kr/news/articleView.html?idxno=33511",
+      "source": "한국신용신문",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSYAkXWcomdtNUcc75tEKxEcKOEISeNUeN-Gsrq-IOMKFKYHpjhnxSUvcFtvLo"
+     },
+     {
+      "title": "현대차 美딜러십에 뜬 로봇개 '스팟'…자동차 판매망 타고 '로봇 유통' 신호탄?",
+      "url": "https://www.theguru.co.kr/news/article.html?no=110616",
+      "source": "더구루",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRHIqh9MH_vh4zYa73-FW3PithK-JL7t2JoX4nXElKboZk0dwNupqteCQHn8F4"
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "title": "주가순자산비율",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTahOG4NMsbfVGreJSasJVOurIbv88rLnvFttupPI2o77f86naUeoM5CwxnoZo",
+    "news": [
+     {
+      "title": "지주회사 | 주가 누르기 방지법 통과, 2027년 자본배분이 할인율 축소의 관건",
+      "url": "https://contents.premium.naver.com/bilanxlyc/curiousir/contents/261208145331819ip",
+      "source": "네이버 프리미엄콘텐츠",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTahOG4NMsbfVGreJSasJVOurIbv88rLnvFttupPI2o77f86naUeoM5CwxnoZo"
+     },
+     {
+      "title": "'주가 누르기 방지법'에 들썩이는 지주사 주가, 주주환원 강화로 '만년 저평가' 오명 벗을까",
+      "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454100",
+      "source": "비즈니스포스트",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQfgTKWlX38vjA2WO2KTwArdsXlt-RB1NjjmifMrpbqHwCTjSOqJzauz8B8QEE"
+     },
+     {
+      "title": "지주사 저평가 해소 기대감 … LG·GS·농심홀딩스 주목",
+      "url": "https://stock.mk.co.kr/news/view/1213569",
+      "source": "매일경제 마켓",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSxsvR_UtrVszQ9Wlli5yteQvdUZbTMOhGKBN890IG-tRwCs29fgnEhllSWGN8"
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "title": "미국",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR6Z3TPWNAhppI_cKRd3XdMsLv39kkBl8E6cblZusPueMbAF2CVgC3aWcGtHMw",
+    "news": [
+     {
+      "title": "코스피, '슈퍼 목요일' 앞두고 1%대 하락 5,260…코스닥 약보합(종합)",
+      "url": "https://www.yna.co.kr/view/AKR20261209134351008",
+      "source": "연합뉴스",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR6Z3TPWNAhppI_cKRd3XdMsLv39kkBl8E6cblZusPueMbAF2CVgC3aWcGtHMw"
+     },
+     {
+      "title": "코스피, 미국 FOMC 앞두고 1%대 하락 마감",
+      "url": "https://www.ytn.co.kr/_cs/_ln_0102_202612091701492127_005.html",
+      "source": "YTN",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRBnv6OONKpYPJ9okHOK5StntmJ5q1WhKl98CACAhp2CTy5v7pjScndIKLjMz8"
+     },
+     {
+      "title": "코스피, 미 연준 금리 인상 경계감 속 1%대 하락 마감",
+      "url": "https://imnews.imbc.com/news/2026/econo/article/6872119_36932.html",
+      "source": "MBC 뉴스",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSbSrq9HIX4ciwcGs2W2FOob3gcyClgFafV3WQeM6k-0T8kUholaTlNV48G2Q0"
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "title": "시험",
+    "traffic": "500+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRrWAgI1dsPx4-sJSIvSBvVH1wkvwBBJXrhsbyNlxvpUgyBmxB8bHIH4TDTfrQ",
+    "news": [
+     {
+      "title": "충북교육청, 2027학년도 유․초․특수(유․초)교사 제1차 임용시험 합격자 발표 : 네이버 블로그",
+      "url": "https://blog.naver.com/PostView.naver?blogId=cbe_news&logNo=224510067771&redirect=Dlog",
+      "source": "Naver Blog",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRrWAgI1dsPx4-sJSIvSBvVH1wkvwBBJXrhsbyNlxvpUgyBmxB8bHIH4TDTfrQ"
+     },
+     {
+      "title": "부산 유·초·특수학교 교사 임용시험 1차 합격자 287명 발표",
+      "url": "https://www.yna.co.kr/view/AKR20261209069300051",
+      "source": "연합뉴스",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcR39pVXqngSwodrkbVe1ZaY3bY8C4Yu-DWqhfeHzeHXmE44hI5t_KORqGdpDSQ"
+     },
+     {
+      "title": "제주 공립 유·초등·특수교사 임용시험 1차 53명 합격",
+      "url": "https://app.ihalla.com/article.php?aid=1796783695793775014",
+      "source": "한라일보",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRNyk-bIodgwoLFgnfyW9-aeXKWVzXG0ydVuvSuPTqm-Kk9K1ubUp--ClrzCnw"
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "title": "월미도",
+    "traffic": "2000+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSbVyJI9Vpyj_3OK13OSj-hMPCLtNW_lIyPHzkjPwaM4JPQNFWPgNLvjhMc8zE",
+    "news": [
+     {
+      "title": "월미도서 한화 불꽃축제 본다",
+      "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1338904",
+      "source": "인천일보",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSbVyJI9Vpyj_3OK13OSj-hMPCLtNW_lIyPHzkjPwaM4JPQNFWPgNLvjhMc8zE"
+     },
+     {
+      "title": "“대학 가서도 변치 말자” 월미도 우정여행",
+      "url": "https://www.donga.com/news/article/all/20261208/135164371/2",
+      "source": "동아일보",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRryDEXd0vJq0dRdizN2OjTWO2P2H2dBLHAGdMpjHB2AesvC0NvOWvhbiSEXtE"
+     }
+    ]
+   }
+  ],
+  "youtube": [
+   {
+    "rank": 1,
+    "id": "o_iqqiJFSyY",
+    "title": "Pastel",
+    "channel": "LEE MU JIN - Topic",
+    "views": 126929,
+    "likes": 1111,
+    "comments": 46,
+    "at": "2026-12-08",
+    "tags": [
+     "LEE MU JIN",
+     "이무진",
+     "Pastel",
+     "파스텔"
+    ],
+    "url": "https://www.youtube.com/watch?v=o_iqqiJFSyY"
+   },
+   {
+    "rank": 2,
+    "id": "Tu6vheGR9e4",
+    "title": "와.. 이건 진짜 소름 돋았습니다... ≪어벤져스: 둠스데이≫ 새로운 예고편 클립 분석 & 떡밥 총정리",
+    "channel": "무비띵크_Movie Think",
+    "views": 1623382,
+    "likes": 9707,
+    "comments": 997,
+    "at": "2026-12-06",
+    "tags": [
+     "무비띵크",
+     "마블",
+     "마블영화",
+     "마블유튜브",
+     "마블유튜버"
+    ],
+    "url": "https://www.youtube.com/watch?v=Tu6vheGR9e4"
+   },
+   {
+    "rank": 3,
+    "id": "VKgM3TR0bds",
+    "title": "미드가 페이커에서 김민교가 된 톰 감독님｜SLL EP.01",
+    "channel": "튜브김민교",
+    "views": 839676,
+    "likes": 2822,
+    "comments": 689,
+    "at": "2026-12-08",
+    "tags": [
+     "김민교",
+     "민교",
+     "교튜브",
+     "튜브 김민교"
+    ],
+    "url": "https://www.youtube.com/watch?v=VKgM3TR0bds"
+   },
+   {
+    "rank": 4,
+    "id": "-phHkuvt2N4",
+    "title": "Deep White",
+    "channel": "Jin Young - Topic",
+    "views": 53567,
+    "likes": 687,
+    "comments": 0,
+    "at": "2026-12-07",
+    "tags": [
+     "JINYOUNG",
+     "진영",
+     "Deep White"
+    ],
+    "url": "https://www.youtube.com/watch?v=-phHkuvt2N4"
+   },
+   {
+    "rank": 5,
+    "id": "dqxmkJU2FA8",
+    "title": "[고질라 X 콩: 슈퍼노바] 1차 예고편",
+    "channel": "Warner Bros. Korea",
+    "views": 430508,
+    "likes": 2214,
+    "comments": 792,
+    "at": "2026-12-08",
+    "tags": [
+     "2027",
+     "Coming Soon",
+     "Dan Stevens",
+     "Delroy Lindo",
+     "Film"
+    ],
+    "url": "https://www.youtube.com/watch?v=dqxmkJU2FA8"
+   },
+   {
+    "rank": 6,
+    "id": "9cFAjZBQCT8",
+    "title": "찐텐 싸움 후.. 확 달라진 경기력, \"싸워야 강해지는 팀\"  | 2026 SLL WINTER EP.05",
+    "channel": "스맵",
+    "views": 428477,
+    "likes": 1380,
+    "comments": 262,
+    "at": "2026-12-08",
+    "tags": [
+     "스맵",
+     "Smeb",
+     "춘봉박",
+     "아프리카",
+     "리그오브레전드"
+    ],
+    "url": "https://www.youtube.com/watch?v=9cFAjZBQCT8"
+   },
+   {
+    "rank": 7,
+    "id": "YtJZUTNCie0",
+    "title": "FOREVER FOR RIVER (BLUE HOUR)",
+    "channel": "KIMMUSEUM - Topic",
+    "views": 147449,
+    "likes": 6441,
+    "comments": 7,
+    "at": "2026-12-03",
+    "tags": [
+     "KIMMUSEUM",
+     "김뮤지엄",
+     "FOREVER FOR RIVER (BLUE HOUR)"
+    ],
+    "url": "https://www.youtube.com/watch?v=YtJZUTNCie0"
+   },
+   {
+    "rank": 8,
+    "id": "ZW6yxa1uVLw",
+    "title": "[스파이더맨: 비욘드 더 유니버스] 티저 예고편",
+    "channel": "소니픽쳐스코리아",
+    "views": 748135,
+    "likes": 10771,
+    "comments": 1204,
+    "at": "2026-12-07",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=ZW6yxa1uVLw"
+   },
+   {
+    "rank": 9,
+    "id": "wF3ujtushFM",
+    "title": "리뷰 1000개 중 999개가 극찬?????≪혼자 당근 17000개 뽑는 게임≫",
+    "channel": "혜안",
+    "views": 660514,
+    "likes": 9053,
+    "comments": 726,
+    "at": "2026-12-08",
+    "tags": [
+     "혜안"
+    ],
+    "url": "https://www.youtube.com/watch?v=wF3ujtushFM"
+   },
+   {
+    "rank": 10,
+    "id": "EOuNoYhI-7g",
+    "title": "뮤지컬배우 송은혜 레전드 신랑신부 입장 | The phantom of the opera",
+    "channel": "송은혜 LUCY",
+    "views": 827399,
+    "likes": 9162,
+    "comments": 563,
+    "at": "2026-12-07",
+    "tags": [
+     "레전드결혼식",
+     "결혼식축가",
+     "신부가직접",
+     "신부가직접부르는",
+     "신랑신부입장"
+    ],
+    "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g"
+   },
+   {
+    "rank": 11,
+    "id": "iUmHyeNfcXo",
+    "title": "Avengers: Doomsday | In Theaters December 18",
+    "channel": "Marvel Entertainment",
+    "views": 6770574,
+    "likes": 150388,
+    "comments": 4132,
+    "at": "2026-12-08",
+    "tags": [
+     "marvel",
+     "comics"
+    ],
+    "url": "https://www.youtube.com/watch?v=iUmHyeNfcXo"
+   },
+   {
+    "rank": 12,
+    "id": "B-DUoTNNjv8",
+    "title": "\"이게 팀이야?!!\" 취임 하루만에 단장님 폭발 ㄷㄷㄷ│2026 SLL EP.04",
+    "channel": "저라뎃 JUSTLIKETHAT",
+    "views": 254930,
+    "likes": 927,
+    "comments": 141,
+    "at": "2026-12-08",
+    "tags": [
+     "천상계",
+     "챌린저",
+     "정글러",
+     "저라뎃",
+     "Justlikethat"
+    ],
+    "url": "https://www.youtube.com/watch?v=B-DUoTNNjv8"
+   },
+   {
+    "rank": 13,
+    "id": "jogPRI91no4",
+    "title": "I'm Not Needed",
+    "channel": "TAEKWOO - Topic",
+    "views": 44209,
+    "likes": 153,
+    "comments": 1,
+    "at": "2026-12-02",
+    "tags": [
+     "TAEKWOO",
+     "택우",
+     "I'm Not Needed"
+    ],
+    "url": "https://www.youtube.com/watch?v=jogPRI91no4"
+   },
+   {
+    "rank": 14,
+    "id": "yc9J4ahCCyY",
+    "title": "와드 하나로 터트리는 법",
+    "channel": "Official dopa",
+    "views": 318861,
+    "likes": 864,
+    "comments": 129,
+    "at": "2026-12-08",
+    "tags": [
+     "도파",
+     "압도",
+     "dopa",
+     "apdo",
+     "faker"
+    ],
+    "url": "https://www.youtube.com/watch?v=yc9J4ahCCyY"
+   },
+   {
+    "rank": 15,
+    "id": "12s3TIigzeI",
+    "title": "Love is Blind (Feat. Jung Kook of BTS)",
+    "channel": "CODE KUNST - Topic",
+    "views": 9243443,
+    "likes": 440367,
+    "comments": 33838,
+    "at": "2026-12-03",
+    "tags": [
+     "CODE KUNST",
+     "코드 쿤스트 (CODE KUNST)",
+     "Jung Kook",
+     "정국",
+     "Prankstar"
+    ],
+    "url": "https://www.youtube.com/watch?v=12s3TIigzeI"
+   },
+   {
+    "rank": 16,
+    "id": "oxfFfcpo22s",
+    "title": "카데나도 해방합니다 [팡이요,  메이플스토리]",
+    "channel": "팡이요",
+    "views": 311000,
+    "likes": 621,
+    "comments": 84,
+    "at": "2026-12-08",
+    "tags": [
+     "메이플스토리",
+     "메이플",
+     "메이플1",
+     "팡이요",
+     "팡이"
+    ],
+    "url": "https://www.youtube.com/watch?v=oxfFfcpo22s"
+   },
+   {
+    "rank": 17,
+    "id": "8hzf1pXxTkk",
+    "title": "Reset",
+    "channel": "Loco - Topic",
+    "views": 19273,
+    "likes": 160,
+    "comments": 6,
+    "at": "2026-12-08",
+    "tags": [
+     "Loco",
+     "로꼬",
+     "쉬운생각",
+     "초기화"
+    ],
+    "url": "https://www.youtube.com/watch?v=8hzf1pXxTkk"
+   },
+   {
+    "rank": 18,
+    "id": "RsWtSzs9O8E",
+    "title": "1억 낼 각오 했습니다. 셀렉션 쇼케이스 내용 예측 ㄱ [메이플스토리 SELECTION]",
+    "channel": "메이플 이득충",
+    "views": 232900,
+    "likes": 1474,
+    "comments": 669,
+    "at": "2026-12-08",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=RsWtSzs9O8E"
+   },
+   {
+    "rank": 19,
+    "id": "tvNRE7SfBSQ",
+    "title": "A Beautiful Farewell",
+    "channel": "John Park - Topic",
+    "views": 171863,
+    "likes": 720,
+    "comments": 14,
+    "at": "2026-12-05",
+    "tags": [
+     "John Park",
+     "존박",
+     "'95 MBC Seoul GAYOJE Preliminary Round",
+     "'95 MBC 서울가요제 예선",
+     "A Beautiful Farewell"
+    ],
+    "url": "https://www.youtube.com/watch?v=tvNRE7SfBSQ"
+   },
+   {
+    "rank": 20,
+    "id": "0xR88ZNrquU",
+    "title": "셰프의 킥",
+    "channel": "PAKA",
+    "views": 594359,
+    "likes": 1856,
+    "comments": 223,
+    "at": "2026-12-07",
+    "tags": [
+     "파카",
+     "paka",
+     "손인욱",
+     "리그오브레전드"
+    ],
+    "url": "https://www.youtube.com/watch?v=0xR88ZNrquU"
+   },
+   {
+    "rank": 21,
+    "id": "3ojUPaBrsOI",
+    "title": "One Love Heals Another",
+    "channel": "Jung Yi Han - Topic",
+    "views": 442004,
+    "likes": 10406,
+    "comments": 3,
+    "at": "2026-11-29",
+    "tags": [
+     "Jung Yi Han",
+     "정이한 (더 넛츠)",
+     "One Love Heals Another"
+    ],
+    "url": "https://www.youtube.com/watch?v=3ojUPaBrsOI"
+   },
+   {
+    "rank": 22,
+    "id": "dq0AFdwSNcM",
+    "title": "괴인",
+    "channel": "괴물쥐 유튜브",
+    "views": 619333,
+    "likes": 2238,
+    "comments": 728,
+    "at": "2026-12-07",
+    "tags": [
+     "#리그오브레전드",
+     "#롤",
+     "#괴물쥐",
+     "#원딜",
+     "#장지환"
+    ],
+    "url": "https://www.youtube.com/watch?v=dq0AFdwSNcM"
+   },
+   {
+    "rank": 23,
+    "id": "k7dKLYE_NaY",
+    "title": "Spring After Winter",
+    "channel": "Blin - Topic",
+    "views": 189317,
+    "likes": 6827,
+    "comments": 1,
+    "at": "2026-11-29",
+    "tags": [
+     "Blin",
+     "블린",
+     "Lovelin",
+     "Spring After Winter",
+     "겨울 지나 봄이오듯"
+    ],
+    "url": "https://www.youtube.com/watch?v=k7dKLYE_NaY"
+   },
+   {
+    "rank": 24,
+    "id": "nWI3nocEdDg",
+    "title": "도련님 비ㅡ상(飛上)",
+    "channel": "T1",
+    "views": 547377,
+    "likes": 3844,
+    "comments": 199,
+    "at": "2026-12-08",
+    "tags": [
+     "t1",
+     "티원",
+     "페이커",
+     "이상혁",
+     "도란"
+    ],
+    "url": "https://www.youtube.com/watch?v=nWI3nocEdDg"
+   },
+   {
+    "rank": 25,
+    "id": "Vt-iCfowxfI",
+    "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+    "channel": "TRAP CHICK 트랩칙",
+    "views": 3061778,
+    "likes": 117500,
+    "comments": 6430,
+    "at": "2026-12-05",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=Vt-iCfowxfI"
+   },
+   {
+    "rank": 26,
+    "id": "lLWbs96DvVA",
+    "title": "우리나라 고시원을 배경으로 만든 공포게임 (이게 바로 K칠라스아트)",
+    "channel": "수탉",
+    "views": 418030,
+    "likes": 3782,
+    "comments": 367,
+    "at": "2026-12-07",
+    "tags": [
+     "수탉",
+     "수탉tv",
+     "공포",
+     "공포게임",
+     "실황"
+    ],
+    "url": "https://www.youtube.com/watch?v=lLWbs96DvVA"
+   },
+   {
+    "rank": 27,
+    "id": "MHrfdsWllwA",
+    "title": "I See You",
+    "channel": "PATEKO - Topic",
+    "views": 119820,
+    "likes": 245,
+    "comments": 1,
+    "at": "2026-11-30",
+    "tags": [
+     "PATEKO",
+     "파테코",
+     "Jayci yucca",
+     "Kid Wine",
+     "키드 와인"
+    ],
+    "url": "https://www.youtube.com/watch?v=MHrfdsWllwA"
+   },
+   {
+    "rank": 28,
+    "id": "71Pill6k3y0",
+    "title": "다음 시즌에 개꿀잼 신규 아이템과 룬들이 추가됩니다.",
+    "channel": "롤박사 해도리",
+    "views": 349393,
+    "likes": 1544,
+    "comments": 1139,
+    "at": "2026-12-09",
+    "tags": [
+     "LOL",
+     "lol",
+     "리그오브레전드",
+     "엘오엘",
+     "스킬"
+    ],
+    "url": "https://www.youtube.com/watch?v=71Pill6k3y0"
+   },
+   {
+    "rank": 29,
+    "id": "K3iYsyx_cgY",
+    "title": "Christmas Tree",
+    "channel": "CHUU - Topic",
+    "views": 19376,
+    "likes": 828,
+    "comments": 58,
+    "at": "2026-12-08",
+    "tags": [
+     "CHUU",
+     "츄 (CHUU)",
+     "WILLIUS",
+     "Jinsol",
+     "Ayushy (THE HUB)"
+    ],
+    "url": "https://www.youtube.com/watch?v=K3iYsyx_cgY"
+   },
+   {
+    "rank": 30,
+    "id": "-7YbZnWBiPc",
+    "title": "[ 불도그 LIVE 생방송 12/9 ] 리니지m 기사2차 케어 . 전 그래도 투사가좋아요 절대안갑니다.",
+    "channel": "불도그",
+    "views": 126825,
+    "likes": 482,
+    "comments": 32,
+    "at": "2026-12-09",
+    "tags": [
+     "holdem",
+     "불도그",
+     "홀덤",
+     "리니지m",
+     "게임"
+    ],
+    "url": "https://www.youtube.com/watch?v=-7YbZnWBiPc"
+   },
+   {
+    "rank": 31,
+    "id": "Qa5VpvH_liw",
+    "title": "At Last, Love",
+    "channel": "J_ust - Topic",
+    "views": 69877,
+    "likes": 294,
+    "comments": 4,
+    "at": "2026-12-04",
+    "tags": [
+     "J_ust",
+     "그_냥",
+     "At Last, Love",
+     "비로소 사랑"
+    ],
+    "url": "https://www.youtube.com/watch?v=Qa5VpvH_liw"
+   },
+   {
+    "rank": 32,
+    "id": "CY-gEng4XTs",
+    "title": "카카보다 빠른 현실 스피드스터.. 그리고 논란의 패드호",
+    "channel": "이상호",
+    "views": 480917,
+    "likes": 1531,
+    "comments": 71,
+    "at": "2026-12-07",
+    "tags": [
+     "이상호",
+     "피파4",
+     "피파온라인4",
+     "FIFA",
+     "FIFA 온라인 4"
+    ],
+    "url": "https://www.youtube.com/watch?v=CY-gEng4XTs"
+   },
+   {
+    "rank": 33,
+    "id": "fa0CE20a_9o",
+    "title": "Prelude",
+    "channel": "JEONG EUNJI - Topic",
+    "views": 18554,
+    "likes": 375,
+    "comments": 22,
+    "at": "2026-12-05",
+    "tags": [
+     "Jeong Eun ji",
+     "정은지",
+     "'95 MBC Seoul GAYOJE Preliminary Round",
+     "'95 MBC 서울가요제 예선",
+     "Prelude"
+    ],
+    "url": "https://www.youtube.com/watch?v=fa0CE20a_9o"
+   },
+   {
+    "rank": 34,
+    "id": "2m4by6nxJM0",
+    "title": "체력 16000 돌파 6프론트맨 문도와 방한장갑 누누",
+    "channel": "팔차선 [8LJAYWALKING]",
+    "views": 179529,
+    "likes": 504,
+    "comments": 67,
+    "at": "2026-12-08",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=2m4by6nxJM0"
+   },
+   {
+    "rank": 35,
+    "id": "Hby4MYyDXFI",
+    "title": "원점/ 사는동안/ 두 줄기 눈물/ 고향 아줌마/ 연모/ 한방의 부르스🎶첫 소절부터 흥 폭발! 어깨춤이 절로 나오는 신나는 트로트💃",
+    "channel": "Golden Seoul Music",
+    "views": 18396,
+    "likes": 245,
+    "comments": 4,
+    "at": "2026-12-05",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=Hby4MYyDXFI"
+   },
+   {
+    "rank": 36,
+    "id": "TN0RiPxws2Q",
+    "title": "소년가장 기구드릴조 : 비행타입 하트골드【포켓몬 모든타입 깨기】#4",
+    "channel": "근가놈",
+    "views": 428802,
+    "likes": 2571,
+    "comments": 298,
+    "at": "2026-12-07",
+    "tags": [
+     "윤가놈",
+     "윤진석",
+     "치지직",
+     "스트리머",
+     "근가놈"
+    ],
+    "url": "https://www.youtube.com/watch?v=TN0RiPxws2Q"
+   },
+   {
+    "rank": 37,
+    "id": "JRQAPPCV4tw",
+    "title": "Snowy Forest Café - Cozy Indoor Jazz (Official Music Video)",
+    "channel": "Cozy Indoor Jazz",
+    "views": 448699,
+    "likes": 321,
+    "comments": 4,
+    "at": "2026-11-29",
+    "tags": [
+     "Forest Jazz",
+     "Forest Lounge Jazz",
+     "Calm Jazz",
+     "Relaxing Jazz",
+     "Cozy Living Room"
+    ],
+    "url": "https://www.youtube.com/watch?v=JRQAPPCV4tw"
+   },
+   {
+    "rank": 38,
+    "id": "TCj83iFnn7U",
+    "title": "0메소 표도, 크리스탈 일비까지 갑니다ㅋㅋ",
+    "channel": "김데데",
+    "views": 166754,
+    "likes": 522,
+    "comments": 129,
+    "at": "2026-12-08",
+    "tags": [
+     "메이플스토리",
+     "클래식",
+     "메이플랜드",
+     "김데데",
+     "김데데 메이플"
+    ],
+    "url": "https://www.youtube.com/watch?v=TCj83iFnn7U"
+   },
+   {
+    "rank": 39,
+    "id": "rcPwvmWhbDA",
+    "title": "마음을 내려 놓는날",
+    "channel": "국악딴따라 - Topic",
+    "views": 8553,
+    "likes": 18,
+    "comments": 2,
+    "at": "2026-12-08",
+    "tags": [
+     "gugak ttanttara",
+     "국악딴따라",
+     "마음을 내려놓는날",
+     "마음을 내려 놓는날"
+    ],
+    "url": "https://www.youtube.com/watch?v=rcPwvmWhbDA"
+   },
+   {
+    "rank": 40,
+    "id": "pFUGoDGRErM",
+    "title": "캐릭 생성 하루만에 공8 노목 무자본 두발장전 ㅋㅋㅋ",
+    "channel": "레고77",
+    "views": 238472,
+    "likes": 460,
+    "comments": 126,
+    "at": "2026-12-08",
+    "tags": [
+     "레고77",
+     "신지드 장인",
+     "리그 오브 레전드",
+     "LOL",
+     "메랜"
+    ],
+    "url": "https://www.youtube.com/watch?v=pFUGoDGRErM"
+   },
+   {
+    "rank": 41,
+    "id": "JQYjEaxAQaM",
+    "title": "[한글 가사] 더 로네츠 (The Ronettes) -  Sleigh Ride",
+    "channel": "소니뮤직코리아 Sony Music Korea",
+    "views": 13868,
+    "likes": 410,
+    "comments": 27,
+    "at": "2026-11-30",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=JQYjEaxAQaM"
+   },
+   {
+    "rank": 42,
+    "id": "xK6cF3TrGlE",
+    "title": "좀보이드 100일동안 퇴역 군인으로 미쳐가는 여정",
+    "channel": "치랜",
+    "views": 589241,
+    "likes": 4708,
+    "comments": 1461,
+    "at": "2026-12-06",
+    "tags": [
+     "생존게임",
+     "100일 생존"
+    ],
+    "url": "https://www.youtube.com/watch?v=xK6cF3TrGlE"
+   },
+   {
+    "rank": 43,
+    "id": "MC9BSytqJY8",
+    "title": "Starlit Confession (feat. Kep1er CHAEHYUN)",
+    "channel": "SUNNYSIDEMJ - Topic",
+    "views": 43278,
+    "likes": 313,
+    "comments": 16,
+    "at": "2026-12-06",
+    "tags": [
+     "SUNNYSIDE MJ",
+     "MJ (써니사이드)",
+     "Kep1er CHAEHYUN",
+     "김채현 (Kep1er)",
+     "ChoSehee(AIMING)"
+    ],
+    "url": "https://www.youtube.com/watch?v=MC9BSytqJY8"
+   },
+   {
+    "rank": 44,
+    "id": "gviGMEdv_cI",
+    "title": "게임시작 9분 만에 9커맨드 올멀티 빌드를 본 상대의 반응은?ㅋㅋ",
+    "channel": "[ALTUBE] 김성현TV",
+    "views": 194729,
+    "likes": 866,
+    "comments": 56,
+    "at": "2026-12-08",
+    "tags": [
+     "스타",
+     "스타크래프트",
+     "starcraft",
+     "알파고",
+     "김성현"
+    ],
+    "url": "https://www.youtube.com/watch?v=gviGMEdv_cI"
+   },
+   {
+    "rank": 45,
+    "id": "kiN69YuuZTc",
+    "title": "Did I Become the Adult I Dreamed Of?",
+    "channel": "แบม ไพลิน - Topic",
+    "views": 130562,
+    "likes": 28,
+    "comments": 10,
+    "at": "2026-11-21",
+    "tags": [
+     "แบม ไพลิน",
+     "Did I Become the Adult I Dreamed Of?"
+    ],
+    "url": "https://www.youtube.com/watch?v=kiN69YuuZTc"
+   },
+   {
+    "rank": 46,
+    "id": "FCtkEJtQy4A",
+    "title": "GTA6 교도소에서 죄수로 살아보기",
+    "channel": "슬라이",
+    "views": 142581,
+    "likes": 781,
+    "comments": 120,
+    "at": "2026-12-08",
+    "tags": [
+     "gta",
+     "gta6",
+     "gta5",
+     "트레버",
+     "게임"
+    ],
+    "url": "https://www.youtube.com/watch?v=FCtkEJtQy4A"
+   },
+   {
+    "rank": 47,
+    "id": "QdlYl8z2UP8",
+    "title": "on my way",
+    "channel": "Release - Topic",
+    "views": 59830,
+    "likes": 3668,
+    "comments": 0,
+    "at": "2026-12-07",
+    "tags": [
+     "JIHYO",
+     "지효",
+     "on my way"
+    ],
+    "url": "https://www.youtube.com/watch?v=QdlYl8z2UP8"
+   },
+   {
+    "rank": 48,
+    "id": "pNlYY5qjLOo",
+    "title": "귀여워서 잡을 수 없는 쥐바데ㅋㅋㅋ",
+    "channel": "왈도쿤",
+    "views": 289400,
+    "likes": 3410,
+    "comments": 171,
+    "at": "2026-12-08",
+    "tags": [
+     "왈도쿤",
+     "게임",
+     "치지직",
+     "스트리머",
+     "희지"
+    ],
+    "url": "https://www.youtube.com/watch?v=pNlYY5qjLOo"
+   },
+   {
+    "rank": 49,
+    "id": "2TFOpw77TCM",
+    "title": "그대 내게 다시",
+    "channel": "Release - Topic",
+    "views": 60549,
+    "likes": 155,
+    "comments": 0,
+    "at": "2026-11-30",
+    "tags": [
+     "Byun Jin Sub",
+     "변진섭",
+     "변진섭 5집 (그대 내게 다시)",
+     "그대 내게 다시"
+    ],
+    "url": "https://www.youtube.com/watch?v=2TFOpw77TCM"
+   },
+   {
+    "rank": 50,
+    "id": "AKtbCJA-MUk",
+    "title": "영장류 GOAT와 함께 등장하는 정준홍",
+    "channel": "두치와뿌꾸",
+    "views": 114490,
+    "likes": 411,
+    "comments": 47,
+    "at": "2026-12-08",
+    "tags": [
+     "피파",
+     "축구",
+     "fc온라인",
+     "fc",
+     "엪온"
+    ],
+    "url": "https://www.youtube.com/watch?v=AKtbCJA-MUk"
+   }
+  ]
+ },
+ "date": "2026-12-09",
+ "at": "12-09 18:05"
+}
