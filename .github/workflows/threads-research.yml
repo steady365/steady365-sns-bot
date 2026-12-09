@@ -32,11 +32,13 @@ jobs:
           D: ${{ inputs.date }}
         run: python threads_research.py "$D"
       - name: 잘 터진 쓰레드 글 레퍼 모으기 + 우리 초안
+        if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           D: ${{ inputs.date }}
         run: python threads_refs.py "$D"
       - name: 저장
+        if: always()
         env:
           M: "threads: 분석 ${{ inputs.date }}"
         run: bash save.sh "$M" posts/threads

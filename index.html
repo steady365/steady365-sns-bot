@@ -174,6 +174,17 @@ details.legend summary{font-weight:700;min-height:28px}
 .ti2 .ht{margin-left:auto;font-size:13px}.ti2 .wh{color:var(--sub);font-size:13px}
 .ti2 ul{margin:0;padding-left:18px}.ti2 li b{color:var(--o)}.ti2 .cau{color:#c62828;font-size:13px}
 .ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}.ti2 .src i{font-style:normal;opacity:.7}
+.tpairs{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+.tph,.tpr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tph{position:sticky;top:52px;z-index:5;background:var(--bg);padding:6px 0;font-size:14px}
+.tpr{border-top:1px solid var(--line);padding-top:14px}.tpl{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.tpl .k{background:var(--panel);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.tier{font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;color:#fff;background:#888}.tier.t3{background:#e0245e}.tier.t2{background:var(--o)}
+.tp{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg)}.tp.me{background:light-dark(#fffbe8,#24210f);border-color:light-dark(#f1d77a,#5a4d17)}
+.tpu{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tpu a{margin-left:auto;font-size:12px}
+.av{width:30px;height:30px;border-radius:50%;background:#17171a;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.tp.me .av{background:var(--y)}
+.tpt{white-space:pre-wrap;line-height:1.6;font-size:15px}.tpi{display:flex;gap:4px;margin-top:8px;overflow-x:auto}.tpi img{height:150px;border-radius:10px}
+.tps{margin-top:8px;font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center}.tpw{margin-top:6px;font-size:13px}
+.than{margin:8px 16px 16px;border:1px solid var(--line);border-radius:14px}.than>summary{cursor:pointer;font-weight:800;padding:12px 14px}
+@media(max-width:900px){.tph{display:none}.tpr{grid-template-columns:1fr}}
 .tfil{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}.tfil button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
 .tfil button[aria-pressed=true]{background:#17171a;color:#fff;border-color:#17171a}.tfil small{opacity:.6;font-weight:600}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding:0 16px 16px}
@@ -820,7 +831,10 @@ showPage(localStorage.getItem("s365_page") || "insta");
 // ───── 쓰레드 분석 ─────
 let thr = null, thlist = [], thfile = null;
 const thget = f => fetch(BASE ? `${BASE}posts/threads/${f}` : `posts/threads/${f}?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
+let thrRefs = null, thg = "전체";
 async function loadThreads(f){
+  const ri = (await thget("refs/index.json")) || [];
+  thrRefs = ri[0] ? await thget(`refs/${ri[0]}.json`) : null;
   thlist = (await thget("index.json")) || [];
   thfile = f || (thlist[0] && thlist[0].file) || null;
   thr = thfile ? await thget(thfile) : null;
@@ -834,7 +848,22 @@ function renderThreads(){
   const src = thr.sources || {};
   $("thsum").innerHTML = `${esc(fmt(thr.date))} ${esc((thr.at || "").slice(6))} 기준 · ${esc(thr.summary)}`
     + (thlist.length > 1 ? ` <select id="thhist" aria-label="지난 기록">${thlist.map(t => `<option value="${esc(t.file)}" ${t.file === thfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select>` : "");
+  const R = (thrRefs && thrRefs.refs) || [], grs = ["전체", ...new Set(R.map(r => r.group))];
+  const post = (who, txt, imgs, stats, link, me) => `<div class="tp ${me ? "me" : ""}"><div class="tpu"><span class="av">${me ? "🐢" : esc(who[0] || "@").toUpperCase()}</span><b>${esc(who)}</b>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">원글 ↗</a>` : ""}</div>
+      <div class="tpt">${esc(txt)}</div>${(imgs || []).length ? `<div class="tpi">${imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : ""}${stats ? `<div class="tps">${stats}</div>` : ""}</div>`;
+  const pairs = !R.length ? `<div class="empty">아직 쓰레드 레퍼가 없어요. ‘새로 분석하기’를 누르면 잘 터진 쓰레드 글을 모아 와요.</div>`
+    : `<div class="tfil">${grs.map(g => `<button data-thg="${esc(g)}" aria-pressed="${g === thg}">${esc(g)} <small>${g === "전체" ? R.length : R.filter(r => r.group === g).length}</small></button>`).join("")}</div>
+      <div class="tpairs"><div class="tph"><b>잘 터진 원본</b><b>우리 초안 (원본 모양 그대로, 내용은 새로)</b></div>
+      ${R.filter(r => thg === "전체" || r.group === thg).map(r => `<div class="tpr">
+        <div><div class="tpl"><span class="tier t${r.likes >= 10000 ? 3 : r.likes >= 1000 ? 2 : 1}">${esc(r.tier || "")}</span><span class="k">${esc(r.group)}</span>${r.draft && r.draft.shape ? `<span class="note">${esc(r.draft.shape)}</span>` : ""}</div>
+          ${post("@" + r.username, r.text, r.images, `❤️ ${num(r.likes)} · 💬 ${num(r.replies)} · 🔁 ${num(r.reposts)} <small>${esc(r.when || "")}</small>`, r.url)}
+          ${r.draft && r.draft.why ? `<div class="note tpw">왜 터졌나: ${esc(r.draft.why)}</div>` : ""}</div>
+        <div>${r.draft && r.draft.text ? post("steady365.co", r.draft.text, [], `${r.draft.text.length}자 ${cpBtn(r.draft.text)}`, "", true) + `<div class="note tpw">${esc(r.draft.borrowed || "")}</div>` : `<div class="empty">초안 없음</div>`}</div>
+      </div>`).join("")}</div>`;
   $("thbody").innerHTML = `
+    ${thrRefs ? `<p class="note thsrc">레퍼 기준: 좋아요 <b>${num(thrRefs.rule.top)}개 이상</b>을 먼저, 모자라면 <b>${num(thrRefs.rule.min)}개 이상</b>으로 채워요 · 모아 둔 쓰레드 글 ${thrRefs.pool}개 · ${esc(thrRefs.at || "")} 기준</p>` : ""}
+    ${pairs}
+    <details class="than"><summary>📈 잘 터지는 글 유형 · 훅 · 올리기 좋은 시간 (분석 자세히)</summary>
     <p class="note thsrc">근거: 쓰레드 공식 검색 인기 글 ${src.threads_search || 0}개 · 우리 계정 글 ${src.our_posts || 0}개 · 웹 기사${(src.notes || []).length ? `<br>${src.notes.map(esc).join("<br>")}` : ""}</p>
     <h3 class="sh">✍️ 오늘 바로 올릴 쓰레드 초안</h3>
     <div class="thgrid">${thr.ideas.map(i => `<article class="thc"><div class="thh"><b>${esc(i.slot)}</b><span class="note">${esc(i.pattern)}</span><span class="note">${i.text.length}자</span>${cpBtn(i.text)}</div><div class="txt">${esc(i.text)}</div></article>`).join("")}</div>
@@ -846,8 +875,9 @@ function renderThreads(){
     </div>
     <h3 class="sh">🔗 참고한 실제 인기 글</h3>
     <ul class="thex">${thr.examples.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">@${esc(x.username)}</a> ${esc(x.gist)} <span class="note">— ${esc(x.why)}</span></li>`).join("")}</ul>
-    ${(thr.our_posts || []).length ? `<h3 class="sh">📊 우리 쓰레드 글 성적 (잘된 순)</h3><div class="scroll"><table class="stack"><thead><tr><th>글</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th></tr></thead><tbody>${thr.our_posts.map(p => `<tr><td data-l="글"><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc((p.text || "").slice(0, 60))}</a></td><td data-l="조회">${num(p.views)}</td><td data-l="좋아요">${num(p.likes)}</td><td data-l="답글">${num(p.replies)}</td><td data-l="리포스트">${num(p.reposts)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+    ${(thr.our_posts || []).length ? `<h3 class="sh">📊 우리 쓰레드 글 성적 (잘된 순)</h3><div class="scroll"><table class="stack"><thead><tr><th>글</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th></tr></thead><tbody>${thr.our_posts.map(p => `<tr><td data-l="글"><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc((p.text || "").slice(0, 60))}</a></td><td data-l="조회">${num(p.views)}</td><td data-l="좋아요">${num(p.likes)}</td><td data-l="답글">${num(p.replies)}</td><td data-l="리포스트">${num(p.reposts)}</td></tr>`).join("")}</tbody></table></div>` : ""}</details>`;
 }
+$("thbody").addEventListener("click", e => { const g = e.target.closest("button[data-thg]"); if (g) { thg = g.dataset.thg; renderThreads(); } });
 $("thsum").addEventListener("change", e => { if (e.target.id === "thhist") loadThreads(e.target.value); });
 $("thgo").addEventListener("click", () => { run("threads-research.yml", {date: ""}, "쓰레드 잘 터지는 글 분석", {thr: 1}); renderThreads(); });
 document.addEventListener("click", async e => {

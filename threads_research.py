@@ -16,6 +16,18 @@ from pathlib import Path
 import anthropic
 import requests
 
+
+def _final(client, **kw):
+    """스트리밍 호출 — 연결이 끊기면 3번까지 다시."""
+    for n in range(3):
+        try:
+            with client.messages.stream(**kw) as s:
+                return s.get_final_message()
+        except (anthropic.APIConnectionError, anthropic.InternalServerError) as ex:
+            print(f"연결 끊김, 다시 시도 {n + 1}/3: {ex}")
+            if n == 2:
+                raise
+
 ROOT = Path(__file__).parent
 OUT = ROOT / "posts" / "threads"
 MODEL = "claude-opus-5-5"
@@ -123,19 +135,15 @@ def analyze(day: date, top: list[dict], mine: list[dict], trend: dict | None) ->
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 25},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 6}]
     for _ in range(6):
-        with client.messages.stream(model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
-                                    output_config={"effort": "medium"}, tools=tools, messages=msgs) as s:
-            resp = s.get_final_message()
+        resp = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
+                                    output_config={"effort": "medium"}, tools=tools, messages=msgs)
         if resp.stop_reason != "pause_turn":
             break
         msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
     notes = "\n".join(b.text for b in resp.content if b.type == "text")
-    with client.messages.stream(
-        model=MODEL, max_tokens=16000, thinking={"type": "adaptive"},
+    r2 = _final(client, model=MODEL, max_tokens=16000, thinking={"type": "adaptive"},
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": f"아래 분석 메모를 정해진 모양으로 정리해 주세요. 메모와 데이터에 없는 사실·링크는 지어내지 마세요.\n\n{ABOUT}\n\n[분석 메모]\n{notes}\n\n{data}"}],
-    ) as s:
-        r2 = s.get_final_message()
+        messages=[{"role": "user", "content": f"아래 분석 메모를 정해진 모양으로 정리해 주세요. 메모와 데이터에 없는 사실·링크는 지어내지 마세요.\n\n{ABOUT}\n\n[분석 메모]\n{notes}\n\n{data}"}],)
     if r2.stop_reason in ("refusal", "max_tokens"):
         raise RuntimeError(f"정리 실패: {r2.stop_reason}")
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))

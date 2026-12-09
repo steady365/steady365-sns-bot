@@ -18,6 +18,18 @@ from pathlib import Path
 import anthropic
 import requests
 
+
+def _final(client, **kw):
+    """스트리밍 호출 — 연결이 끊기면 3번까지 다시."""
+    for n in range(3):
+        try:
+            with client.messages.stream(**kw) as s:
+                return s.get_final_message()
+        except (anthropic.APIConnectionError, anthropic.InternalServerError) as ex:
+            print(f"연결 끊김, 다시 시도 {n + 1}/3: {ex}")
+            if n == 2:
+                raise
+
 ROOT = Path(__file__).parent
 DIR = ROOT / "posts" / "threads"
 POOL = DIR / "pool.json"
@@ -89,19 +101,15 @@ def find_urls(day: date, known: set[str]) -> list[dict]:
         f"이미 아는 글은 빼세요: {', '.join(sorted(known)[:150]) or '(없음)'}")}]
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30}]
     for _ in range(6):
-        with client.messages.stream(model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
-                                    output_config={"effort": "medium"}, tools=tools, messages=msgs) as s:
-            resp = s.get_final_message()
+        resp = _final(client, model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
+                                    output_config={"effort": "medium"}, tools=tools, messages=msgs)
         if resp.stop_reason != "pause_turn":
             break
         msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
     notes = "\n".join(b.text for b in resp.content if b.type == "text")
     seen = set(re.findall(r"https?://(?:www\.)?threads\.(?:com|net)/@[\w.]+/post/[\w-]+", json.dumps([b.model_dump() for b in resp.content], ensure_ascii=False)))
-    with client.messages.stream(
-        model=MODEL, max_tokens=8000, output_config={"effort": "low", "format": {"type": "json_schema", "schema": FIND_SCHEMA}},
-        messages=[{"role": "user", "content": f"아래 메모와 주소 목록에서 쓰레드 글 주소와 분야를 정리해 주세요. 목록에 없는 주소는 만들지 마세요.\n\n[메모]\n{notes}\n\n[검색에서 본 주소]\n" + "\n".join(sorted(seen))}],
-    ) as s:
-        r2 = s.get_final_message()
+    r2 = _final(client, model=MODEL, max_tokens=8000, output_config={"effort": "low", "format": {"type": "json_schema", "schema": FIND_SCHEMA}},
+        messages=[{"role": "user", "content": f"아래 메모와 주소 목록에서 쓰레드 글 주소와 분야를 정리해 주세요. 목록에 없는 주소는 만들지 마세요.\n\n[메모]\n{notes}\n\n[검색에서 본 주소]\n" + "\n".join(sorted(seen))}],)
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))["posts"]
     print(f"웹 검색으로 찾은 쓰레드 글 주소 {len(out)}개 (검색 결과 속 주소 {len(seen)}개)")
     return out
@@ -177,17 +185,14 @@ def drafts(refs: list[dict], trend: dict | None) -> dict:
     client = anthropic.Anthropic()
     tr = "\n".join(f"- {i['title']}: {i['what']}" for i in (trend or {}).get("items", [])[:10])
     src = "\n\n".join(f"[ref_id {r['id']}] 분야 {r['group']} · @{r['username']} · 좋아요 {r['likes']:,} 답글 {r['replies']:,} 리포스트 {r['reposts']:,}\n{r['text']}" for r in refs)
-    with client.messages.stream(
-        model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
+    r = _final(client, model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
         messages=[{"role": "user", "content": (
             "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
             "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
             "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
             "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
-            f"- 500자 이하.\n\n{ABOUT}\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}")}],
-    ) as s:
-        r = s.get_final_message()
+            f"- 500자 이하.\n\n{ABOUT}\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}")}],)
     return {d["ref_id"]: d for d in json.loads(next(b.text for b in r.content if b.type == "text"))["drafts"]}
 
 
