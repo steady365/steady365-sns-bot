@@ -37,7 +37,7 @@ MODEL = "claude-opus-5-5"
 KST = timezone(timedelta(hours=9))
 GROUPS = ["영어", "일본어", "중국어", "뉴스"]
 FIND_GROUPS = GROUPS + ["일반"]  # 일반 = 분야는 달라도 1만+ 터진 글 (모양만 빌려 옴)
-TOP_LIKES = int(os.environ.get("TOP_LIKES", 10000))  # 이 이상을 먼저 (인스타와 같은 기준)
+TOP_LIKES = int(os.environ.get("TOP_LIKES", 1000))  # 쓰레드는 좋아요가 작아서 1천 이상만 (2026-12-09 결정)
 MIN_LIKES = int(os.environ.get("MIN_LIKES", 1000))   # 모자라면 여기까지 채움, 이보다 적으면 뺌
 TOTAL = 12
 PER_GROUP = 3

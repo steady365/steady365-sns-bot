@@ -854,7 +854,7 @@ function renderThreads(){
   const pairs = !R.length ? `<div class="empty">아직 쓰레드 레퍼가 없어요. ‘새로 분석하기’를 누르면 잘 터진 쓰레드 글을 모아 와요.</div>`
     : `<div class="tfil">${grs.map(g => `<button data-thg="${esc(g)}" aria-pressed="${g === thg}">${esc(g)} <small>${g === "전체" ? R.length : R.filter(r => r.group === g).length}</small></button>`).join("")}</div>
       <div class="tpairs"><div class="tph"><b>잘 터진 원본</b><b>우리 초안 (원본 모양 그대로, 내용은 새로)</b></div>
-      ${R.length < 12 ? `<div class="note">기준(좋아요 1만 먼저 → 1천 이상)에 맞는 글이 아직 ${R.length}개뿐이에요. 모아 둔 글이 날마다 늘어나면 채워져요.</div>` : ""}
+      ${R.length < 12 ? `<div class="note">기준(좋아요 1천 이상)에 맞는 글이 아직 ${R.length}개뿐이에요. 모아 둔 글이 날마다 늘어나면 채워져요.</div>` : ""}
       ${R.filter(r => thg === "전체" || r.group === thg).map(r => `<div class="tpr">
         <div><div class="tpl"><span class="tier t${r.likes >= 10000 ? 3 : r.likes >= 1000 ? 2 : 1}">${esc(r.tier || "")}</span><span class="k">${esc(r.group)}${r.group === "일반" && r.draft && r.draft.slot ? " → 우리 " + esc(r.draft.slot) : ""}</span>${r.draft && r.draft.shape ? `<span class="note">${esc(r.draft.shape)}</span>` : ""}</div>
           ${post("@" + r.username, r.text, r.images, `❤️ ${num(r.likes)} · 💬 ${num(r.replies)} · 🔁 ${num(r.reposts)} <small>${esc(r.when || "")}</small>`, r.url)}
@@ -862,7 +862,7 @@ function renderThreads(){
         <div>${r.draft && r.draft.text ? post("steady365.co", r.draft.text, [], `${r.draft.text.length}자 ${cpBtn(r.draft.text)}`, "", true) + `<div class="note tpw">${esc(r.draft.borrowed || "")}</div>` : `<div class="empty">초안 없음</div>`}</div>
       </div>`).join("")}</div>`;
   $("thbody").innerHTML = `
-    ${thrRefs ? `<p class="note thsrc">레퍼 기준: 좋아요 <b>${num(thrRefs.rule.top)}개 이상</b>을 먼저, 모자라면 <b>${num(thrRefs.rule.min)}개 이상</b>으로 채워요 · 모아 둔 쓰레드 글 ${thrRefs.pool}개 · ${esc(thrRefs.at || "")} 기준</p>` : ""}
+    ${thrRefs ? `<p class="note thsrc">레퍼 기준: ${thrRefs.rule.top === thrRefs.rule.min ? `좋아요 <b>${num(thrRefs.rule.min)}개 이상</b>만, 많은 순으로` : `좋아요 <b>${num(thrRefs.rule.top)}개 이상</b>을 먼저, 모자라면 <b>${num(thrRefs.rule.min)}개 이상</b>으로 채워요`} · 모아 둔 쓰레드 글 ${thrRefs.pool}개 · ${esc(thrRefs.at || "")} 기준</p>` : ""}
     ${pairs}
     <details class="than"><summary>📈 잘 터지는 글 유형 · 훅 · 올리기 좋은 시간 (분석 자세히)</summary>
     <p class="note thsrc">근거: 쓰레드 공식 검색 인기 글 ${src.threads_search || 0}개 · 우리 계정 글 ${src.our_posts || 0}개 · 웹 기사${(src.notes || []).length ? `<br>${src.notes.map(esc).join("<br>")}` : ""}</p>
