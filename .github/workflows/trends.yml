@@ -2,6 +2,8 @@ name: 🔥 오늘의 트렌드·밈 (웹에서 찾기, 게시 안 함)
 run-name: 트렌드 ${{ inputs.date }} ${{ inputs.key }}
 
 on:
+  schedule:
+    - cron: "30 21 * * *"   # 매일 06:30 KST (오늘의 레퍼 07:00보다 먼저)
   workflow_dispatch:
     inputs:
       key: {description: "대시보드 작업 번호", required: false, default: ""}

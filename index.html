@@ -168,7 +168,9 @@ details.legend summary{font-weight:700;min-height:28px}
 .ti2 h4{margin:0;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ti2 .k{font-size:12px;background:#17171a;color:var(--y);border-radius:999px;padding:1px 8px}
 .ti2 .ht{margin-left:auto;font-size:13px}.ti2 .wh{color:var(--sub);font-size:13px}
 .ti2 ul{margin:0;padding-left:18px}.ti2 li b{color:var(--o)}.ti2 .cau{color:#c62828;font-size:13px}
-.ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}
+.ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}.ti2 .src i{font-style:normal;opacity:.7}
+.tr{font-size:13px;font-weight:800;border-radius:8px;padding:4px 8px;background:light-dark(#fff6d6,#2e2a12)}.tr.ok{background:light-dark(#e6f6ea,#12301b)}.tr.bad{background:light-dark(#fde8e8,#3a1515)}.tr small{font-weight:500;color:var(--sub)}
+#thist{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--bg);color:inherit}
 .tpls{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:light-dark(#fffbea,#26230f)}
 .tpls>summary{padding:12px 14px;font-weight:800;cursor:pointer;list-style:none}.tpls>summary::-webkit-details-marker{display:none}
 .tpls>summary small{font-weight:500;color:var(--sub);margin-left:6px}
@@ -655,28 +657,35 @@ async function poll(){
 }
 renderConn(); syncSets(); renderJobs(); poll();
 // ───── 오늘의 트렌드·밈 ─────
-let trend = null;
-async function loadTrend(){
-  const base = BASE || "";
-  const dates = await fetch(base ? `${base}posts/trends/index.json` : `posts/trends/index.json?t=${Date.now()}`).then(r => r.ok ? r.json() : []).catch(() => []);
-  trend = dates.length ? await fetch(base ? `${base}posts/trends/${dates[0]}.json` : `posts/trends/${dates[0]}.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+let trend = null, tlist = [], tfile = null;
+const tget = f => fetch(BASE ? `${BASE}posts/trends/${f}` : `posts/trends/${f}?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
+async function loadTrend(f){
+  tlist = (await tget("index.json")) || [];
+  if (tlist.length && typeof tlist[0] === "string") tlist = tlist.map(d => ({file: d + ".json", date: d, at: ""}));
+  tfile = f || (tlist[0] && tlist[0].file) || null;
+  trend = tfile ? await tget(tfile) : null;
   renderTrend();
 }
+const TRUST = {"확인됨": "✅ 확인됨", "대체로 맞음": "🟡 대체로 맞음", "확인 필요": "⚠️ 확인 필요"};
 function renderTrend(){
   const tj = jobs.find(j => j.trend && !j.end);
   $("tgo").disabled = !!tj; $("tgo").textContent = tj ? `찾는 중… ${mins(tj.t)}분째` : "새로 가져오기";
   if (!trend) { $("tsum").textContent = "아직 없어요. ‘새로 가져오기’를 누르면 지금 뜨는 밈·트렌드를 찾아와요 (3~5분)"; $("tbody").innerHTML = ""; return; }
   $("tsum").innerHTML = `${esc(fmt(trend.date))} ${esc(trend.at ? trend.at.slice(6) : "")} 기준 · ${esc(trend.summary)}`
+    + (tlist.length > 1 ? ` <select id="thist" aria-label="지난 기록">${tlist.map(t => `<option value="${esc(t.file)}" ${t.file === tfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select>` : "")
     + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
   $("tbody").innerHTML = `<div class="tlist">${trend.items.map(i => `<article class="ti2">
       <h4>${esc(i.title)}<span class="k">${esc(i.kind)}</span><span class="ht" title="화제성 ${i.heat}/5">${"🔥".repeat(i.heat)}</span></h4>
+      ${i.trust ? `<div class="tr ${i.trust === "확인됨" ? "ok" : i.trust === "확인 필요" ? "bad" : ""}" title="${esc(i.trust_why || "")}">${TRUST[i.trust] || esc(i.trust)} <small>${esc(i.trust_why || "")}</small></div>` : ""}
       <div>${esc(i.what)}</div>
       <div class="wh">${esc(i.why_hot)} · ${esc(i.where)} · ${esc(i.when)}</div>
       <ul>${i.ideas.map(x => `<li><b>${esc(x.slot)}</b> ${esc(x.idea)}</li>`).join("")}</ul>
       ${i.caution ? `<div class="cau">⚠️ ${esc(i.caution)}</div>` : ""}
-      <div class="src">${i.sources.map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>`).join("")}</div>
+      <div class="src">${i.sources.map((u, k) => typeof u === "string" ? `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>` : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.site)} <i>${esc(u.kind)}</i></a>`).join("")}</div>
     </article>`).join("")}</div>`;
 }
+$("tsum").addEventListener("change", e => { if (e.target.id === "thist") loadTrend(e.target.value); });
+$("tsum").addEventListener("click", e => { if (e.target.id === "thist") { e.preventDefault(); e.stopPropagation(); } });
 $("tgo").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); run("trends.yml", {date: ""}, "오늘의 트렌드·밈 찾기", {trend: 1}); renderTrend(); });
 loadTrend();
 
