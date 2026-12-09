@@ -1,0 +1,344 @@
+{
+ "summary": "메모 기준 확인된 항목은 4개뿐입니다(요청한 10~12개 미달). '산타 카리나' 밈과 구글 트렌드 3위 글항아리 AI 번역 논란이 중심이고, 환율 1,320원대와 미국 AI 규제 움직임이 경제·AI 쪽에서 눈에 띕니다. 나머지 후보는 출처를 확인하지 못해 뺐습니다.",
+ "items": [
+  {
+   "title": "글항아리 'AI 딸깍 번역' 가짜 번역가 논란",
+   "kind": "경제·AI",
+   "what": "출판사 글항아리가 책을 AI로 번역한 뒤 '김주헌'이라는 실제로 없는 번역가 이름을 내세운 사실이 드러났습니다. 출판사는 처음에 '실험이었다'고 해명했다가 사과하고 전액 환불하겠다고 밝혔습니다.",
+   "why_hot": "사과 뒤에도 논란이 계속 커지고 있습니다. 'AI가 번역가를 대체하나'라는 질문과 맞닿아 있어 이야기가 이어지고 있습니다.",
+   "where": "언론 보도(한국경제, 오마이뉴스, 뉴닉 등) 중심. SNS 확산 경로는 메모에 없음",
+   "when": "12/9 보도",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/202612098448i",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003292764",
+     "site": "ohmynews.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://newneek.co/@newneek/article/49432",
+     "site": "newneek.co",
+     "kind": "트렌드 매체"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI 번역 vs 사람 번역, 어디서 티 날까? — 영어 문장 비교 캐러셀 (토끼: '딸깍이면 되잖아?' / 거북이: '뉘앙스는 꾸준히 배워야 보여')"
+    },
+    {
+     "slot": "일본어",
+     "idea": "일본어 번역기가 놓치는 뉘앙스 — AI 번역과 사람 번역 비교 + 'AI 시대에 외국어를 배워야 하는 이유' 저장용 마지막 장"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "가짜 번역가 '김주헌' 논란 3줄 요약 — 해명부터 사과·환불까지 정리"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 3,
+     "title": "글 항아리",
+     "detail": "검색 1000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "특정 출판사 관련 논란이므로 확인된 사실(해명, 사과, 환불)만 쓰고 비난조는 피하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "산타 카리나",
+   "kind": "밈",
+   "what": "에스파 카리나가 팬미팅 첫날 산타를 떠올리게 하는 빨간 옷을 입고 나왔고, 그 직캠이 밈이 됐습니다. 팬미팅은 지난달 28~29일 고려대 화정체육관에서 열린 '2026 aespa FAN MEETING \"MY 보고싶다 ae가\"'입니다.",
+   "why_hot": "직캠 조회수가 950만 회(서울신문)에 이르며 '여보, 산타 카리나 봤어?' / '그게 누군데?' 같은 커플 대화형 밈이 퍼졌습니다. 옷을 만든 베트남 브랜드가 판매하지 않던 드레스를 17만 원에 예약 판매하기로 하면서 다시 화제가 됐습니다.",
+   "where": "직캠 숏폼 → 커뮤니티(에펨코리아 인기글) → 언론",
+   "when": "11월 말 팬미팅 이후, 12/1~12/9 보도",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/2026120115517",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.seoul.co.kr/news/life/2026/12/08/20261208500103",
+     "site": "seoul.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://view.asiae.co.kr/article/2026120914060379926",
+     "site": "view.asiae.co.kr",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "거북아, 산타 카리나 봤어? — 대화 밈 릴스 후 크리스마스 영어 표현 5개(Secret Santa, stocking stuffer 등)"
+    },
+    {
+     "slot": "일본어",
+     "idea": "산타 옷은 일본어로? — 'サンタコス' 등 크리스마스 일본어 표현"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "카리나 사진·직캠 영상은 저작권·초상권 문제로 사용하지 말고 거북이·토끼 캐릭터 그림으로만 표현하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳"
+  },
+  {
+   "title": "원/달러 환율 1,320원대",
+   "kind": "경제·AI",
+   "what": "SBS 보도에 따르면 원/달러 환율이 5.8원 올라 1,320.2원이 됐습니다. 미국 FOMC(미국 기준금리를 정하는 회의)를 앞둔 경계감 때문입니다.",
+   "why_hot": "하루 전 '달러-원 1,314.4원…올해 최저'라는 보도가 나온 뒤 다시 올랐습니다. 연말 해외여행·직구 시즌과 겹칩니다.",
+   "where": "언론 보도(SBS, 투어코리아, 토큰포스트)",
+   "when": "12/8~12/9",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883285",
+     "site": "news.sbs.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.tournews21.com/news/articleView.html?idxno=150140",
+     "site": "tournews21.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.tokenpost.kr/news/insights/450680",
+     "site": "tokenpost.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "올해 최저였다가 다시 올랐대! — 환율 카드 + 연말 환전 타이밍 정리"
+    },
+    {
+     "slot": "영어",
+     "idea": "FOMC가 뭐야? — Federal Open Market Committee, rate hike/cut 영어 풀이"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "1,320.2원이 장중 값인지 마감 값인지 확인되지 않았습니다. 올리기 전에 SBS 본문에서 확인하세요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 1곳) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "미국 AI 규제 입법 급물살",
+   "kind": "경제·AI",
+   "what": "12/9 기사 제목은 \"'위험한 AI 출시 막아달라'…빅테크도 규제 촉구, 美 입법 급물살\"입니다. 미국에서 AI 규제 입법 움직임이 빨라지고 있다는 내용입니다.",
+   "why_hot": "빅테크 기업까지 규제를 요구하고 나섰다는 점이 기사 제목으로 확인됩니다. 그 밖의 배경은 확인하지 못했습니다.",
+   "where": "언론 보도(네이트 뉴스 1곳만 확인)",
+   "when": "12/9",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://m.news.nate.com/view/20261209n12327",
+     "site": "m.news.nate.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI 규제 뉴스 영어 단어 — regulation, legislation, AI safety 풀이"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "빅테크가 왜 규제를 원할까? — 토끼와 거북이의 AI 규제 1분 정리"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "출처가 1곳뿐이니 언론 기사를 하나 더 확인한 뒤 쓰세요. Anthropic 훈련 연기 소식은 개인 뉴스레터에서만 나온 내용이라 쓰지 마세요.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요"
+  }
+ ],
+ "charts": {
+  "google": [
+   {
+    "rank": 1,
+    "title": "bwf 월드투어 파이널",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "전무후무 '12승' 정조준 안세영, 배드민턴 왕중왕전 첫판 완승",
+      "url": "https://www.yna.co.kr/view/AKR20261209099200007",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "안세영, 또 이겼다 56연승·승률 98.6%…세계 최초 '시즌 12관왕' 시동",
+      "url": "https://www.mt.co.kr/sports/2026/12/09/2026120913495943326",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "title": "황정민",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "잠정조치 기간에 또‥'황정민 스토킹' 40대 여성 구속",
+      "url": "https://imnews.imbc.com/news/2026/society/article/6872074_36918.html",
+      "source": "MBC 뉴스"
+     },
+     {
+      "title": "잠정조치 받고도 배우 황정민 협박성 게시글 40대 구속",
+      "url": "https://www.hani.co.kr/arti/area/capital/1291196.html",
+      "source": "한겨레"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "title": "글 항아리",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "[단독] AI로 ‘딸깍 번역’, 김○○ 가짜 번역가…저자도 몰랐다",
+      "url": "https://www.hani.co.kr/arti/society/labor/1291141.html",
+      "source": "한겨레"
+     },
+     {
+      "title": "경영 전공한 번역가 '김주헌'? 알고 보니 가상 인물…AI 번역 논란",
+      "url": "https://www.mt.co.kr/culture/2026/12/09/2026120915123791366",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "title": "손빈",
+    "traffic": "100+",
+    "news": [
+     {
+      "title": "손빈아, '트롯스타' 11월 월간·49주차 주간 랭킹 동시 1위",
+      "url": "https://www.slist.kr/news/articleView.html?idxno=788436",
+      "source": "싱글리스트"
+     },
+     {
+      "title": "김용빈·손빈아, MBC드라마넷 ‘꽃미남 트롯여행’으로 의기투합",
+      "url": "https://www.munhwa.com/article/11637001",
+      "source": "문화일보"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "title": "베트남",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "Vietnam Says US Trade Deal Done Days After Unveiling Trump Tower",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/vietnam-says-us-trade-deal-done-days-after-unveiling-trump-tower",
+      "source": "Bloomberg"
+     },
+     {
+      "title": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs",
+      "url": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+      "source": "CBS News"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "title": "이혜숙",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "“아줌마가 막아줄게”…이혜숙, 성범죄 위기 여중생 구해",
+      "url": "https://www.donga.com/news/Society/article/all/20261209/135167747/2",
+      "source": "동아일보"
+     },
+     {
+      "title": "\"길 막아줄게\" 성범죄 위기 여중생 구한 여배우...20년만 미담 공개",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120906381621427",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "title": "부총리",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "대외경제·비상경제 장관회의",
+      "url": "https://www.newsis.com/view/NISI20261209_0021561085",
+      "source": "뉴시스"
+     },
+     {
+      "title": "이형일 \"유가연동보조금 내년 3월 말까지 연장‥민생 안정·양극화 대응에 집중\"",
+      "url": "https://imnews.imbc.com/news/2026/econo/article/6872038_36932.html",
+      "source": "MBC 뉴스"
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "title": "김광규",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "김광규, 30년 된 연희동 집 싹 고쳤다...\"모델하우스 같아\" 만족",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120905390216605",
+      "source": "머니투데이"
+     },
+     {
+      "title": "\"심고 싶어도 못 심는다\"…김광규, '모발이식 포기' 이유 밝혔다",
+      "url": "https://www.newsis.com/view/NISX20261208_0003901049",
+      "source": "뉴시스"
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "title": "삼성sds",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "메리츠증권, 삼성SDS 목표가↑…\"AI발 보안 위협이 AX 촉진\"",
+      "url": "https://www.yna.co.kr/view/AKR20261208033500008",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "AI發 해킹 위협 급증에… 삼성SDS·LG CNS 양자 사업 주목",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448491",
+      "source": "연합인포맥스"
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "title": "상속",
+    "traffic": "10000+",
+    "news": [
+     {
+      "title": "“부모님 집 물려받아 좋겠다” 했더니…3명 중 1명은 50대, 경기도 증가폭 최대",
+      "url": "https://www.mk.co.kr/news/realestate/12229653",
+      "source": "매일경제"
+     },
+     {
+      "title": "대구 부동산 상속인 넷 중 셋 50세 이상…달서구 '최다'",
+      "url": "https://www.news1.kr/local/daegu-gyeongbuk/6381284",
+      "source": "뉴스1"
+     }
+    ]
+   }
+  ],
+  "youtube": []
+ },
+ "date": "2026-12-09",
+ "at": "12-09 16:06"
+}
