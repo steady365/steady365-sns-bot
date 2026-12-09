@@ -173,6 +173,7 @@ details.legend summary{font-weight:700;min-height:28px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;padding:0 14px 12px}
 .charts>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .charts h5{margin:0 0 6px;font-size:14px}.charts h5 small,.charts small{font-weight:500;color:var(--sub)}
+.charts .more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--o);margin-top:8px}.charts .more ol{margin-top:6px}
 .charts ol{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:5px}.charts a{color:inherit}
 .tr{font-size:13px;font-weight:800;border-radius:8px;padding:4px 8px;background:light-dark(#fff6d6,#2e2a12)}.tr.ok{background:light-dark(#e6f6ea,#12301b)}.tr.bad{background:light-dark(#fde8e8,#3a1515)}.tr small{font-weight:500;color:var(--sub)}
 #thist{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--bg);color:inherit}
@@ -681,7 +682,8 @@ function renderTrend(){
     + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
   const ch = trend.charts || {}, chartBox = (ch.google || []).length || (ch.youtube || []).length ? `<div class="charts">
       ${(ch.google || []).length ? `<div><h5>📈 구글 트렌드 급상승 검색어 <small>지금 한국에서 검색이 갑자기 늘어난 것</small></h5><ol>${ch.google.slice(0, 10).map(g => `<li><b>${esc(g.title)}</b> <small>${esc(g.traffic)}</small>${g.news && g.news[0] ? `<br><a href="${esc(g.news[0].url)}" target="_blank" rel="noopener">${esc(g.news[0].title)}</a> <small>${esc(g.news[0].source)}</small>` : ""}</li>`).join("")}</ol></div>` : ""}
-      ${(ch.youtube || []).length ? `<div><h5>▶ 유튜브 인기 급상승 <small>한국</small></h5><ol>${ch.youtube.slice(0, 10).map(v => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a><br><small>${esc(v.channel)} · 조회 ${num(v.views)}</small></li>`).join("")}</ol></div>` : `<div class="note">▶ 유튜브 인기 급상승은 유튜브 API 키를 등록하면 같이 나와요.</div>`}
+      ${(ch.youtube || []).length ? `<div><h5>▶ 유튜브 인기 급상승 TOP ${ch.youtube.length} <small>한국</small></h5>${(() => { const li = v => `<li value="${v.rank}"><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a><br><small>${esc(v.channel)} · 조회 ${num(v.views)}</small></li>`;
+        return `<ol>${ch.youtube.slice(0, 10).map(li).join("")}</ol>${ch.youtube.length > 10 ? `<details class="more"><summary>11~${ch.youtube.length}위 더 보기</summary><ol>${ch.youtube.slice(10).map(li).join("")}</ol></details>` : ""}`; })()}</div>` : `<div class="note">▶ 유튜브 인기 급상승은 유튜브 API 키를 등록하면 같이 나와요.</div>`}
     </div>` : "";
   $("tbody").innerHTML = chartBox + `<div class="tlist">${trend.items.map(i => `<article class="ti2">
       <h4>${esc(i.title)}<span class="k">${esc(i.kind)}</span><span class="ht" title="화제성 ${i.heat}/5">${"🔥".repeat(i.heat)}</span></h4>

@@ -200,7 +200,7 @@ def main():
     data = organize(day, notes, ch)
     data["notes"] = notes  # 조사 원문도 기록으로 남김
     data["items"] = [trust(verify_hits(i, ch)) for i in sorted(data["items"], key=lambda x: -x["heat"])]
-    data["charts"] = {"google": ch["google"][:20], "youtube": ch["youtube"][:20]}
+    data["charts"] = {"google": ch["google"], "youtube": ch["youtube"][:50]}
     now = datetime.now(KST)
     data.update(date=day.isoformat(), at=now.strftime("%m-%d %H:%M"))
     OUT.mkdir(parents=True, exist_ok=True)
