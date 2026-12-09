@@ -43,7 +43,51 @@
    "chart_hits": [],
    "caution": "카리나 사진·직캠 영상 사용 금지(초상권·저작권). 캐릭터 일러스트로만 표현하고, 외모 품평이나 커플 갈등 조장처럼 보이지 않게 주의하세요.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 3곳"
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "QAf9OsCSoBU",
+      "title": "산타카리나 아는지 남자친구 테스트하기ㅋㅋ",
+      "channel": "청산유수현 SUHYEON",
+      "thumb": "https://i.ytimg.com/vi/QAf9OsCSoBU/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "zZp8iMiMG-s",
+      "title": "오빠 산타 카리나 봤어?",
+      "channel": "별쇼츠",
+      "thumb": "https://i.ytimg.com/vi/zZp8iMiMG-s/hqdefault.jpg",
+      "at": "2026-12-04"
+     },
+     {
+      "id": "Riik3sA0MX0",
+      "title": "카리나 산타걸 안 봤다는 남편 폰 검사했더니ㅋㅋㅋ #shorts",
+      "channel": "유니해니찐텐스키",
+      "thumb": "https://i.ytimg.com/vi/Riik3sA0MX0/hqdefault.jpg",
+      "at": "2026-12-01"
+     },
+     {
+      "id": "IvnjfkQPHbY",
+      "title": "여친이 산타걸 카리나 봤냐고 물어볼 때 대처법",
+      "channel": "꿍다니",
+      "thumb": "https://i.ytimg.com/vi/IvnjfkQPHbY/hqdefault.jpg",
+      "at": "2026-12-02"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.hankyung.com/photo/202612/01.46600067.1.jpg",
+      "link": "https://www.hankyung.com/article/2026120115517",
+      "site": "hankyung.com"
+     },
+     {
+      "src": "https://cphoto.asiae.co.kr/listimglink/1/2026120913550340116_1796792102.png",
+      "link": "https://view.asiae.co.kr/article/2026120914060379926",
+      "site": "view.asiae.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "코드 쿤스트 'Love is Blind (Feat. 정국)'",
@@ -95,7 +139,51 @@
    ],
    "caution": "가사는 저작권 때문에 쓰지 마세요. 정국·김고은 사진·영상 사용 금지.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "12s3TIigzeI",
+      "title": "Love is Blind (Feat. Jung Kook of BTS)",
+      "channel": "유튜브 인급동 10위",
+      "thumb": "https://i.ytimg.com/vi/12s3TIigzeI/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "8FoTb2KZGK0",
+      "title": "정국님이 피처링할 줄 모르고 작업했던 곡  | 코드쿤스트 - Love Is Blind (Feat. Jung Kook of BTS) 비하인드 (Eng Sub)",
+      "channel": "CHILL THE WORLD",
+      "thumb": "https://i.ytimg.com/vi/8FoTb2KZGK0/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "UCu532pnCQk",
+      "title": "코쿤의 감성 & 정국의 보컬! 전 세계 1위 유지중",
+      "channel": "데이튠 [K-POP]",
+      "thumb": "https://i.ytimg.com/vi/UCu532pnCQk/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "6NjkHJSYPZg",
+      "title": "\"혼자 다른 고도에 산다\" 정국 신곡 Love is Blind 첫 소절에 재생을 멈춘 해외 래퍼·보컬리스트들 [해외반응]",
+      "channel": "외국인들 난리남",
+      "thumb": "https://i.ytimg.com/vi/6NjkHJSYPZg/hqdefault.jpg",
+      "at": "2026-12-06"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16294134_2109132_83_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16294134",
+      "site": "topstarnews.net"
+     },
+     {
+      "src": "https://img.tenasia.co.kr/photo/202612/BF.46651583.1.png",
+      "link": "https://www.tenasia.co.kr/article/2026120617884",
+      "site": "tenasia.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "어벤져스: 둠스데이 예고편 분석",
@@ -152,7 +240,46 @@
    ],
    "caution": "⚠️국내 개봉일(12월 16일)은 확인 필요. 예고편 캡처·포스터·배우 사진은 저작권·초상권 문제로 사용 금지.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "ULq_c8vdXSs",
+      "title": "AVENGERS: DOOMSDAY \"Magneto Vs Incursion\" Trailer (2026) Marvel",
+      "channel": "유튜브 인급동 14위",
+      "thumb": "https://i.ytimg.com/vi/ULq_c8vdXSs/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "iUmHyeNfcXo",
+      "title": "Avengers: Doomsday | In Theaters December 18",
+      "channel": "유튜브 인급동 11위",
+      "thumb": "https://i.ytimg.com/vi/iUmHyeNfcXo/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "4acTxQ4o_iE",
+      "title": "마블이 또 깠습니다.. ≪어벤져스: 둠스데이≫ 신규 예고편 나노 분석 & 떡밥 총정리",
+      "channel": "무비띵크_Movie Think",
+      "thumb": "https://i.ytimg.com/vi/4acTxQ4o_iE/hqdefault.jpg",
+      "at": "2026-11-29"
+     },
+     {
+      "id": "lw5QpAdo3WI",
+      "title": "아니 마블 진짜 미치셨어요..? ≪어벤져스: 둠스데이≫ 메인 예고편 나노 분석 3탄 & 떡밥 총정리",
+      "channel": "무비띵크_Movie Think",
+      "thumb": "https://i.ytimg.com/vi/lw5QpAdo3WI/hqdefault.jpg",
+      "at": "2026-11-26"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://pbs.twimg.com/media/HYmHdMUb0AAX0Yd?format=webp&name=large",
+      "link": "https://x.com/cloudy_dune/status/2128381241645060185",
+      "site": "x.com"
+     }
+    ]
+   }
   },
   {
    "title": "글항아리 AI 번역·가상 번역가 '김주헌' 논란",
@@ -200,7 +327,49 @@
    ],
    "caution": "출간 시점('10월' vs '지난해 10월')이 기사마다 엇갈리니 쓰지 않거나 확인하세요. 출판사 비난 위주보다 사실 중심으로.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "EAJpgzytSmc",
+      "title": "①청문회 D-1, 한준호 찬성 24.5%…이력·법카 의혹 '줄고발' ②조회수 터진 이삭토스트 '이순채'…너도 나도 '이순채'식 ③편집자 출신 번역가 '김주헌'은 'AI'｜이슈날먹🔴",
+      "channel": "JTBC News",
+      "thumb": "https://i.ytimg.com/vi/EAJpgzytSmc/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "1M07tWVmrc4",
+      "title": "2만6천원짜리 책 통째로 AI 번역하고 유령 번역가 경력까지 지어낸 중견 출판사 결국.. #Shorts",
+      "channel": "알고봤더니",
+      "thumb": "https://i.ytimg.com/vi/1M07tWVmrc4/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "URwJncWiKbw",
+      "title": "①청문회 D-1, 한준호 찬성 24.5%…이력·법카 의혹 '줄고발' ②조회수 터진 이삭토스트 '이순채'…너도 나도 '이순채'식 ③편집자 출신 번역가 '김주헌'은 'AI'｜이슈날먹🔴",
+      "channel": "이슈날먹",
+      "thumb": "https://i.ytimg.com/vi/URwJncWiKbw/hqdefault.jpg",
+      "at": "2026-12-09"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://wimg.munhwa.com/news/cms/2026/12/09/news-p.v1.20261209.4cca9573339744f08a07f95c96a65022_R.png",
+      "link": "https://www.munhwa.com/article/11637367",
+      "site": "munhwa.com"
+     },
+     {
+      "src": "https://image.fnnews.com/resource/media/image/2026/10/23/202610230433034611_e.png",
+      "link": "https://www.fnnews.com/news/202612091229511449",
+      "site": "fnnews.com"
+     },
+     {
+      "src": "https://img.seoul.co.kr//img/upload/2026/12/09/SSC_20261209125815_O2.png",
+      "link": "https://seoul.co.kr/news/life/2026/12/09/20261209500115",
+      "site": "seoul.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "2026 SLL 김민교 팀 '톰 감독'",
@@ -265,7 +434,40 @@
    ],
    "caution": "⚠️확인 필요(언론 기사 없음). 스트리머 얼굴·영상 사용 금지, 특정인 비하 드립은 피하세요.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "BDF_qJdNsiE",
+      "title": "이번엔 진짜로 김민교 우승 성불 하나;;",
+      "channel": "유튜브 인급동 49위",
+      "thumb": "https://i.ytimg.com/vi/BDF_qJdNsiE/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "B-DUoTNNjv8",
+      "title": "\"이게 팀이야?!!\" 취임 하루만에 단장님 폭발 ㄷㄷㄷ│2026 SLL EP.04",
+      "channel": "유튜브 인급동 12위",
+      "thumb": "https://i.ytimg.com/vi/B-DUoTNNjv8/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "9cFAjZBQCT8",
+      "title": "찐텐 싸움 후.. 확 달라진 경기력, \"싸워야 강해지는 팀\"  | 2026 SLL WINTER EP.05",
+      "channel": "유튜브 인급동 6위",
+      "thumb": "https://i.ytimg.com/vi/9cFAjZBQCT8/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "VKgM3TR0bds",
+      "title": "미드가 페이커에서 김민교가 된 톰 감독님｜SLL EP.01",
+      "channel": "유튜브 인급동 3위",
+      "thumb": "https://i.ytimg.com/vi/VKgM3TR0bds/hqdefault.jpg",
+      "at": ""
+     }
+    ],
+    "images": []
+   }
   },
   {
    "title": "안세영 월드투어 파이널스 60연승 도전",
@@ -313,7 +515,51 @@
    ],
    "caution": "선수 사진·경기 영상 사용 금지. 결과가 나오기 전 단정적인 표현은 피하세요.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "rtq3dj1HTgQ",
+      "title": "안세영 56연승 질주! 왕중왕전 첫 경기부터 승리 #안세영 #56연승 #배드민턴 #월드투어파이널스 #인타논 #60연승 #BWF #12승 #안세영경기결과 #안세영경기일정 #미야자키",
+      "channel": "Chuls 출근길 스포츠",
+      "thumb": "https://i.ytimg.com/vi/rtq3dj1HTgQ/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "aVSeZKpNj-8",
+      "title": "안세영 첫 경기 직전 쏟아진 초특급 희소식! 외신도 인정한 절대 여제… 태국 인타논전 승리 전망은?",
+      "channel": "배드민턴 코리아 24",
+      "thumb": "https://i.ytimg.com/vi/aVSeZKpNj-8/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "d7udShGGvwo",
+      "title": "#안세영 #안세영56연승 #안세영12관왕 #배드민턴 #스포츠속보 #세계랭킹1위 #셔틀콕여제 #월드투어파이널스 #60연승도전 #대한민국배드민턴 #BWF #한국미디어일보",
+      "channel": "한국미디어일보TV",
+      "thumb": "https://i.ytimg.com/vi/d7udShGGvwo/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "aoG0vAYRc2c",
+      "title": "안세영 때문에 왕즈이 큰일 났다! 2026 월드투어 파이널스, 죽음의 조 편성!",
+      "channel": "ng TV=신변잡기(소소한 일상이야기)",
+      "thumb": "https://i.ytimg.com/vi/aoG0vAYRc2c/hqdefault.jpg",
+      "at": "2026-12-05"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdnimage.dailian.co.kr/news/202612/news_1796794857427_1725197_m_1.jpg",
+      "link": "https://www.dailian.co.kr/news/view/1725197/%EC%8A%B9%EB%A5%A0-986-%EC%95%88%EC%84%B8%EC%98%81-%EC%9B%94%EB%93%9C%ED%88%AC%EC%96%B4-%ED%8C%8C%EC%9D%B4%EB%84%90%EC%8A%A4-2026",
+      "site": "dailian.co.kr"
+     },
+     {
+      "src": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=906,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/11/2026111410505822521_1.jpg",
+      "link": "https://www.mt.co.kr/sports/2026/11/14/2026111410505822521",
+      "site": "mt.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "김광규 '모발이식 포기' 발언과 연희동 집",
@@ -357,7 +603,22 @@
    ],
    "caution": "외모 이야기는 놀림처럼 보이지 않게 빼세요. 방송 캡처·본인 사진 사용 금지.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [],
+    "images": [
+     {
+      "src": "https://www.segye.com/content/image/2026/12/09/20261209500017.jpg",
+      "link": "https://www.segye.com/newsView/20261209500013",
+      "site": "segye.com"
+     },
+     {
+      "src": "https://wimg.heraldcorp.com/news/cms/2026/11/16/news-p.v1.20261116.90d59840a40a497c90bef59fea07f878_P1.jpg",
+      "link": "https://biz.heraldcorp.com/article/10938257",
+      "site": "biz.heraldcorp.com"
+     }
+    ]
+   }
   },
   {
    "title": "TRAP CHICK '유령열차 (Ghost Train)'",
@@ -405,7 +666,19 @@
    ],
    "caution": "⚠️확인 필요(언론 기사 없음, 공개일 불일치). 가사·음원·캐릭터 이미지는 저작권 주의.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "Vt-iCfowxfI",
+      "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+      "channel": "유튜브 인급동 28위",
+      "thumb": "https://i.ytimg.com/vi/Vt-iCfowxfI/hqdefault.jpg",
+      "at": ""
+     }
+    ],
+    "images": []
+   }
   },
   {
    "title": "연말결산 '이어 온 틱톡 2026'·유튜브 결산",
@@ -449,7 +722,51 @@
    "chart_hits": [],
    "caution": "크리에이터·아티스트 사진, 음원 사용 금지.",
    "trust": "확인됨",
-   "trust_why": "서로 다른 출처 3곳"
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "2HNjSxE4Yjs",
+      "title": "틱톡 세계 1위·스포티파이 3억! 뉴욕·베를린 거리 점령한 신예 코르티스 #코르티스 #CORTIS #REDRED #스포티파이3억 #빌보드",
+      "channel": "셀럽꾸울",
+      "thumb": "https://i.ytimg.com/vi/2HNjSxE4Yjs/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "qWZKZP8mTxc",
+      "title": "리센느 12/07 소식 7개, 마지막 하나는 멜론 명예졸업",
+      "channel": "[data-viz 빅스타] Bigxtar",
+      "thumb": "https://i.ytimg.com/vi/qWZKZP8mTxc/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "hzex4Pive6E",
+      "title": "두바이 쫀득 쿠키, 겉은 쫀득 속은 바삭한 이유? #Shorts",
+      "channel": "맛도리탕잡학사전",
+      "thumb": "https://i.ytimg.com/vi/hzex4Pive6E/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "vgNJ-OLw7NM",
+      "title": "BTS 돌아오자 헌트릭스 1위 끝났다",
+      "channel": "세모이",
+      "thumb": "https://i.ytimg.com/vi/vgNJ-OLw7NM/hqdefault.jpg",
+      "at": "2026-12-02"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.mydaily.co.kr/photos/2026/12/02/2026120207581967719_x.png",
+      "link": "https://www.mydaily.co.kr/page/view/2026120207533456137",
+      "site": "mydaily.co.kr"
+     },
+     {
+      "src": "https://cdn.the-pr.co.kr/news/photo/202612/63587_96979_831.png",
+      "link": "https://www.the-pr.co.kr/news/articleView.html?idxno=63587",
+      "site": "the-pr.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "AI 음원 'GG EZ' 유튜브 결산 진입",
@@ -484,7 +801,17 @@
    "chart_hits": [],
    "caution": "음원 사용 시 저작권 확인. 'GG EZ'는 게임에서 상대를 조롱하는 뉘앙스가 있을 수 있으니 설명에 함께 적어 주세요.",
    "trust": "대체로 맞음",
-   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [],
+    "images": [
+     {
+      "src": "https://cdn.newstap.co.kr/news/photo/202612/338784_450274_437.jpg",
+      "link": "https://www.newstap.co.kr/news/articleView.html?idxno=338784",
+      "site": "newstap.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "원·달러 환율 1310~1320원대",
@@ -528,7 +855,51 @@
    "chart_hits": [],
    "caution": "환율 전망이나 투자 조언처럼 보이지 않게 하세요. 엔화 수치는 메모에 없으니 따로 확인 필요.",
    "trust": "대체로 맞음",
-   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "IycniKXxQ1Y",
+      "title": "'1,310원대 근접' 원·달러 환율…명목실효환율 2년 만에 최고  / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV",
+      "thumb": "https://i.ytimg.com/vi/IycniKXxQ1Y/hqdefault.jpg",
+      "at": "2026-10-26"
+     },
+     {
+      "id": "_V8yNjhabZ8",
+      "title": "환율이 이렇게 떨어질 줄이야…1550원 가더니 반년도 안 돼 1200원대 코앞 [MBN 뉴스7]",
+      "channel": "MBN News",
+      "thumb": "https://i.ytimg.com/vi/_V8yNjhabZ8/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "TRcw34u-eVk",
+      "title": "내일 새벽 4시 FOMC, 환율 1,230원까지 갈까 #Shorts",
+      "channel": "머니버스",
+      "thumb": "https://i.ytimg.com/vi/TRcw34u-eVk/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "Xd7gIQSBcxw",
+      "title": "환율 1,320원대 내년엔 1,540원 간다? | KRW at 1,320 per Dollar, 1,540 Next Year? #shorts",
+      "channel": "AI뉴스뱅크",
+      "thumb": "https://i.ytimg.com/vi/Xd7gIQSBcxw/hqdefault.jpg",
+      "at": "2026-12-07"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.job-post.co.kr/news/photo/202612/243978_348570_267.png",
+      "link": "https://www.job-post.co.kr/news/articleView.html?idxno=243978",
+      "site": "job-post.co.kr"
+     },
+     {
+      "src": "https://cdn.job-post.co.kr/news/photo/202612/242012_346529_4551.png",
+      "link": "https://www.job-post.co.kr/news/articleView.html?idxno=242012",
+      "site": "job-post.co.kr"
+     }
+    ]
+   }
   },
   {
    "title": "6G·피지컬 AI 투자, AI발 해킹과 양자보안",
@@ -571,7 +942,11 @@
    ],
    "caution": "⚠️확인 필요(기사 링크 없음, 제목만 확인). 개별 종목 주가 이야기는 빼세요.",
    "trust": "대체로 맞음",
-   "trust_why": "출처 1곳 (언론 1곳) — 한 번 더 확인 추천"
+   "trust_why": "출처 1곳 (언론 1곳) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [],
+    "images": []
+   }
   }
  ],
  "notes": "아래 12개는 실제로 찾아본 기사와 커뮤니티 글로 확인했어요. 다만 검색 도구 사용 한도가 중간에 다 차서, 몇 개 항목은 출처가 2개가 안 되거나 언론 기사 링크를 못 붙였어요. 그런 항목에는 **⚠️확인 필요**를 붙였어요. 참고로 예시로 주신 '원이 르센느'는 기사에서는 **리센느**로 써요.\n\n---\n\n## A. SNS 놀이거리 (8개)\n\n### 1. 산타 카리나 / '산타 카리나 테스트'\n- **무엇인지:** 에스파 카리나가 11월 28~29일 고려대 화정체육관 팬미팅에서 빨간 산타걸 의상을 입었어요. 이 직캠 조회수가 950만 회를 넘었어요. 여기서 '산타 카리나 테스트'라는 밈이 생겼어요. 아내나 여자친구가 상대에게 \"산타 카리나 봤어?\"라고 넌지시 묻고, 어떻게 대답하는지 보는 놀이예요.\n- **왜 뜨는지:** 12월 분위기에 맞는 의상에 커플 '눈치 게임'이 붙었어요. 원래 팔지 않던 의상도 17만 원에 예약 판매하기로 했어요.\n- **어디서 퍼졌는지:** 직캠 → 커뮤니티 움짤 → 커플 패러디 숏폼\n- **근거:** [한국경제](https://www.hankyung.com/article/2026120115517) · [아시아경제](https://view.asiae.co.kr/article/2026120914060379926) · [서울신문](https://www.seoul.co.kr/news/life/2026/12/08/20261208500103) · [재경일보](https://news.jkn.co.kr/post/1152171) · [에펨코리아](https://www.fmkorea.com/best/10605233808) / 공식 순위에는 없음\n- **우리 계정 아이디어:** 릴스 「거북이 산타 테스트」. 토끼가 \"산타 카리나 봤어?\"라고 물으면 거북이가 \"아니, 나는 오늘 단어 외웠어\"라고 모범 답안을 내요. 이어서 영어·일본어·중국어로 '못 본 척하기' 표현을 알려 줘요(I have no idea who that is / 知らないよ / 我不知道). 경제 쪽으로는 \"비매품이 17만 원 상품이 되기까지\"라는 굿즈 경제 캐러셀도 만들 수 있어요.\n\n### 2. 코드 쿤스트 'Love is Blind (Feat. 정국)'\n- **무엇인지:** 코드 쿤스트 정규 6집 『Prankstar』의 더블 타이틀곡이에요. 12월 3일에 나왔고, 배우 김고은이 아트워크 영상에 나와요.\n- **왜 뜨는지:** 정국이 군 전역 뒤 처음으로 한 곡을 처음부터 끝까지 혼자 부른 음원이라 화제예요.\n- **근거:** [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16294134) · [텐아시아](https://www.tenasia.co.kr/article/2026120617884) · [벅스](https://music.bugs.co.kr/track/6520369)\n- **공식 순위:** 유튜브 인기 급상승 10위(9,169,499회)\n- **우리 계정 아이디어:** 「제목으로 배우는 영어 속담 Love is blind」 캐러셀. 비슷한 뜻의 일본어 '恋は盲目'와 중국어 '情人眼里出西施'를 비교해요. 토끼가 노래 제목을 퀴즈로 내는 형식이면 좋아요. 가사는 저작권 때문에 쓰지 마세요.\n\n### 3. 2026 SLL(SOOP 스트리머 롤 리그): 김민교 팀 + '톰 감독' ⚠️확인 필요 (언론 기사 없음)\n- **무엇인지:** 스트리머들이 하는 롤 대회예요. 칸·클리드·김민교·지우가 한 팀이고, 감독은 톰이에요. 에피소드형 영상이 예능처럼 소비되고 있어요.\n- **왜 뜨는지:** 커뮤니티에서는 \"미드가 페이커에서 김민교가 된 감독\"이라는 드립이 돌아요. 팀 사이 '찐텐 싸움'이나 단장이 폭발하는 장면도 인기예요.\n- **근거:** [유튜브 EP.01](https://www.youtube.com/watch?v=VKgM3TR0bds) · [에펨코리아①](https://www.fmkorea.com/10625954613) · [에펨코리아②](https://www.fmkorea.com/10637600376)\n- **공식 순위:** 유튜브 인기 급상승 3위(809,994회), 6위, 12위, 49위\n- **우리 계정 아이디어:** 「팀 회의 영어」 릴스. \"We need to talk\", \"Let's reset\" 같은 표현을 알려 줘요. 거북이 감독과 토끼 선수가 다투는 콩트 형식이 어울려요. 게이머 시청자가 많아 남성층을 끌어오기 좋아요.\n\n### 4. TRAP CHICK '유령열차 (Ghost Train)' (하츠네 미쿠·카사네 테토) ⚠️확인 필요 (언론 기사 없음)\n- **무엇인지:** 한국 보컬로이드 프로듀서 TRAP CHICK의 신곡이에요. 공개일은 12월 4~5일인데, 출처마다 하루씩 달라요.\n- **왜 뜨는지:** 한국어 가사 보카로곡이고, \"꺼내줘 꺼내줘\" 구간이 쇼츠로 잘라져 퍼지고 있어요. 일본 유튜브 인기 차트에도 올랐다는 집계가 있어요.\n- **근거:** [아티스트 X 공지](https://x.com/tp_chick) · [VocaDB](https://vocadb.net/S/1077504) · [가사 번역 쇼츠](https://www.youtube.com/shorts/5JIz5YXsYts)\n- **공식 순위:** 유튜브 인기 급상승 28위(3,012,194회)\n- **우리 계정 아이디어:** 일본어 학습 콘텐츠 「보카로 팬이 알아야 할 일본어」(歌ってみた, ボカロP 등). 토끼가 유령열차를 타고 일본어 역 이름을 외우는 캐러셀도 할 수 있어요.\n\n### 5. 김광규 '모발이식 포기' 발언과 연희동 자가\n- **무엇인지:** 12월 3일 E채널 '서인영의 유행꼰대'에서 김광규가 모발이식을 못 하는 이유를 말했어요. 예전에는 돈이 없었고, 지금은 심을 뒷머리 숱이 없다고 했어요. \"비겁하게 덮지 말자 했는데 지금은 미친 듯이 넘긴다\"는 말도 화제예요.\n- **배경:** 상경 28년 만에 연희동 집을 산 이야기도 함께 퍼져 있어요(놀면 뭐하니, 미운 우리 새끼).\n- **근거:** [세계일보](https://www.segye.com/newsView/20261209500013) · [TV리포트](https://tvreport.co.kr/entertainment/article/1097280/) · [서울신문](https://en.seoul.co.kr/news/entertainment/starinterN/2026/12/09/20261209500007) · [헤럴드경제(연희동)](https://biz.heraldcorp.com/article/10938257)\n- **공식 순위:** 구글 트렌드 9위(2000+)\n- **우리 계정 아이디어:** 경제 캐러셀 「서울 집 사는 데 28년, 대출 끼고 내 집 마련」. 거북이 캐릭터의 '꾸준함' 서사와 딱 맞아요. 단, 외모 이야기는 놀림처럼 보이지 않게 빼는 게 안전해요.\n\n### 6. 어벤져스: 둠스데이 개봉 앞두고 예고편 분석 열풍\n- **무엇인지:** 마블 신작이에요. 북미 개봉일은 12월 18일이고, 일부 지역 사전 예매가 1억 2500만 달러를 넘었다는 보도가 있어요. 국내 개봉일은 12월 16일이라는 정보가 있는데 블로그와 X 출처뿐이라 ⚠️확인이 필요해요.\n- **왜 뜨는지:** 새 예고편이 나올 때마다 '떡밥 분석' 영상이 쏟아지고 있어요.\n- **근거:** [재경일보](https://news.jkn.co.kr/post/1072766) · [X 롯데시네마 예매 오픈 글](https://x.com/cloudy_dune/status/2128381241645060185)\n- **공식 순위:** 유튜브 인기 급상승 2위(1,619,878회), 11위, 14위. 스파이더맨(8위)과 고질라 X 콩(5위) 예고편도 순위에 있어요.\n- **우리 계정 아이디어:** 「마블 명대사로 배우는 영어」. 'doomsday'와 'incursion' 같은 단어를 알려 줘요. 이벤트로 \"토끼가 예매 성공하면 거북이 단어 100개\" 챌린지를 해도 좋아요.\n\n### 7. 안세영, 월드투어 파이널스 '60연승·시즌 12승' 도전\n- **무엇인지:** 12월 9일 항저우 첫 경기에서 인타논을 41분 만에 2-0(21-17, 21-12)으로 이겼어요. 지금 55연승 중이고, 대회는 9~13일이에요.\n- **왜 뜨는지:** '4년 연속 올해의 선수'에 대기록 도전이 겹쳐서 이번 주 내내 관심이 이어질 거예요.\n- **근거:** [데일리안](https://www.dailian.co.kr/news/view/1725197/%EC%8A%B9%EB%A5%A0-986-%EC%95%88%EC%84%B8%EC%98%81-%EC%9B%94%EB%93%9C%ED%88%AC%EC%96%B4-%ED%8C%8C%EC%9D%B4%EB%84%90%EC%8A%A4-2026) · [재경일보](https://news.jkn.co.kr/post/1152368) · [머니투데이](https://www.mt.co.kr/sports/2026/11/14/2026111410505822521)\n- **공식 순위:** 구글 트렌드 2위(2000+)\n- **우리 계정 아이디어:** 「거북이의 연승 기록」 릴스. 꾸준함을 이어 가는 공부 스트릭 인증과 연결해요. 경기 결과에 맞춰 중국어 응원 표현(加油, 太厉害了)을 알려 주면 좋아요.\n\n### 8. 연말결산 시즌: 틱톡 '이어 온 틱톡 2026'과 유튜브 결산\n- **틱톡(12월 7일 발표):**\n  - 음원 1위: 코르티스 'REDRED'\n  - 트렌드 1위: 두쫀쿠\n  - TV·영화 1위: 넷플릭스 '참교육'\n- **유튜브(12월 2일 발표):**\n  - 크리에이터 1위: 리센느 원이(안원잘부)\n  - 쇼츠 인기곡 1위: 회춘단 'Qiu Qiu'\n- **왜 뜨는지:** 연말에는 \"올해 밈 몇 개 알아?\" 같은 회고형 콘텐츠가 잘 퍼져요.\n- **근거:** [디지털데일리](https://www.ddaily.co.kr/page/view/2026120717002725919) · [벤처스퀘어](https://www.venturesquare.net/1134795) · [마이데일리](https://www.mydaily.co.kr/page/view/2026120207533456137) · [더피알](https://www.the-pr.co.kr/news/articleView.html?idxno=63587)\n- **우리 계정 아이디어:** 「2026 밈 영어로 번역하기」 캐러셀. 두쫀쿠와 참교육을 영어·일본어·중국어로 바꿔 보고, 마지막 장은 투표로 마무리해요. 'Qiu Qiu'를 소재로 중국어 발음 쇼츠도 만들 수 있어요.\n\n---\n\n## B. 경제·AI 이슈 (4개)\n\n### 9. 출판사 글항아리 'AI 번역 + 가상 번역가 김주헌' 논란\n- **무엇인지:** 글항아리가 콜린 우다드의 『분열하는 미국』을 AI로 번역했어요. 그런데 실제로 없는 번역가 '김주헌'을 이력까지 지어서 내세웠고, 원저자에게도 알리지 않았어요.\n- **이후 경과:** 출판사는 사과하고 판매를 중단했고, 전액 환불하기로 했어요. 출간 시점은 \"10월\"이라는 기사와 \"지난해 10월\"이라는 기사가 엇갈려요.\n- **근거:** [문화일보](https://www.munhwa.com/article/11637367) · [파이낸셜뉴스](https://www.fnnews.com/news/202612091229511449) · [서울경제](https://m.sedaily.com/article/20124642) · [서울신문](https://seoul.co.kr/news/life/2026/12/09/20261209500115)\n- **공식 순위:** 구글 트렌드 4위(1000+)\n- **우리 계정 아이디어:** 외국어 계정에 가장 잘 맞는 주제예요. 「AI 번역 vs 사람 번역, 어디가 다를까?」 캐러셀로 실제 오역 예시를 비교해요. 쓰레드에서는 \"AI 딸깍 번역, 공개해야 할까?\" 토론을 열 수 있어요.\n\n### 10. AI 음원이 유튜브 결산에 진입: 'GG EZ'\n- **무엇인지:** AI로 만든 M.Sasuke의 'GG EZ'가 댄스 챌린지 배경음악으로 쓰이면서 유튜브 쇼츠 인기곡 8위에 올랐어요. 결산 순위에 AI 크리에이터도 들어갔어요.\n- **근거:** [플래텀](https://platum.kr/archives/300031) · [뉴스탭](https://www.newstap.co.kr/news/articleView.html?idxno=338784)\n- **우리 계정 아이디어:** \"GG EZ가 무슨 뜻?\"을 영어 게임 슬랭 레슨으로 풀고, \"AI가 만든 노래가 차트에?\"를 오늘의 AI 뉴스로 묶어요.\n\n### 11. 원·달러 환율 1310~1320원대\n- **무엇인지:** 12월 1일 1325.40원, 12월 2일 1327.50원, 12월 9일 1319.50원이에요. 우리은행 조회 기준으로 12월 1일~ 기간 최고는 1,329(12.01), 최저는 1,315(12.04)예요.\n- **근거:** [잡포스트 12/9](https://www.job-post.co.kr/news/articleView.html?idxno=243978) · [잡포스트 12/1](https://www.job-post.co.kr/news/articleView.html?idxno=242012) · [우리은행 환율조회](https://spib.wooribank.com/pib/Dream?withyou=CMCOM0185) / 공식 순위에는 없음\n- **우리 계정 아이디어:** 「연말 해외여행 환전 타이밍」 캐러셀. 엔화와 달러를 같이 보여 주고, 토끼가 환전소에서 쓰는 일본어·영어 표현을 알려 줘요.\n\n### 12. 6G·피지컬 AI 투자, AI발 해킹 위협과 양자보안 ⚠️확인 필요 (기사 링크 없음)\n- **무엇인지:** 구글 트렌드에 함께 뜬 기사 제목들만 확인했어요.\n  - 배경훈 \"6G 기술이 피지컬 AI 시대 주도‥투자 늘려야\"\n  - KT와 에릭슨의 AI 기지국 협력\n  - \"AI發 해킹 위협 급증에… 삼성SDS·LG CNS 양자 사업 주목\"\n- **공식 순위:** 구글 트렌드 8위(부총리), 10위(삼성SDS)\n- **우리 계정 아이디어:** 「피지컬 AI가 뭐야?」 3장짜리 설명 캐러셀(Physical AI / フィジカルAI / 具身智能). 개별 종목 주가 이야기는 빼세요.\n\n---\n\n**추가 후보 (출처 1곳뿐이라 목록에서 뺐어요):**\n- 송은혜 '레전드 신랑신부 입장'(유튜브 13위, [영상](https://www.youtube.com/watch?v=EOuNoYhI-7g)): 일반인 신랑이 팬텀 노래를 부르는 영상\n- 이혜숙 20년 만의 미담 공개(구글 7위)\n- 손빈아 트롯 랭킹 1위(구글 5위)\n\n1위 테일러메이드 M&A는 개별 기업 이야기라서, 베트남 관세 협상은 외교 이슈라서 뺐어요.",
