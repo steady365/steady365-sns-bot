@@ -86,6 +86,10 @@ REF_KEYS = ("id", "username", "group", "format", "like_count", "x_median", "perm
 
 
 def pick_daily(day: date) -> list[dict]:
+    old = POSTS / day.isoformat() / "refs.json"
+    if old.exists() and json.loads(old.read_text(encoding="utf-8")).get("picked") and __import__("os").environ.get("FORCE_REFS") != "1":
+        print(f"{day}: 이미 고른 레퍼로 시안을 만든 날이라 새로 뽑지 않아요 (새로 뽑으려면 FORCE_REFS=1)")
+        return json.loads(old.read_text(encoding="utf-8"))["refs"]
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     ok = _pool(day)
     rnd = random.Random(day.toordinal())
