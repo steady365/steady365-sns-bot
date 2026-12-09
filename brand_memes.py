@@ -48,9 +48,9 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                                                                   "keywords": {"type": "array", "items": {"type": "string"}, "description": "그 게시물 캡션에 있을 법한 단어 2~4개 (예: 어벤져스, 둠스데이, 출연)"}}}},
                               "fit": {"type": "integer", "description": "교육 브랜드 스티디365에 맞는 정도 1~5"},
                               "caution": {"type": "string", "description": "조심할 점 (저작권·초상권·논란 등, 없으면 빈 문자열)"}}}},
-    "drafts": {"type": "array", "description": "스티디365 기획안 16~20개: 브랜드 밈 형식 따라 하기 7개 이상(형식마다 1~2개) + 오늘 트렌드로 직접 기획 9개 이상",
+    "drafts": {"type": "array", "description": "기획자 1차 후보 20~24개: 브랜드 밈 형식 따라 하기 9개 이상 + 오늘 트렌드로 직접 기획 11개 이상 (검수자가 걸러냄)",
                "items": {"type": "object", "additionalProperties": False,
-                         "required": ["title", "based_on", "format", "slot", "kind", "concept", "hook", "scenes", "cast", "lesson",
+                         "required": ["title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "concept", "hook", "scenes", "cast", "lesson",
                                       "why_viral", "caption_dir", "hashtags", "threads_dir", "risk", "score"],
                          "properties": {
                              "title": {"type": "string", "description": "기획안 이름 (짧게)"},
@@ -58,6 +58,8 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                              "format": {"type": "string", "description": "브랜드 밈이면 위 formats의 name 그대로, 오늘 트렌드면 [오늘의 트렌드]의 제목 그대로"},
                              "slot": {"type": "string", "enum": ["영어", "일본어", "중국어", "뉴스", "공통"]},
                              "kind": {"type": "string", "enum": ["이미지 1장", "캐러셀", "릴스", "쓰레드 글"]},
+                             "one_line": {"type": "string", "description": "처음 보는 사람도 바로 아는 한 줄 요약: '○○ 밈 형식으로 △△(배울 것)를 알려주는 □□(형식)'"},
+                             "why_edu": {"type": "string", "description": "왜 우리 교육 콘텐츠로 하기 좋은가 (배울 거리가 밈에 자연스럽게 녹는 이유)"},
                              "concept": {"type": "string", "description": "한 줄 컨셉 (무엇을 어떻게 비틀었나)"},
                              "hook": {"type": "string", "description": "첫 화면 핵심 문구 (짧고 세련되게, 억지 말장난 금지)"},
                              "scenes": {"type": "array", "description": "장면(장·컷) 구성 1~6개",
@@ -106,18 +108,116 @@ def run(day: date, trend_items: list[dict]) -> dict:
     r2 = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
                 messages=[{"role": "user", "content": (
-                    "아래 조사 메모를 정해진 모양으로 정리하고, 기획안은 메모의 것을 다듬어 16~20개(브랜드 밈 7+, 오늘 트렌드 9+)로 완성해 주세요. 촌스러운 말장난은 빼고 세련되게. "
+                    "당신은 스티디365의 **기획자**입니다. 아래 조사 메모를 정해진 모양으로 정리하고, 기획안 1차 후보 20~24개(브랜드 밈 9+, 오늘 트렌드 11+)를 짜 주세요. "
+                    "선정 기준 1순위는 **우리 교육 콘텐츠로 하기 좋은가**: 밈·트렌드의 구조 자체가 표현·단어·경제 개념을 알려주기 좋은 것(예: 대사 반복 → 외국어 표현 비교, 입장문 → 정중한 거절 표현, 숫자 화제 → 경제 개념)을 고르고, "
+                    "배울 거리가 억지로 붙는 것·교육과 거리가 먼 연예 가십은 빼세요. 우리와 맞음(fit) 3 이하 형식은 쓰지 마세요. 촌스러운 말장난 금지, 담백하고 세련되게. "
                     "브랜드 사례·링크는 메모에 있는 것만(지어내지 말 것).\n\n"
                     f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[조사 메모]\n{notes}")}])
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))
-    for d in out["drafts"]:
-        d["score"] = max(1, min(5, d["score"]))
-        d["status"] = ""
+    out["drafts"] = meeting(client, out["drafts"], tr)
     for f in out["formats"]:
         f["heat"], f["fit"] = max(1, min(5, f["heat"])), max(1, min(5, f["fit"]))
     out["formats"].sort(key=lambda f: -f["heat"])
     out["notes"] = notes
     print(f"브랜드 밈 형식 {len(out['formats'])}개 · 우리 기획안 {len(out['drafts'])}개: " + ", ".join(f["name"] for f in out["formats"]))
+    return out
+
+
+PRICE = json.loads((ROOT / "assets" / "chars" / "higgsfield_price.json").read_text(encoding="utf-8"))
+CHARS = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
+
+REVIEW = {"type": "object", "additionalProperties": False, "required": ["reviews"], "properties": {"reviews": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["id", "edu", "fun", "fresh", "clear", "verdict", "comment", "fix"],
+    "properties": {"id": {"type": "integer"}, "edu": {"type": "integer", "description": "교육 적합 1~5 (배울 거리가 자연스럽고 기억에 남나, 우리 슬롯과 맞나)"},
+                   "fun": {"type": "integer", "description": "재미·공유욕 1~5"}, "fresh": {"type": "integer", "description": "지금 올려도 신선한가 1~5"},
+                   "clear": {"type": "integer", "description": "3초 안에 이해되나 1~5"},
+                   "verdict": {"type": "string", "enum": ["통과", "수정 후 통과", "탈락"]},
+                   "comment": {"type": "string", "description": "검수자가 기획자에게 하는 말 (1~2문장, 동료에게 말하듯)"},
+                   "fix": {"type": "string", "description": "구체적인 수정 요청 (없으면 빈 문자열)"}}}}}}
+
+DESIGN = {"type": "object", "additionalProperties": False, "required": ["designs"], "properties": {"designs": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["id", "style", "comment", "scenes", "images", "video_clips"],
+    "properties": {"id": {"type": "integer"}, "style": {"type": "string", "description": "그림 방향 한 줄 (색감·분위기·구도)"},
+                   "comment": {"type": "string", "description": "디자이너가 기획자에게 하는 말 (1~2문장: 그림으로 살릴 포인트, 바꾸자는 것)"},
+                   "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["no", "visual", "prompt"],
+                              "properties": {"no": {"type": "integer"}, "visual": {"type": "string", "description": "그림 설명 (쉬운 한국어 한 문장)"},
+                                             "prompt": {"type": "string", "description": "힉스필드 영어 프롬프트 (캐릭터 참조 이미지 함께 넣음, 'the green turtle mascot'/'the white fluffy bunny mascot', warm webtoon illustration, 4:5, 글자 없음, 'The turtle wears NO headband')"}}}},
+                   "images": {"type": "integer", "description": "힉스필드로 그릴 이미지 장 수 (글자만 있는 장은 빼고, 같은 그림 재사용하면 줄이기)"},
+                   "video_clips": {"type": "integer", "description": "릴스면 5초 영상 클립 수, 아니면 0"}}}}}}
+
+FINAL = {"type": "object", "additionalProperties": False, "required": ["plans"], "properties": {"plans": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False,
+    "required": ["id", "title", "one_line", "why_edu", "hook", "scenes", "lesson", "why_viral", "caption_dir", "hashtags", "threads_dir", "risk", "reply"],
+    "properties": {"id": {"type": "integer"}, "title": {"type": "string"}, "one_line": {"type": "string"}, "why_edu": {"type": "string"}, "hook": {"type": "string"},
+                   "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["no", "text"],
+                              "properties": {"no": {"type": "integer"}, "text": {"type": "string", "description": "그 장에 들어갈 글자 (짧게)"}}}},
+                   "lesson": {"type": "string"}, "why_viral": {"type": "string"}, "caption_dir": {"type": "string"},
+                   "hashtags": {"type": "array", "items": {"type": "string"}}, "threads_dir": {"type": "string"}, "risk": {"type": "string"},
+                   "reply": {"type": "string", "description": "기획자가 검수자·디자이너에게 답하는 말 (무엇을 어떻게 고쳤는지 1~2문장)"}}}}}}
+
+
+def _json(client, schema, prompt, effort="medium"):
+    r = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
+               output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+               messages=[{"role": "user", "content": prompt}])
+    return json.loads(next(b.text for b in r.content if b.type == "text"))
+
+
+def meeting(client, drafts: list[dict], tr: str, keep: int = 14) -> list[dict]:
+    """기획자 1차안 → 검수자 리뷰(걸러냄) → 디자이너(그림 방향·프롬프트·장 수) → 기획자 최종 수정. 회의록을 남김."""
+    for i, d in enumerate(drafts):
+        d["id"] = i
+    brief = lambda ds: json.dumps([{k: d[k] for k in ("id", "title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "hook", "scenes", "lesson", "cast")} for d in ds], ensure_ascii=False)
+    rv = {r["id"]: r for r in _json(client, REVIEW, (
+        "당신은 스티디365의 **검수자**(까다롭지만 동료를 존중하는 콘텐츠 리드)입니다. 기획자의 1차안을 하나씩 검수하세요. "
+        "가장 중요한 기준은 **교육 적합(edu)**: 배울 거리가 밈 구조에 자연스럽게 녹아 기억에 남는가, 영어·일본어·중국어·경제 뉴스 슬롯에 맞는가. "
+        "그다음 재미·신선함·3초 이해. 억지 말장난, 교육과 상관없는 연예 소비, 사실 확인이 위험한 숫자, 초상권·저작권 문제는 깎으세요. "
+        "edu 3 이하이거나 비슷한 기획이 겹치면 '탈락'. 통과는 꼭 고칠 점이 없을 때만.\n\n"
+        f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[기획자 1차안]\n{brief(drafts)}"))["reviews"]}
+    for d in drafts:
+        r = rv.get(d["id"]) or {"edu": 1, "fun": 1, "fresh": 1, "clear": 1, "verdict": "탈락", "comment": "", "fix": ""}
+        for k in ("edu", "fun", "fresh", "clear"):
+            r[k] = max(1, min(5, r[k]))
+        r["total"] = r["edu"] * 2 + r["fun"] + r["fresh"] + r["clear"]
+        d["review"] = r
+    alive = sorted([d for d in drafts if d["review"]["verdict"] != "탈락" and d["review"]["edu"] >= 4], key=lambda d: -d["review"]["total"])
+    bm = [d for d in alive if d["based_on"] == "브랜드 밈"][:keep // 2]
+    td = [d for d in alive if d["based_on"] != "브랜드 밈"][:keep - len(bm)]
+    picked = sorted(bm + td, key=lambda d: -d["review"]["total"])
+    print(f"검수: 후보 {len(drafts)}개 → 통과 {len(alive)}개 → 선정 {len(picked)}개")
+    withrv = json.dumps([{**json.loads(brief([d]))[0], "검수": {k: d["review"][k] for k in ("comment", "fix")}} for d in picked], ensure_ascii=False)
+    ds = {x["id"]: x for x in _json(client, DESIGN, (
+        "당신은 스티디365의 **디자이너**입니다. 검수를 통과한 기획안마다 힉스필드로 그릴 그림을 설계하세요. "
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, 글자는 그림에 넣지 않고 나중에 얹음. "
+        "장면은 기획안 장 구성을 따르되 그림이 필요 없는 장(글자·표만)은 그림 수에서 빼고, 같은 그림을 재활용할 수 있으면 줄여서 비용을 아끼세요. "
+        "기획 의도를 그림으로 더 살릴 아이디어가 있으면 comment로 제안하세요.\n\n"
+        f"[기획안 + 검수 의견]\n{withrv}"))["designs"]}
+    withds = json.dumps([{**json.loads(brief([d]))[0], "검수": {k: d["review"][k] for k in ("comment", "fix")},
+                          "디자이너": {k: (ds.get(d["id"]) or {}).get(k, "") for k in ("style", "comment")}} for d in picked], ensure_ascii=False)
+    fin = {x["id"]: x for x in _json(client, FINAL, (
+        "당신은 스티디365의 **기획자**입니다. 검수자의 수정 요청과 디자이너 의견을 반영해 최종 기획안을 완성하세요. "
+        "담당자가 처음 봐도 바로 이해되게 쉬운 말로: one_line은 '무엇을 알려주는 어떤 콘텐츠'인지 한 문장, 장마다 글자는 짧게. "
+        "reply에는 검수자·디자이너에게 무엇을 어떻게 고쳤는지 답하세요.\n\n"
+        f"{ABOUT}\n\n[기획안 + 검수 + 디자이너]\n{withds}"))["plans"]}
+    out = []
+    for d in picked:
+        f, g, r = fin.get(d["id"]) or {}, ds.get(d["id"]) or {}, d["review"]
+        log = [{"who": "기획자", "say": d["one_line"]},
+               {"who": "검수자", "say": (r["comment"] + (" → " + r["fix"] if r["fix"] else "")).strip()},
+               {"who": "디자이너", "say": g.get("comment", "")}, {"who": "기획자", "say": f.get("reply", "")}]
+        texts = {c["no"]: c["text"] for c in f.get("scenes", [])}
+        vis = {c["no"]: c for c in g.get("scenes", [])}
+        nos = sorted(set(texts) | set(vis)) or [c["no"] for c in d["scenes"]]
+        old = {c["no"]: c for c in d["scenes"]}
+        scenes = [{"no": n, "text": texts.get(n, (old.get(n) or {}).get("text", "")),
+                   "visual": (vis.get(n) or old.get(n) or {}).get("visual", ""), "prompt": (vis.get(n) or old.get(n) or {}).get("prompt", "")} for n in nos]
+        imgs, clips = max(0, g.get("images", len(scenes))), max(0, g.get("video_clips", 0))
+        p = {**d, **{k: v for k, v in f.items() if k not in ("id", "scenes", "reply")}, "scenes": scenes, "log": [x for x in log if x["say"]],
+             "design": {"style": g.get("style", ""), "images": imgs, "video_clips": clips},
+             "cost": {"credits": round(imgs * PRICE["image"] + clips * PRICE["video_5s"], 2), "images": imgs, "video_clips": clips,
+                      "image": PRICE["image"], "video_5s": PRICE["video_5s"]},
+             "score": round(r["total"] / 5), "status": ""}
+        out.append(p)
     return out
 
 
