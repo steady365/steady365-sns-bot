@@ -1,0 +1,217 @@
+{
+ "summary": "조회수는 비슷해도 답글에서 차이가 난다. '이거 외국어로 뭐게?' 같은 질문이나 오해 바로잡기, 오늘 화제를 엮은 글이 반응을 얻고, 해시태그 나열·홍보·원문 붙여넣기 글은 반응이 0이었다.",
+ "patterns": [
+  {
+   "name": "\"그거 틀렸어\" 오해 바로잡기",
+   "what": "다들 잘못 알고 쓰는 표현을 짚고 올바른 뉘앙스를 알려 주는 글",
+   "why": "'나도 그렇게 썼는데' 하는 찔림이 생겨 저장·답글·공유로 이어진다",
+   "example": "I'm good은 '좋아요'가 아니라 '괜찮아요/됐어요'에 가까워. 거절할 때 쓰는 말이야.",
+   "for_us": "\"단어는 아는데 말하면 이상해\" 같은 고민을 먼저 짚고, 틀린 예 → 맞는 예 순서로 쓴다.",
+   "evidence": "쓰레드 검색 글 4개(@justtenmin10, @uncle.yuta 2개, @jeenslab.englishcontents)에서 확인했고 반응 수는 확인하지 못함. 우리 콜로케이션 글이 같은 구조로 1위(조회 325, 좋아요 6, 답글 6, 리포스트 4)"
+  },
+  {
+   "name": "오늘 일어난 일 → \"이거 외국어로 뭐게?\"",
+   "what": "그날의 사건·상황을 외국어 퀴즈로 바꾸는 글",
+   "why": "지금 겪는 일이라 바로 답해 보고 싶어진다",
+   "example": "'회사에서 잘렸어'를 영어로? fire / lay off / let go는 뉘앙스가 다 달라.",
+   "for_us": "선거일·연말 회식처럼 오늘의 상황 한 줄을 던지고 '영어로 뭐게?'로 묻는다.",
+   "evidence": "쓰레드 글 2개(@leemonade_stand1, @ringleedu)에서 확인. 우리 '투표하러 갔어' 글이 답글 3개"
+  },
+  {
+   "name": "뜨는 밈에 내 분야 한 줄 얹기",
+   "what": "지금 많이 오가는 밈을 외국어·AI 학습과 연결하는 글",
+   "why": "지금 오가는 화제에 올라타야 발견된다",
+   "example": "산타 카리나 밈을 자기 분야(AI)로 연결한 글",
+   "for_us": "산타 카리나 같은 밈을 받아 영어 표현 하나로 연결한다.",
+   "evidence": "산타 카리나 관련 쓰레드 글 3개(@rightnow_moment, @rara3078a, @pathofsuccess92). 대만 쓰레드 가이드(tianxia.kr)는 화제와 동떨어진 글은 발견되기 어렵다고 함"
+  },
+  {
+   "name": "질문으로 끝내서 답글 받기",
+   "what": "마지막 줄을 열린 질문이나 A/B 선택으로 끝내는 글",
+   "why": "답글이 알고리즘에 가장 유리하다(좋아요 100개보다 답글 10개)",
+   "example": "혼자 영어 공부하기 좋은 방법 있어? → 답글에 EBS+GPT, 넷플릭스 영어 자막 추천이 줄줄이 달림",
+   "for_us": "모든 글을 '여러분은 영어로 뭐라고 할래?'나 'A/B 골라 줘'로 끝낸다.",
+   "evidence": "쓰레드 글 2개(@inn_do_de, @from.sullivan). 기사: mirra.my, sigmine.ai, throk.ai(신메뉴 가격을 물은 카페 글 좋아요 130개·댓글 718개, 이번 조사에서 확인한 유일한 실제 수치)"
+  },
+  {
+   "name": "번호 목록 + 답글에 계속",
+   "what": "번호를 매긴 목록이나 연재로 쓰고, 나머지는 답글로 이어 다는 글",
+   "why": "계속 읽게 만들고 연재로 다시 찾아오게 한다",
+   "example": "일본어 동사 10개, 나머지는 댓글에 계속",
+   "for_us": "'일본어 표현 100개 중 12번'처럼 번호를 매긴 시리즈로 쓰고, 2편은 답글로 단다.",
+   "evidence": "쓰레드 글 3개(@sindy.jpop, @ringleedu, @jean_kim76). 기사: snsboost.kr"
+  },
+  {
+   "name": "뉴스는 의외의 포인트로 시작",
+   "what": "원문 대신 반전이나 의외의 사실로 첫 줄을 여는 뉴스 글",
+   "why": "첫 줄에서 궁금증이 생겨야 끝까지 읽는다",
+   "example": "세계선수권에서 우승했는데, 이 대회 공식 상금은 0원?",
+   "for_us": "뉴스를 1분 요약 + 핵심 영어 단어 3개 + 내 생각 묻기 순서로 쓴다.",
+   "evidence": "쓰레드 글 1개(@etc_zine). 우리 영자신문 원문 글은 조회 142, 반응 0"
+  }
+ ],
+ "hooks": [
+  "단어는 아는데 말하면 뭔가 이상한 느낌, 받은 적 없어?",
+  "'산타 카리나 봤어?' 이 질문, 그냥 질문 아닌 거 알지?",
+  "'막차 놓쳤어'를 일본어로 하면?",
+  "I'm good, 이거 '좋아요'라는 뜻 아니야",
+  "일본 사람한테 はい를 두 번 연달아 말하면 안 되는 이유",
+  "'회사에서 잘렸어'를 영어로 3가지로 말할 수 있어?",
+  "안세영 경기, 중국 뉴스에선 이렇게 써",
+  "없는 번역가를 만들어 낸 출판사, 영어로는 어떻게 말할까?",
+  "加油 말고 중국어로 응원하는 법 알아?"
+ ],
+ "avoid": [
+  "해시태그 여러 개(5개를 단 우리 글은 반응 0, 주제 태그 1개 권장 — polarad.co.kr)",
+  "홍보 문구 위주의 글(우리 카톡 영어 홍보 글 반응 0 — 아이보스)",
+  "본문에 링크 넣기(답글이나 프로필에 넣는 게 도달에 유리 — mirra.my)",
+  "영어 기사 원문만 붙여넣기(우리 영자신문 글 조회 142, 반응 0)",
+  "질문 없이 제목 + 해시태그만 올리기"
+ ],
+ "best_time": "출근 8~9시, 점심 12~1시, 저녁 8~10시. 올린 뒤 30분 동안 다른 글에 답글을 달면 좋다. 근거는 기사(mirra.my) 하나뿐이고 우리 계정 데이터로는 검증하지 못해 근거가 약하다.",
+ "examples": [
+  {
+   "username": "justtenmin10",
+   "gist": "다들 잘못 알고 쓰는 영어 5개 (I'm good = 괜찮아요/됐어요)",
+   "why": "오해 바로잡기 패턴. 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@justtenmin10/post/Dc-rkeuEq0o"
+  },
+  {
+   "username": "leemonade_stand1",
+   "gist": "'회사에서 잘렸어'를 영어로 (fire / lay off / let go 뉘앙스 비교)",
+   "why": "일상 상황을 퀴즈로 바꾼 패턴. 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@leemonade_stand1/post/DBp7fq3Jigh"
+  },
+  {
+   "username": "pathofsuccess92",
+   "gist": "산타 카리나 밈을 AI 분야로 연결한 글",
+   "why": "밈을 자기 분야로 잇는, 우리가 참고할 모델. 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@pathofsuccess92/post/DgUA8rDE9Cz"
+  },
+  {
+   "username": "inn_do_de",
+   "gist": "혼자 영어 공부하기 좋은 방법을 묻는 질문 글",
+   "why": "EBS+GPT, 넷플릭스 영어 자막 같은 답글이 줄줄이 달림. 정확한 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@inn_do_de/post/DFY15-wTicC"
+  },
+  {
+   "username": "sindy.jpop",
+   "gist": "일본어 동사 10개, 나머지는 댓글에 계속",
+   "why": "번호 목록 + 답글에 이어 달기 패턴. 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@sindy.jpop/post/DF6gJm-TBiN"
+  },
+  {
+   "username": "etc_zine",
+   "gist": "안세영 세계선수권 우승을 '공식 상금은 0원'이라는 반전으로 풀어낸 글",
+   "why": "뉴스를 의외의 포인트로 시작한 패턴. 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@etc_zine/post/DcaNqZXkfMp"
+  },
+  {
+   "username": "uncle.yuta",
+   "gist": "苦手(주관)와 下手(객관)의 차이",
+   "why": "일본어 오해 바로잡기. 오래전 글일 수 있음, 반응 수는 확인하지 못함",
+   "url": "https://www.threads.com/@uncle.yuta/post/DD0Y3aLBNLT"
+  }
+ ],
+ "ideas": [
+  {
+   "slot": "영어",
+   "pattern": "뜨는 밈에 내 분야 한 줄 얹기",
+   "text": "🐰토끼: \"산타 카리나 봤어?\"\n요즘 이 질문, 그냥 질문 아닌 거 알지? 😏\n상대 반응 떠보는 '산타 카리나 테스트'\n\n이런 질문을 영어로는 이렇게 불러\n👉 trick question (답이 함정인 질문)\n👉 test the waters (슬쩍 반응 떠보다)\n\n\"Is this a trick question?\" = 이거 함정 질문이지?\n\"She was just testing the waters.\" = 그냥 반응 떠본 거였어.\n\n🐢거북이 모범답안: \"Who? I only see you.\" (누구? 난 너만 보이는데.)\n\n여러분이 이 질문 받으면 영어로 뭐라고 할래?\n제일 웃긴 답은 다음 글에서 소개할게 👇"
+  },
+  {
+   "slot": "일본어",
+   "pattern": "오늘 일어난 일 → \"이거 외국어로 뭐게?\"",
+   "text": "🐰토끼가 요즘 무한반복 중인 곡\nTRAP CHICK '유령열차 (Ghost Train)' 🚃👻\n\n제목을 일본어로 하면?\n幽霊列車 (ゆうれいれっしゃ, 유-레- 렛샤)\n幽霊 = 유령 / 列車 = 열차\n\n열차 나온 김에, 연말에 꼭 쓰는 말 하나 더 🐢\n終電を逃した。(슈-덴오 노가시타) = 막차 놓쳤어.\n비슷한 말: 終電に乗り遅れた。= 막차를 못 탔어.\n\n연말 회식 끝나고 막차 놓쳐 본 사람? 🙋\n그날 어떻게 집에 갔는지 일본어 한 줄로 써 봐. 고쳐 줄게!"
+  },
+  {
+   "slot": "중국어",
+   "pattern": "질문으로 끝내서 답글 받기",
+   "text": "🏸 안세영, 오늘 항저우 첫 경기 2-0 승!\n인타논을 41분 만에 이겼어 (21-17, 21-12)\n\n이 소식, 중국 뉴스에선 이렇게 써 🐰\n直落两局 (zhí luò liǎng jú) = 한 게임도 안 내주고 두 게임 연달아 따다\n连胜 (lián shèng) = 연승 / 60连胜 = 60연승\n\n🐢거북이가 좋아하는 단어도 하나\n稳 (wěn) = 안정적이다, 흔들림 없다\n👉 她打得很稳。 그녀는 아주 안정적으로 쳐.\n\n대회는 13일까지!\n안세영한테 중국어로 응원 한마디 남겨 볼 사람?\n加油 말고 다른 표현이면 더 좋아 👇"
+  },
+  {
+   "slot": "뉴스",
+   "pattern": "뉴스는 의외의 포인트로 시작",
+   "text": "📰 오늘의 AI 뉴스 | 1분 요약\n\n출판사 글항아리가 『분열하는 미국』을 AI로 번역하고,\n실제로 없는 번역가 '김주헌'을 이력까지 지어서 내세웠어.\n원저자에게도 알리지 않았대.\n\n🐰 뉴스 영어로 읽어 보면\nAI-translated = AI로 번역된\nfictitious translator = 가상의 번역가\ndisclose = (사실을) 밝히다\n\n\"The publisher did not disclose that the book was AI-translated.\"\n= 출판사는 책을 AI로 번역했다는 걸 밝히지 않았다.\n\n🐢 여러분 생각은?\nA. 'AI 번역' 표시만 제대로 하면 괜찮다\nB. 그래도 번역서는 사람이 해야 한다\n댓글로 A/B 골라 줘!"
+  }
+ ],
+ "notes": "먼저 한계부터 말씀드려야 해요. **웹 검색으로는 좋아요·답글 수를 하나도 확인하지 못했습니다.** 검색 결과에는 글 내용만 나오고, threads.com 글 페이지는 직접 열 수 없었어요. 주신 '공식 검색 인기순' 데이터도 0개였습니다. 그래서 아래 패턴의 근거는 세 가지예요.\n1. 우리 계정 글 6개의 실제 성적\n2. 검색으로 찾은 공개 쓰레드 글 (링크는 남겼지만 반응 수는 확인 못 함)\n3. 운영 팁 기사 (일부는 수치 포함)\n\n---\n\n## 1. 우리 계정 성적에서 바로 보이는 것\n\n| 글 | 조회 | 좋아요 | 답글 | 리포스트 | 형식 |\n|---|---|---|---|---|---|\n| 콜로케이션 (make a decision) | 325 | 6 | **6** | **4** | 반말, \"이런 적 없어?\" 공감 → 예시 |\n| \"투표하러 갔어\"는 영어로? | 284 | 1 | **3** | 0 | 오늘 일어난 일 + 영어 퀴즈 |\n| 인생 뭐 있어? 영어 표현 | 334 | 0 | 0 | 0 | 한 줄 + 해시태그 5개 |\n| 뉴스 고급 표현 2월 2주차 | 198 | 0 | 1 | 0 | 제목 + 해시태그 |\n| 하루 100원 카톡 영어 | 215 | 0 | 0 | 0 | 홍보 |\n| 오늘의 영자 신문 | 142 | 0 | 0 | 0 | 영어 기사 원문 붙여넣기 |\n\n→ 조회수는 142~334로 크게 다르지 않아요. **차이는 답글에서 났어요.** 반응이 나온 두 글은 모두 \"이거 영어로 뭐게?\" 같은 질문이 들어 있었어요. 해시태그만 붙인 글, 홍보 글, 원문만 붙인 뉴스 글은 반응이 0이었습니다.\n\n---\n\n## 2. 잘 터지는 글의 패턴 7가지\n\n### ① \"그거 틀렸어\" 오해 바로잡기\n- 근거 글:\n  - threads.com/@justtenmin10/post/Dc-rkeuEq0o — 다들 잘못 알고 쓰는 영어 5개 (I'm good은 \"좋아요\"가 아니라 \"괜찮아요/됐어요\")\n  - threads.com/@uncle.yuta/post/C0d_toxpVfu — はい를 두 번 연달아 말하면 일본 사람에게는 건성으로 들린다는 경고\n  - threads.com/@uncle.yuta/post/DD0Y3aLBNLT — 苦手(주관)와 下手(객관)의 차이\n  - threads.com/@jeenslab.englishcontents/post/DYXITZzmpr9 — keep 뒤에는 to부정사가 아니라 -ing\n- 우리 데이터: 1위인 콜로케이션 글도 같은 구조예요. \"단어는 아는데 말하면 이상해\"라는 고민을 짚어 줬어요.\n\n### ② 오늘 일어난 일을 \"이거 외국어로 뭐게?\"로 바꾸기\n- 근거 글:\n  - threads.com/@leemonade_stand1/post/DBp7fq3Jigh — \"회사에서 잘렸어\"를 영어로 (fire / lay off / let go 뉘앙스 비교)\n  - threads.com/@ringleedu/post/DIh92uwB5el — 직장인 1일 1영어 시리즈\n- 우리 데이터: 선거일에 올린 \"투표하러 갔어\" 글이 답글 3개였어요.\n\n### ③ 지금 뜨는 밈에 내 반응 한 줄 얹기\n- 산타 카리나 관련 글이 지금 쓰레드에 많아요.\n  - threads.com/@rightnow_moment/post/DgXKv0_k4S6 — 짧은 감상에 \"나 여자임\" 한마디\n  - threads.com/@rara3078a/post/DgXORaDkv3j — 산타 카리나 배경화면 1황\n  - threads.com/@pathofsuccess92/post/DgUA8rDE9Cz — **밈을 자기 분야(AI)로 연결**. 우리가 참고할 모델이에요.\n- 기사 근거: 대만 쓰레드 가이드(tianxia.kr)는 지금 오가는 화제와 동떨어진 글은 발견되기 어렵다고 해요.\n\n### ④ 질문으로 끝내서 답글 받기\n- 근거 글:\n  - threads.com/@inn_do_de/post/DFY15-wTicC — \"혼자 영어 공부하기 좋은 방법?\" 질문에 EBS+GPT, 넷플릭스 영어 자막 같은 답글이 줄줄이 달렸어요.\n  - threads.com/@from.sullivan/post/DYztI9CCOle — \"요즘 쓴 영어 앱 또 뭐 있어?\"에 앱 추천 목록이 달렸어요.\n- 기사 근거:\n  - mirra.my: 질문으로 끝내는 게 가장 쉬운 도달 부스터\n  - sigmine.ai: 좋아요 100개보다 답글 10개가 알고리즘에 유리\n  - throk.ai: 손님에게 신메뉴 적정 가격을 물은 카페 글이 **좋아요 130개, 댓글 718개** (이번 조사에서 확인한 유일한 실제 수치)\n\n### ⑤ 번호 목록 + \"답글에 계속\"으로 이어 달기\n- 근거 글:\n  - threads.com/@sindy.jpop/post/DF6gJm-TBiN — 일본어 동사 10개 (댓글에 계속)\n  - threads.com/@ringleedu/post/DIsUfUlBZYl — 자세한 사용법은 댓글에서\n  - threads.com/@jean_kim76/post/DYRCF4lkWeA — \"일본인이 잘 쓰는 100가지 표현\" 중 52번 (번호를 매긴 연재)\n- 기사 근거: snsboost.kr은 1편은 본문, 2편은 답글로 이어 다는 방식을 권해요.\n\n### ⑥ 뉴스는 원문 말고 \"의외의 포인트\"로 시작하기\n- 근거 글: threads.com/@etc_zine/post/DcaNqZXkfMp — 안세영 세계선수권 우승 소식을 \"그런데 이 대회 공식 상금은 0원\"이라는 반전으로 풀었어요.\n- 우리 데이터: 영어 원문만 올린 영자신문 글은 조회 142, 반응 0이었어요.\n\n### ⑦ 피해야 할 것: 홍보 문구, 해시태그 여러 개, 본문 링크\n- polarad.co.kr: 쓰레드는 글 하나에 주제 태그 하나를 권장하고, 해시태그를 많이 달면 스팸으로 보일 수 있어요.\n- mirra.my: 링크는 본문 대신 답글이나 프로필에 넣는 게 도달에 유리해요.\n- 아이보스: 광고 같은 글보다 경험·생각·질문이 담긴 글이 반응을 더 많이 얻어요.\n- 우리 데이터: 해시태그 5개 글과 홍보 글 모두 반응 0이었어요.\n\n**올리는 시간(기사 근거):** 출근 8~9시, 점심 12~1시, 저녁 8~10시가 좋고, 올린 뒤 30분 동안 다른 글에 답글을 달라고 해요 (mirra.my).\n\n**참고:** 검색된 쓰레드 글 중 일부는 2~3년 전 글이에요(@uncle.yuta, @dingdang_chinese 등). '지금' 터지는 글이라고 단정할 수는 없어요.\n\n---\n\n## 3. 오늘 트렌드로 쓴 초안 4개 (모두 500자 이하)\n\n**① 영어 — 산타 카리나 테스트 (341자)**\n> 🐰토끼: \"산타 카리나 봤어?\"\n> 요즘 이 질문, 그냥 질문 아닌 거 알지? 😏\n> 상대 반응 떠보는 '산타 카리나 테스트'\n>\n> 이런 질문을 영어로는 이렇게 불러\n> 👉 trick question (답이 함정인 질문)\n> 👉 test the waters (슬쩍 반응 떠보다)\n>\n> \"Is this a trick question?\" = 이거 함정 질문이지?\n> \"She was just testing the waters.\" = 그냥 반응 떠본 거였어.\n>\n> 🐢거북이 모범답안: \"Who? I only see you.\" (누구? 난 너만 보이는데.)\n>\n> 여러분이 이 질문 받으면 영어로 뭐라고 할래?\n> 제일 웃긴 답은 다음 글에서 소개할게 👇\n\n**② 일본어 — TRAP CHICK '유령열차' (약 270자)**\n> 🐰토끼가 요즘 무한반복 중인 곡\n> TRAP CHICK '유령열차 (Ghost Train)' 🚃👻\n>\n> 제목을 일본어로 하면?\n> 幽霊列車 (ゆうれいれっしゃ, 유-레- 렛샤)\n> 幽霊 = 유령 / 列車 = 열차\n>\n> 열차 나온 김에, 연말에 꼭 쓰는 말 하나 더 🐢\n> 終電を逃した。(슈-덴오 노가시타) = 막차 놓쳤어.\n> 비슷한 말: 終電に乗り遅れた。= 막차를 못 탔어.\n>\n> 연말 회식 끝나고 막차 놓쳐 본 사람? 🙋\n> 그날 어떻게 집에 갔는지 일본어 한 줄로 써 봐. 고쳐 줄게!\n\n(공개일이 출처마다 하루씩 달라서 날짜는 뺐어요.)\n\n**③ 중국어 — 안세영 항저우 (293자)**\n> 🏸 안세영, 오늘 항저우 첫 경기 2-0 승!\n> 인타논을 41분 만에 이겼어 (21-17, 21-12)\n>\n> 이 소식, 중국 뉴스에선 이렇게 써 🐰\n> 直落两局 (zhí luò liǎng jú) = 한 게임도 안 내주고 두 게임 연달아 따다\n> 连胜 (lián shèng) = 연승 / 60连胜 = 60연승\n>\n> 🐢거북이가 좋아하는 단어도 하나\n> 稳 (wěn) = 안정적이다, 흔들림 없다\n> 👉 她打得很稳。 그녀는 아주 안정적으로 쳐.\n>\n> 대회는 13일까지!\n> 안세영한테 중국어로 응원 한마디 남겨 볼 사람?\n> 加油 말고 다른 표현이면 더 좋아 👇\n\n(연승 숫자는 올리기 전에 기사로 한 번 더 확인하세요. 쓰레드의 SBS뉴스 글은 첫 경기를 \"20분 만에 완승\"이라고 써서, 주신 41분과 다릅니다. 지난해 대회 글일 수 있어요.)\n\n**④ 뉴스 — 글항아리 AI 번역 논란 (365자)**\n> 📰 오늘의 AI 뉴스 | 1분 요약\n>\n> 출판사 글항아리가 『분열하는 미국』을 AI로 번역하고,\n> 실제로 없는 번역가 '김주헌'을 이력까지 지어서 내세웠어.\n> 원저자에게도 알리지 않았대.\n>\n> 🐰 뉴스 영어로 읽어 보면\n> AI-translated = AI로 번역된\n> fictitious translator = 가상의 번역가\n> disclose = (사실을) 밝히다\n>\n> \"The publisher did not disclose that the book was AI-translated.\"\n> = 출판사는 책을 AI로 번역했다는 걸 밝히지 않았다.\n>\n> 🐢 여러분 생각은?\n> A. 'AI 번역' 표시만 제대로 하면 괜찮다\n> B. 그래도 번역서는 사람이 해야 한다\n> 댓글로 A/B 골라 줘!\n\n**올릴 때 체크:** 해시태그 대신 주제 태그 1개(#영어회화 등)만 달고, 카톡 영어 같은 홍보 링크는 첫 답글에 넣으세요. 올린 뒤 30분 안에 달린 답글에는 바로 답해 주세요.",
+ "date": "2026-12-09",
+ "at": "12-09 17:21",
+ "sources": {
+  "threads_search": 0,
+  "our_posts": 6,
+  "notes": [
+   "쓰레드 검색을 쓸 수 없어요: Application does not have permission for this action"
+  ]
+ },
+ "our_posts": [
+  {
+   "text": "안녕 애들아! 오늘 진짜 유용한 거 하나 풀어볼게 👀\n\n영어 공부할 때 단어는 아는데\n말하면 뭔가 이상한 느낌 받은 적 없어?\n\n그게 바로 콜로케이션을 몰라서 그래.\n원어민들은 단어를 항상 \"세트\"로 기억하거든.\n\n예를 들면\nmake a decision ✅ → \"결정을 내리다\"\ndo a decision ❌ → 이렇게 쓰면 원어민이 어색하게 느껴\n\n둘 다 무슨 말인지는 알아도\n원어민은 절대 do a decision 안 써.\n이게 콜로케이션이야.\n\n이런 조합 200개를 구글시트로 정리했어\n짬날 때마다 하나씩 보면 진짜 금방 늘어 📈\n\n",
+   "permalink": "https://www.threads.com/@steady365.co/post/DZHyiTFkkqG",
+   "timestamp": "2026-06-03T11:15:49+0000",
+   "media_type": "IMAGE",
+   "views": 325,
+   "likes": 6,
+   "replies": 6,
+   "reposts": 4,
+   "quotes": 0
+  },
+  {
+   "text": "여러분, 오늘 다들 선거하셨나요? \n참고고 “투표하러 갔어.\"는 영어로",
+   "permalink": "https://www.threads.com/@steady365.co/post/DZHzuuhEuo1",
+   "timestamp": "2026-06-03T11:26:15+0000",
+   "media_type": "TEXT_POST",
+   "views": 284,
+   "likes": 1,
+   "replies": 3,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "text": "인생 뭐 있어? 영어 표현!\n잠시 쉬어 가도 괜찮아:)🐢🐢\n\n#steady365 #steady365 #영어회화 #영어교육 #영어회화표현",
+   "permalink": "https://www.threads.com/@steady365.co/post/DZZ5QCwE8-_",
+   "timestamp": "2026-06-10T12:00:52+0000",
+   "media_type": "VIDEO",
+   "views": 334,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "text": "글로벌 해외 뉴스 고급 영어 표현💡\n📅 2월 2주차 \n#영어공부 #영어회화 #영어뉴스 #Steady365 #스티디365",
+   "permalink": "https://www.threads.com/@steady365.co/post/DUnJIAKkrM9",
+   "timestamp": "2026-02-11T08:52:42+0000",
+   "media_type": "CAROUSEL_ALBUM",
+   "views": 198,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "text": "2026년 영어 공부 아직 시작 안하신 분들?\n하루 100원 카톡 영어로 편하게 시작해 보세요 🤫\n\n#steady365 #스티디365 @steady365.co \n#영어회화표현 #영어회화공부 #영어회화독학",
+   "permalink": "https://www.threads.com/@steady365.co/post/DVLGDoVkjgl",
+   "timestamp": "2026-02-25T07:58:35+0000",
+   "media_type": "VIDEO",
+   "views": 215,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "text": "📰 오늘의 영자 신문\n간편하게 읽고 영어 실력 늘려봐! \n\n🇺🇸 Donald Trump is reportedly considering charging fees for ships passing through the Strait of Hormuz, and may even explore a joint venture with Iran to manage the route.\n\n🇰🇷 한글 요약 \n트럼프는 호르무즈 해협을 지나는 선박에 통행료를 부과하는 방안을 검토 중이며, 이란과 공동 사업(조인트 벤처) 가능성도 거론되고 있습니다. \n\n✔️Ke",
+   "permalink": "https://www.threads.com/@steady365.co/post/DW5AkMEEhFy",
+   "timestamp": "2026-04-09T00:27:01+0000",
+   "media_type": "TEXT_POST",
+   "views": 142,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  }
+ ],
+ "search_sample": []
+}
