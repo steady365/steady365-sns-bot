@@ -95,7 +95,7 @@ SCHEMA = {
         "hooks": {"type": "array", "description": "첫 줄 훅 예시 8~10개 (우리 분야로)", "items": {"type": "string"}},
         "avoid": {"type": "array", "description": "쓰레드에서 안 먹히는 것 3~5개", "items": {"type": "string"}},
         "best_time": {"type": "string", "description": "올리기 좋은 시간대와 근거 (근거가 약하면 그렇다고)"},
-        "examples": {"type": "array", "description": "참고할 실제 인기 글 5~10개 (받은 목록·검색에서 본 것만, 링크 필수)",
+        "examples": {"type": "array", "description": "참고할 실제 인기 글 5~10개 (받은 목록이나 웹 검색으로 직접 본 threads.com 글만, 링크 필수, 좋아요·답글 수를 봤으면 why에 적기)",
                      "items": {"type": "object", "additionalProperties": False, "required": ["username", "gist", "why", "url"],
                                "properties": {"username": {"type": "string"}, "gist": {"type": "string", "description": "무슨 글인지 한 줄 요약"},
                                               "why": {"type": "string"}, "url": {"type": "string"}}}},
@@ -116,11 +116,11 @@ def analyze(day: date, top: list[dict], mine: list[dict], trend: dict | None) ->
         + ("\n\n[오늘의 트렌드·밈]\n" + "\n".join(f"- {i['title']}: {i['what']}" for i in trend["items"][:10]) if trend else ""))
     msgs = [{"role": "user", "content": (
         f"오늘은 {day:%Y년 %m월 %d일}. 한국 쓰레드(Threads)에서 지금 잘 터지는(답글·리포스트·좋아요가 많은) 글의 패턴을 분석해 주세요. "
-        "아래 데이터를 먼저 보고, 웹에서 최근 쓰레드 인기 글·운영 팁 기사도 찾아 보강하세요(threads.com 글, 기사). "
+        "아래 데이터를 먼저 보고, 웹 검색으로 실제 쓰레드 인기 글을 직접 찾아 보강하세요: 키워드마다 'site:threads.com 영어공부', 'site:threads.com 일본어', 'site:threads.com 중국어', 'site:threads.com 재테크', 'site:threads.com 직장인'처럼 검색해 공개된 쓰레드 글을 읽고, 좋아요·답글 수가 보이면 적고, 링크(threads.com/@아이디/post/…)를 꼭 남기세요. 운영 팁 기사도 참고하세요. "
         "패턴마다 근거를 적고, 근거 없는 일반론은 쓰지 마세요. 남의 글을 그대로 베끼지 말고 우리 말로 바꿔 쓰세요. "
         "마지막에 오늘 트렌드를 활용한 우리 쓰레드 글 초안 4개(영어·일본어·중국어·뉴스)를 써 주세요.\n\n"
         f"{ABOUT}\n\n{data}")}]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 15},
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 25},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 6}]
     for _ in range(6):
         with client.messages.stream(model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
