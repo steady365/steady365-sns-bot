@@ -1,0 +1,815 @@
+{
+ "summary": "연말 분위기 속 '산타 카리나 테스트'가 가장 뜨겁고, 어벤져스 예고편·정국 피처링곡이 유튜브를 달구는 가운데 AI 번역가 가짜 이름 논란(글항아리)이 'AI 딸깍' 화두로 번지는 하루",
+ "items": [
+  {
+   "title": "산타 카리나 / '산타 카리나 테스트'",
+   "kind": "밈",
+   "what": "에스파 카리나가 11월 28~29일 고려대 화정체육관 팬미팅에서 산타를 떠올리게 하는 빨간 의상을 입고 무대에 섰어요. 이 영상에서 애인이나 배우자에게 \"산타 카리나 봤어?\"라고 묻고 반응을 찍는 '산타 카리나 테스트' 밈이 생겼어요.",
+   "why_hot": "직캠이 950만 회 조회됐고, 원래 팔지 않던 의상을 요청이 쏟아져 17만원에 예약 판매하기로 했다는 기사가 9일 나와 다시 화제예요.",
+   "where": "팬 직캠 → 커뮤니티(에펨코리아 인기글) → 인스타 릴스·유튜브 쇼츠 패러디",
+   "when": "11월 말(11월 28~29일 팬미팅)부터, 12월 9일 재점화",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/2026120115517",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://view.asiae.co.kr/article/2026120914060379926",
+     "site": "view.asiae.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.fmkorea.com/best/10605233808",
+     "site": "fmkorea.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "토끼: \"거북아, 산타 카리나 봤어?\" / 거북이: \"나는 오늘 영어 단어 봤어\" — 'Have you seen ~?' 표현 릴스"
+    },
+    {
+     "slot": "일본어",
+     "idea": "'〜見た?'로 묻는 법 — 테스트 형식만 빌린 일본어 질문 표현 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "연예인 사진·영상 사용 금지(초상권). 엑스포츠뉴스가 이 무대에 성희롱 댓글 문제를 보도했으니 외모 평가 표현은 피하고 '테스트' 형식만 빌려 쓰세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳"
+  },
+  {
+   "title": "코드 쿤스트 「Love is Blind (Feat. 정국)」",
+   "kind": "노래·춤",
+   "what": "12월 3일 나온 코드 쿤스트 정규 6집 'Prankstar'의 더블 타이틀곡이에요. 배우 김고은이 출연한 아트워크 영상도 함께 공개됐어요.",
+   "why_hot": "정국이 군 전역 뒤 처음으로 한 곡을 처음부터 끝까지 혼자 불러 발매한 음원이에요(텐아시아).",
+   "where": "유튜브, 음원 사이트",
+   "when": "12월 3일부터",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.tenasia.co.kr/article/2026120617884",
+     "site": "tenasia.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16294134",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://music.bugs.co.kr/track/6520369",
+     "site": "music.bugs.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「Love is blind = 사랑하면 눈이 먼다」 — 'Beauty is in the eye of the beholder'와 함께 보는 영어 속담 카드"
+    },
+    {
+     "slot": "일본어",
+     "idea": "「恋は盲目(こいはもうもく)」 — 사랑 관련 일본어 속담 캐러셀"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 10,
+     "title": "Love is Blind (Feat. Jung Kook of BTS)",
+     "detail": "조회 9,165,760",
+     "url": "https://www.youtube.com/watch?v=12s3TIigzeI"
+    }
+   ],
+   "caution": "가사는 저작권 때문에 인용하지 말고 제목만 쓰세요. 연예인 사진·영상 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "〈어벤져스: 둠스데이〉 예고편",
+   "kind": "드라마·예능",
+   "what": "닥터 둠을 앞세운 〈어벤져스: 둠스데이〉 메인 예고편이 공개됐어요. 개봉일은 2026년 12월 18일이에요(재경일보).",
+   "why_hot": "개봉을 앞두고 예고편 분석과 떡밥 정리 영상이 쏟아지고 있어요.",
+   "where": "유튜브, X",
+   "when": "12월 초, 개봉 직전",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://news.jkn.co.kr/post/1117938",
+     "site": "news.jkn.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://v.daum.net/v/tyKOdbztsW",
+     "site": "v.daum.net",
+     "kind": "기타"
+    },
+    {
+     "url": "https://x.com/USAnt_IDEA/status/2125158582392123620",
+     "site": "x.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「예고편 대사로 배우는 영어 한 줄」 — 토끼는 떡밥 추측, 거북이는 문법 짚기 릴스"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 2,
+     "title": "와.. 이건 진짜 소름 돋았습니다... ≪어벤져스: 둠스데이≫ 새로운 예고편 클립 분석 & 떡밥 총정리",
+     "detail": "조회 1,619,765",
+     "url": "https://www.youtube.com/watch?v=Tu6vheGR9e4"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 11,
+     "title": "Avengers: Doomsday | In Theaters December 18",
+     "detail": "조회 6,632,714",
+     "url": "https://www.youtube.com/watch?v=iUmHyeNfcXo"
+    },
+    {
+     "chart": "유튜브 인급동",
+     "rank": 14,
+     "title": "AVENGERS: DOOMSDAY \"Magneto Vs Incursion\" Trailer (2026) Marvel",
+     "detail": "조회 4,391,410",
+     "url": "https://www.youtube.com/watch?v=ULq_c8vdXSs"
+    }
+   ],
+   "caution": "한 블로그는 국내 개봉일을 12월 16일로 적어 게시 전 배급사 공지 확인 필요. 예고편 영상·스틸·캐릭터 이미지는 저작권 때문에 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "글항아리 'AI 번역 + 가상 번역가 김주헌' 논란",
+   "kind": "경제·AI",
+   "what": "출판사 글항아리가 콜린 우다드의 '분열하는 미국'을 AI로 번역하고, 실존하지 않는 번역가 '김주헌'의 이름과 가짜 이력을 책에 적었으며 원저자에게도 AI 번역 사실을 알리지 않았어요. 출판사는 사과하고 판매를 중단했으며 전액 환불과 재번역을 논의하고 있어요.",
+   "why_hot": "오늘(9일) 기사가 나오며 구글 트렌드 4위에 올랐고, 'AI 딸깍 번역'이라는 표현으로 출판계 파장이 커지고 있어요.",
+   "where": "언론 보도, 구글 검색",
+   "when": "12월 9일(오늘)부터",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.munhwa.com/article/11637367",
+     "site": "munhwa.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.fnnews.com/news/202612091229511449",
+     "site": "fnnews.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://m.sedaily.com/article/20124642",
+     "site": "m.sedaily.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「AI 번역 vs 사람 번역, 같은 문장 비교」 — 토끼 \"딸깍이면 끝 아냐?\" / 거북이 \"맥락은 사람이 읽어\" 캐러셀"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "「AI가 번역하고 가짜 번역가 이름을? — 글항아리 논란 3줄 요약」 카드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 4,
+     "title": "글 항아리",
+     "detail": "검색 1000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "출간 시점이 기사마다 달라요(문화일보 \"지난해 10월\", 서울경제 \"10월\") — 시점은 빼거나 확인 후 쓰세요. 확인된 사실만 쓰고 단정적 비난 표현은 피하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "유령열차(Ghost Train) — 하츠네 미쿠·카사네 테토",
+   "kind": "노래·춤",
+   "what": "TRAP CHICK이 2026년 12월 5일 올린 보컬로이드 곡이에요. 쇼츠에서 '처형박수' 같은 곡과 섞은 매시업으로 퍼지고 있어요.",
+   "why_hot": "유튜브 쇼츠 매시업으로 확산 중이에요(언론 기사 없음, 확인 필요).",
+   "where": "유튜브 쇼츠",
+   "when": "12월 5일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://namu.wiki/w/%EC%9C%A0%EB%A0%B9%EC%97%B4%EC%B0%A8(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EC%97%94%EC%A7%84%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)",
+     "site": "namu.wiki",
+     "kind": "커뮤니티·SNS"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/yuFCub-AQaY",
+     "site": "youtube.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "일본어",
+     "idea": "「幽霊列車(ゆうれいれっしゃ) 읽는 법 + 열차 관련 일본어 5개」 캐러셀"
+    },
+    {
+     "slot": "일본어",
+     "idea": "거북이가 열차를 타고 지나가는 짧은 릴스 — 역 안내 일본어 한 줄"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 28,
+     "title": "유령열차 (Ghost Train) / 하츠네 미쿠・카사네 테토",
+     "detail": "조회 3,010,838",
+     "url": "https://www.youtube.com/watch?v=Vt-iCfowxfI"
+    }
+   ],
+   "caution": "[확인 필요] 언론 기사 없음. 곡 음원·캐릭터 이미지는 저작권이 있으니 직접 사용하지 마세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "뮤지컬배우 송은혜 '레전드 신랑신부 입장'",
+   "kind": "인물·화제",
+   "what": "뮤지컬배우 송은혜가 결혼식에서 '오페라의 유령' 넘버를 부르며 입장하는 영상이 12월 7일 올라왔어요. 영상 설명에 따르면 신랑은 노래를 배운 적 없는 일반인이에요.",
+   "why_hot": "유튜브 원본 영상이 인기 급상승에 오르며 화제예요(이번 영상 관련 언론 기사 없음).",
+   "where": "유튜브",
+   "when": "12월 7일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g",
+     "site": "youtube.com",
+     "kind": "커뮤니티·SNS"
+    },
+    {
+     "url": "https://tvreport.co.kr/entertainment/article/1072197/",
+     "site": "tvreport.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「The Phantom of the Opera로 배우는 영어 제목 읽기」 카드"
+    },
+    {
+     "slot": "영어",
+     "idea": "「결혼식 입장 = walk down the aisle」 결혼식 영어 표현 카드뉴스"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 13,
+     "title": "뮤지컬배우 송은혜 레전드 신랑신부 입장 | The phantom of the opera",
+     "detail": "조회 788,214",
+     "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g"
+    }
+   ],
+   "caution": "[확인 필요] 이번 영상에 대한 언론 기사 없음. 영상·사진 사용 금지, 일반인 신랑 초상권 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "어차피 오늘 울려고 했음",
+   "kind": "유행어",
+   "what": "감동적인 영상에 \"이 영상 때문에 우는 게 아니라 원래 울 계획이었다\"고 센 척하는 댓글 밈이에요. \"마침 울려고 했음\"처럼 여러 형태로 바꿔 써요.",
+   "why_hot": "릴스 댓글과 X에서 퍼졌어요(언론 기사 없음).",
+   "where": "인스타 릴스 댓글, X",
+   "when": "11월부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/",
+     "site": "gogumafarm.kr",
+     "kind": "트렌드 매체"
+    },
+    {
+     "url": "https://etoland.co.kr/b/etohumor07/view/x-%EC%96%B4%EC%B0%A8%ED%94%BC-%EC%9A%B8%EB%A0%A4%EA%B3%A0-%ED%96%88%EC%9D%8C-twt-9614109",
+     "site": "etoland.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「거북이가 365일째 공부한 날」 감동 릴스 끝에 토끼 자막 \"어차피 오늘 울려고 했음\" — I was gonna cry today anyway"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "[확인 필요] 언론 기사 없음.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "2026 올해의 단어 '맥싱·모깅' + 올해의 밈 '딸깍'",
+   "kind": "유행어",
+   "what": "하퍼스바자는 2026년을 요약한 단어로 '맥싱(Maxxing)'과 '모깅(Mogging)'을 꼽았어요. 캐릿은 올해 SNS에서 가장 많이 쓰인 밈이 '딸깍'이라고 분석했어요.",
+   "why_hot": "연말을 맞아 매체들이 올해의 단어·밈 결산을 내놓고 있어요.",
+   "where": "매체 연말 결산, SNS",
+   "when": "12월 초 연말 결산 시즌",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.harpersbazaar.co.kr/article/1913205",
+     "site": "harpersbazaar.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.careet.net/2017",
+     "site": "careet.net",
+     "kind": "트렌드 매체"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「영어권 올해의 신조어 vs 한국 올해의 밈」 — 맥싱·모깅 vs 딸깍 비교 캐러셀"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "「AI 딸깍 시대, 그래도 외국어를 배워야 하는 이유」 — 글항아리 AI 번역 논란과 묶은 캐러셀"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "[확인 필요: 출처가 매체별 1곳씩]",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "AI발 해킹 위협 → 양자내성암호(PQC) 관심 급증",
+   "kind": "경제·AI",
+   "what": "AI 때문에 기존 암호 체계가 뚫릴 수 있다는 우려가 커지면서 양자내성암호(PQC) 전환 기대가 퍼지고 있어요. 관련 기업 이름이 검색어에 오를 만큼 관심이 커졌어요.",
+   "why_hot": "AI발 해킹 위협 급증 기사와 증권사 리포트가 잇따르며 구글 트렌드 10위('삼성sds')에 올랐어요.",
+   "where": "경제 기사, 구글 검색",
+   "when": "12월 7일부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/202612074353i",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.fnnews.com/news/202612071259508213",
+     "site": "fnnews.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.ajunews.com/view/20261207140335599",
+     "site": "ajunews.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "「오늘의 AI 단어: Post-Quantum Cryptography」 — 거북이 등껍질(암호)을 토끼가 양자컴퓨터로 두드리는 비유 카드"
+    },
+    {
+     "slot": "영어",
+     "idea": "「encryption·quantum·cryptography 읽는 법」 보안 영어 단어 캐러셀"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 10,
+     "title": "삼성sds",
+     "detail": "검색 2000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "개별 종목 언급·투자 권유는 빼고 PQC 개념 설명 위주로 다루세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "FOMC 하루 전, 코스피 하락과 원·달러 환율 (12월 9일)",
+   "kind": "경제·AI",
+   "what": "12월 9일 코스피는 5,260.88(−67.53p, −1.27%), 코스닥은 724.63(−4.90p, −0.67%)로 마감했어요. 원·달러 환율은 하나은행 오후 3시 30분 매매기준율 1,319.90원(전 거래일 대비 0.30원 하락)이에요.",
+   "why_hot": "기사들은 미국 FOMC와 브로드컴 실적 발표를 앞둔 경계감을 하락 이유로 들었어요.",
+   "where": "경제 기사",
+   "when": "12월 9일",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090151",
+     "site": "wowtv.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.g-enews.com/article/Economy/2026/12/202612091544592812923c501012_1",
+     "site": "g-enews.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.snmnews.com/news/articleView.html?idxno=578533",
+     "site": "snmnews.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「FOMC를 영어로? Federal Open Market Committee」 경제 영어 카드"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "「'금리 동결'은 hold rates」 — 결과 나오는 날 후속 게시물 예고"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "환율은 기준 시점마다 숫자가 달라요(하나은행 오전 고시 1,319.50원, 개장가 1,322.0원). 기준 시점을 꼭 함께 표기하고 투자 권유로 보이지 않게 하세요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 1곳) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "블랙핑크 지수 '라우럴' 밈",
+   "kind": "밈",
+   "what": "762만 뷰가 나온 블랙핑크 지수의 '라우럴' 밈이에요. 11월 27일 SBS '비서진'에서 이 밈이 생긴 비하인드가 공개됐어요.",
+   "why_hot": "SBS '비서진'에서 밈 비하인드가 공개되며 다시 주목받았어요.",
+   "where": "방송, SNS",
+   "when": "11월 27일 방송 이후",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://m.news.nate.com/view/20261128n02529",
+     "site": "m.news.nate.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「헷갈리는 영어 발음(L/R) 챌린지」 — 원본 맥락 확인 후 발음 놀이로 연결"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "[확인 필요: 출처 1곳] 원본 영상의 정확한 맥락을 먼저 확인하세요. 연예인 사진·영상 사용 금지.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요"
+  },
+  {
+   "title": "'~해버려' 밈: 「이런 선택을 해버려」, 「여기서 난 뽀뽀를 해버려」",
+   "kind": "유행어",
+   "what": "예능 '예능의 기원'에서 PD의 대사 \"이런 선택을 해버려\"가 노골적인 PPL을 웃음 포인트로 만들며 밈이 됐어요. K리그1 안양–제주 경기에서 세레스틴이 발끈한 김영찬에게 기습 뽀뽀를 한 장면도 밈이 됐어요.",
+   "why_hot": "예능 장면과 축구 경기 장면이 각각 밈으로 퍼졌어요(두 밈이 같은 줄기인지는 확인 못 함).",
+   "where": "유튜브, 커뮤니티",
+   "when": "최근",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://www.banronbodo.com/news/articleView.html?idxno=33473",
+     "site": "banronbodo.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Sw49X257j_k",
+     "site": "youtube.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "「공부하기 싫은 날… 여기서 난 단어 5개를 외워버려」 — 거북이의 반전 꾸준함 릴스"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "[확인 필요: 각각 출처 1곳] 방송·경기 영상과 선수 사진 사용 금지.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  }
+ ],
+ "notes": "요즘 SNS에서 화제가 된 것 12개(SNS 놀이거리 9개, 경제·AI 3개)를 골랐어요. 웹 검색이 도중에 사용 한도에 걸려서 일부 항목은 출처를 2개 이상 찾지 못했고, 그런 항목에는 **[확인 필요]**를 붙였어요. 숫자는 기사에 나온 그대로만 적었어요.\n\n---\n\n## A. SNS 놀이거리 (9개)\n\n### 1. 산타 카리나 / '산타 카리나 테스트' 🔥 가장 뜨거움\n- **무엇인지:** 에스파 카리나가 11월 28~29일 고려대 화정체육관 팬미팅에서 산타를 떠올리게 하는 빨간 의상을 입고 무대에 섰어요. 이 영상에서 '산타 카리나 테스트'라는 밈이 생겼어요. 애인이나 배우자에게 \"산타 카리나 봤어?\"라고 묻고 반응을 찍는 놀이예요.\n- **왜 뜨는지:** 직캠이 950만 회 조회됐어요. 원래 팔지 않던 의상인데 \"팔아 달라\"는 요청이 쏟아져 17만원에 예약 판매하기로 했다는 기사가 오늘(9일) 나와서 다시 화제예요.\n- **어디서 퍼졌는지:** 팬 직캠 → 커뮤니티(에펨코리아 인기글) → 릴스·쇼츠 패러디\n- **근거:** [한국경제](https://www.hankyung.com/article/2026120115517) · [서울신문](https://www.seoul.co.kr/news/life/2026/12/08/20261208500103) · [아시아경제](https://view.asiae.co.kr/article/2026120914060379926) · [재경일보](https://news.jkn.co.kr/post/1152171) · [에펨코리아](https://www.fmkorea.com/best/10605233808)\n- **순위:** 없음\n- **아이디어:** 릴스 「토끼: \"거북아, 산타 카리나 봤어?\" / 거북이: \"그게 누군데… 나는 오늘 영어 단어 봤어\"」. 이어서 \"Have you seen ~?\"와 일본어 \"〜見た?\"를 알려 주는 구성이에요.\n- ⚠️ 엑스포츠뉴스가 이 무대에 [성희롱 댓글이 달린 문제](https://www.xportsnews.com/article/2224621)를 보도했어요. 외모를 평가하는 표현은 피하고, '테스트'라는 형식만 빌려 쓰는 게 안전해요.\n\n### 2. 코드 쿤스트 「Love is Blind (Feat. 정국)」\n- **무엇인지:** 12월 3일 나온 정규 6집 'Prankstar'의 더블 타이틀곡이에요. 배우 김고은이 출연한 아트워크 영상도 함께 공개됐어요.\n- **왜 뜨는지:** 정국이 군 전역 뒤 처음으로 한 곡을 처음부터 끝까지 혼자 불러 발매한 음원이에요(텐아시아).\n- **근거:** [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16294134) · [텐아시아](https://www.tenasia.co.kr/article/2026120617884) · [벅스](https://music.bugs.co.kr/track/6520369)\n- **순위:** 유튜브 인기 급상승 **10위** (조회 9,165,760)\n- **아이디어:** 영어 표현 카드뉴스 「Love is blind = 사랑하면 눈이 먼다」. 비슷한 속담인 'Beauty is in the eye of the beholder'와 일본어 '恋は盲目'를 함께 보여 줘요. 가사는 저작권 때문에 인용하지 말고 제목만 쓰세요.\n\n### 3. 〈어벤져스: 둠스데이〉 예고편\n- **무엇인지:** 닥터 둠을 앞세운 메인 예고편이 공개됐어요. 개봉일은 2026년 12월 18일이에요(재경일보).\n- **왜 뜨는지:** 개봉을 앞두고 예고편 분석과 떡밥 정리 영상이 쏟아지고 있어요.\n- **근거:** [재경일보](https://news.jkn.co.kr/post/1117938) · [일간스포츠(다음)](https://v.daum.net/v/tyKOdbztsW) · [X](https://x.com/USAnt_IDEA/status/2125158582392123620)\n- **순위:** 유튜브 인기 급상승 **2위**(1,619,765), **11위**(6,632,714), **14위**(4,391,410)\n- ⚠️ 한 블로그는 국내 개봉일을 12월 16일이라고 적었어요. 게시 전에 배급사 공지를 확인해야 해요.\n- **아이디어:** 「예고편 대사로 배우는 영어 한 줄」 릴스. 토끼는 떡밥을 추측하고, 거북이는 문법을 짚어 주는 구성이에요.\n\n### 4. 보컬로이드 곡 「유령열차(Ghost Train)」 — 하츠네 미쿠·카사네 테토 **[확인 필요: 언론 기사 없음]**\n- **무엇인지:** TRAP CHICK이 2026년 12월 5일 올린 곡이에요. 쇼츠에서 '처형박수' 같은 곡과 섞은 매시업으로 퍼지고 있어요.\n- **근거:** [나무위키](https://namu.wiki/w/%EC%9C%A0%EB%A0%B9%EC%97%B4%EC%B0%A8(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EC%97%94%EC%A7%84%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)) · [유튜브 쇼츠 매시업](https://www.youtube.com/shorts/yuFCub-AQaY)\n- **순위:** 유튜브 인기 급상승 **28위** (3,010,838)\n- **아이디어:** 일본어 계정에 잘 맞아요. 「幽霊列車(ゆうれいれっしゃ) 읽는 법 + 열차 관련 일본어 5개」 캐러셀이나, 거북이가 열차를 타고 지나가는 짧은 릴스를 만들 수 있어요.\n\n### 5. 뮤지컬배우 송은혜 '레전드 신랑신부 입장' **[확인 필요: 이번 영상에 대한 언론 기사 없음]**\n- **무엇인지:** 결혼식에서 '오페라의 유령' 넘버를 부르며 입장하는 영상이 12월 7일 올라왔어요. 영상 설명에 따르면 신랑은 노래를 배운 적 없는 일반인이에요.\n- **근거:** [유튜브 원본](https://www.youtube.com/watch?v=EOuNoYhI-7g) · [TV리포트(8월 결혼 당시 기사)](https://tvreport.co.kr/entertainment/article/1072197/)\n- **순위:** 유튜브 인기 급상승 **13위** (788,214)\n- **아이디어:** 「The Phantom of the Opera로 배우는 영어 제목 읽기」, 또는 '결혼식 입장곡 영어 표현(walk down the aisle)' 카드뉴스\n\n### 6. \"어차피 오늘 울려고 했음\" **[확인 필요: 언론 기사 없음]**\n- **무엇인지:** 감동적인 영상에 \"이 영상 때문에 우는 게 아니라 원래 울 계획이었다\"고 센 척하는 댓글 밈이에요. \"마침 울려고 했음\"처럼 여러 형태로 바꿔 써요.\n- **어디서 퍼졌는지:** 릴스 댓글, X\n- **근거:** [고구마팜 11월 밈 모음](https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/) · [이토랜드(X 캡처)](https://etoland.co.kr/b/etohumor07/view/x-%EC%96%B4%EC%B0%A8%ED%94%BC-%EC%9A%B8%EB%A0%A4%EA%B3%A0-%ED%96%88%EC%9D%8C-twt-9614109)\n- **아이디어:** 「거북이가 365일째 공부한 날」 감동 릴스 끝에 토끼가 \"어차피 오늘 울려고 했음\" 자막을 띄워요. 영어 \"I was gonna cry today anyway\"를 같이 알려 줄 수 있어요. 쓰레드 댓글 참여를 끌어내기 좋아요.\n\n### 7. 블랙핑크 지수 '라우럴' 밈 **[확인 필요: 출처 1곳]**\n- **무엇인지:** 762만 뷰가 나온 지수의 '라우럴' 밈이에요. 11월 27일 SBS '비서진'에서 이 밈이 생긴 비하인드가 공개됐어요.\n- **근거:** [엑스포츠뉴스(네이트)](https://m.news.nate.com/view/20261128n02529)\n- **아이디어:** 발음 놀이 밈이라면 「헷갈리는 영어 발음(L/R) 챌린지」로 연결할 수 있어요. 다만 원본 영상의 정확한 맥락을 먼저 확인해야 해요.\n\n### 8. '~해버려' 밈: 「이런 선택을 해버려」, 「여기서 난 뽀뽀를 해버려」 **[확인 필요: 각각 출처 1곳]**\n- **무엇인지:**\n  - 예능 '예능의 기원'에서 PD가 한 대사 \"이런 선택을 해버려\"가 밈이 됐어요. 노골적인 PPL을 오히려 웃음 포인트로 만든 장면이에요.\n  - K리그1 안양–제주 경기에서 거친 반칙에 발끈한 김영찬에게 세레스틴이 기습 뽀뽀를 한 장면도 밈이 됐어요.\n  - 두 밈이 같은 줄기인지는 확인하지 못했어요.\n- **근거:** [반론보도닷컴](https://www.banronbodo.com/news/articleView.html?idxno=33473) · [유튜브(당사자 반응)](https://www.youtube.com/watch?v=Sw49X257j_k)\n- **아이디어:** 「공부하기 싫은 날… 여기서 난 단어 5개를 외워버려」. 거북이의 반전 꾸준함을 보여 주는 릴스예요.\n\n### 9. 2026 올해의 단어 '맥싱(Maxxing)·모깅(Mogging)' + 올해의 밈 '딸깍' **[확인 필요: 출처가 매체별 1곳씩]**\n- **무엇인지:** 하퍼스바자는 2026년을 요약한 단어로 '맥싱'과 '모깅'을 꼽았어요. 캐릿은 올해 SNS에서 가장 많이 쓰인 밈이 '딸깍'이라고 분석했어요.\n- **근거:** [하퍼스바자](https://www.harpersbazaar.co.kr/article/1913205) · [캐릿](https://www.careet.net/2017)\n- **아이디어:** 영어 학습 계정에 가장 잘 맞는 연말 콘텐츠예요. 「영어권 올해의 신조어 vs 한국 올해의 밈」 비교 캐러셀을 만들 수 있어요. '딸깍'은 아래 10번 글항아리 사건과 이어서 쓸 수 있어요.\n\n---\n\n## B. 경제·AI 이슈 (3개)\n\n### 10. 글항아리 'AI 번역 + 가상 번역가 김주헌' 논란 (오늘 나온 기사)\n- **무엇인지:** 출판사 글항아리가 콜린 우다드의 '분열하는 미국'을 AI로 번역했어요. 그런데 실존하지 않는 번역가 '김주헌'의 이름과 가짜 이력을 책에 적었고, 원저자에게도 AI 번역 사실을 알리지 않았어요. 출판사는 사과하고 판매를 중단했으며, 전액 환불과 재번역을 논의하고 있어요.\n- ⚠️ 출간 시점이 기사마다 달라요. 문화일보는 \"지난해 10월\", 서울경제는 \"10월\"이라고 적었어요.\n- **근거:** [문화일보](https://www.munhwa.com/article/11637367) · [파이낸셜뉴스](https://www.fnnews.com/news/202612091229511449) · [서울경제](https://m.sedaily.com/article/20124642) · [엠에스투데이](https://www.mstoday.co.kr/news/articleView.html?idxno=200738)\n- **순위:** 구글 트렌드 **4위** ('글 항아리', 1000+)\n- **아이디어:** 외국어 계정에 딱 맞는 주제예요. 「AI 번역 vs 사람 번역, 같은 문장 비교」 캐러셀을 만들 수 있어요. 토끼는 \"딸깍이면 끝 아냐?\", 거북이는 \"맥락은 사람이 읽어\"라고 말하는 구성이에요. 'AI 딸깍' 밈과도 연결돼요.\n\n### 11. AI발 해킹 위협 → '양자내성암호(PQC)' 관심 급증\n- **무엇인지:** AI 때문에 기존 암호 체계가 뚫릴 수 있다는 우려가 커지면서 양자내성암호(PQC) 전환 기대가 퍼지고 있어요. 삼성SDS가 그 수혜 기업으로 거론돼요.\n- 개별 종목은 빼달라고 하셨으니, 'PQC'라는 개념 설명 위주로 다루는 걸 권해요.\n- **근거:** [한국경제](https://www.hankyung.com/article/202612074353i) · [파이낸셜뉴스](https://www.fnnews.com/news/202612071259508213) · [아주경제](https://www.ajunews.com/view/20261207140335599) · [프라임경제(네이트)](https://m.news.nate.com/view/20261208n05373)\n- **순위:** 구글 트렌드 **10위** ('삼성sds', 2000+)\n- **아이디어:** 「오늘의 AI 단어: Post-Quantum Cryptography」 카드. 거북이 등껍질(암호)을 토끼가 양자컴퓨터로 두드리는 비유로 풀 수 있어요.\n\n### 12. 미국 FOMC 하루 전, 코스피 하락과 원·달러 환율 (12월 9일)\n- **무엇인지:** 코스피는 5,260.88(−67.53p, −1.27%), 코스닥은 724.63(−4.90p, −0.67%)로 마감했어요. 기사들은 FOMC와 브로드컴 실적 발표를 앞둔 경계감을 이유로 들었어요.\n- **환율(모두 9일, 기준 시점이 달라 숫자가 다름):**\n  - 하나은행 오후 3시 30분 매매기준율: 1,319.90원 (전 거래일 대비 0.30원 하락) — 철강금속신문\n  - 하나은행 오전 고시: 1,319.50원 — 잡포스트\n  - 개장가: 1,322.0원 — 토큰포스트\n- **근거:** [한국경제TV](https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612090151) · [글로벌이코노믹](https://www.g-enews.com/article/Economy/2026/12/202612091544592812923c501012_1) · [철강금속신문](https://www.snmnews.com/news/articleView.html?idxno=578533) · [잡포스트](https://www.job-post.co.kr/news/articleView.html?idxno=243978) · [토큰포스트](https://www.tokenpost.kr/news/insights/451851)\n- **아이디어:** 「FOMC를 영어로? Federal Open Market Committee」, 「'금리 동결'은 hold rates」 같은 경제 영어 카드예요. 결과가 나오는 날 후속 게시물을 예고해 두면 다시 찾아오게 만들 수 있어요.\n\n---\n\n## 넣지 않았거나 보류한 것\n- **확인하지 못해서 보류:**\n  - SLL 김민교: 유튜브 급상승 3·6·12·49위로 4개나 올랐지만 최근 기사를 찾지 못했어요. 지금 뜨는 건 맞아 보여서 확인 1순위로 추천해요.\n  - 「혼자 당근 17000개 뽑는 게임」: 유튜브 9위인데 원본 영상 말고는 출처가 없어요.\n  - 배경훈 부총리 '6G·피지컬 AI': 구글 트렌드 8위인데 기사 링크를 직접 확인하지 못했어요.\n- **기준에 따라 제외:**\n  - 정치·외교·범죄: 황정민 스토킹 사건, 베트남–미국 무역 합의\n  - 기업 M&A: 테일러메이드 인수\n  - 스포츠 경기 결과: 안세영 BWF 파이널\n  - 오래된 밈: 거제 야호(리센느 원이)는 5~6월 유행이라 뺐어요.\n\n**한 가지 더:** 12개 중 10번(AI 번역)과 9번(올해의 단어·딸깍)이 스티디365의 외국어 학습과 AI 뉴스라는 정체성에 가장 잘 맞아요. 둘을 묶어 「AI 딸깍 시대, 그래도 외국어를 배워야 하는 이유」 캐러셀로 만들면 저장과 공유를 많이 끌어낼 수 있을 것 같아요.",
+ "charts": {
+  "google": [
+   {
+    "rank": 1,
+    "title": "테일러메이드",
+    "traffic": "100+",
+    "news": [
+     {
+      "title": "F&F, '판권' 넘어 테일러메이드 본사 노리지만…현지 경영진은 냉담",
+      "url": "https://www.investchosun.com/site/data/html_dir/2026/12/07/2026120780106.html",
+      "source": "인베스트조선"
+     },
+     {
+      "title": "[테일러메이드 M&A] 김창수 3.8조 새 승부…우선권으로 테일러메이드 품는다",
+      "url": "https://dealsite.co.kr/articles/174185",
+      "source": "딜사이트"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "title": "bwf 월드투어 파이널",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "전무후무 '12승' 정조준 안세영, 배드민턴 왕중왕전 첫판 완승",
+      "url": "https://www.yna.co.kr/view/AKR20261209099200007",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "안세영, 월드투어 파이널스 첫 경기 2-0 승리…시즌 12승 도전",
+      "url": "https://www.donga.com/news/Sports/article/all/20261209/135168634/1",
+      "source": "동아일보"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "title": "황정민",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "잠정조치 기간에 또‥'황정민 스토킹' 40대 여성 구속",
+      "url": "https://imnews.imbc.com/news/2026/society/article/6872074_36918.html",
+      "source": "MBC 뉴스"
+     },
+     {
+      "title": "황정민 또 스토킹한 40대 여성 구속…“재판 중에도 협박성 글”",
+      "url": "https://www.khan.co.kr/article/202612091401001",
+      "source": "경향신문"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "title": "글 항아리",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "[단독] AI로 ‘딸깍 번역’, 김○○ 가짜 번역가…저자도 몰랐다",
+      "url": "https://www.hani.co.kr/arti/society/labor/1291141.html",
+      "source": "한겨레"
+     },
+     {
+      "title": "경영 전공·기자 출신 ‘번역자 김주헌’ AI였다…출판계 파장",
+      "url": "https://www.donga.com/news/Culture/article/all/20261209/135167434/1",
+      "source": "동아일보"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "title": "손빈",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "손빈아, '트롯스타' 11월 월간·49주차 주간 랭킹 동시 1위",
+      "url": "https://www.slist.kr/news/articleView.html?idxno=788436",
+      "source": "싱글리스트"
+     },
+     {
+      "title": "김용빈·손빈아, MBC드라마넷 ‘꽃미남 트롯여행’으로 의기투합",
+      "url": "https://www.munhwa.com/article/11637001",
+      "source": "문화일보"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "title": "베트남",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "Vietnam Says US Trade Deal Done Days After Unveiling Trump Tower",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/vietnam-says-us-trade-deal-done-days-after-unveiling-trump-tower",
+      "source": "Bloomberg"
+     },
+     {
+      "title": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs",
+      "url": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+      "source": "CBS News"
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "title": "이혜숙",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "“아줌마가 막아줄게”…이혜숙, 성범죄 위기 여중생 구해",
+      "url": "https://www.donga.com/news/Society/article/all/20261209/135167747/2",
+      "source": "동아일보"
+     },
+     {
+      "title": "\"길 막아줄게\" 성범죄 위기 여중생 구한 여배우...20년만 미담 공개",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120906381621427",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "title": "부총리",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "배경훈 \"6G 기술이 피지컬 AI 시대 주도‥투자 늘려야\"",
+      "url": "https://imnews.imbc.com/news/2026/econo/article/6872076_36932.html",
+      "source": "MBC 뉴스"
+     },
+     {
+      "title": "박윤영 KT 대표, 에릭슨 CEO와 AI 기지국 협력…“장비 보안 대책 논의 ”",
+      "url": "https://www.etnews.com/20261209000390",
+      "source": "전자신문"
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "title": "김광규",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "김광규, 30년 된 연희동 집 싹 고쳤다...\"모델하우스 같아\" 만족",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120905390216605",
+      "source": "머니투데이"
+     },
+     {
+      "title": "\"심고 싶어도 못 심는다\"…김광규, '모발이식 포기' 이유 밝혔다",
+      "url": "https://www.newsis.com/view/NISX20261208_0003901049",
+      "source": "뉴시스"
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "title": "삼성sds",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "메리츠증권, 삼성SDS 목표가↑…\"AI발 보안 위협이 AX 촉진\"",
+      "url": "https://www.yna.co.kr/view/AKR20261208033500008",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "AI發 해킹 위협 급증에… 삼성SDS·LG CNS 양자 사업 주목",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448491",
+      "source": "연합인포맥스"
+     }
+    ]
+   }
+  ],
+  "youtube": [
+   {
+    "rank": 1,
+    "title": "Pastel",
+    "channel": "LEE MU JIN - Topic",
+    "views": 116410,
+    "url": "https://www.youtube.com/watch?v=o_iqqiJFSyY"
+   },
+   {
+    "rank": 2,
+    "title": "와.. 이건 진짜 소름 돋았습니다... ≪어벤져스: 둠스데이≫ 새로운 예고편 클립 분석 & 떡밥 총정리",
+    "channel": "무비띵크_Movie Think",
+    "views": 1619765,
+    "url": "https://www.youtube.com/watch?v=Tu6vheGR9e4"
+   },
+   {
+    "rank": 3,
+    "title": "미드가 페이커에서 김민교가 된 톰 감독님｜SLL EP.01",
+    "channel": "튜브김민교",
+    "views": 808780,
+    "url": "https://www.youtube.com/watch?v=VKgM3TR0bds"
+   },
+   {
+    "rank": 4,
+    "title": "Deep White",
+    "channel": "Jin Young - Topic",
+    "views": 51173,
+    "url": "https://www.youtube.com/watch?v=-phHkuvt2N4"
+   },
+   {
+    "rank": 5,
+    "title": "[고질라 X 콩: 슈퍼노바] 1차 예고편",
+    "channel": "Warner Bros. Korea",
+    "views": 402943,
+    "url": "https://www.youtube.com/watch?v=dqxmkJU2FA8"
+   },
+   {
+    "rank": 6,
+    "title": "찐텐 싸움 후.. 확 달라진 경기력, \"싸워야 강해지는 팀\"  | 2026 SLL WINTER EP.05",
+    "channel": "스맵",
+    "views": 418040,
+    "url": "https://www.youtube.com/watch?v=9cFAjZBQCT8"
+   },
+   {
+    "rank": 7,
+    "title": "FOREVER FOR RIVER (BLUE HOUR)",
+    "channel": "KIMMUSEUM - Topic",
+    "views": 144591,
+    "url": "https://www.youtube.com/watch?v=YtJZUTNCie0"
+   },
+   {
+    "rank": 8,
+    "title": "[스파이더맨: 비욘드 더 유니버스] 티저 예고편",
+    "channel": "소니픽쳐스코리아",
+    "views": 737874,
+    "url": "https://www.youtube.com/watch?v=ZW6yxa1uVLw"
+   },
+   {
+    "rank": 9,
+    "title": "리뷰 1000개 중 999개가 극찬?????≪혼자 당근 17000개 뽑는 게임≫",
+    "channel": "혜안",
+    "views": 623642,
+    "url": "https://www.youtube.com/watch?v=wF3ujtushFM"
+   },
+   {
+    "rank": 10,
+    "title": "Love is Blind (Feat. Jung Kook of BTS)",
+    "channel": "CODE KUNST - Topic",
+    "views": 9165760,
+    "url": "https://www.youtube.com/watch?v=12s3TIigzeI"
+   },
+   {
+    "rank": 11,
+    "title": "Avengers: Doomsday | In Theaters December 18",
+    "channel": "Marvel Entertainment",
+    "views": 6632714,
+    "url": "https://www.youtube.com/watch?v=iUmHyeNfcXo"
+   },
+   {
+    "rank": 12,
+    "title": "\"이게 팀이야?!!\" 취임 하루만에 단장님 폭발 ㄷㄷㄷ│2026 SLL EP.04",
+    "channel": "저라뎃 JUSTLIKETHAT",
+    "views": 250091,
+    "url": "https://www.youtube.com/watch?v=B-DUoTNNjv8"
+   },
+   {
+    "rank": 13,
+    "title": "뮤지컬배우 송은혜 레전드 신랑신부 입장 | The phantom of the opera",
+    "channel": "송은혜 LUCY",
+    "views": 788214,
+    "url": "https://www.youtube.com/watch?v=EOuNoYhI-7g"
+   },
+   {
+    "rank": 14,
+    "title": "AVENGERS: DOOMSDAY \"Magneto Vs Incursion\" Trailer (2026) Marvel",
+    "channel": "MovieGasm‍․com",
+    "views": 4391410,
+    "url": "https://www.youtube.com/watch?v=ULq_c8vdXSs"
+   },
+   {
+    "rank": 15,
+    "title": "와드 하나로 터트리는 법",
+    "channel": "Official dopa",
+    "views": 311532,
+    "url": "https://www.youtube.com/watch?v=yc9J4ahCCyY"
+   },
+   {
+    "rank": 16,
+    "title": "I'm Not Needed",
+    "channel": "TAEKWOO - Topic",
+    "views": 42763,
+    "url": "https://www.youtube.com/watch?v=jogPRI91no4"
+   },
+   {
+    "rank": 17,
+    "title": "카데나도 해방합니다 [팡이요,  메이플스토리]",
+    "channel": "팡이요",
+    "views": 305846,
+    "url": "https://www.youtube.com/watch?v=oxfFfcpo22s"
+   },
+   {
+    "rank": 18,
+    "title": "Reset",
+    "channel": "Loco - Topic",
+    "views": 17712,
+    "url": "https://www.youtube.com/watch?v=8hzf1pXxTkk"
+   },
+   {
+    "rank": 19,
+    "title": "셰프의 킥",
+    "channel": "PAKA",
+    "views": 590847,
+    "url": "https://www.youtube.com/watch?v=0xR88ZNrquU"
+   },
+   {
+    "rank": 20,
+    "title": "A Beautiful Farewell",
+    "channel": "John Park - Topic",
+    "views": 162177,
+    "url": "https://www.youtube.com/watch?v=tvNRE7SfBSQ"
+   }
+  ]
+ },
+ "date": "2026-12-09",
+ "at": "12-09 16:19"
+}
