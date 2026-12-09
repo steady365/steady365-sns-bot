@@ -174,6 +174,24 @@ details.legend summary{font-weight:700;min-height:28px}
 .ti2 .ht{margin-left:auto;font-size:13px}.ti2 .wh{color:var(--sub);font-size:13px}
 .ti2 ul{margin:0;padding-left:18px}.ti2 li b{color:var(--o)}.ti2 .cau{color:#c62828;font-size:13px}
 .ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}.ti2 .src i{font-style:normal;opacity:.7}
+.thsplit{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.thpane{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 140px);overflow:auto}
+.thpane.me{background:light-dark(#fffcf0,#1d1b10);border-left:1px solid var(--line)}
+.ph{margin:0;font-size:16px;position:sticky;top:-12px;background:inherit;padding:6px 0;z-index:2}.ph small{font-weight:500;color:var(--sub);font-size:12px;margin-left:6px}
+.thpane .ph{background:var(--bg)}.thpane.me .ph{background:light-dark(#fffcf0,#1d1b10)}
+.thref,.thdr{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px;transition:box-shadow .3s}
+.thdr{background:light-dark(#fff,#24210f)}.hl{box-shadow:0 0 0 3px var(--o)}
+.thrh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.thrh a{margin-left:auto;font-weight:700}.thrh .k{background:var(--panel);border-radius:999px;padding:1px 9px;font-weight:700}
+.no{background:#17171a;color:#fff;border-radius:8px;min-width:26px;text-align:center;padding:1px 6px;cursor:pointer}
+.thnum{display:flex;gap:14px;align-items:baseline;font-size:14px}.thnum b{font-size:17px}.thnum small{margin-left:auto;color:var(--sub)}
+.clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.thd summary{cursor:pointer;font-weight:700;font-size:13px}.thd p{margin:6px 0;font-size:14px}
+.thm{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.thm th{color:var(--sub);font-weight:600;text-align:left;padding:3px}.thm td{font-weight:800;padding:3px}
+.thact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.thact button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:9px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.thact button.pri{background:var(--y);color:#17171a;border-color:#17171a}.thact button:disabled{opacity:.45;cursor:default}.thact .cpy{margin-left:0}
+.thdr textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:inherit;resize:vertical}
+.cnt{font-size:12px;color:var(--sub)}.cnt.over{color:#d33;font-weight:800}
+@media(max-width:900px){.thsplit{grid-template-columns:1fr}.thpane{max-height:none}}
 .tpairs{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
 .tph,.tpr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tph{position:sticky;top:52px;z-index:5;background:var(--bg);padding:6px 0;font-size:14px}
 .tpr{border-top:1px solid var(--line);padding-top:14px}.tpl{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.tpl .k{background:var(--panel);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
@@ -185,6 +203,13 @@ details.legend summary{font-weight:700;min-height:28px}
 .tps{margin-top:8px;font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center}.tpw{margin-top:6px;font-size:13px}
 .than{margin:8px 16px 16px;border:1px solid var(--line);border-radius:14px}.than>summary{cursor:pointer;font-weight:800;padding:12px 14px}
 @media(max-width:900px){.tph{display:none}.tpr{grid-template-columns:1fr}}
+.tsub{display:flex;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.tsub button{border:0;background:none;color:var(--sub);font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tsub button[aria-pressed=true]{background:var(--y);color:#17171a}.tsub small{opacity:.65}
+.rk{position:absolute;left:8px;top:8px;background:#17171a;color:#fff;font-style:normal;font-weight:800;border-radius:8px;padding:2px 9px;font-size:14px}
+.tmv.img{position:relative}.gph{position:relative;text-decoration:none;font-size:22px;aspect-ratio:16/6}.gnews{display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit;font-size:13px;border-top:1px solid var(--line);padding-top:6px}
+.gnews img{width:64px;height:44px;object-fit:cover;border-radius:6px;flex:none}.gnews small{display:block;color:var(--sub)}
+.tgrid.yt{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.yt2{font-size:15px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tfil{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}.tfil button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
 .tfil button[aria-pressed=true]{background:#17171a;color:#fff;border-color:#17171a}.tfil small{opacity:.6;font-weight:600}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding:0 16px 16px}
@@ -724,9 +749,10 @@ async function poll(){
       if (j.waitData) {  // 끝났고, 화면(GitHub Pages)에 새 결과가 올라오길 기다리는 중
         const head = await gh(`/commits/main`).then(r => r.json()).catch(() => ({}));
         if (j.trend && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTrend(); }
-        if (j.thr && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadThreads(); }
+        if ((j.thr || j.thx) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadThreads();
+          if (j.thk && thrRefs) { const r = thrRefs.refs.find(x => `${thrRefs.date}:${x.id}` === j.thk); if (r && r.draft && r.draft.text === thEdit[j.thk]) { delete thEdit[j.thk]; saveThEdit(); renderThreads(); } } }
         if ((j.tsave || j.tdel || j.tren) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTpls(); }
-        if ((j.tsave || j.tdel || j.tren || j.trend || j.thr) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
+        if ((j.tsave || j.tdel || j.tren || j.trend || j.thr || j.thx) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
         continue;
       }
       const r = await gh(`/actions/workflows/${j.wf}/runs?event=workflow_dispatch&per_page=15`).then(r => r.json());
@@ -740,7 +766,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
+        j.doneMsg = j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -770,11 +796,28 @@ function renderTrend(){
   $("tsum").innerHTML = `${esc(fmt(trend.date))} ${esc(trend.at ? trend.at.slice(6) : "")} 기준 · ${esc(trend.summary)}`
     + (tlist.length > 1 ? ` <select id="thist" aria-label="지난 기록">${tlist.map(t => `<option value="${esc(t.file)}" ${t.file === tfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select>` : "")
     + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
-  const ch = trend.charts || {}, chartBox = (ch.google || []).length || (ch.youtube || []).length ? `<div class="charts">
-      ${(ch.google || []).length ? `<div><h5>📈 구글 트렌드 급상승 검색어 <small>지금 한국에서 검색이 갑자기 늘어난 것</small></h5><ol>${ch.google.slice(0, 10).map(g => `<li><b>${esc(g.title)}</b> <small>${esc(g.traffic)}</small>${g.news && g.news[0] ? `<br><a href="${esc(g.news[0].url)}" target="_blank" rel="noopener">${esc(g.news[0].title)}</a> <small>${esc(g.news[0].source)}</small>` : ""}</li>`).join("")}</ol></div>` : ""}
-      ${(ch.youtube || []).length ? `<div><h5>▶ 유튜브 인기 급상승 TOP ${ch.youtube.length} <small>한국</small></h5>${(() => { const li = v => { const id = ((v.url || "").match(/v=([\w-]{11})/) || [])[1]; return `<li value="${v.rank}" class="yli">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : ""}<span><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a><br><small>${esc(v.channel)} · 조회 ${num(v.views)}</small></span></li>`; };
-        return `<ol>${ch.youtube.slice(0, 10).map(li).join("")}</ol>${ch.youtube.length > 10 ? `<details class="more"><summary>11~${ch.youtube.length}위 더 보기</summary><ol>${ch.youtube.slice(10).map(li).join("")}</ol></details>` : ""}`; })()}</div>` : `<div class="note">▶ 유튜브 인기 급상승은 유튜브 API 키를 등록하면 같이 나와요.</div>`}
-    </div>` : "";
+  const ch = trend.charts || {}, G = ch.google || [], Y = ch.youtube || [];
+  const ytid = v => v.id || ((v.url || "").match(/v=([\w-]{11})/) || [])[1];
+  const subs = [["meme", `🔥 오늘 트렌드·밈 <small>${trend.items.length}</small>`], ["google", `📈 구글 급상승 검색어 <small>${G.length}</small>`], ["yt", `▶ 유튜브 인기 급상승 <small>${Y.length}</small>`]];
+  const subBar = `<div class="tsub">${subs.map(([k, l]) => `<button data-tsub="${k}" aria-pressed="${tsub === k}">${l}</button>`).join("")}</div>`;
+  if (tsub === "google") {
+    $("tbody").innerHTML = subBar + (!G.length ? `<div class="empty">구글 트렌드를 못 가져왔어요</div>` : `<p class="note thsrc">지금 한국에서 검색이 갑자기 늘어난 검색어예요 (구글 트렌드 공식). 숫자는 대략의 검색 수.</p>
+      <div class="tgrid">${G.map(g => `<article class="tcard">
+        ${(g.picture || (g.news[0] || {}).picture) ? `<a class="tmv img" href="https://www.google.com/search?q=${encodeURIComponent(g.title)}" target="_blank" rel="noopener" style="background-image:url('${esc(g.picture || g.news[0].picture)}')"><i class="rk">${g.rank}</i></a>` : `<a class="tmv none gph" href="https://www.google.com/search?q=${encodeURIComponent(g.title)}" target="_blank" rel="noopener"><i class="rk">${g.rank}</i>${esc(g.title)}</a>`}
+        <div class="tcb"><h4>${esc(g.title)}</h4><div class="tmeta"><span class="chit">검색 ${esc(g.traffic)}</span></div>
+          ${(g.news || []).map(n => `<a class="gnews" href="${esc(n.url)}" target="_blank" rel="noopener">${n.picture ? `<img src="${esc(n.picture)}" alt="" loading="lazy">` : ""}<span>${esc(n.title)}<small>${esc(n.source)}</small></span></a>`).join("")}
+        </div></article>`).join("")}</div>`);
+    return;
+  }
+  if (tsub === "yt") {
+    $("tbody").innerHTML = subBar + (!Y.length ? `<div class="empty">유튜브 인기 급상승을 못 가져왔어요</div>` : `<p class="note thsrc">유튜브 공식 ‘인기 급상승’ 한국 TOP ${Y.length}. 썸네일을 누르면 여기서 바로 재생돼요.</p>
+      <div class="tgrid yt">${Y.map(v => `<article class="tcard">
+        <div class="tmed"><button class="tmv" data-yt="${esc(ytid(v))}" style="background-image:url('https://i.ytimg.com/vi/${esc(ytid(v))}/hqdefault.jpg')" aria-label="재생: ${esc(v.title)}"><span>▶</span><i class="rk">${v.rank}</i></button></div>
+        <div class="tcb"><h4 class="yt2">${esc(v.title)}</h4><div class="note">${esc(v.channel)}${v.at ? " · " + esc(v.at) : ""}</div>
+          <div class="tmeta"><span class="chit">조회 ${num(v.views)}</span>${v.likes ? `<span class="k">👍 ${num(v.likes)}</span>` : ""}${v.comments ? `<span class="k">💬 ${num(v.comments)}</span>` : ""}<a class="k" href="${esc(v.url)}" target="_blank" rel="noopener">유튜브 ↗</a></div>
+        </div></article>`).join("")}</div>`);
+    return;
+  }
   const kinds = [...new Set(trend.items.map(i => i.kind))];
   if (tkind !== "전체" && !kinds.includes(tkind)) tkind = "전체";
   const items = trend.items.filter(i => tkind === "전체" || i.kind === tkind);
@@ -787,7 +830,7 @@ function renderTrend(){
                   ...im.slice(v[0] ? 0 : 1).map(x => `<a class="tth" href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.site)}" style="background-image:url('${esc(x.src)}')"></a>`)].slice(0, 5);
     return main + (rest.length ? `<div class="tths">${rest.join("")}</div>` : "") + (v[0] ? `<div class="tvt">▶ ${esc(v[0].title)} <small>${esc(v[0].channel)}</small></div>` : "");
   };
-  $("tbody").innerHTML = `<div class="tfil">${["전체", ...kinds].map(k => `<button data-tk="${esc(k)}" aria-pressed="${k === tkind}">${esc(k)} <small>${k === "전체" ? trend.items.length : trend.items.filter(i => i.kind === k).length}</small></button>`).join("")}</div>
+  $("tbody").innerHTML = subBar + `<div class="tfil">${["전체", ...kinds].map(k => `<button data-tk="${esc(k)}" aria-pressed="${k === tkind}">${esc(k)} <small>${k === "전체" ? trend.items.length : trend.items.filter(i => i.kind === k).length}</small></button>`).join("")}</div>
     <div class="tgrid">${items.map(i => `<article class="tcard">
       <div class="tmed">${media(i)}</div>
       <div class="tcb">
@@ -802,13 +845,14 @@ function renderTrend(){
           <div class="src">${i.sources.map((u, k) => typeof u === "string" ? `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>` : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.site)} <i>${esc(u.kind)}</i></a>`).join("")}</div>
         </details>
       </div></article>`).join("")}</div>
-    ${chartBox ? `<h3 class="sh">📊 공식 순위 (근거로 쓴 것)</h3>${chartBox}` : ""}`;
+    `;
 }
-let tkind = "전체";
+let tkind = "전체", tsub = "meme";
 $("tbody").addEventListener("click", e => {
   const k = e.target.closest("button[data-tk]"); if (k) { tkind = k.dataset.tk; renderTrend(); return; }
+  const sb = e.target.closest("button[data-tsub]"); if (sb) { tsub = sb.dataset.tsub; renderTrend(); return; }
   const y = e.target.closest("[data-yt]"); if (!y) return;
-  const box = y.closest(".tcard").querySelector(".tmed");
+  const box = y.closest(".tcard").querySelector(".tmed") || y.parentElement;
   box.innerHTML = `<div class="tplay"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe></div><button class="tback" data-back>✕ 닫기</button>`;
 });
 $("tbody").addEventListener("click", e => { if (e.target.closest("[data-back]")) renderTrend(); });
@@ -841,30 +885,19 @@ async function loadThreads(f){
   renderThreads();
 }
 const cpBtn = t => `<button class="cpy" data-copy="${esc(t)}">복사</button>`;
+let thsub = "refs";
+const thEdit = JSON.parse(localStorage.getItem("s365_thedit") || "{}");
+const saveThEdit = () => localStorage.setItem("s365_thedit", JSON.stringify(thEdit));
 function renderThreads(){
   const tj = jobs.find(j => j.thr && !j.end);
   $("thgo").disabled = !!tj; $("thgo").textContent = tj ? `분석 중… ${mins(tj.t)}분째` : "새로 분석하기";
-  if (!thr) { $("thsum").textContent = "아직 분석이 없어요. ‘새로 분석하기’를 누르면 지금 쓰레드에서 잘 터지는 글을 분석해요 (5분 정도)"; $("thbody").innerHTML = ""; return; }
-  const src = thr.sources || {};
-  $("thsum").innerHTML = `${esc(fmt(thr.date))} ${esc((thr.at || "").slice(6))} 기준 · ${esc(thr.summary)}`
-    + (thlist.length > 1 ? ` <select id="thhist" aria-label="지난 기록">${thlist.map(t => `<option value="${esc(t.file)}" ${t.file === thfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select>` : "");
-  const R = (thrRefs && thrRefs.refs) || [], grs = ["전체", ...new Set(R.map(r => r.group))];
-  const post = (who, txt, imgs, stats, link, me) => `<div class="tp ${me ? "me" : ""}"><div class="tpu"><span class="av">${me ? "🐢" : esc(who[0] || "@").toUpperCase()}</span><b>${esc(who)}</b>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">원글 ↗</a>` : ""}</div>
-      <div class="tpt">${esc(txt)}</div>${(imgs || []).length ? `<div class="tpi">${imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : ""}${stats ? `<div class="tps">${stats}</div>` : ""}</div>`;
-  const pairs = !R.length ? `<div class="empty">아직 쓰레드 레퍼가 없어요. ‘새로 분석하기’를 누르면 잘 터진 쓰레드 글을 모아 와요.</div>`
-    : `<div class="tfil">${grs.map(g => `<button data-thg="${esc(g)}" aria-pressed="${g === thg}">${esc(g)} <small>${g === "전체" ? R.length : R.filter(r => r.group === g).length}</small></button>`).join("")}</div>
-      <div class="tpairs"><div class="tph"><b>잘 터진 원본</b><b>우리 초안 (원본 모양 그대로, 내용은 새로)</b></div>
-      ${R.length < 12 ? `<div class="note">기준(좋아요 1천 이상)에 맞는 글이 아직 ${R.length}개뿐이에요. 모아 둔 글이 날마다 늘어나면 채워져요.</div>` : ""}
-      ${R.filter(r => thg === "전체" || r.group === thg).map(r => `<div class="tpr">
-        <div><div class="tpl"><span class="tier t${r.likes >= 10000 ? 3 : r.likes >= 1000 ? 2 : 1}">${esc(r.tier || "")}</span><span class="k">${esc(r.group)}${r.group === "일반" && r.draft && r.draft.slot ? " → 우리 " + esc(r.draft.slot) : ""}</span>${r.draft && r.draft.shape ? `<span class="note">${esc(r.draft.shape)}</span>` : ""}</div>
-          ${post("@" + r.username, r.text, r.images, `❤️ ${num(r.likes)} · 💬 ${num(r.replies)} · 🔁 ${num(r.reposts)} <small>${esc(r.when || "")}</small>`, r.url)}
-          ${r.draft && r.draft.why ? `<div class="note tpw">왜 터졌나: ${esc(r.draft.why)}</div>` : ""}</div>
-        <div>${r.draft && r.draft.text ? post("steady365.co", r.draft.text, [], `${r.draft.text.length}자 ${cpBtn(r.draft.text)}`, "", true) + `<div class="note tpw">${esc(r.draft.borrowed || "")}</div>` : `<div class="empty">초안 없음</div>`}</div>
-      </div>`).join("")}</div>`;
-  $("thbody").innerHTML = `
-    ${thrRefs ? `<p class="note thsrc">레퍼 기준: ${thrRefs.rule.top === thrRefs.rule.min ? `좋아요 <b>${num(thrRefs.rule.min)}개 이상</b>만, 많은 순으로` : `좋아요 <b>${num(thrRefs.rule.top)}개 이상</b>을 먼저, 모자라면 <b>${num(thrRefs.rule.min)}개 이상</b>으로 채워요`} · 모아 둔 쓰레드 글 ${thrRefs.pool}개 · ${esc(thrRefs.at || "")} 기준</p>` : ""}
-    ${pairs}
-    <details class="than"><summary>📈 잘 터지는 글 유형 · 훅 · 올리기 좋은 시간 (분석 자세히)</summary>
+  if (document.activeElement && document.activeElement.matches("#thbody textarea")) return;  // 쓰는 중엔 다시 그리지 않기
+  if (!thr && !thrRefs) { $("thsum").textContent = "아직 분석이 없어요. ‘새로 분석하기’를 누르면 잘 터진 쓰레드 글을 모아 와요 (5~10분)"; $("thbody").innerHTML = ""; return; }
+  $("thsum").innerHTML = thrRefs ? `${esc(fmt(thrRefs.date))} ${esc((thrRefs.at || "").slice(6))} 기준 · 잘 터진 쓰레드 글 ${thrRefs.refs.length}개 → 같은 모양의 우리 초안` : "";
+  const src = (thr && thr.sources) || {};
+  const sub = `<div class="tsub">${[["refs", `🧵 잘 터진 원본 → 우리 초안 <small>${thrRefs ? thrRefs.refs.length : 0}</small>`], ["an", "📈 잘 터지는 글 분석"]].map(([k, l]) => `<button data-thsub="${k}" aria-pressed="${thsub === k}">${l}</button>`).join("")}</div>`;
+  if (thsub === "an") {
+    $("thbody").innerHTML = sub + (thr ? `${thlist.length > 1 ? `<p class="note thsrc">지난 분석 <select id="thhist" aria-label="지난 기록">${thlist.map(t => `<option value="${esc(t.file)}" ${t.file === thfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select></p>` : ""}<p class="note thsrc"><b>한 줄 요약</b> ${esc(thr.summary)}</p>
     <p class="note thsrc">근거: 쓰레드 공식 검색 인기 글 ${src.threads_search || 0}개 · 우리 계정 글 ${src.our_posts || 0}개 · 웹 기사${(src.notes || []).length ? `<br>${src.notes.map(esc).join("<br>")}` : ""}</p>
     <h3 class="sh">✍️ 오늘 바로 올릴 쓰레드 초안</h3>
     <div class="thgrid">${thr.ideas.map(i => `<article class="thc"><div class="thh"><b>${esc(i.slot)}</b><span class="note">${esc(i.pattern)}</span><span class="note">${i.text.length}자</span>${cpBtn(i.text)}</div><div class="txt">${esc(i.text)}</div></article>`).join("")}</div>
@@ -876,9 +909,68 @@ function renderThreads(){
     </div>
     <h3 class="sh">🔗 참고한 실제 인기 글</h3>
     <ul class="thex">${thr.examples.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">@${esc(x.username)}</a> ${esc(x.gist)} <span class="note">— ${esc(x.why)}</span></li>`).join("")}</ul>
-    ${(thr.our_posts || []).length ? `<h3 class="sh">📊 우리 쓰레드 글 성적 (잘된 순)</h3><div class="scroll"><table class="stack"><thead><tr><th>글</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th></tr></thead><tbody>${thr.our_posts.map(p => `<tr><td data-l="글"><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc((p.text || "").slice(0, 60))}</a></td><td data-l="조회">${num(p.views)}</td><td data-l="좋아요">${num(p.likes)}</td><td data-l="답글">${num(p.replies)}</td><td data-l="리포스트">${num(p.reposts)}</td></tr>`).join("")}</tbody></table></div>` : ""}</details>`;
+    ${(thr.our_posts || []).length ? `<h3 class="sh">📊 우리 쓰레드 글 성적 (잘된 순)</h3><div class="scroll"><table class="stack"><thead><tr><th>글</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th></tr></thead><tbody>${thr.our_posts.map(p => `<tr><td data-l="글"><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc((p.text || "").slice(0, 60))}</a></td><td data-l="조회">${num(p.views)}</td><td data-l="좋아요">${num(p.likes)}</td><td data-l="답글">${num(p.replies)}</td><td data-l="리포스트">${num(p.reposts)}</td></tr>`).join("")}</tbody></table></div>` : ""}` : `<div class="empty">분석이 아직 없어요</div>`);
+    return;
+  }
+  const R = (thrRefs && thrRefs.refs) || [], grs = ["전체", ...new Set(R.map(r => r.group))];
+  const L = R.map((r, i) => ({...r, n: i + 1})).filter(r => thg === "전체" || r.group === thg);
+  const key = r => `${thrRefs.date}:${r.id}`;
+  const busy = id => jobs.find(j => j.thx && j.thref === id && !j.end);
+  const rate = (a, b) => b ? (a / b * 100).toFixed(1) + "%" : "-";
+  const left = L.map(r => { const sw = busy(r.id); return `<article class="thref" id="thr-${esc(r.id)}" data-thpair="${esc(r.id)}">
+      <div class="thrh"><b class="no">${r.n}</b><span class="tier t${r.likes >= 10000 ? 3 : 2}">${esc(r.tier || "")}</span><span class="k">${esc(r.group)}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">@${esc(r.username)} ↗</a></div>
+      <div class="thnum"><span>❤️ <b>${num(r.likes)}</b></span><span>💬 <b>${num(r.replies)}</b></span><span>🔁 <b>${num(r.reposts)}</b></span><small>${esc(r.when || "")}</small></div>
+      <div class="tpt clamp">${esc(r.text)}</div>${(r.images || []).length ? `<div class="tpi">${r.images.map(u => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : ""}
+      <details class="thd"><summary>📊 상세보기</summary>
+        <table class="thm"><tr><th>좋아요</th><td>${num(r.likes)}</td><th>답글</th><td>${num(r.replies)}</td><th>리포스트</th><td>${num(r.reposts)}</td></tr>
+          <tr><th>답글 비율</th><td>${rate(r.replies, r.likes)}</td><th>리포스트 비율</th><td>${rate(r.reposts, r.likes)}</td><th>올린 때</th><td>${esc(r.when || "-")}</td></tr></table>
+        ${r.draft && r.draft.shape ? `<p><b>글 모양</b> ${esc(r.draft.shape)}</p>` : ""}${r.draft && r.draft.why ? `<p><b>왜 터졌나</b> ${esc(r.draft.why)}</p>` : ""}
+        <p><b>전체 글</b></p><div class="tpt">${esc(r.text)}</div></details>
+      <div class="thact">${sw ? `<span class="note">다른 글로 바꾸는 중… ${mins(sw.t)}분째</span>` : `<button data-thswap="${esc(r.id)}">🔄 다른 글로 바꾸기</button>`}</div>
+    </article>`; }).join("");
+  const right = L.map(r => { const d = r.draft || {}, k = key(r), cur = thEdit[k] !== undefined ? thEdit[k] : (d.text || ""), dirty = thEdit[k] !== undefined && thEdit[k] !== d.text, sv = busy(r.id);
+    return `<article class="thdr" id="thd-${esc(r.id)}" data-thpair="${esc(r.id)}">
+      <div class="thrh"><b class="no">${r.n}</b><span class="k">우리 ${esc(d.slot || r.group)}</span><span class="note">${esc(d.shape || "")}</span></div>
+      <textarea data-thk="${esc(k)}" data-thid="${esc(r.id)}" rows="${Math.min(16, Math.max(6, cur.split("\n").length + 1))}" aria-label="${r.n}번 우리 초안">${esc(cur)}</textarea>
+      <div class="thact"><span class="cnt ${cur.length > 500 ? "over" : ""}">${cur.length}/500자</span>
+        ${sv ? `<span class="note">저장 중…</span>` : `<button class="pri" data-thsave="${esc(r.id)}" ${dirty ? "" : "disabled"}>💾 저장</button>`}
+        ${dirty ? `<button data-threset="${esc(r.id)}">되돌리기</button>` : ""}${d.original && !dirty ? `<button data-thorig="${esc(r.id)}">처음 초안 보기</button>` : ""}
+        <button class="cpy" data-copy="${esc(cur)}">복사</button>
+        <span class="note">${dirty ? "✏️ 고친 내용 있음 (저장 전)" : d.edited ? `💾 ${esc(d.edited)} 저장됨` : "처음 만든 초안"}</span></div>
+      ${d.borrowed ? `<div class="note">${esc(d.borrowed)}</div>` : ""}
+    </article>`; }).join("");
+  $("thbody").innerHTML = sub + (!R.length ? `<div class="empty">아직 쓰레드 레퍼가 없어요. ‘새로 분석하기’를 누르면 잘 터진 쓰레드 글을 모아 와요.</div>` : `
+    <p class="note thsrc">레퍼 기준: 좋아요 <b>${num(thrRefs.rule.min)}개 이상</b>만, 많은 순 · 모아 둔 쓰레드 글 ${thrRefs.pool}개${src.our_posts ? ` · 우리 계정 글 ${src.our_posts}개 성적 반영` : ""}</p>
+    <div class="tfil">${grs.map(g => `<button data-thg="${esc(g)}" aria-pressed="${g === thg}">${esc(g)} <small>${g === "전체" ? R.length : R.filter(r => r.group === g).length}</small></button>`).join("")}</div>
+    <div class="thsplit"><section class="thpane" aria-label="잘 터진 원본"><h3 class="ph">잘 터진 원본 <small>번호를 누르면 오른쪽 초안으로</small></h3>${left}</section>
+      <section class="thpane me" aria-label="우리 초안"><h3 class="ph">우리 초안 <small>고쳐 쓰고 💾 저장 · 원본 모양 그대로, 내용은 새로</small></h3>${right}</section></div>`);
 }
-$("thbody").addEventListener("click", e => { const g = e.target.closest("button[data-thg]"); if (g) { thg = g.dataset.thg; renderThreads(); } });
+$("thbody").addEventListener("click", e => {
+  const g = e.target.closest("button[data-thg]"); if (g) { thg = g.dataset.thg; renderThreads(); return; }
+  const sb = e.target.closest("button[data-thsub]"); if (sb) { thsub = sb.dataset.thsub; renderThreads(); return; }
+  const sv = e.target.closest("button[data-thsave]");
+  if (sv && !sv.disabled) { const id = sv.dataset.thsave, k = `${thrRefs.date}:${id}`, t = thEdit[k];
+    if (t.length > 500) { alert("500자를 넘었어요. 줄여 주세요"); return; }
+    run("threads-draft.yml", {action: "save", date: thrRefs.date, ref: id, text: t}, "쓰레드 초안 저장", {thx: 1, thref: id, thk: k}); renderThreads(); return; }
+  const rs = e.target.closest("button[data-threset]"); if (rs) { delete thEdit[`${thrRefs.date}:${rs.dataset.threset}`]; saveThEdit(); renderThreads(); return; }
+  const og = e.target.closest("button[data-thorig]"); if (og) { const r = thrRefs.refs.find(x => x.id === og.dataset.thorig); thEdit[`${thrRefs.date}:${r.id}`] = r.draft.original; saveThEdit(); renderThreads(); return; }
+  const sw = e.target.closest("button[data-thswap]");
+  if (sw) { const r = thrRefs.refs.find(x => x.id === sw.dataset.thswap);
+    if (sw.dataset.sure) { run("threads-draft.yml", {action: "swap", date: thrRefs.date, ref: r.id}, `쓰레드 레퍼 바꾸기 (@${r.username})`, {thx: 1, thref: r.id}); renderThreads(); }
+    else { sw.dataset.sure = 1; sw.textContent = "한 번 더 누르면 다른 글 + 새 초안으로 바꿔요"; } return; }
+  const no = e.target.closest(".no"); if (no) { const p = no.closest("[data-thpair]"), other = document.getElementById((p.id.startsWith("thr-") ? "thd-" : "thr-") + p.dataset.thpair);
+    if (other) { other.scrollIntoView({behavior: "smooth", block: "center"}); other.classList.add("hl"); setTimeout(() => other.classList.remove("hl"), 1600); } }
+});
+$("thbody").addEventListener("input", e => {
+  const t = e.target.closest("textarea[data-thk]"); if (!t) return;
+  thEdit[t.dataset.thk] = t.value; saveThEdit();
+  const box = t.closest(".thdr"), c = box.querySelector(".cnt"), b = box.querySelector("[data-thsave]");
+  c.textContent = `${t.value.length}/500자`; c.classList.toggle("over", t.value.length > 500); if (b) b.disabled = false;
+  const cp = box.querySelector("[data-copy]"); if (cp) cp.dataset.copy = t.value;
+  const st = box.querySelector(".thact > .note:last-child"); if (st) st.textContent = "✏️ 고친 내용 있음 (저장 전)";
+  if (!box.querySelector("[data-threset]") && b) b.insertAdjacentHTML("afterend", `<button data-threset="${t.dataset.thid}">되돌리기</button>`);
+});
+
 $("thsum").addEventListener("change", e => { if (e.target.id === "thhist") loadThreads(e.target.value); });
 $("thgo").addEventListener("click", () => { run("threads-research.yml", {date: ""}, "쓰레드 잘 터지는 글 분석", {thr: 1}); renderThreads(); });
 document.addEventListener("click", async e => {

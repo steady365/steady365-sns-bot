@@ -228,5 +228,51 @@ def main():
     print(f"쓰레드 레퍼 {len(refs)}개: " + ", ".join(f"{r['group']}@{r['username']}({r['likes']:,})" for r in refs))
 
 
+def _refs_file(day: str) -> Path:
+    return DIR / "refs" / f"{day}.json"
+
+
+def save_draft(day: str, rid: str, text: str):
+    """대시보드에서 고친 초안 저장."""
+    f = _refs_file(day)
+    d = json.loads(f.read_text(encoding="utf-8"))
+    r = next(x for x in d["refs"] if x["id"] == rid)
+    dr = r.setdefault("draft", {})
+    dr.setdefault("original", dr.get("text", ""))
+    dr.update(text=text.strip()[:500], edited=datetime.now(KST).strftime("%m-%d %H:%M"))
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"초안 저장: {day} {rid} ({len(dr['text'])}자)")
+
+
+def swap(day: str, rid: str):
+    """레퍼 하나를 창고의 다른 글로 바꾸고 새 초안."""
+    f = _refs_file(day)
+    d = json.loads(f.read_text(encoding="utf-8"))
+    i = next(k for k, x in enumerate(d["refs"]) if x["id"] == rid)
+    old = d["refs"][i]
+    pool = load_pool()
+    skip = {x["id"] for x in d["refs"]} | set(d.get("swapped", []))
+    for g in sorted((DIR / "refs").glob("20*.json"))[-14:]:
+        skip |= {x["id"] for x in json.loads(g.read_text(encoding="utf-8"))["refs"]}
+    cand = [p for p in pool.values() if p["id"] not in skip and p["likes"] >= MIN_LIKES]
+    cand.sort(key=lambda p: (p["group"] != old["group"], -p["likes"]))  # 같은 분야 먼저
+    if not cand:
+        print("바꿀 글이 없어요 (기준에 맞는 새 글이 모자람)"); return
+    new = dict(cand[0])
+    fs = sorted((ROOT / "posts" / "trends").glob("20*.json"))
+    dr = drafts([new], json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None).get(new["id"]) or {}
+    new["draft"] = {**dr, "text": (dr.get("text") or "")[:500]}
+    new["tier"] = "1만+" if new["likes"] >= 10000 else "1천+"
+    d["refs"][i] = new
+    d.setdefault("swapped", []).append(rid)
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"레퍼 바꿈: @{old['username']} → @{new['username']} ({new['likes']:,})")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "save":
+        save_draft(sys.argv[2], sys.argv[3], os.environ.get("TEXT", ""))
+    elif len(sys.argv) > 1 and sys.argv[1] == "swap":
+        swap(sys.argv[2], sys.argv[3])
+    else:
+        main()

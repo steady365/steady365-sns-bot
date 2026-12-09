@@ -86,7 +86,7 @@ SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["summary", "items"],
     "properties": {
         "summary": {"type": "string", "description": "오늘 분위기 한 줄 요약"},
-        "items": {"type": "array", "description": "지금 뜨는 것 10~12개 (SNS 놀이거리 6개 이상 + 경제·AI 3~4개, 정치·사건사고·개별 종목 제외), 뜨거운 순",
+        "items": {"type": "array", "description": "지금 뜨는 것 18~22개 (SNS 놀이거리 12개 이상 + 경제·AI 5~6개, 정치·사건사고·개별 종목 제외), 뜨거운 순",
                   "items": {"type": "object", "additionalProperties": False,
                             "required": ["title", "kind", "what", "why_hot", "where", "when", "heat", "sources", "ideas", "chart_hits", "caution"],
                             "properties": {
@@ -120,7 +120,10 @@ def google_trends() -> list[dict]:
         for i, it in enumerate(ET.fromstring(x).iter("item"), 1):
             news = [{"title": n.findtext("ht:news_item_title", "", ns), "url": n.findtext("ht:news_item_url", "", ns),
                      "source": n.findtext("ht:news_item_source", "", ns)} for n in it.findall("ht:news_item", ns)]
-            out.append({"rank": i, "title": it.findtext("title", ""), "traffic": it.findtext("ht:approx_traffic", "", ns), "news": news[:2]})
+            for n, el in zip(news, it.findall("ht:news_item", ns)):
+                n["picture"] = el.findtext("ht:news_item_picture", "", ns)
+            out.append({"rank": i, "title": it.findtext("title", ""), "traffic": it.findtext("ht:approx_traffic", "", ns),
+                        "picture": it.findtext("ht:picture", "", ns), "news": news[:3]})
         return out
     except Exception as ex:  # noqa: BLE001
         print(f"구글 트렌드 못 가져옴: {ex}"); return []
@@ -136,8 +139,10 @@ def youtube_popular() -> list[dict]:
             "part": "snippet,statistics", "chart": "mostPopular", "regionCode": "KR", "maxResults": 50, "key": key}).json()
         if "error" in d:
             print(f"유튜브 인급동 오류: {d['error'].get('message')}"); return []
-        return [{"rank": i, "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
-                 "views": int(v.get("statistics", {}).get("viewCount", 0)), "url": f"https://www.youtube.com/watch?v={v['id']}"}
+        return [{"rank": i, "id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
+                 "views": int(v.get("statistics", {}).get("viewCount", 0)), "likes": int(v.get("statistics", {}).get("likeCount", 0) or 0),
+                 "comments": int(v.get("statistics", {}).get("commentCount", 0) or 0), "at": v["snippet"].get("publishedAt", "")[:10],
+                 "tags": (v["snippet"].get("tags") or [])[:5], "url": f"https://www.youtube.com/watch?v={v['id']}"}
                 for i, v in enumerate(d.get("items", []), 1)]
     except Exception as ex:  # noqa: BLE001
         print(f"유튜브 인급동 못 가져옴: {ex}"); return []
@@ -161,13 +166,13 @@ def research(day: date, ch: dict) -> str:
         "출처가 약해도(블로그·커뮤니티 1곳) 지금 뜨는 게 맞으면 빼지 말고 그대로 적으세요(우리가 따로 '확인 필요'로 표시해요). 자동으로 만든 요약 페이지(github.io 등)는 출처로 쓰지 마세요. 숫자(금액·환율·날짜)는 기사에 나온 그대로만. "
         "각 항목마다 무엇인지, 왜 뜨는지, 어디서 퍼졌는지, 근거 링크를 적고, "
         f"이걸 우리 계정이 바이럴에 어떻게 쓸 수 있을지 아이디어도 붙여 주세요. "
-        "모두 10~12개: 밈·유행어·챌린지·노래/춤·드라마/예능 같은 SNS 놀이거리를 6개 이상, 경제·AI 이슈를 3~4개. "
+        "모두 18~22개: 밈·유행어·챌린지·노래/춤·드라마/예능·스포츠·연말 시즌 같은 SNS 놀이거리를 12개 이상, 경제·AI 이슈를 5~6개. "
         "아래 공식 순위(구글 트렌드·유튜브 인기 급상승)는 지금 실제 데이터예요. 목록을 이것으로 채우라는 게 아니라 근거 보강용이에요: "
         "찾은 항목이 순위에 있으면 몇 위인지 적고, 순위에 오른 것 중 SNS에서 밈·화제로 번진 게 있으면 넣어 주세요. "
         "단순 사건사고·정치·범죄·외교·주가 개별 종목은 우리 계정에 맞지 않으니 빼세요.\n\n"
         f"{ABOUT}\n\n{charts_text(ch)}")}]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 25},
-             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 40},
+             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 10}]
     for _ in range(6):  # 서버 도구가 길어지면 pause_turn으로 멈추므로 이어서
         with client.messages.stream(model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
                                     output_config={"effort": "medium"}, tools=tools, messages=msgs) as s:
@@ -185,7 +190,7 @@ def organize(day: date, notes: str, ch: dict) -> dict:
     with client.messages.stream(
         model=MODEL, max_tokens=16000, thinking={"type": "adaptive"},
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": f"아래 조사 메모의 항목을 빠짐없이(10~12개) 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}\n\n{charts_text(ch)}"}],
+        messages=[{"role": "user", "content": f"아래 조사 메모의 항목을 빠짐없이(18~22개) 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}\n\n{charts_text(ch)}"}],
     ) as s:
         resp = s.get_final_message()
     if resp.stop_reason in ("refusal", "max_tokens"):
