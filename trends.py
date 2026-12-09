@@ -9,7 +9,12 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import os
+import re
+import xml.etree.ElementTree as ET
+
 import anthropic
+import requests
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "posts" / "trends"
@@ -40,15 +45,30 @@ def kind_of(url: str) -> str:
     return "기타"
 
 
+def verify_hits(item: dict, ch: dict) -> dict:
+    """Claude가 적은 순위를 실제 목록과 맞춰 보고, 맞는 것만 남김 (순위·숫자는 실제 데이터로)."""
+    norm = lambda t: re.sub(r"\s+", "", t or "").lower()
+    out = []
+    for h in item.get("chart_hits", []):
+        lst = ch["google"] if h["chart"] == "구글 트렌드" else ch["youtube"]
+        m = next((x for x in lst if norm(x["title"]) == norm(h["entry"]) or (len(norm(h["entry"])) >= 4 and norm(h["entry"]) in norm(x["title"]))), None)
+        if m:
+            out.append({"chart": h["chart"], "rank": m["rank"], "title": m["title"],
+                        "detail": f"검색 {m['traffic']}" if h["chart"] == "구글 트렌드" else f"조회 {m['views']:,}",
+                        "url": m.get("url") or "https://trends.google.com/trending?geo=KR"})
+    item["chart_hits"] = out
+    return item
+
+
 def trust(item: dict) -> dict:
-    """출처를 보고 믿을 만한 정도를 매김. 경제·AI·사건은 언론 기사가 꼭 있어야 '확인됨'."""
+    """출처를 보고 믿을 만한 정도를 매김. 공식 순위(구글 트렌드·유튜브 인급동)에 있으면 언론 1곳만큼 쳐 줌."""
     from urllib.parse import urlparse
     src = [{"url": u, "site": urlparse(u).netloc.replace("www.", ""), "kind": kind_of(u)} for u in item.get("sources", [])]
-    sites = {s["site"] for s in src if s["kind"] != "개인·자동"}
-    press = sum(s["kind"] == "언론" for s in src)
+    sites = {s["site"] for s in src if s["kind"] != "개인·자동"} | {h["chart"] for h in item.get("chart_hits", [])}
+    press = sum(s["kind"] == "언론" for s in src) + min(1, len(item.get("chart_hits", [])))
     newsy = item["kind"] in ("경제·AI", "사건·이슈")
     if press >= 2 or (press >= 1 and len(sites) >= 2 and not newsy):
-        level, why = "확인됨", f"서로 다른 출처 {len(sites)}곳 (언론 {press}곳)"
+        level, why = "확인됨", f"서로 다른 출처 {len(sites)}곳" + (" · 공식 순위에 있음" if item.get("chart_hits") else "")
     elif press == 1 or len(sites) >= 2:
         level, why = "대체로 맞음", f"출처 {len(sites)}곳{' (언론 1곳)' if press else ' (언론 기사 없음)'} — 한 번 더 확인 추천"
     else:
@@ -67,7 +87,7 @@ SCHEMA = {
         "summary": {"type": "string", "description": "오늘 분위기 한 줄 요약"},
         "items": {"type": "array", "description": "지금 뜨는 것 8~12개, 뜨거운 순",
                   "items": {"type": "object", "additionalProperties": False,
-                            "required": ["title", "kind", "what", "why_hot", "where", "when", "heat", "sources", "ideas", "caution"],
+                            "required": ["title", "kind", "what", "why_hot", "where", "when", "heat", "sources", "ideas", "chart_hits", "caution"],
                             "properties": {
                                 "title": {"type": "string", "description": "밈·유행어 이름 그대로 (예: '산타 카리나')"},
                                 "kind": {"type": "string", "enum": ["밈", "유행어", "챌린지", "노래·춤", "드라마·예능", "인물·화제", "사건·이슈", "경제·AI"]},
@@ -81,11 +101,55 @@ SCHEMA = {
                                           "items": {"type": "object", "additionalProperties": False, "required": ["slot", "idea"],
                                                     "properties": {"slot": {"type": "string", "enum": ["영어", "일본어", "중국어", "뉴스"]},
                                                                    "idea": {"type": "string", "description": "표지 문구 + 내용 한 줄. 예: '산타 카리나 대사를 일본어로? — 크리스마스 인사 5개'"}}}},
+                                "chart_hits": {"type": "array", "description": "이 항목이 오른 공식 순위 (메모에 적힌 것만, 없으면 빈 배열)",
+                                               "items": {"type": "object", "additionalProperties": False, "required": ["chart", "entry"],
+                                                         "properties": {"chart": {"type": "string", "enum": ["구글 트렌드", "유튜브 인급동"]},
+                                                                        "entry": {"type": "string", "description": "순위 목록에 있는 제목을 글자 그대로"}}}},
                                 "caution": {"type": "string", "description": "쓸 때 조심할 점 (연예인 사진·영상 사용 금지, 초상권·저작권, 논란·비하 여부). 없으면 빈 문자열"}}}},
     }}
 
 
-def research(day: date) -> str:
+# ───── 공식 인기 순위 (지어낼 수 없는 데이터) ─────
+def google_trends() -> list[dict]:
+    """구글 트렌드 한국 급상승 검색어 (키 필요 없음)."""
+    try:
+        x = requests.get("https://trends.google.com/trending/rss?geo=KR", headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+        ns = {"ht": "https://trends.google.com/trending/rss"}
+        out = []
+        for i, it in enumerate(ET.fromstring(x).iter("item"), 1):
+            news = [{"title": n.findtext("ht:news_item_title", "", ns), "url": n.findtext("ht:news_item_url", "", ns),
+                     "source": n.findtext("ht:news_item_source", "", ns)} for n in it.findall("ht:news_item", ns)]
+            out.append({"rank": i, "title": it.findtext("title", ""), "traffic": it.findtext("ht:approx_traffic", "", ns), "news": news[:2]})
+        return out
+    except Exception as ex:  # noqa: BLE001
+        print(f"구글 트렌드 못 가져옴: {ex}"); return []
+
+
+def youtube_popular() -> list[dict]:
+    """유튜브 한국 인기 급상승 (YOUTUBE_API_KEY 있을 때만)."""
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key:
+        print("유튜브 인급동: YOUTUBE_API_KEY가 없어 건너뜀"); return []
+    try:
+        d = requests.get("https://www.googleapis.com/youtube/v3/videos", timeout=20, params={
+            "part": "snippet,statistics", "chart": "mostPopular", "regionCode": "KR", "maxResults": 50, "key": key}).json()
+        if "error" in d:
+            print(f"유튜브 인급동 오류: {d['error'].get('message')}"); return []
+        return [{"rank": i, "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
+                 "views": int(v.get("statistics", {}).get("viewCount", 0)), "url": f"https://www.youtube.com/watch?v={v['id']}"}
+                for i, v in enumerate(d.get("items", []), 1)]
+    except Exception as ex:  # noqa: BLE001
+        print(f"유튜브 인급동 못 가져옴: {ex}"); return []
+
+
+def charts_text(ch: dict) -> str:
+    g = "\n".join(f"{t['rank']}. {t['title']} (검색 {t['traffic']}) — " + " / ".join(n["title"] for n in t["news"]) for t in ch["google"][:25])
+    y = "\n".join(f"{v['rank']}. {v['title']} — {v['channel']} (조회 {v['views']:,})" for v in ch["youtube"][:50])
+    return (f"[구글 트렌드 한국 급상승 검색어 — 지금 실제 순위]\n{g or '(못 가져옴)'}\n\n"
+            f"[유튜브 한국 인기 급상승 동영상 — 지금 실제 순위]\n{y or '(없음)'}")
+
+
+def research(day: date, ch: dict) -> str:
     client = anthropic.Anthropic()
     msgs = [{"role": "user", "content": (
         f"오늘은 {day:%Y년 %m월 %d일}이에요. 지금(최근 1~2주) 한국 SNS(인스타 릴스, 틱톡, 유튜브 쇼츠, X, 커뮤니티)에서 뜨는 "
@@ -95,7 +159,10 @@ def research(day: date) -> str:
         "근거 규칙: 항목마다 서로 다른 곳의 출처를 2개 이상 찾으세요(언론 기사를 먼저). 경제·AI·사건은 언론 기사가 꼭 있어야 해요. "
         "개인 블로그·자동으로 만든 요약 페이지(github.io 등)만 있는 건 빼거나 '확인 못 함'이라고 적으세요. 숫자(금액·환율·날짜)는 기사에 나온 그대로만. "
         "각 항목마다 무엇인지, 왜 뜨는지, 어디서 퍼졌는지, 근거 링크를 적고, "
-        f"이걸 우리 계정이 바이럴에 어떻게 쓸 수 있을지 아이디어도 붙여 주세요.\n\n{ABOUT}")}]
+        f"이걸 우리 계정이 바이럴에 어떻게 쓸 수 있을지 아이디어도 붙여 주세요. "
+        "아래 공식 순위(구글 트렌드·유튜브 인기 급상승)는 지금 실제 데이터예요. 여기 오른 것 중 SNS에서 밈·화제로 번진 게 있으면 꼭 넣고, "
+        "그 항목이 순위 몇 위에 있는지 적어 주세요. (단순 사건사고·정치·범죄는 우리 계정에 맞지 않으니 빼세요)\n\n"
+        f"{ABOUT}\n\n{charts_text(ch)}")}]
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 15},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
     for _ in range(6):  # 서버 도구가 길어지면 pause_turn으로 멈추므로 이어서
@@ -110,12 +177,12 @@ def research(day: date) -> str:
     return "\n".join(b.text for b in resp.content if b.type == "text")
 
 
-def organize(day: date, notes: str) -> dict:
+def organize(day: date, notes: str, ch: dict) -> dict:
     client = anthropic.Anthropic()
     with client.messages.stream(
         model=MODEL, max_tokens=16000, thinking={"type": "adaptive"},
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": f"아래 조사 메모를 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}"}],
+        messages=[{"role": "user", "content": f"아래 조사 메모를 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}\n\n{charts_text(ch)}"}],
     ) as s:
         resp = s.get_final_message()
     if resp.stop_reason in ("refusal", "max_tokens"):
@@ -125,8 +192,11 @@ def organize(day: date, notes: str) -> dict:
 
 def main():
     day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else datetime.now(KST).date()
-    data = organize(day, research(day))
-    data["items"] = [trust(i) for i in sorted(data["items"], key=lambda x: -x["heat"])]
+    ch = {"google": google_trends(), "youtube": youtube_popular()}
+    print(f"공식 순위: 구글 트렌드 {len(ch['google'])}개 · 유튜브 인급동 {len(ch['youtube'])}개")
+    data = organize(day, research(day, ch), ch)
+    data["items"] = [trust(verify_hits(i, ch)) for i in sorted(data["items"], key=lambda x: -x["heat"])]
+    data["charts"] = {"google": ch["google"][:20], "youtube": ch["youtube"][:20]}
     now = datetime.now(KST)
     data.update(date=day.isoformat(), at=now.strftime("%m-%d %H:%M"))
     OUT.mkdir(parents=True, exist_ok=True)

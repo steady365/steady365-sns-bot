@@ -29,6 +29,7 @@ jobs:
       - name: 웹에서 트렌드 찾기 + 우리 아이디어
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           D: ${{ inputs.date }}
         run: python trends.py "$D"
       - name: 저장
