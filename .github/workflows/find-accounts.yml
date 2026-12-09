@@ -1,0 +1,54 @@
+name: 경쟁 계정 보충 (해시태그 → 계정 찾기 → 레퍼 수집)
+run-name: "계정 보충 ${{ inputs.group }}: ${{ inputs.tags }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "해시태그 (쉼표로, # 없이) — 1주일에 30개까지"
+        default: "재테크,부동산,경제공부,주식공부,경제상식,ai트렌드"
+      group:
+        description: "분야 (영어/일본어/중국어/뉴스)"
+        default: "뉴스"
+      min_likes:
+        description: "이 좋아요 이상 게시물의 계정만"
+        default: "1000"
+
+permissions:
+  contents: write
+
+concurrency: research-refs
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests anthropic Pillow
+      - name: 해시태그에서 계정 찾기
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TAGS: ${{ inputs.tags }}
+          GROUP: ${{ inputs.group }}
+          MIN_LIKES: ${{ inputs.min_likes }}
+        run: python research/find_accounts.py
+      - name: 찾은 계정의 잘된 게시물 수집 + Claude 분류
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          export USERS="$(cat users.txt)"
+          if [ -n "$USERS" ]; then python research/visual_scan.py; else echo "새 계정 없음"; fi
+      - name: 저장
+        run: |
+          git config user.name "steady365-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/competitors.json research/visual_refs.json
+          git diff --cached --quiet || git commit -m "research: 계정 보충 ${{ inputs.group }} $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && break; sleep 5; done
