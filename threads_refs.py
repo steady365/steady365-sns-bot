@@ -1,0 +1,215 @@
+"""쓰레드 레퍼런스: 잘 터진 실제 쓰레드 글을 모으고(좋아요 기준), 그 글 모양을 닮은 우리 초안을 나란히.
+
+  python threads_refs.py [YYYY-MM-DD]
+1) Claude 웹 검색으로 우리 분야(영어·일본어·중국어·경제/AI) 한국어 쓰레드 공개 글 주소를 찾음
+2) 공개 임베드 페이지(threads.com/.../embed, 로그인 없음)에서 본문·좋아요·답글·리포스트를 읽음
+3) 모은 글은 posts/threads/pool.json 에 계속 쌓임 (날마다 늘어남)
+4) 분야별로 좋아요 높은 순 3개씩 = 12개 레퍼 → 레퍼마다 우리 초안 1개
+결과: posts/threads/refs/YYYY-MM-DD.json
+"""
+import html
+import json
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import anthropic
+import requests
+
+ROOT = Path(__file__).parent
+DIR = ROOT / "posts" / "threads"
+POOL = DIR / "pool.json"
+MODEL = "claude-opus-5-5"
+KST = timezone(timedelta(hours=9))
+GROUPS = ["영어", "일본어", "중국어", "뉴스"]
+TOP_LIKES = int(os.environ.get("TOP_LIKES", 1000))  # 이 이상을 먼저
+MIN_LIKES = int(os.environ.get("MIN_LIKES", 100))   # 모자라면 여기까지 채움, 이보다 적으면 뺌
+PER_GROUP = 3
+ABOUT = ("스티디365는 한국인 대상 외국어(영어·일본어·중국어) 학습 + 오늘의 경제·AI 뉴스 계정. "
+         "캐릭터는 거북이(꾸준함)와 토끼(호기심). 쓰레드 글은 500자 이하.")
+HEART, REPLY, REPOST = "M12.375 1.5", "M9 0.75", "M1.14875"
+
+
+def _num(t: str) -> int:
+    t = (t or "").strip().replace(",", "")
+    m = re.match(r"([\d.]+)\s*([KkMm만천]?)", t)
+    if not m:
+        return 0
+    v = float(m.group(1))
+    return int(v * {"K": 1e3, "k": 1e3, "M": 1e6, "m": 1e6, "만": 1e4, "천": 1e3}.get(m.group(2), 1))
+
+
+def read_post(url: str) -> dict | None:
+    """공개 임베드에서 글 하나 읽기 (로그인 없음)."""
+    m = re.search(r"threads\.(?:com|net)/@([\w.]+)/post/([\w-]+)", url)
+    if not m:
+        return None
+    user, code = m.groups()
+    try:
+        h = requests.get(f"https://www.threads.com/@{user}/post/{code}/embed", headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+    except requests.RequestException:
+        return None
+    end = h.find("PostDateContainer", h.find("PostDateContainer") + 1)
+    first = h if end < 0 else h[:end]  # 이어지는 두 번째 글(스레드 답글) 앞까지만
+    counts = {"likes": 0, "replies": 0, "reposts": 0}
+    for c in re.finditer(r'<span class="ActionBarCount">([^<]*)<', first):
+        pre = first[max(0, c.start() - 2500):c.start()]
+        svg = pre[pre.rfind("<svg"):]
+        k = "likes" if HEART in svg else "replies" if REPLY in svg else "reposts" if REPOST in svg else None
+        if k and not counts[k]:
+            counts[k] = _num(c.group(1))
+    b = re.search(r'class="BodyTextContainer"[^>]*>(.*?)</span>\s*</span>\s*</span>', first, re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", b.group(1)))).strip() if b else ""
+    if not text:
+        return None
+    ts = re.search(r'class="Timestamp">([^<]+)<', first)
+    imgs = [html.unescape(x) for x in re.findall(r'<img[^>]+src="([^"]+)"', first)
+            if "cdninstagram" in x and "-19/" not in x and "s150x150" not in x]
+    return {"id": code, "username": user, "url": f"https://www.threads.com/@{user}/post/{code}", "text": text[:1200],
+            "when": ts.group(1) if ts else "", "images": imgs[:4], **counts}
+
+
+FIND_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["posts"], "properties": {"posts": {
+    "type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["url", "group"],
+                               "properties": {"url": {"type": "string"}, "group": {"type": "string", "enum": GROUPS}}}}}}
+
+
+def find_urls(day: date, known: set[str]) -> list[dict]:
+    """웹 검색으로 한국어 쓰레드 공개 글 주소 찾기."""
+    client = anthropic.Anthropic()
+    msgs = [{"role": "user", "content": (
+        f"오늘은 {day}. 한국어 쓰레드(threads.com)에서 반응이 좋은(좋아요·답글이 많은) 공개 글 주소를 최대한 많이 찾아 주세요. "
+        "분야: 영어 공부·영어 표현 / 일본어 공부 / 중국어 공부 / 경제·재테크·AI 뉴스 해설. 분야마다 15개 이상이 목표. "
+        "web_search로 'site:threads.com 영어표현', 'site:threads.com 영어공부 꿀팁', 'site:threads.com 일본어 표현', "
+        "'site:threads.com 중국어 공부', 'site:threads.com 경제뉴스 요약', 'site:threads.com 재테크', 'site:threads.com AI 뉴스' "
+        "처럼 여러 번 검색하고, 쓰레드 인기 글을 모은 기사·블로그도 찾아 그 안의 쓰레드 링크를 쓰세요. "
+        "주소는 https://www.threads.com/@아이디/post/코드 모양만, 실제로 검색 결과에서 본 것만 적으세요(지어내지 말 것). "
+        f"이미 아는 글은 빼세요: {', '.join(sorted(known)[:150]) or '(없음)'}")}]
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30}]
+    for _ in range(6):
+        with client.messages.stream(model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
+                                    output_config={"effort": "medium"}, tools=tools, messages=msgs) as s:
+            resp = s.get_final_message()
+        if resp.stop_reason != "pause_turn":
+            break
+        msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
+    notes = "\n".join(b.text for b in resp.content if b.type == "text")
+    seen = set(re.findall(r"https?://(?:www\.)?threads\.(?:com|net)/@[\w.]+/post/[\w-]+", json.dumps([b.model_dump() for b in resp.content], ensure_ascii=False)))
+    with client.messages.stream(
+        model=MODEL, max_tokens=8000, output_config={"effort": "low", "format": {"type": "json_schema", "schema": FIND_SCHEMA}},
+        messages=[{"role": "user", "content": f"아래 메모와 주소 목록에서 쓰레드 글 주소와 분야를 정리해 주세요. 목록에 없는 주소는 만들지 마세요.\n\n[메모]\n{notes}\n\n[검색에서 본 주소]\n" + "\n".join(sorted(seen))}],
+    ) as s:
+        r2 = s.get_final_message()
+    out = json.loads(next(b.text for b in r2.content if b.type == "text"))["posts"]
+    print(f"웹 검색으로 찾은 쓰레드 글 주소 {len(out)}개 (검색 결과 속 주소 {len(seen)}개)")
+    return out
+
+
+def guess_group(text: str) -> str | None:
+    if re.search(r"[぀-ヿ]", text) or "일본어" in text:
+        return "일본어"
+    if "중국어" in text or re.search(r"[一-鿿]{2,}.*[āáǎàēéěèīíǐìōóǒòūúǔù]", text):
+        return "중국어"
+    if re.search(r"영어|English|[A-Za-z]{4,} [A-Za-z]{3,}", text):
+        return "영어"
+    if re.search(r"경제|금리|주식|재테크|AI|인공지능|환율|부동산|뉴스", text):
+        return "뉴스"
+    return None
+
+
+def load_pool() -> dict:
+    return json.loads(POOL.read_text(encoding="utf-8")) if POOL.exists() else {}
+
+
+def grow_pool(day: date) -> dict:
+    pool = load_pool()
+    found = find_urls(day, set(pool))
+    for f in found:
+        m = re.search(r"/post/([\w-]+)", f["url"])
+        if not m or m.group(1) in pool:
+            continue
+        p = read_post(f["url"])
+        if p:
+            p["group"] = f["group"] if f["group"] in GROUPS else (guess_group(p["text"]) or "뉴스")
+            p["found"] = day.isoformat()
+            pool[p["id"]] = p
+    # 오래된 글은 좋아요 다시 읽기 (하루 30개)
+    for p in sorted(pool.values(), key=lambda x: x.get("checked", ""))[:30]:
+        q = read_post(p["url"])
+        if q:
+            p.update({k: q[k] for k in ("likes", "replies", "reposts", "text", "images")})
+        p["checked"] = day.isoformat()
+    DIR.mkdir(parents=True, exist_ok=True)
+    POOL.write_text(json.dumps(pool, ensure_ascii=False, indent=1), encoding="utf-8")
+    lk = sorted((p["likes"] for p in pool.values()), reverse=True)
+    print(f"쓰레드 레퍼 창고 {len(pool)}개 · 좋아요 1만+ {sum(x >= 10000 for x in lk)} · 1천+ {sum(x >= 1000 for x in lk)} · "
+          f"300+ {sum(x >= 300 for x in lk)} · 100+ {sum(x >= 100 for x in lk)} · 상위 {lk[:10]}")
+    return pool
+
+
+def pick(pool: dict, day: date) -> list[dict]:
+    used = set()
+    for f in sorted((DIR / "refs").glob("20*.json"))[-14:]:  # 최근 2주에 쓴 글은 다시 안 고름
+        if f.stem != day.isoformat():
+            used |= {r["id"] for r in json.loads(f.read_text(encoding="utf-8"))["refs"]}
+    out = []
+    for g in GROUPS:
+        cand = [p for p in pool.values() if p["group"] == g and p["id"] not in used and p["likes"] >= MIN_LIKES]
+        cand.sort(key=lambda p: (p["likes"] < TOP_LIKES, -(p["likes"] + 3 * p["replies"] + 5 * p["reposts"])))
+        out += cand[:PER_GROUP]
+    return out
+
+
+DRAFT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["drafts"], "properties": {"drafts": {
+    "type": "array", "items": {"type": "object", "additionalProperties": False,
+                               "required": ["ref_id", "shape", "why", "text", "borrowed"],
+                               "properties": {
+                                   "ref_id": {"type": "string"},
+                                   "shape": {"type": "string", "description": "원본 글 모양 한 줄 (예: '공감 첫 줄 → 번호 3개 → 질문으로 끝')"},
+                                   "why": {"type": "string", "description": "원본이 잘 터진 이유 한 줄"},
+                                   "text": {"type": "string", "description": "우리 쓰레드 글 (500자 이하, 원본과 같은 모양·길이·줄바꿈 리듬, 내용은 새로)"},
+                                   "borrowed": {"type": "string", "description": "원본에서 가져온 것 (모양) / 바꾼 것 (내용)"}}}}}}
+
+
+def drafts(refs: list[dict], trend: dict | None) -> dict:
+    client = anthropic.Anthropic()
+    tr = "\n".join(f"- {i['title']}: {i['what']}" for i in (trend or {}).get("items", [])[:10])
+    src = "\n\n".join(f"[ref_id {r['id']}] 분야 {r['group']} · @{r['username']} · 좋아요 {r['likes']:,} 답글 {r['replies']:,} 리포스트 {r['reposts']:,}\n{r['text']}" for r in refs)
+    with client.messages.stream(
+        model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
+        messages=[{"role": "user", "content": (
+            "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
+            "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
+            "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
+            "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
+            f"- 500자 이하.\n\n{ABOUT}\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}")}],
+    ) as s:
+        r = s.get_final_message()
+    return {d["ref_id"]: d for d in json.loads(next(b.text for b in r.content if b.type == "text"))["drafts"]}
+
+
+def main():
+    day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else datetime.now(KST).date()
+    pool = grow_pool(day)
+    refs = pick(pool, day)
+    fs = sorted((ROOT / "posts" / "trends").glob("20*.json"))
+    trend = json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None
+    ds = drafts(refs, trend) if refs else {}
+    for r in refs:
+        d = ds.get(r["id"]) or {}
+        r["draft"] = {**d, "text": (d.get("text") or "")[:500]}
+        r["tier"] = "1만+" if r["likes"] >= 10000 else "1천+" if r["likes"] >= 1000 else f"{MIN_LIKES}+"
+    (DIR / "refs").mkdir(parents=True, exist_ok=True)
+    out = {"date": day.isoformat(), "at": datetime.now(KST).strftime("%m-%d %H:%M"), "rule": {"top": TOP_LIKES, "min": MIN_LIKES},
+           "pool": len(pool), "refs": refs}
+    (DIR / "refs" / f"{day}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    idx = sorted({f.stem for f in (DIR / "refs").glob("20*.json")}, reverse=True)
+    (DIR / "refs" / "index.json").write_text(json.dumps(idx), encoding="utf-8")
+    print(f"쓰레드 레퍼 {len(refs)}개: " + ", ".join(f"{r['group']}@{r['username']}({r['likes']:,})" for r in refs))
+
+
+if __name__ == "__main__":
+    main()

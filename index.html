@@ -174,6 +174,26 @@ details.legend summary{font-weight:700;min-height:28px}
 .ti2 .ht{margin-left:auto;font-size:13px}.ti2 .wh{color:var(--sub);font-size:13px}
 .ti2 ul{margin:0;padding-left:18px}.ti2 li b{color:var(--o)}.ti2 .cau{color:#c62828;font-size:13px}
 .ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}.ti2 .src i{font-style:normal;opacity:.7}
+.tfil{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}.tfil button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.tfil button[aria-pressed=true]{background:#17171a;color:#fff;border-color:#17171a}.tfil small{opacity:.6;font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding:0 16px 16px}
+.tcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.tmed{background:#111;position:relative}
+.tmv{display:block;width:100%;aspect-ratio:16/9;border:0;background:#222 center/cover no-repeat;cursor:pointer;position:relative;padding:0}
+.tmv span,.tth span{position:absolute;inset:0;margin:auto;width:58px;height:40px;border-radius:12px;background:rgba(255,0,0,.88);color:#fff;font-size:20px;display:grid;place-items:center}
+.tmv.none{display:grid;place-items:center;color:#fff;font-weight:800;aspect-ratio:16/6;background:linear-gradient(135deg,var(--o),#ffb84d)}
+.tths{display:flex;gap:4px;padding:4px;background:#111}.tth{flex:1;aspect-ratio:16/9;border:0;border-radius:6px;background:#333 center/cover no-repeat;position:relative;cursor:pointer;padding:0;min-width:0}
+.tth span{width:26px;height:18px;font-size:10px;border-radius:5px}
+.tvt{color:#ddd;font-size:12px;padding:4px 10px 8px;background:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvt small{color:#999}
+.tplay{aspect-ratio:16/9}.tplay iframe{width:100%;height:100%;border:0}.tback{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
+.tcb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}.tcb h4{margin:0;font-size:18px;line-height:1.3}
+.tmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}.tmeta .k{background:var(--panel);border-radius:999px;padding:2px 9px;font-weight:700}
+.tmeta .tr{padding:2px 8px;font-size:12px}.chit{background:#17171a;color:#fff;border-radius:999px;padding:2px 9px;font-weight:800;text-decoration:none}
+.tw{margin:0;font-size:15px;line-height:1.55}
+.tidea{background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:8px 10px;font-size:14px;display:flex;flex-direction:column;gap:5px}
+.tidea div span{display:inline-block;background:var(--y);color:#17171a;font-weight:800;font-size:12px;border-radius:6px;padding:0 6px;margin-right:6px}
+.tmore summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sub)}.tmore p{margin:6px 0;font-size:14px}
+.yli{display:flex;gap:8px;align-items:flex-start}.yli img{width:96px;border-radius:6px;flex:none}
 .chits{display:flex;gap:6px;flex-wrap:wrap}.chits a{font-size:12px;font-weight:800;background:#17171a;color:#fff;border-radius:999px;padding:3px 9px;text-decoration:none}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;padding:0 14px 12px}
 .charts>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
@@ -741,20 +761,46 @@ function renderTrend(){
     + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
   const ch = trend.charts || {}, chartBox = (ch.google || []).length || (ch.youtube || []).length ? `<div class="charts">
       ${(ch.google || []).length ? `<div><h5>📈 구글 트렌드 급상승 검색어 <small>지금 한국에서 검색이 갑자기 늘어난 것</small></h5><ol>${ch.google.slice(0, 10).map(g => `<li><b>${esc(g.title)}</b> <small>${esc(g.traffic)}</small>${g.news && g.news[0] ? `<br><a href="${esc(g.news[0].url)}" target="_blank" rel="noopener">${esc(g.news[0].title)}</a> <small>${esc(g.news[0].source)}</small>` : ""}</li>`).join("")}</ol></div>` : ""}
-      ${(ch.youtube || []).length ? `<div><h5>▶ 유튜브 인기 급상승 TOP ${ch.youtube.length} <small>한국</small></h5>${(() => { const li = v => `<li value="${v.rank}"><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a><br><small>${esc(v.channel)} · 조회 ${num(v.views)}</small></li>`;
+      ${(ch.youtube || []).length ? `<div><h5>▶ 유튜브 인기 급상승 TOP ${ch.youtube.length} <small>한국</small></h5>${(() => { const li = v => { const id = ((v.url || "").match(/v=([\w-]{11})/) || [])[1]; return `<li value="${v.rank}" class="yli">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : ""}<span><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a><br><small>${esc(v.channel)} · 조회 ${num(v.views)}</small></span></li>`; };
         return `<ol>${ch.youtube.slice(0, 10).map(li).join("")}</ol>${ch.youtube.length > 10 ? `<details class="more"><summary>11~${ch.youtube.length}위 더 보기</summary><ol>${ch.youtube.slice(10).map(li).join("")}</ol></details>` : ""}`; })()}</div>` : `<div class="note">▶ 유튜브 인기 급상승은 유튜브 API 키를 등록하면 같이 나와요.</div>`}
     </div>` : "";
-  $("tbody").innerHTML = chartBox + `<div class="tlist">${trend.items.map(i => `<article class="ti2">
-      <h4>${esc(i.title)}<span class="k">${esc(i.kind)}</span><span class="ht" title="화제성 ${i.heat}/5">${"🔥".repeat(i.heat)}</span></h4>
-      ${(i.chart_hits || []).length ? `<div class="chits">${i.chart_hits.map(h => `<a href="${esc(h.url)}" target="_blank" rel="noopener">${h.chart === "유튜브 인급동" ? "▶" : "📈"} ${esc(h.chart)} ${h.rank}위 · ${esc(h.detail)}</a>`).join("")}</div>` : ""}
-      ${i.trust ? `<div class="tr ${i.trust === "확인됨" ? "ok" : i.trust === "확인 필요" ? "bad" : ""}" title="${esc(i.trust_why || "")}">${TRUST[i.trust] || esc(i.trust)} <small>${esc(i.trust_why || "")}</small></div>` : ""}
-      <div>${esc(i.what)}</div>
-      <div class="wh">${esc(i.why_hot)} · ${esc(i.where)} · ${esc(i.when)}</div>
-      <ul>${i.ideas.map(x => `<li><b>${esc(x.slot)}</b> ${esc(x.idea)}</li>`).join("")}</ul>
-      ${i.caution ? `<div class="cau">⚠️ ${esc(i.caution)}</div>` : ""}
-      <div class="src">${i.sources.map((u, k) => typeof u === "string" ? `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>` : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.site)} <i>${esc(u.kind)}</i></a>`).join("")}</div>
-    </article>`).join("")}</div>`;
+  const kinds = [...new Set(trend.items.map(i => i.kind))];
+  if (tkind !== "전체" && !kinds.includes(tkind)) tkind = "전체";
+  const items = trend.items.filter(i => tkind === "전체" || i.kind === tkind);
+  const media = i => {
+    const v = (i.media || {}).videos || [], im = (i.media || {}).images || [];
+    const main = v[0] ? `<button class="tmv" data-yt="${esc(v[0].id)}" style="background-image:url('${esc(v[0].thumb)}')" aria-label="영상 재생: ${esc(v[0].title)}"><span>▶</span></button>`
+      : im[0] ? `<a class="tmv img" href="${esc(im[0].link)}" target="_blank" rel="noopener" style="background-image:url('${esc(im[0].src)}')"></a>`
+      : `<div class="tmv none">${esc(i.kind)}</div>`;
+    const rest = [...v.slice(1).map(x => `<button class="tth" data-yt="${esc(x.id)}" title="${esc(x.title)} · ${esc(x.channel)}" style="background-image:url('${esc(x.thumb)}')"><span>▶</span></button>`),
+                  ...im.slice(v[0] ? 0 : 1).map(x => `<a class="tth" href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.site)}" style="background-image:url('${esc(x.src)}')"></a>`)].slice(0, 5);
+    return main + (rest.length ? `<div class="tths">${rest.join("")}</div>` : "") + (v[0] ? `<div class="tvt">▶ ${esc(v[0].title)} <small>${esc(v[0].channel)}</small></div>` : "");
+  };
+  $("tbody").innerHTML = `<div class="tfil">${["전체", ...kinds].map(k => `<button data-tk="${esc(k)}" aria-pressed="${k === tkind}">${esc(k)} <small>${k === "전체" ? trend.items.length : trend.items.filter(i => i.kind === k).length}</small></button>`).join("")}</div>
+    <div class="tgrid">${items.map(i => `<article class="tcard">
+      <div class="tmed">${media(i)}</div>
+      <div class="tcb">
+        <h4>${esc(i.title)}</h4>
+        <div class="tmeta"><span class="ht">${"🔥".repeat(i.heat)}</span><span class="k">${esc(i.kind)}</span>${i.trust ? `<span class="tr ${i.trust === "확인됨" ? "ok" : i.trust === "확인 필요" ? "bad" : ""}" title="${esc(i.trust_why || "")}">${esc(i.trust)}</span>` : ""}${(i.chart_hits || []).map(h => `<a class="chit" href="${esc(h.url)}" target="_blank" rel="noopener">${h.chart === "유튜브 인급동" ? "▶ 인급동" : "📈 구글"} ${h.rank}위</a>`).join("")}</div>
+        <p class="tw">${esc(i.what)}</p>
+        <div class="tidea"><b>💡 우리는 이렇게</b>${i.ideas.map(x => `<div><span>${esc(x.slot)}</span>${esc(x.idea)}</div>`).join("")}</div>
+        <details class="tmore"><summary>왜 뜨는지 · 출처 보기</summary>
+          <p><b>왜 뜨나</b> ${esc(i.why_hot)}</p><p><b>어디서</b> ${esc(i.where)} · ${esc(i.when)}</p>
+          ${i.caution ? `<p class="cau">⚠️ ${esc(i.caution)}</p>` : ""}
+          ${i.trust_why ? `<p class="note">믿을 만한가: ${esc(i.trust_why)}</p>` : ""}
+          <div class="src">${i.sources.map((u, k) => typeof u === "string" ? `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>` : `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.site)} <i>${esc(u.kind)}</i></a>`).join("")}</div>
+        </details>
+      </div></article>`).join("")}</div>
+    ${chartBox ? `<h3 class="sh">📊 공식 순위 (근거로 쓴 것)</h3>${chartBox}` : ""}`;
 }
+let tkind = "전체";
+$("tbody").addEventListener("click", e => {
+  const k = e.target.closest("button[data-tk]"); if (k) { tkind = k.dataset.tk; renderTrend(); return; }
+  const y = e.target.closest("[data-yt]"); if (!y) return;
+  const box = y.closest(".tcard").querySelector(".tmed");
+  box.innerHTML = `<div class="tplay"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe></div><button class="tback" data-back>✕ 닫기</button>`;
+});
+$("tbody").addEventListener("click", e => { if (e.target.closest("[data-back]")) renderTrend(); });
 $("tsum").addEventListener("change", e => { if (e.target.id === "thist") loadTrend(e.target.value); });
 $("tsum").addEventListener("click", e => { if (e.target.id === "thist") { e.preventDefault(); e.stopPropagation(); } });
 $("tgo").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); run("trends.yml", {date: ""}, "오늘의 트렌드·밈 찾기", {trend: 1}); renderTrend(); });

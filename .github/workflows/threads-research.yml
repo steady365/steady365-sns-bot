@@ -17,7 +17,7 @@ concurrency:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +31,11 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           D: ${{ inputs.date }}
         run: python threads_research.py "$D"
+      - name: 잘 터진 쓰레드 글 레퍼 모으기 + 우리 초안
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          D: ${{ inputs.date }}
+        run: python threads_refs.py "$D"
       - name: 저장
         env:
           M: "threads: 분석 ${{ inputs.date }}"
