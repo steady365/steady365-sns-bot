@@ -8,6 +8,7 @@ on:
     inputs:
       key: {description: "대시보드 작업 번호", required: false, default: ""}
       date: {description: "날짜 (비우면 오늘)", required: false, default: ""}
+      media: {description: "이미 만든 기록에 영상·이미지만 붙이기 (파일 이름)", required: false, default: ""}
 
 permissions:
   contents: write
@@ -31,7 +32,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           D: ${{ inputs.date }}
-        run: python trends.py "$D"
+          MF: ${{ inputs.media }}
+        run: if [ -n "$MF" ]; then python trends.py --media "$MF"; else python trends.py "$D"; fi
       - name: 저장
         env:
           M: "trends: ${{ inputs.date }}"

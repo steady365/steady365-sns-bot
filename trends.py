@@ -5,6 +5,7 @@
 1단계 Claude + 웹 검색으로 조사 → 2단계 정해진 모양(JSON)으로 정리.
 """
 import json
+import html
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -192,6 +193,61 @@ def organize(day: date, notes: str, ch: dict) -> dict:
     return json.loads(next(b.text for b in resp.content if b.type == "text"))
 
 
+def _og_image(url: str) -> str | None:
+    try:
+        h = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=12).text[:200000]
+    except requests.RequestException:
+        return None
+    m = None
+    for tag in re.findall(r"<meta[^>]*>", h, re.I):
+        if re.search(r"(?:property|name)\s*=\s*.(?:og:image|twitter:image)", tag, re.I):
+            m = re.search(r"content\s*=\s*[\"']([^\"']+)", tag, re.I)
+            if m:
+                break
+    u = m and html.unescape(m.group(1))
+    return u if u and u.startswith("http") else None
+
+
+def _yt_search(q: str, day: date) -> list[dict]:
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key:
+        return []
+    try:
+        d = requests.get("https://www.googleapis.com/youtube/v3/search", timeout=20, params={
+            "part": "snippet", "q": q, "type": "video", "regionCode": "KR", "relevanceLanguage": "ko", "maxResults": 4,
+            "order": "relevance", "publishedAfter": f"{day - timedelta(days=45)}T00:00:00Z", "key": key}).json()
+    except requests.RequestException:
+        return []
+    out = []
+    for v in d.get("items", []):
+        sn, vid = v["snippet"], v["id"].get("videoId")
+        if vid:
+            out.append({"id": vid, "title": html.unescape(sn["title"]), "channel": sn["channelTitle"],
+                        "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "at": sn["publishedAt"][:10]})
+    if d.get("error"):
+        print("유튜브 검색 오류:", d["error"].get("message"))
+    return out
+
+
+def add_media(item: dict, day: date) -> dict:
+    """트렌드마다 실제 영상(유튜브 검색)과 기사·게시물 대표 이미지."""
+    imgs = []
+    for s in item.get("sources", [])[:4]:
+        u = _og_image(s["url"])
+        if u and u not in [i["src"] for i in imgs]:
+            imgs.append({"src": u, "link": s["url"], "site": s["site"]})
+        if len(imgs) >= 3:
+            break
+    vids = _yt_search(item.get("search") or item["title"], day)
+    for h in item.get("chart_hits", []):  # 인급동에 직접 오른 영상은 맨 앞에
+        m = re.search(r"v=([\w-]{11})", h.get("url") or "")
+        if m and m.group(1) not in [v["id"] for v in vids]:
+            vids.insert(0, {"id": m.group(1), "title": h.get("title", ""), "channel": f"유튜브 인급동 {h.get('rank', '')}위",
+                            "thumb": f"https://i.ytimg.com/vi/{m.group(1)}/hqdefault.jpg", "at": ""})
+    item["media"] = {"videos": vids[:4], "images": imgs}
+    return item
+
+
 def main():
     day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else datetime.now(KST).date()
     ch = {"google": google_trends(), "youtube": youtube_popular()}
@@ -200,6 +256,7 @@ def main():
     data = organize(day, notes, ch)
     data["notes"] = notes  # 조사 원문도 기록으로 남김
     data["items"] = [trust(verify_hits(i, ch)) for i in sorted(data["items"], key=lambda x: -x["heat"])]
+    data["items"] = [add_media(i, day) for i in data["items"]]
     data["charts"] = {"google": ch["google"], "youtube": ch["youtube"][:50]}
     now = datetime.now(KST)
     data.update(date=day.isoformat(), at=now.strftime("%m-%d %H:%M"))
@@ -221,5 +278,17 @@ def rebuild_index():
     (OUT / "index.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def backfill(name: str):
+    """이미 만든 기록에 영상·이미지만 덧붙이기: python trends.py --media 2026-12-09-1625.json"""
+    f = OUT / name
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d["items"] = [add_media(i, date.fromisoformat(d["date"])) for i in d["items"]]
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{name}: 영상 {sum(len(i['media']['videos']) for i in d['items'])}개 · 이미지 {sum(len(i['media']['images']) for i in d['items'])}개")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--media":
+        backfill(sys.argv[2])
+    else:
+        main()
