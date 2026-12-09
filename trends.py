@@ -157,7 +157,7 @@ def research(day: date, ch: dict) -> str:
         "예를 들어 이런 결: 최근 크게 화제가 된 '산타 카리나', 몇 달 전 유행한 '원이 르센느' 같은 밈. "
         "뉴스 기사·트렌드 정리 글·커뮤니티 인기글을 여러 개 확인해서, 실제로 지금 뜨거운 것만 골라 주세요(오래된 건 빼기). "
         "근거 규칙: 항목마다 서로 다른 곳의 출처를 2개 이상 찾으세요(언론 기사를 먼저). 경제·AI·사건은 언론 기사가 꼭 있어야 해요. "
-        "개인 블로그·자동으로 만든 요약 페이지(github.io 등)만 있는 건 빼거나 '확인 못 함'이라고 적으세요. 숫자(금액·환율·날짜)는 기사에 나온 그대로만. "
+        "출처가 약해도(블로그·커뮤니티 1곳) 지금 뜨는 게 맞으면 빼지 말고 그대로 적으세요(우리가 따로 '확인 필요'로 표시해요). 자동으로 만든 요약 페이지(github.io 등)는 출처로 쓰지 마세요. 숫자(금액·환율·날짜)는 기사에 나온 그대로만. "
         "각 항목마다 무엇인지, 왜 뜨는지, 어디서 퍼졌는지, 근거 링크를 적고, "
         f"이걸 우리 계정이 바이럴에 어떻게 쓸 수 있을지 아이디어도 붙여 주세요. "
         "모두 10~12개: 밈·유행어·챌린지·노래/춤·드라마/예능 같은 SNS 놀이거리를 6개 이상, 경제·AI 이슈를 3~4개. "
@@ -165,7 +165,7 @@ def research(day: date, ch: dict) -> str:
         "찾은 항목이 순위에 있으면 몇 위인지 적고, 순위에 오른 것 중 SNS에서 밈·화제로 번진 게 있으면 넣어 주세요. "
         "단순 사건사고·정치·범죄·외교·주가 개별 종목은 우리 계정에 맞지 않으니 빼세요.\n\n"
         f"{ABOUT}\n\n{charts_text(ch)}")}]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 15},
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 25},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
     for _ in range(6):  # 서버 도구가 길어지면 pause_turn으로 멈추므로 이어서
         with client.messages.stream(model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
@@ -184,7 +184,7 @@ def organize(day: date, notes: str, ch: dict) -> dict:
     with client.messages.stream(
         model=MODEL, max_tokens=16000, thinking={"type": "adaptive"},
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": f"아래 조사 메모를 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}\n\n{charts_text(ch)}"}],
+        messages=[{"role": "user", "content": f"아래 조사 메모의 항목을 빠짐없이(10~12개) 정해진 모양으로 정리해 주세요. 메모에 없는 사실은 지어내지 마세요. 날짜: {day}\n\n{ABOUT}\n\n[조사 메모]\n{notes}\n\n{charts_text(ch)}"}],
     ) as s:
         resp = s.get_final_message()
     if resp.stop_reason in ("refusal", "max_tokens"):
@@ -196,7 +196,9 @@ def main():
     day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else datetime.now(KST).date()
     ch = {"google": google_trends(), "youtube": youtube_popular()}
     print(f"공식 순위: 구글 트렌드 {len(ch['google'])}개 · 유튜브 인급동 {len(ch['youtube'])}개")
-    data = organize(day, research(day, ch), ch)
+    notes = research(day, ch)
+    data = organize(day, notes, ch)
+    data["notes"] = notes  # 조사 원문도 기록으로 남김
     data["items"] = [trust(verify_hits(i, ch)) for i in sorted(data["items"], key=lambda x: -x["heat"])]
     data["charts"] = {"google": ch["google"][:20], "youtube": ch["youtube"][:20]}
     now = datetime.now(KST)
