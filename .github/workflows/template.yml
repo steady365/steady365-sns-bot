@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       key: {description: "대시보드 작업 번호", required: false, default: ""}
-      action: {description: "save / make / remove", required: true, default: "make"}
+      action: {description: "save / make / rename / remove", required: true, default: "make"}
       date: {description: "날짜 (YYYY-MM-DD)", required: false, default: ""}
       slot: {description: "슬롯 (en/ja/zh/news)", required: false, default: ""}
       stem: {description: "저장할 시안 (c1 …) — save 때", required: false, default: ""}
@@ -56,6 +56,7 @@ jobs:
             save) python bot.py tpl-save "$D" "$S" "$C" ;;
             make) python bot.py tpl-make "$D" "$T" "$S" ;;
             remove) python bot.py tpl-remove "$T" ;;
+            rename) python bot.py tpl-rename "$T" ;;
             *) echo "알 수 없는 action: $A"; exit 1 ;;
           esac
       - name: 저장

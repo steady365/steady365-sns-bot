@@ -121,6 +121,15 @@ def make(day: date, tid: str, slot: str, history: list[dict]):
     print(f"양식 「{t['name']}」 → {slot}/{stem}: {c.get('expression')}")
 
 
+def rename(tid: str, name: str):
+    f = TPL / tid / "template.json"
+    t = json.loads(f.read_text(encoding="utf-8"))
+    t["name"] = name.strip()[:40] or t["name"]
+    f.write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    rebuild_index()
+    print(f"양식 이름: {t['name']} ({tid})")
+
+
 def remove(tid: str):
     shutil.rmtree(TPL / tid, ignore_errors=True)
     rebuild_index()

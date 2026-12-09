@@ -24,6 +24,13 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-b
 h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
 .lead{margin:6px 0 0;font-size:16px}
 .how{font-size:14px;background:#fff;border-radius:12px;padding:10px 14px;max-width:440px;color:#17171a}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--sub);font:inherit;font-size:16px;font-weight:800;padding:14px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-current=page]{color:var(--ink);border-bottom-color:var(--o)}
+.page[hidden]{display:none!important}
+.phead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px}.phead h2{margin:0;font-size:22px}.phead .note{flex:1;min-width:220px}
+#thr,#tplp{border:1px solid var(--line);border-radius:18px;margin-top:12px}
 .days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scroll-snap-type:x mandatory}
 .day{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;white-space:nowrap}
 .day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -159,8 +166,6 @@ details.legend summary{font-weight:700;min-height:28px}
 .dst.ed{background:#ff5722;color:#fff}.dst.ok{background:#d7f5e1;color:#0f6b35}
 .dc.editing .dh{background:#ff5722;color:#fff}
 .trend{margin:12px 0 0;border:1px solid var(--line);border-radius:18px;background:light-dark(#fff4ef,#2a1a14)}
-.trend>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;cursor:pointer;list-style:none}.trend>summary::-webkit-details-marker{display:none}
-.trend>summary b{font-size:17px}.trend>summary .note{flex:1;min-width:200px}
 .tgo{border:1px solid var(--o);background:var(--bg);color:var(--o);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.tgo:disabled{opacity:.6;cursor:default}
 .tchips{display:flex;gap:6px;flex-wrap:wrap;width:100%}.tchips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;padding:0 14px 14px}
@@ -190,6 +195,22 @@ details.legend summary{font-weight:700;min-height:28px}
 .tbtn button:hover,.tsv button:hover{border-color:var(--o)}.tbtn button:disabled{opacity:.5;cursor:default}
 .tdel{background:none;border:0;color:var(--sub);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
 .tsv{display:flex;gap:6px;margin-top:6px}.tsv input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:inherit}
+.tolink{font-size:13px;color:var(--o);margin-left:8px}
+.sh{margin:18px 16px 8px;font-size:17px}.thsrc{margin:0 16px}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:0 16px}.thgrid.two{margin-top:10px}
+.thc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px;background:var(--bg)}
+.thc .txt{white-space:pre-wrap;line-height:1.55}.thh{display:flex;gap:8px;align-items:center}.thh b{background:var(--y);color:#17171a;border-radius:999px;padding:1px 10px}
+.pn{font-size:15px}.thc .ex{background:var(--panel);border-radius:8px;padding:6px 8px}.thc ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.thex{margin:0 16px 16px;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.cpy{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+li .cpy{margin-left:6px}
+.tpage{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
+.tpc{border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:14px;padding:12px;background:var(--bg)}
+.tprev{display:flex;gap:6px;overflow-x:auto}.tprev img{height:260px;border-radius:10px;flex:none}
+.tinfo{display:flex;flex-direction:column;gap:8px}.tname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tname b{font-size:18px}
+.tmk select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:inherit;margin-left:6px}
+.tbtn.four{grid-template-columns:1fr 1fr}
+@media(max-width:800px){.tpc{grid-template-columns:1fr}.tprev img{height:200px}}
 .tpl-tag{background:#17171a;color:var(--y);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
 .dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:12px 14px 0;align-items:start}
 .dv.solo{grid-template-columns:1fr}
@@ -233,25 +254,44 @@ details.legend summary{font-weight:700;min-height:28px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div><h1>오늘의 시안 검수</h1><p class="lead">스티디365 인스타·쓰레드 · 매일 아침 7시, 경쟁 계정 여러 곳의 잘된 게시물 12개가 올라와요 → 3~4개 고르면 그 화면을 닮은 시안을 만들어요</p></div>
+  <div><h1>스티디365 SNS 대시보드</h1><p class="lead">트렌드 보고 → 인스타 시안 만들고 → 쓰레드 글까지. 직접 “게시”를 요청하기 전에는 절대 자동으로 올라가지 않아요.</p></div>
   <div class="how"><b>① 레퍼 고르기</b> → <b>② 레퍼 › 우리 비교</b> → 마음에 드는 시안의 <b>이 시안으로 게시</b>를 누르면 게시 요청 방법이 나와요. 요청하기 전에는 절대 자동으로 올라가지 않아요.</div>
 </div></header>
 
+<nav class="tabs" id="tabs" aria-label="메뉴"><div class="wrap">
+  <button data-page="trend">🔥 오늘의 트렌드·밈</button>
+  <button data-page="insta">📸 인스타그램 콘텐츠 제작</button>
+  <button data-page="threads">🧵 쓰레드</button>
+  <button data-page="tpl">⭐ 우리 양식</button>
+</div></nav>
 <main class="band"><div class="wrap">
-  <nav class="days" id="days" aria-label="날짜"></nav>
   <div class="conn" id="conn"></div>
   <div class="jobs" id="jobs" aria-live="polite"></div>
-  <details class="trend" id="trend">
-    <summary><b>🔥 오늘의 트렌드·밈</b><span id="tsum" class="note">불러오는 중…</span><button type="button" id="tgo" class="tgo">새로 가져오기</button></summary>
+
+  <section class="page trend" data-page="trend" id="trend">
+    <div class="phead"><h2>🔥 오늘의 트렌드·밈</h2><span id="tsum" class="note">불러오는 중…</span><button type="button" id="tgo" class="tgo">새로 가져오기</button></div>
     <div id="tbody"></div>
-  </details>
+  </section>
+
+  <section class="page" data-page="threads" id="thr">
+    <div class="phead"><h2>🧵 쓰레드 — 잘 터지는 글 분석</h2><span id="thsum" class="note">불러오는 중…</span><button type="button" id="thgo" class="tgo">새로 분석하기</button></div>
+    <div id="thbody"></div>
+  </section>
+
+  <section class="page" data-page="tpl" id="tplp">
+    <div class="phead"><h2>⭐ 우리 양식</h2><span class="note">저장한 양식을 모아 보고, 이름을 바꾸거나 지우고, 원하는 날짜·분야로 시안을 만들어요</span></div>
+    <div id="tplbody"></div>
+  </section>
+
+  <div class="page" data-page="insta">
+  <nav class="days" id="days" aria-label="날짜"></nav>
   <div class="split">
     <section class="pane pl" aria-label="오늘의 레퍼"><div id="pr"></div></section>
     <div class="gut" id="gut" role="separator" aria-orientation="vertical" aria-label="왼쪽·오른쪽 크기 조절" title="잡아서 끌면 크기 조절 · 두 번 누르면 처음대로"></div>
     <section class="pane pr2" aria-label="우리 시안">
       <details class="tpls" id="tpls" hidden></details>
       <div class="meta" id="meta"></div>
-      <div class="slots" id="slots" aria-label="분야" hidden></div>
+      <div class="slots" id="slots" aria-label="분야"></div>
       <div id="cands"><div class="empty">시안을 불러오는 중…</div></div>
     </section>
   </div>
@@ -276,6 +316,7 @@ details.legend summary{font-weight:700;min-height:28px}
     <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>날짜</th><th>슬롯</th><th>상태</th><th>주제</th><th>게시한 시안</th><th>후보</th></tr></thead><tbody></tbody></table></div>
     <p class="note">스프레드시트로 보려면 구글 시트에 <code id="csvf"></code> 를 붙여넣으세요.</p>
   </section>
+  </div>
 </div></main>
 
 <dialog id="cdlg"><div class="dl">
@@ -325,8 +366,13 @@ const waiting = d => d.slots.filter(s => s.status === "검수대기").length + (
 function renderDays(){
   $("days").innerHTML = days.map((d,i) => `<button class="day" data-i="${i}" aria-pressed="${d===cur}">${esc(fmt(d.date))}<small>${d.refs && !(d.refs.picked||[]).length ? "레퍼 고르기" : waiting(d) ? "검수대기 " + waiting(d) : "완료"}</small></button>`).join("");
 }
+let slotFilter = localStorage.getItem("s365_sf") || "all";
 function renderSlots(){
-  $("slots").innerHTML = cur ? cur.slots.map((s,i) => `<button class="slot" data-i="${i}" aria-pressed="${s===slot}">${esc(s.label)}<small>${esc(s.format_label || "")} · ${esc(s.status)}</small></button>`).join("") : "";
+  if (!cur || !cur.slots.length) { $("slots").innerHTML = ""; return; }
+  if (slotFilter !== "all" && !cur.slots.some(s => s.slot === slotFilter)) slotFilter = "all";
+  const all = cur.slots.reduce((a, s) => a + s.candidates.length, 0);
+  $("slots").innerHTML = `<button class="slot" data-f="all" aria-pressed="${slotFilter === "all"}">전체<small>${all}개</small></button>`
+    + cur.slots.map(s => `<button class="slot" data-f="${s.slot}" aria-pressed="${s.slot === slotFilter}">${esc(s.label)}<small>${s.candidates.length}개 · ${esc(s.status)}</small></button>`).join("");
 }
 function media(c0){
   const q = u => BASE + u + (c0.v && !BASE ? "?v=" + c0.v : "");
@@ -446,13 +492,13 @@ let tpls = [], tplOpen = false;
 const SLOT_NAME = {en: "영어", ja: "일본어", zh: "중국어", news: "뉴스"};
 async function loadTpls(){
   tpls = await fetch(BASE ? `${BASE}posts/templates/index.json` : `posts/templates/index.json?t=${Date.now()}`).then(r => r.ok ? r.json() : []).catch(() => []);
-  renderTpls();
+  renderTpls(); if (typeof renderTplPage === "function") renderTplPage();
 }
 function renderTpls(){
   const box = $("tpls");
   box.hidden = false;
   const busy = jobs.filter(j => j.tmake && !j.end);
-  const h = `<summary>⭐ 우리 양식 ${tpls.length}개<small>${tpls.length ? "저장한 양식으로 다른 언어·분야 버전을 만들어요" : "시안 카드의 ‘⭐ 우리 양식으로 저장’으로 모아 두세요"}</small></summary>`
+  const h = `<summary>⭐ 우리 양식 ${tpls.length}개 <a href="#" class="tolink" data-go="tpl">관리 페이지 →</a><small>${tpls.length ? "저장한 양식으로 다른 언어·분야 버전을 만들어요" : "시안 카드의 ‘⭐ 우리 양식으로 저장’으로 모아 두세요"}</small></summary>`
     + (tpls.length ? `<div class="tgrid">${tpls.map(t => `<div class="tc">
         <img src="${esc((BASE || "") + "posts/templates/" + t.id + "/" + (t.previews[0] || "p1.jpg"))}" alt="${esc(t.name)} 미리보기" loading="lazy">
         <div class="ti"><b>${esc(t.name)}</b><span class="note">${esc(t.group)}에서 저장 · ${t.format === "reel" ? "릴스" : t.format === "carousel" ? `캐러셀 ${t.slides}장` : "이미지 1장"} · ${t.used || 0}번 씀</span>
@@ -477,7 +523,9 @@ $("tpls").addEventListener("click", e => {
 });
 function renderDay(){
   renderTpls(); if (typeof renderTrend === "function" && $("tgo")) renderTrend();
-  const list = cur ? cur.slots.flatMap(s => s.candidates.map(c => [s, c])) : [];
+  if (typeof renderThreads === "function" && $("thgo")) renderThreads();
+  if (typeof renderTplPage === "function") renderTplPage();
+  const list = cur ? cur.slots.filter(s => slotFilter === "all" || s.slot === slotFilter).flatMap(s => s.candidates.map(c => [s, c])) : [];
   $("meta").innerHTML = `<h3>우리 시안 ${list.length ? list.length + "개" : ""}</h3>${cur && list.length ? `<span class="note">${esc(fmt(cur.date))} · 왼쪽 레퍼로 만든 시안이 여기에 모여요</span>` : ""}`;
   if (!list.length && !jobs.some(j => (j.tmake || j.make) && j.date === (cur && cur.date) && !j.end)) { setHTML("cands", `<div class="empty">아직 시안이 없어요.<br>왼쪽에서 레퍼를 골라 <b>바로 만들기</b>를 눌러 주세요.</div>`); return; }
   const mk = jobs.filter(j => j.make && j.date === cur.date && !j.end);
@@ -508,7 +556,12 @@ function pick(d, s, keep){
   renderDays(); renderSlots(); renderPick(); renderDay();
 }
 $("days").addEventListener("click", e => { const b = e.target.closest(".day"); if(b) pick(days[+b.dataset.i]); });
-$("slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if(b) pick(cur, cur.slots[+b.dataset.i]); });
+$("slots").addEventListener("click", e => {
+  const b = e.target.closest(".slot[data-f]"); if (!b) return;
+  slotFilter = b.dataset.f; localStorage.setItem("s365_sf", slotFilter);
+  if (slotFilter !== "all") slot = cur.slots.find(s => s.slot === slotFilter) || slot;
+  renderSlots(); renderDay(); document.querySelector(".pr2").scrollTo({top: 0, behavior: "smooth"});
+});
 $("cands").addEventListener("click", e => {
   const sl = e.target.closest("[data-slot]"); if (sl && cur) slot = cur.slots.find(x => x.slot === sl.dataset.slot) || slot;
   const b = e.target.closest("button.go"); if(b && !b.disabled) return openDlg(+b.dataset.n);
@@ -635,8 +688,9 @@ async function poll(){
       if (j.waitData) {  // 끝났고, 화면(GitHub Pages)에 새 결과가 올라오길 기다리는 중
         const head = await gh(`/commits/main`).then(r => r.json()).catch(() => ({}));
         if (j.trend && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTrend(); }
-        if ((j.tsave || j.tdel) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTpls(); }
-        if ((j.tsave || j.tdel || j.trend) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
+        if (j.thr && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadThreads(); }
+        if ((j.tsave || j.tdel || j.tren) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTpls(); }
+        if ((j.tsave || j.tdel || j.tren || j.trend || j.thr) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
         continue;
       }
       const r = await gh(`/actions/workflows/${j.wf}/runs?event=workflow_dispatch&per_page=15`).then(r => r.json());
@@ -650,7 +704,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
+        j.doneMsg = j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -700,6 +754,105 @@ $("tsum").addEventListener("change", e => { if (e.target.id === "thist") loadTre
 $("tsum").addEventListener("click", e => { if (e.target.id === "thist") { e.preventDefault(); e.stopPropagation(); } });
 $("tgo").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); run("trends.yml", {date: ""}, "오늘의 트렌드·밈 찾기", {trend: 1}); renderTrend(); });
 loadTrend();
+
+// ───── 상단 메뉴 ─────
+function showPage(pg){
+  pg = ["trend", "insta", "threads", "tpl"].includes(pg) ? pg : "insta";
+  localStorage.setItem("s365_page", pg);
+  document.querySelectorAll(".page").forEach(x => x.hidden = x.dataset.page !== pg);
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.page === pg ? "page" : "false"));
+  if (pg === "tpl") renderTplPage();
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-page]"); if (b) { showPage(b.dataset.page); window.scrollTo(0, 0); } });
+showPage(localStorage.getItem("s365_page") || "insta");
+
+// ───── 쓰레드 분석 ─────
+let thr = null, thlist = [], thfile = null;
+const thget = f => fetch(BASE ? `${BASE}posts/threads/${f}` : `posts/threads/${f}?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
+async function loadThreads(f){
+  thlist = (await thget("index.json")) || [];
+  thfile = f || (thlist[0] && thlist[0].file) || null;
+  thr = thfile ? await thget(thfile) : null;
+  renderThreads();
+}
+const cpBtn = t => `<button class="cpy" data-copy="${esc(t)}">복사</button>`;
+function renderThreads(){
+  const tj = jobs.find(j => j.thr && !j.end);
+  $("thgo").disabled = !!tj; $("thgo").textContent = tj ? `분석 중… ${mins(tj.t)}분째` : "새로 분석하기";
+  if (!thr) { $("thsum").textContent = "아직 분석이 없어요. ‘새로 분석하기’를 누르면 지금 쓰레드에서 잘 터지는 글을 분석해요 (5분 정도)"; $("thbody").innerHTML = ""; return; }
+  const src = thr.sources || {};
+  $("thsum").innerHTML = `${esc(fmt(thr.date))} ${esc((thr.at || "").slice(6))} 기준 · ${esc(thr.summary)}`
+    + (thlist.length > 1 ? ` <select id="thhist" aria-label="지난 기록">${thlist.map(t => `<option value="${esc(t.file)}" ${t.file === thfile ? "selected" : ""}>${esc(fmt(t.date))} ${esc((t.at || "").slice(6))}</option>`).join("")}</select>` : "");
+  $("thbody").innerHTML = `
+    <p class="note thsrc">근거: 쓰레드 공식 검색 인기 글 ${src.threads_search || 0}개 · 우리 계정 글 ${src.our_posts || 0}개 · 웹 기사${(src.notes || []).length ? `<br>${src.notes.map(esc).join("<br>")}` : ""}</p>
+    <h3 class="sh">✍️ 오늘 바로 올릴 쓰레드 초안</h3>
+    <div class="thgrid">${thr.ideas.map(i => `<article class="thc"><div class="thh"><b>${esc(i.slot)}</b><span class="note">${esc(i.pattern)}</span><span class="note">${i.text.length}자</span>${cpBtn(i.text)}</div><div class="txt">${esc(i.text)}</div></article>`).join("")}</div>
+    <h3 class="sh">📈 잘 터지는 글 유형</h3>
+    <div class="thgrid">${thr.patterns.map(p => `<article class="thc"><b class="pn">${esc(p.name)}</b><div>${esc(p.what)}</div><div class="note"><b>왜 터지나</b> ${esc(p.why)}</div><div class="ex">예) ${esc(p.example)}</div><div><b>우리는</b> ${esc(p.for_us)}</div><div class="note">근거: ${esc(p.evidence)}</div></article>`).join("")}</div>
+    <div class="thgrid two">
+      <article class="thc"><b class="pn">🪝 첫 줄 훅 예시</b><ul>${thr.hooks.map(h => `<li>${esc(h)} ${cpBtn(h)}</li>`).join("")}</ul></article>
+      <article class="thc"><b class="pn">🙅 안 먹히는 것</b><ul>${thr.avoid.map(h => `<li>${esc(h)}</li>`).join("")}</ul><b class="pn">⏰ 올리기 좋은 시간</b><div>${esc(thr.best_time)}</div></article>
+    </div>
+    <h3 class="sh">🔗 참고한 실제 인기 글</h3>
+    <ul class="thex">${thr.examples.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">@${esc(x.username)}</a> ${esc(x.gist)} <span class="note">— ${esc(x.why)}</span></li>`).join("")}</ul>
+    ${(thr.our_posts || []).length ? `<h3 class="sh">📊 우리 쓰레드 글 성적 (잘된 순)</h3><div class="scroll"><table class="stack"><thead><tr><th>글</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th></tr></thead><tbody>${thr.our_posts.map(p => `<tr><td data-l="글"><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc((p.text || "").slice(0, 60))}</a></td><td data-l="조회">${num(p.views)}</td><td data-l="좋아요">${num(p.likes)}</td><td data-l="답글">${num(p.replies)}</td><td data-l="리포스트">${num(p.reposts)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+}
+$("thsum").addEventListener("change", e => { if (e.target.id === "thhist") loadThreads(e.target.value); });
+$("thgo").addEventListener("click", () => { run("threads-research.yml", {date: ""}, "쓰레드 잘 터지는 글 분석", {thr: 1}); renderThreads(); });
+document.addEventListener("click", async e => {
+  const go = e.target.closest("[data-go]"); if (go) { e.preventDefault(); showPage(go.dataset.go); window.scrollTo(0, 0); return; }
+  const b = e.target.closest("button[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "복사됨"; } catch { b.textContent = "직접 복사"; }
+  setTimeout(() => b.textContent = "복사", 1500);
+});
+loadThreads();
+
+// ───── 우리 양식 관리 페이지 ─────
+function renderTplPage(){
+  if (!$("tplbody")) return;
+  const busy = jobs.filter(j => (j.tmake || j.tren || j.tdel) && !j.end);
+  const dayOpts = days.map(d => `<option value="${d.date}">${esc(fmt(d.date))}</option>`).join("");
+  const h = !tpls.length ? `<div class="empty">아직 저장한 양식이 없어요.<br>📸 인스타그램 콘텐츠 제작 → 시안 카드의 <b>⭐ 우리 양식으로 저장</b>으로 모아 두세요.</div>`
+    : `<div class="tpage">${tpls.map(t => { const ren = busy.find(j => j.tren === t.id), del = busy.find(j => j.tdel === t.id); return `<article class="tpc">
+        <div class="tprev">${(t.previews || []).map(p => `<img src="${esc((BASE || "") + "posts/templates/" + t.id + "/" + p)}" alt="" loading="lazy">`).join("")}</div>
+        <div class="tinfo">
+          <div class="tname"><b>${esc(t.name)}</b>${ren ? `<span class="note">이름 바꾸는 중…</span>` : `<button class="tdel" data-tren="${esc(t.id)}">이름 바꾸기</button>`}</div>
+          <div class="note">${esc(t.group)}에서 ${esc(t.created)} 저장 · ${t.format === "reel" ? "릴스" : t.format === "carousel" ? `캐러셀 ${t.slides}장` : "이미지 1장"} · <b>${t.used || 0}번</b> 씀</div>
+          ${t.sample && t.sample.expression ? `<div class="note">원래 시안: “${esc(t.sample.expression)}”</div>` : ""}
+          ${t.ref ? `<div class="note">처음 따라 한 레퍼: <a href="${esc(t.ref.permalink)}" target="_blank" rel="noopener">@${esc(t.ref.username)}</a></div>` : ""}
+          ${t.copied ? `<details><summary>이 양식의 화면 특징</summary><div class="note">${esc(t.copied)}</div></details>` : ""}
+          <div class="tmk"><label>만들 날짜 <select data-tday="${esc(t.id)}">${dayOpts}</select></label></div>
+          <div class="tbtn four">${Object.entries(SLOT_NAME).map(([sl, nm]) => { const b = busy.find(j => j.tmake === t.id + ":" + sl); return `<button data-tmake="${esc(t.id)}" data-tslot="${sl}" ${b ? "disabled" : ""}>${b ? "만드는 중…" : nm + "로 만들기"}</button>`; }).join("")}</div>
+          ${del ? `<span class="note">지우는 중…</span>` : `<button class="tdel" data-tdel="${esc(t.id)}">이 양식 지우기</button>`}
+        </div></article>`; }).join("")}</div>`;
+  if (_last.tplpage !== h) { _last.tplpage = h; $("tplbody").innerHTML = h; }
+}
+$("tplbody").addEventListener("click", e => {
+  const b = e.target.closest("button[data-tmake]");
+  if (b && !b.disabled) {
+    const t = tpls.find(x => x.id === b.dataset.tmake), sl = b.dataset.tslot, sel = $("tplbody").querySelector(`select[data-tday="${t.id}"]`), d = (sel && sel.value) || (cur && cur.date);
+    run("template.yml", {action: "make", date: d, slot: sl, tpl: t.id}, `우리 양식 「${t.name}」으로 ${fmt(d)} ${SLOT_NAME[sl]} 시안 만들기`, {tmake: t.id + ":" + sl, tname: t.name, tlabel: SLOT_NAME[sl], date: d});
+    renderTplPage(); return;
+  }
+  const r = e.target.closest("button[data-tren]");
+  if (r) {
+    const t = tpls.find(x => x.id === r.dataset.tren), box = r.parentElement;
+    box.innerHTML = `<div class="tsv"><input value="${esc(t.name)}" aria-label="새 이름"><button data-trengo="${esc(t.id)}">저장</button></div>`;
+    box.querySelector("input").focus(); return;
+  }
+  const rg = e.target.closest("button[data-trengo]");
+  if (rg) {
+    const t = tpls.find(x => x.id === rg.dataset.trengo), v = rg.previousElementSibling.value.trim();
+    if (v && v !== t.name) run("template.yml", {action: "rename", tpl: t.id, name: v}, `양식 이름 바꾸기: 「${t.name}」 → 「${v}」`, {tren: t.id});
+    _last.tplpage = ""; renderTplPage(); return;
+  }
+  const d = e.target.closest("button[data-tdel]");
+  if (d) {
+    const t = tpls.find(x => x.id === d.dataset.tdel);
+    if (d.dataset.sure) { run("template.yml", {action: "remove", tpl: t.id}, `우리 양식 「${t.name}」 지우기`, {tdel: t.id}); renderTplPage(); }
+    else { d.dataset.sure = "1"; d.textContent = "정말 지울까요? 한 번 더 누르면 지워요"; }
+  }
+});
 
 }
 

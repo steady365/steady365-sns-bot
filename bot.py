@@ -329,6 +329,9 @@ if __name__ == "__main__":
         from tpl import make as tmake
         tmake(_date.fromisoformat(args[1]), args[2], args[3], load_history())
         build_index()
+    elif args[0] == "tpl-rename" and len(args) == 2:  # 이름은 TPL_NAME
+        from tpl import rename
+        rename(args[1], os.environ.get("TPL_NAME", ""))
     elif args[0] == "tpl-remove" and len(args) == 2:
         from tpl import remove
         remove(args[1])
