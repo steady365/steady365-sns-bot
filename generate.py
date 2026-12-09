@@ -261,7 +261,7 @@ def ref_text(opts: list[dict]) -> str:
     for r in opts:
         x = f", 계정 평균의 {r['x_median']}배" if r.get("x_median") else ""
         lines.append(f"- ref_id {r['id']}: {r['username']} ({r['group']}·{r['format']}·좋아요 {r.get('like_count') or 0:,}{x}) "
-                     f"/ 제작: {r['production']}, 사람: {r['people']} / 화면: {r['layout']} / 구성: {r['structure']} / 가져올 것: {r['borrow']}")
+                     f"/ 제작: {r.get('production', '-')}, 사람: {r.get('people', '-')} / 화면: {r.get('layout', '-')} / 구성: {r.get('structure', '-')} / 가져올 것: {r.get('borrow', '-')}")
     return "\n".join(lines) + "\n"
 
 
@@ -300,7 +300,7 @@ def _call(prompt: str, schema: dict, n: int) -> list[dict]:
     return json.loads(next(b.text for b in resp.content if b.type == "text"))["candidates"][:n]
 
 
-def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card", opts: list[dict] | None = None) -> list[dict]:
+def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: str = "card", opts: list[dict] | None = None, hint: str = "") -> list[dict]:
     theme = theme_for(lang, today)
     opts = ref_options(lang, fmt) if opts is None else opts
     what = {"card": "표현 카드 1장", "reel": "세로 릴스(15~25초)", "carousel": "6장짜리 캐러셀(표지 + 문장 4장 + 마무리)"}[fmt]
@@ -312,6 +312,7 @@ def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: st
         "인스타 캡션: hook으로 시작 → 핵심 → 저장/공유를 부르는 한 줄 → "
         f"'매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 {BRAND['name']}를 만나보세요' 같은 부드러운 안내.\n"
         "쓰레드 글: 더 가볍고 대화하듯, 질문으로 끝내서 댓글을 유도하세요."
+        + (f"\n\n[담당자 요청 — 가장 우선해서 따르세요]\n{hint}" if hint else "")
     )
     schema = {"card": LANG_ITEM, "reel": LANG_REEL, "carousel": LANG_CAROUSEL}[fmt]
     out = []
@@ -348,7 +349,7 @@ def research_news(today: date, recent: list[str]) -> str:
     return "\n".join(b.text for b in resp.content if b.type == "text")
 
 
-def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel", opts: list[dict] | None = None) -> list[dict]:
+def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carousel", opts: list[dict] | None = None, hint: str = "") -> list[dict]:
     brief = research_news(today, recent)
     opts = ref_options("뉴스", fmt) if opts is None else opts
     if fmt == "reel":
@@ -363,6 +364,7 @@ def generate_news(today: date, recent: list[str], n: int = 3, fmt: str = "carous
         "톤: 롱블랙·뉴닉처럼 — 어려운 뉴스를 친구에게 설명하듯 쉽게, 하지만 '왜 중요한지'는 한 단계 깊게. "
         "사실은 리서치 메모에 있는 것만 쓰고, source_url도 메모에 있는 URL만 쓰세요. 기사 문장을 그대로 옮기지 말고 직접 쓰세요.\n\n"
         f"{ref_text(opts)}\n{playbook_text('뉴스', fmt)}\n\n[리서치 메모]\n{brief}"
+        + (f"\n\n[담당자 요청 — 가장 우선해서 따르세요. 지정한 뉴스 주제가 메모에 없으면 확인된 사실만 짧게 쓰세요]\n{hint}" if hint else "")
     )
     out = []
     for c in _call(prompt, wrap(with_ref(NEWS_REEL if fmt == "reel" else NEWS_ITEM, opts)), n):

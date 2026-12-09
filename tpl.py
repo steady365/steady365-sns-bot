@@ -7,6 +7,7 @@ posts/templates/<id>/p1.jpg …       미리보기 (대시보드용, 최대 4장
 posts/templates/index.json          목록
 """
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -67,6 +68,15 @@ def save(day: date, slot: str, stem: str, name: str) -> str:
     return tid
 
 
+def brief() -> dict:
+    """대시보드에서 정한 문구·캐릭터 (env TPL_BRIEF, JSON)."""
+    try:
+        b = json.loads(os.environ.get("TPL_BRIEF") or "{}")
+    except ValueError:
+        return {}
+    return {k: str(v).strip()[:300] for k, v in b.items() if k in ("topic", "text", "tone", "character", "note") and str(v).strip()}
+
+
 def make(day: date, tid: str, slot: str, history: list[dict]):
     """양식 그대로 + 새 내용으로 시안 한 개."""
     import ref_flow as rf
@@ -80,11 +90,19 @@ def make(day: date, tid: str, slot: str, history: list[dict]):
     k = max([int(p.stem[1:]) for p in folder.glob("c*.json")] or [0]) + 1
     stem = f"c{k}"
     recent = [h["expression"] for h in history if h.get("slot") == slot]
-    ref = {**(t.get("ref") or {}), "group": rf.SLOT_GROUP[slot]}
+    ref = {**(t.get("ref") or {}), "group": rf.SLOT_GROUP[slot], "layout": t.get("copied") or "우리 양식 그대로"}
+    b = brief()
+    hint = "\n".join(x for x in (
+        f"- 주제·표현: {b['topic']}" if b.get("topic") else "",
+        f"- 꼭 넣을 문구(그대로 쓰기): {b['text']}" if b.get("text") else "",
+        f"- 말투·분위기: {b['tone']}" if b.get("tone") else "",
+        f"- 메모: {b['note']}" if b.get("note") else "") if x)
     if slot == "news":
-        c = generate_news(day, recent, 1, "reel" if fmt == "reel" else "carousel", opts=[ref])[0]
+        c = generate_news(day, recent, 1, "reel" if fmt == "reel" else "carousel", opts=[ref], hint=hint)[0]
     else:
-        c = generate_lang(day, lang, recent, 1, fmt, opts=[ref])[0]
+        c = generate_lang(day, lang, recent, 1, fmt, opts=[ref], hint=hint)[0]
+    if b:
+        c["brief"] = b
     c["format"] = fmt
     from tag_pick import apply as tag_apply
     tag_apply(c, rf.SLOT_GROUP[slot])
@@ -95,7 +113,9 @@ def make(day: date, tid: str, slot: str, history: list[dict]):
         "아래 [양식 HTML]과 똑같이 두고, 글 내용만 새 [시안 내용]으로 바꿔 주세요. 언어가 달라지면 그 언어의 읽기(후리가나·병음)와 한국어 뜻을 같은 자리에 넣으세요. "
         "그림: 양식의 그림 id(a1 등)를 그대로 쓰면 같은 그림이 다시 들어갑니다. 새 내용과 그림이 어색하게 안 맞을 때만 새 id(n1, n2…)로 그림을 추가하세요. "
         "copied에는 '양식에서 그대로 둔 것'을 쓰세요.\n\n"
-        f"{rf.RULES}\n\n[양식 HTML]\n{json.dumps(tspec, ensure_ascii=False)}\n\n[시안 내용]\n{rf._content_text(c)}")})
+        + (f"[캐릭터 요청 — 꼭 반영] {b['character']}\n캐릭터 모습이 달라지므로 캐릭터가 나오는 그림은 양식 그림 id를 쓰지 말고 새 id(n1, n2…)로 새로 그리세요. "
+           "새 그림 prompt에 이 요청을 구체적으로 적으세요(거북이·토끼 기본 생김새는 유지하고 옷·표정·포즈·소품·장면만 바꾸기).\n\n" if b.get("character") else "")
+        + f"{rf.RULES}\n\n[양식 HTML]\n{json.dumps(tspec, ensure_ascii=False)}\n\n[시안 내용]\n{rf._content_text(c)}")})
     spec = rf._ask(content, rf.REEL_SCHEMA if fmt == "reel" else rf.FEED_SCHEMA, effort="medium")
     (folder / "art").mkdir(exist_ok=True)
     for a in spec.get("art", []):

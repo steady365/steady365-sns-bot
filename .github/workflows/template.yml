@@ -10,6 +10,7 @@ on:
       slot: {description: "슬롯 (en/ja/zh/news)", required: false, default: ""}
       stem: {description: "저장할 시안 (c1 …) — save 때", required: false, default: ""}
       name: {description: "양식 이름 — save 때", required: false, default: ""}
+      brief: {description: "만들기 요청 (JSON: topic, text, tone, character, note)", required: false, default: ""}
       tpl: {description: "양식 id — make/remove 때", required: false, default: ""}
 
 permissions:
@@ -51,6 +52,7 @@ jobs:
           C: ${{ inputs.stem }}
           T: ${{ inputs.tpl }}
           TPL_NAME: ${{ inputs.name }}
+          TPL_BRIEF: ${{ inputs.brief }}
         run: |
           case "$A" in
             save) python bot.py tpl-save "$D" "$S" "$C" ;;

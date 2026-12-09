@@ -209,6 +209,11 @@ li .cpy{margin-left:6px}
 .tprev{display:flex;gap:6px;overflow-x:auto}.tprev img{height:260px;border-radius:10px;flex:none}
 .tinfo{display:flex;flex-direction:column;gap:8px}.tname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tname b{font-size:18px}
 .tmk select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:inherit;margin-left:6px}
+.tform{border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.tform summary{cursor:pointer;font-weight:800}.tform summary small{font-weight:500;color:var(--sub)}
+.tform label{display:flex;flex-direction:column;font-size:13px;font-weight:700;margin-top:8px;gap:3px}
+.tform input{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg);color:inherit}
+.chars{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chars button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chars button[aria-pressed=true]{background:var(--y);color:#17171a;border-color:#17171a}
 .tbtn.four{grid-template-columns:1fr 1fr}
 @media(max-width:800px){.tpc{grid-template-columns:1fr}.tprev img{height:200px}}
 .tpl-tag{background:#17171a;color:var(--y);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
@@ -808,6 +813,10 @@ document.addEventListener("click", async e => {
 loadThreads();
 
 // ───── 우리 양식 관리 페이지 ─────
+const tform = JSON.parse(localStorage.getItem("s365_tform") || "{}");
+const saveTform = () => localStorage.setItem("s365_tform", JSON.stringify(tform));
+const TF = [["topic", "주제·표현", "예: 송년회 다음 날 지각했을 때 쓰는 말"], ["text", "꼭 넣을 문구", "예: 表紙에 ‘연말 생존 일본어’"], ["tone", "말투·분위기", "예: 친구한테 말하듯, 웃기게"], ["character", "캐릭터 모습", "아래에서 고르거나 직접 쓰기"], ["note", "그 밖에 요청", "예: 배경을 눈 오는 밤으로"]];
+const CHARS = ["기본 그대로", "산타 모자·목도리 (연말)", "정장 입은 직장인", "잠옷 입고 졸린 얼굴", "한복 (명절)", "운동복·땀 (새해 결심)", "안경 쓰고 공부하는 모습", "깜짝 놀란 표정"];
 function renderTplPage(){
   if (!$("tplbody")) return;
   const busy = jobs.filter(j => (j.tmake || j.tren || j.tdel) && !j.end);
@@ -822,18 +831,31 @@ function renderTplPage(){
           ${t.ref ? `<div class="note">처음 따라 한 레퍼: <a href="${esc(t.ref.permalink)}" target="_blank" rel="noopener">@${esc(t.ref.username)}</a></div>` : ""}
           ${t.copied ? `<details><summary>이 양식의 화면 특징</summary><div class="note">${esc(t.copied)}</div></details>` : ""}
           <div class="tmk"><label>만들 날짜 <select data-tday="${esc(t.id)}">${dayOpts}</select></label></div>
+          <details class="tform" ${tform[t.id] && tform[t.id].open ? "open" : ""} data-tfo="${esc(t.id)}"><summary>✏️ 문구·캐릭터 직접 정하기 <small>(비우면 알아서 만들어요)</small></summary>
+            ${TF.map(([k, lab, ph]) => `<label>${lab}<input data-tf="${esc(t.id)}" data-k="${k}" value="${esc((tform[t.id] || {})[k] || "")}" placeholder="${esc(ph)}"></label>`).join("")}
+            <div class="chars">${CHARS.map(c => `<button type="button" data-tchar="${esc(t.id)}" data-v="${esc(c)}" aria-pressed="${(tform[t.id] || {}).character === c}">${esc(c)}</button>`).join("")}</div>
+          </details>
           <div class="tbtn four">${Object.entries(SLOT_NAME).map(([sl, nm]) => { const b = busy.find(j => j.tmake === t.id + ":" + sl); return `<button data-tmake="${esc(t.id)}" data-tslot="${sl}" ${b ? "disabled" : ""}>${b ? "만드는 중…" : nm + "로 만들기"}</button>`; }).join("")}</div>
           ${del ? `<span class="note">지우는 중…</span>` : `<button class="tdel" data-tdel="${esc(t.id)}">이 양식 지우기</button>`}
         </div></article>`; }).join("")}</div>`;
+  if (document.activeElement && document.activeElement.matches("#tplbody input")) return;  // 입력 중엔 다시 그리지 않기
   if (_last.tplpage !== h) { _last.tplpage = h; $("tplbody").innerHTML = h; }
 }
+$("tplbody").addEventListener("input", e => {
+  const i = e.target.closest("input[data-tf]"); if (!i) return;
+  const o = tform[i.dataset.tf] = tform[i.dataset.tf] || {}; o[i.dataset.k] = i.value; o.open = true; saveTform();
+});
+$("tplbody").addEventListener("toggle", e => { const d = e.target.closest("details[data-tfo]"); if (d) { (tform[d.dataset.tfo] = tform[d.dataset.tfo] || {}).open = d.open; saveTform(); } }, true);
 $("tplbody").addEventListener("click", e => {
   const b = e.target.closest("button[data-tmake]");
   if (b && !b.disabled) {
     const t = tpls.find(x => x.id === b.dataset.tmake), sl = b.dataset.tslot, sel = $("tplbody").querySelector(`select[data-tday="${t.id}"]`), d = (sel && sel.value) || (cur && cur.date);
-    run("template.yml", {action: "make", date: d, slot: sl, tpl: t.id}, `우리 양식 「${t.name}」으로 ${fmt(d)} ${SLOT_NAME[sl]} 시안 만들기`, {tmake: t.id + ":" + sl, tname: t.name, tlabel: SLOT_NAME[sl], date: d});
+    const f = Object.fromEntries(Object.entries(tform[t.id] || {}).filter(([k, v]) => k !== "open" && v && v !== "기본 그대로"));
+    run("template.yml", {action: "make", date: d, slot: sl, tpl: t.id, brief: Object.keys(f).length ? JSON.stringify(f) : ""}, `우리 양식 「${t.name}」으로 ${fmt(d)} ${SLOT_NAME[sl]} 시안 만들기${f.topic ? " · " + f.topic : ""}${f.character ? " · " + f.character : ""}`, {tmake: t.id + ":" + sl, tname: t.name, tlabel: SLOT_NAME[sl], date: d});
     renderTplPage(); return;
   }
+  const ch = e.target.closest("button[data-tchar]");
+  if (ch) { const o = tform[ch.dataset.tchar] = tform[ch.dataset.tchar] || {}; o.character = ch.dataset.v; o.open = true; saveTform(); _last.tplpage = ""; renderTplPage(); return; }
   const r = e.target.closest("button[data-tren]");
   if (r) {
     const t = tpls.find(x => x.id === r.dataset.tren), box = r.parentElement;
