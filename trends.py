@@ -262,6 +262,8 @@ def main():
     data["notes"] = notes  # 조사 원문도 기록으로 남김
     data["items"] = [trust(verify_hits(i, ch)) for i in sorted(data["items"], key=lambda x: -x["heat"])]
     data["items"] = [add_media(i, day) for i in data["items"]]
+    from brand_memes import attach
+    attach(data, day)  # 브랜드들이 따라 하는 밈 형식 + 우리 초안
     data["charts"] = {"google": ch["google"], "youtube": ch["youtube"][:50]}
     now = datetime.now(KST)
     data.update(date=day.isoformat(), at=now.strftime("%m-%d %H:%M"))
