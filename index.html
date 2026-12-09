@@ -239,6 +239,27 @@ details.lessons summary{cursor:pointer}
 .opi{flex:0 0 120px;background:#eee center/cover;position:relative}.opi.yt span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 8px #000}
 .opb{padding:8px 10px 8px 0;display:flex;flex-direction:column;gap:4px;min-width:0}.oph{display:flex;gap:6px;align-items:center;font-size:13px}.oph span{background:var(--panel);border-radius:999px;padding:0 7px;font-size:11px}
 .opb p{margin:0;font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}.opm{font-size:12px;color:var(--sub,#666)}.opm span{float:right;color:#2a6bd8}
+.pl .plhd{display:flex;align-items:flex-start;gap:10px}.pl .plhd h4{margin:0;font-size:18px;line-height:1.35;flex:1}
+.plt .chit{background:#17171a;color:#fff}
+.pl{padding:18px 20px;gap:10px}.plc{font-size:14.5px;line-height:1.55}
+.plh{font-size:16px}
+.scd summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--sub,#666);margin-bottom:6px}
+.scn{display:flex!important;flex-direction:column;gap:6px!important}.scn li{align-items:flex-start;padding:8px 10px!important;font-size:13.5px!important}
+.scn li>b{background:#17171a!important;color:#fff;flex:0 0 22px;height:22px!important;border-radius:50%!important}
+.scn li div{display:flex;flex-direction:column;gap:2px}.scn em{margin:0!important;font-weight:800;font-size:14px}.scn li span{color:var(--sub,#555)}
+.pli{font-size:14px;line-height:1.55;gap:6px 12px}
+.opt{font-size:13px}.op.noimg .opb{padding-left:12px}.opb{padding:10px 12px 10px 0;flex:1}
+.opm{display:flex;justify-content:space-between;gap:8px}.opm u{text-decoration:none;color:#2a6bd8;white-space:nowrap}.opm span{float:none!important;color:inherit!important}
+.opi{flex:0 0 130px;min-height:110px}
+.opmore summary{cursor:pointer;font-size:13px;font-weight:700;color:#2a6bd8;padding:4px 0}.opmore[open]{display:flex;flex-direction:column;gap:8px}
+.bmrow{padding:22px 0!important;gap:28px!important}.bmo h4{font-size:19px}.bmo .tw{font-size:14.5px;line-height:1.6}
+.tph2{gap:28px!important}
+.plidx{margin:4px 16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff)}.plidx>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plidx a{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:inherit;text-decoration:none;font-weight:700;background:var(--bg)}.plidx a:hover{border-color:#7c5cff;color:#5a3fd6}
+.plidx small{font-weight:500;color:var(--sub,#777);font-size:11.5px}.plidx .sc{font-size:11px}
+.pl.flash{box-shadow:0 0 0 3px #7c5cff;transition:box-shadow .3s}
+.bmo .tmed{max-width:460px}.bmo .tmv{aspect-ratio:16/9}
+@media(max-width:700px){.pli{grid-template-columns:1fr}.pli dd{margin-bottom:6px}.pla .go{flex:1 1 100%}.pl{padding:14px}.opi{flex-basis:96px}.plidx a{font-size:13px}}
 .tsub{display:flex;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
 .tsub button{border:0;background:none;color:var(--sub);font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tsub button[aria-pressed=true]{background:var(--y);color:#17171a}.tsub small{opacity:.65}
@@ -843,12 +864,12 @@ function renderTrend(){
     const OLD = OD.length && !OD[0].scenes;
     const plan = d => { const i = OD.indexOf(d), st = d.status || (jobs.find(j => j.bmk === tfile + ":" + i && !j.end) ? "요청 중" : "");
       const allP = (d.scenes || []).map(c => `[${c.no}] ${c.prompt}`).join("\n\n");
-      return `<article class="pl ${st ? "req" : ""}">
-        <header><span class="pln">${i + 1}</span><h4>${esc(d.title)}</h4><span class="sc" title="바이럴 가능성">${"★".repeat(d.score || 0)}<i>${"★".repeat(5 - (d.score || 0))}</i></span></header>
+      return `<article class="pl ${st ? "req" : ""}" id="pl${i}">
+        <div class="plhd"><h4>${esc(d.title)}</h4><span class="sc" title="바이럴 가능성 ${d.score}/5">${"★".repeat(d.score || 0)}<i>${"★".repeat(5 - (d.score || 0))}</i></span></div>
         <div class="plt"><span class="chit">${esc(d.slot)}</span><span>${esc(d.kind)}</span><span>${esc(d.cast)}</span>${st ? `<span class="rq">🎨 ${esc(st)}${d.requested ? " · " + esc(d.requested.slice(5)) : ""}</span>` : ""}</div>
         <p class="plc">${esc(d.concept)}</p>
-        <blockquote class="plh">${esc(d.hook)}</blockquote>
-        <ol class="scn">${(d.scenes || []).map(c => `<li><b>${c.no}</b><div>${esc(c.visual)}${c.text ? `<em>“${esc(c.text)}”</em>` : ""}</div></li>`).join("")}</ol>
+        ${norm(d.hook) !== norm(d.title) ? `<blockquote class="plh">${esc(d.hook)}</blockquote>` : ""}
+        <details class="scd" open><summary>장면 ${(d.scenes || []).length}컷</summary><ol class="scn">${(d.scenes || []).map(c => `<li><b>${c.no}</b><div>${c.text ? `<em>${esc(c.text)}</em>` : ""}<span>${esc(c.visual)}</span></div></li>`).join("")}</ol></details>
         <dl class="pli"><dt>📚 배울 거리</dt><dd>${esc(d.lesson)}</dd><dt>🚀 왜 퍼질까</dt><dd>${esc(d.why_viral)}</dd>${d.risk ? `<dt>⚠️ 주의</dt><dd>${esc(d.risk)}</dd>` : ""}</dl>
         <details class="tmore"><summary>캡션·쓰레드 방향 · 이미지 프롬프트</summary>
           <p><b>캡션 방향</b> ${esc(d.caption_dir)}</p><p class="note">${(d.hashtags || []).map(h => esc(h.startsWith("#") ? h : "#" + h)).join(" ")}</p>
@@ -858,18 +879,21 @@ function renderTrend(){
       </article>`; };
     const orig = b => { const v = b.preview, u = b.url || "";
       if (!v) return `<div class="bnopost"><b>${esc(b.name)}</b> <span class="note">${esc(b.what)}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">보러 가기 ↗</a>` : ""}</div>`;
-      return `<a class="op" href="${esc(u || "#")}" target="_blank" rel="noopener">
+      return `<a class="op ${v.img ? "" : "noimg"}" href="${esc(u || "#")}" target="_blank" rel="noopener">
         ${v.img ? `<div class="opi ${v.yt ? "yt" : ""}" style="background-image:url('${esc(v.img)}')">${v.yt ? "<span>▶</span>" : ""}</div>` : ""}
         <div class="opb"><div class="oph"><b>${esc(b.name)}</b><span>${esc(v.site)}</span></div>
         <p>${esc(v.text)}</p>
-        <div class="opm">${v.likes != null ? `❤️ ${num(v.likes)}` : ""}${v.replies != null ? ` · 💬 ${num(v.replies)}` : ""}${v.at ? ` · ${esc(v.at)}` : ""} <span>원본 보기 ↗</span></div></div></a>`; };
+        <div class="opm"><span>${v.likes ? `❤️ ${num(v.likes)}` : ""}${v.replies ? ` 💬 ${num(v.replies)}` : ""}${v.at ? ` · ${esc(String(v.at).slice(0, 10))}` : ""}</span><u>원본 보기 ↗</u></div></div></a>`; };
+    const opsHtml = bs => { if (!bs.length) return `<div class="note">확인된 브랜드 게시물 없음</div>`;
+      const r = [...bs].sort((a, b) => ((b.preview ? 1 : 0) - (a.preview ? 1 : 0)) || (((b.preview || {}).likes || 0) - ((a.preview || {}).likes || 0)));
+      return `<div class="ops"><b class="opt">이미 한 브랜드 ${bs.length}곳</b>${r.slice(0, 3).map(orig).join("")}${r.length > 3 ? `<details class="opmore"><summary>${r.length - 3}곳 더 보기</summary>${r.slice(3).map(orig).join("")}</details>` : ""}</div>`; };
     const bd = OD.filter(d => (d.based_on || "브랜드 밈") === "브랜드 밈"), td = OD.filter(d => d.based_on === "오늘 트렌드");
     const rows = [];
     if (bmode === "brand") {
       fmts.forEach(f => rows.push([`<div class="bmo"><div class="bmh"><h4>${esc(f.name)}</h4><span class="ht">${"🔥".repeat(f.heat)}</span></div>
           <p class="tw">${esc(f.how)}</p>
           <div class="tpl-box"><b>틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div>
-          ${f.brands.length ? `<div class="ops">${f.brands.map(orig).join("")}</div>` : `<div class="note">확인된 브랜드 게시물 없음</div>`}
+          ${opsHtml(f.brands)}
           <details class="tmore"><summary>어디서 시작됐나 · 타이밍 · 조심할 점</summary><p>${esc(f.origin)}</p><p class="note">⏱ ${esc(f.fresh)}</p>${f.caution ? `<p class="cau">⚠️ ${esc(f.caution)}</p>` : ""}</details></div>`,
         bd.filter(d => mine(d, f.name))]));
       const used = new Set(rows.flatMap(r => r[1])), rest = bd.filter(d => !used.has(d));
@@ -884,7 +908,9 @@ function renderTrend(){
     }
     $("tbody").innerHTML = subBar + (!fmts.length && !OD.length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : OLD ? `<div class="empty">기획안을 새로 만드는 중이에요… 몇 분 뒤 새로고침해 주세요</div>` : `
       <div class="tfil">${[["brand", `🏷️ 브랜드들이 하는 밈 따라하기 ${bd.length}`], ["trend", `🔥 오늘 트렌드로 기획 ${td.length}`]].map(([k, l]) => `<button data-bmode="${k}" aria-pressed="${bmode === k}">${l}</button>`).join("")}
-        <span class="note">기획안만 드려요 · 그림은 ‘🎨 만들기 요청’ → Claude가 힉스필드로 생성</span></div>
+</div>
+      <div class="plidx"><b>${bmode === "brand" ? "브랜드 밈" : "오늘 트렌드"} 기획안 한눈에</b> <span class="note">별점 높은 순 · 누르면 그 기획안으로 이동 · 그림은 ‘🎨 만들기 요청’ → Claude가 힉스필드로 그려요</span>
+        <div>${(bmode === "brand" ? bd : td).slice().sort((a, b) => b.score - a.score).map(d => `<a href="#pl${OD.indexOf(d)}" data-plgo="${OD.indexOf(d)}"><span class="sc">${"★".repeat(d.score)}</span> ${esc(d.title)} <small>${esc(d.slot)} · ${esc(d.kind)}</small>${d.status ? " 🎨" : ""}</a>`).join("")}</div></div>
       ${(BM.lessons || []).length ? `<details class="lessons"><summary><b>💡 교육 브랜드가 재밌게 퍼지는 법</b> (오늘 사례에서)</summary><ul>${BM.lessons.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}
       <div class="bmgrid"><div class="tph2"><b>${bmode === "brand" ? "원본 — 브랜드들이 실제로 올린 것" : "원본 — 오늘의 트렌드"}</b><b>우리 스티디 기획안</b></div>
       ${rows.map(([l, ds]) => `<div class="bmrow"><div>${l}</div><div class="bmr">${ds.length ? ds.map(plan).join("") : `<div class="empty">이 원본으로 만든 기획안이 아직 없어요</div>`}</div></div>`).join("")}</div>`);
@@ -942,6 +968,7 @@ $("tbody").addEventListener("click", e => {
   const k = e.target.closest("button[data-tk]"); if (k) { tkind = k.dataset.tk; renderTrend(); return; }
   const sb = e.target.closest("button[data-tsub]"); if (sb) { tsub = sb.dataset.tsub; renderTrend(); return; }
   const bmb = e.target.closest("button[data-bmode]"); if (bmb) { bmode = bmb.dataset.bmode; renderTrend(); return; }
+  const pg = e.target.closest("a[data-plgo]"); if (pg) { e.preventDefault(); const el = $("pl" + pg.dataset.plgo); if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
   const bq = e.target.closest("button[data-bmreq]"); if (bq) { const i = +bq.dataset.bmreq, d = trend.our_drafts[i];
     run("brand-make.yml", {file: tfile, idx: String(i), note: ""}, `기획안 만들기 요청: ${d.title}`, {trend: 1, bmk: tfile + ":" + i}); renderTrend(); return; }
   const y = e.target.closest("[data-yt]"); if (!y) return;
