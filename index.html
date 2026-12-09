@@ -226,6 +226,19 @@ details.legend summary{font-weight:700;min-height:28px}
 .bmd .mc{aspect-ratio:4/5;font-size:11px;padding:12px 10px}.bmd .mc p:first-child{font-size:15px}.bmd .tcb{padding:10px 12px}
 details.lessons summary{cursor:pointer}
 @media(max-width:1000px){.bmrow,.tph2{grid-template-columns:1fr}.tph2{display:none}.bmd{grid-template-columns:1fr}}
+.pl{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card,#fff);display:flex;flex-direction:column;gap:8px}.pl.req{border-color:#7c5cff;box-shadow:0 0 0 2px #7c5cff22}
+.pl header{display:flex;align-items:center;gap:8px}.pl h4{margin:0;font-size:17px;flex:1}.pln{background:#17171a;color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.sc{color:#f5a400;font-size:13px;white-space:nowrap}.sc i{color:var(--line);font-style:normal}
+.plt{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.plt span{background:var(--panel);border-radius:999px;padding:2px 9px;font-weight:700}.plt .rq{background:#efe9ff;color:#5a3fd6}
+.plc{margin:0;font-size:14px;color:var(--sub,#555)}.plh{margin:0;padding:10px 14px;border-left:4px solid #ffd400;background:light-dark(#fffbe6,#2a250e);font-size:17px;font-weight:800;border-radius:0 10px 10px 0;white-space:pre-wrap}
+.scn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.scn li{display:flex;gap:6px;background:var(--panel);border-radius:10px;padding:7px 8px;font-size:12.5px;line-height:1.45}
+.scn li>b{background:#fff;border-radius:6px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}.scn em{display:block;font-style:normal;font-weight:700;margin-top:3px}
+.pli{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13.5px}.pli dt{font-weight:800;white-space:nowrap}.pli dd{margin:0}
+.pla{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}.pla .go{background:#7c5cff;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer}.pla .go:disabled{opacity:.55;cursor:default}.pla a{font-size:13px}
+.ops{display:flex;flex-direction:column;gap:8px}.op{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;background:var(--card,#fff)}.op:hover{border-color:#999}
+.opi{flex:0 0 120px;background:#eee center/cover;position:relative}.opi.yt span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 8px #000}
+.opb{padding:8px 10px 8px 0;display:flex;flex-direction:column;gap:4px;min-width:0}.oph{display:flex;gap:6px;align-items:center;font-size:13px}.oph span{background:var(--panel);border-radius:999px;padding:0 7px;font-size:11px}
+.opb p{margin:0;font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}.opm{font-size:12px;color:var(--sub,#666)}.opm span{float:right;color:#2a6bd8}
 .tsub{display:flex;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
 .tsub button{border:0;background:none;color:var(--sub);font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tsub button[aria-pressed=true]{background:var(--y);color:#17171a}.tsub small{opacity:.65}
@@ -771,7 +784,7 @@ async function poll(){
     try {
       if (j.waitData) {  // 끝났고, 화면(GitHub Pages)에 새 결과가 올라오길 기다리는 중
         const head = await gh(`/commits/main`).then(r => r.json()).catch(() => ({}));
-        if (j.trend && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTrend(); }
+        if (j.trend && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTrend(j.bmk ? tfile : undefined); }
         if ((j.thr || j.thx) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadThreads();
           if (j.thk && thrRefs) { const r = thrRefs.refs.find(x => `${thrRefs.date}:${x.id}` === j.thk); if (r && r.draft && r.draft.text === thEdit[j.thk]) { delete thEdit[j.thk]; saveThEdit(); renderThreads(); } } }
         if ((j.tsave || j.tdel || j.tren) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTpls(); }
@@ -789,7 +802,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
+        j.doneMsg = j.bmk ? "요청했어요! Claude에게 ‘요청한 기획안 만들어줘’라고 말해 주세요 (힉스필드로 그려요)" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -825,60 +838,56 @@ function renderTrend(){
   const subs = [["meme", `🔥 오늘 트렌드·밈 <small>${trend.items.length}</small>`], ["brand", `🏷️ 브랜드 밈 따라하기 <small>${(BM.formats || []).length}</small>`], ["google", `📈 구글 급상승 검색어 <small>${G.length}</small>`], ["yt", `▶ 유튜브 인기 급상승 <small>${Y.length}</small>`]];
   const subBar = `<div class="tsub">${subs.map(([k, l]) => `<button data-tsub="${k}" aria-pressed="${tsub === k}">${l}</button>`).join("")}</div>`;
   if (tsub === "brand") {
-    const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-    const card = d => d.card_style === "카톡 대화"
-      ? `<div class="mc kakao">${d.card.map((l, i) => `<div class="bub ${i % 2 ? "r" : ""}">${bold(l)}</div>`).join("")}</div>`
-      : `<div class="mc ${({"검정 공지": "black", "흰 공지": "white", "노랑 브랜드": "yellow", "뉴스 속보": "news", "메모장": "memo"})[d.card_style] || "black"}">${d.card_style === "뉴스 속보" ? `<div class="brk">속보</div>` : ""}${d.card.map(l => `<p>${bold(l)}</p>`).join("")}<div class="mlogo">🐢 STEADY365</div></div>`;
     const fmts = BM.formats || [], norm = x => String(x || "").replace(/\s|[〈〉<>'"‘’“”·:]/g, "");
-    const mine = (d, name) => norm(d.format) === norm(name) || norm(d.format).includes(norm(name)) || norm(name).includes(norm(d.format));
-    const draftCard = d => `<article class="bmd">${card(d)}<div class="tcb">
-        <h4>${esc(d.title)}</h4>
-        <div class="tmeta"><span class="chit">${esc(d.slot)}</span><span class="k">${esc(d.kind)}</span></div>
-        <div class="tidea"><b>📚 배울 거리</b><div>${esc(d.lesson)}</div><b>🚀 왜 퍼질까</b><div>${esc(d.why_viral)}</div></div>
-        <div class="note">🛠 ${esc(d.effort)}</div>
-        <details class="tmore"><summary>인스타 캡션 · 쓰레드 글</summary>
-          <p><b>인스타 캡션</b> ${cpBtn(d.caption)}</p><div class="tpt">${esc(d.caption)}</div>
-          <p><b>쓰레드</b> ${cpBtn(d.threads)}</p><div class="tpt">${esc(d.threads)}</div></details></div></article>`;
-    const brandPost = b => {
-      const u = b.url || "", head = `<figcaption><b>${esc(b.name)}</b>${b.post && b.post.likes != null ? ` <span class="note">❤️ ${num(b.post.likes)} · 💬 ${num(b.post.comments)}${b.post.at ? " · " + esc(b.post.at) : ""}</span>` : ""}<div class="note">${esc(b.what)}</div></figcaption>`;
-      const ig = (b.post && b.post.permalink) || (u.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel)\/[\w-]+/) ? u : "");
-      const yt = (u.match(/(?:youtu\.be\/|shorts\/|[?&]v=)([\w-]{11})/) || [])[1];
-      const x = u.match(/(?:x|twitter)\.com\/\w+\/status\/\d+/);
-      const th = u.match(/threads\.(?:com|net)\/@[\w.]+\/post\/[\w-]+/);
-      if (ig) return `<figure class="bpost">${head}<div class="rm"><iframe src="${esc(embedUrl(ig))}" loading="lazy" scrolling="no" title="${esc(b.name)} 게시물"></iframe></div></figure>`;
-      if (yt) return `<figure class="bpost">${head}<div class="tmed"><button class="tmv ${u.includes("shorts") ? "short" : ""}" data-yt="${esc(yt)}" style="background-image:url('https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg')"><span>▶</span></button></div><a class="note" href="${esc(u)}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></figure>`;
-      if (x) return `<figure class="bpost">${head}<blockquote class="twitter-tweet" data-lang="ko" data-dnt="true"><a href="https://twitter.com/${esc(x[0].split("/").slice(1).join("/"))}">게시물 불러오는 중… (X에서 보기 ↗)</a></blockquote></figure>`;
-      if (th) return `<figure class="bpost">${head}<div class="thv"><iframe src="https://www.${esc(th[0])}/embed" loading="lazy" title="${esc(b.name)} 쓰레드"></iframe></div></figure>`;
-      return `<div class="bnopost"><b>${esc(b.name)}</b> <span class="note">${esc(b.what)}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">보러 가기 ↗</a>` : ""}</div>`;
-    };
+    const mine = (d, name) => !!norm(d.format) && (norm(d.format) === norm(name) || norm(d.format).includes(norm(name)) || norm(name).includes(norm(d.format)));
+    const OLD = OD.length && !OD[0].scenes;
+    const plan = d => { const i = OD.indexOf(d), st = d.status || (jobs.find(j => j.bmk === tfile + ":" + i && !j.end) ? "요청 중" : "");
+      const allP = (d.scenes || []).map(c => `[${c.no}] ${c.prompt}`).join("\n\n");
+      return `<article class="pl ${st ? "req" : ""}">
+        <header><span class="pln">${i + 1}</span><h4>${esc(d.title)}</h4><span class="sc" title="바이럴 가능성">${"★".repeat(d.score || 0)}<i>${"★".repeat(5 - (d.score || 0))}</i></span></header>
+        <div class="plt"><span class="chit">${esc(d.slot)}</span><span>${esc(d.kind)}</span><span>${esc(d.cast)}</span>${st ? `<span class="rq">🎨 ${esc(st)}${d.requested ? " · " + esc(d.requested.slice(5)) : ""}</span>` : ""}</div>
+        <p class="plc">${esc(d.concept)}</p>
+        <blockquote class="plh">${esc(d.hook)}</blockquote>
+        <ol class="scn">${(d.scenes || []).map(c => `<li><b>${c.no}</b><div>${esc(c.visual)}${c.text ? `<em>“${esc(c.text)}”</em>` : ""}</div></li>`).join("")}</ol>
+        <dl class="pli"><dt>📚 배울 거리</dt><dd>${esc(d.lesson)}</dd><dt>🚀 왜 퍼질까</dt><dd>${esc(d.why_viral)}</dd>${d.risk ? `<dt>⚠️ 주의</dt><dd>${esc(d.risk)}</dd>` : ""}</dl>
+        <details class="tmore"><summary>캡션·쓰레드 방향 · 이미지 프롬프트</summary>
+          <p><b>캡션 방향</b> ${esc(d.caption_dir)}</p><p class="note">${(d.hashtags || []).map(h => esc(h.startsWith("#") ? h : "#" + h)).join(" ")}</p>
+          <p><b>쓰레드 방향</b> ${esc(d.threads_dir)}</p>
+          ${(d.scenes || []).map(c => `<p><b>장면 ${c.no} 프롬프트</b> ${cpBtn(c.prompt)}</p><div class="tpt">${esc(c.prompt)}</div>`).join("")}</details>
+        <div class="pla"><button class="go" data-bmreq="${i}" ${st ? "disabled" : ""}>${st ? "🎨 만들기 요청됨" : "🎨 이걸로 만들기 요청"}</button>${cpBtn(allP, "프롬프트 전체 복사")}<a href="https://higgsfield.ai" target="_blank" rel="noopener">힉스필드 열기 ↗</a></div>
+      </article>`; };
+    const orig = b => { const v = b.preview, u = b.url || "";
+      if (!v) return `<div class="bnopost"><b>${esc(b.name)}</b> <span class="note">${esc(b.what)}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">보러 가기 ↗</a>` : ""}</div>`;
+      return `<a class="op" href="${esc(u || "#")}" target="_blank" rel="noopener">
+        ${v.img ? `<div class="opi ${v.yt ? "yt" : ""}" style="background-image:url('${esc(v.img)}')">${v.yt ? "<span>▶</span>" : ""}</div>` : ""}
+        <div class="opb"><div class="oph"><b>${esc(b.name)}</b><span>${esc(v.site)}</span></div>
+        <p>${esc(v.text)}</p>
+        <div class="opm">${v.likes != null ? `❤️ ${num(v.likes)}` : ""}${v.replies != null ? ` · 💬 ${num(v.replies)}` : ""}${v.at ? ` · ${esc(v.at)}` : ""} <span>원본 보기 ↗</span></div></div></a>`; };
     const bd = OD.filter(d => (d.based_on || "브랜드 밈") === "브랜드 밈"), td = OD.filter(d => d.based_on === "오늘 트렌드");
     const rows = [];
     if (bmode === "brand") {
-      fmts.forEach(f => rows.push([`<div class="bmo"><div class="bmh"><h4>${esc(f.name)}</h4><span class="ht">${"🔥".repeat(f.heat)}</span><span class="k">우리와 맞음 ${"★".repeat(f.fit)}</span></div>
+      fmts.forEach(f => rows.push([`<div class="bmo"><div class="bmh"><h4>${esc(f.name)}</h4><span class="ht">${"🔥".repeat(f.heat)}</span></div>
           <p class="tw">${esc(f.how)}</p>
-          <details class="tmore"><summary>어디서 시작됐나 · 따라 할 틀 · 조심할 점</summary><p><b>시작</b> ${esc(f.origin)}</p><div class="tpl-box"><b>따라 할 틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div><p class="note">⏱ ${esc(f.fresh)}</p>${f.caution ? `<p class="cau">⚠️ ${esc(f.caution)}</p>` : ""}</details>
-          ${f.brands.length ? `<div class="bposts">${f.brands.map(brandPost).join("")}</div>` : `<div class="note">아직 확인한 브랜드 게시물이 없어요</div>`}</div>`,
+          <div class="tpl-box"><b>틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div>
+          ${f.brands.length ? `<div class="ops">${f.brands.map(orig).join("")}</div>` : `<div class="note">확인된 브랜드 게시물 없음</div>`}
+          <details class="tmore"><summary>어디서 시작됐나 · 타이밍 · 조심할 점</summary><p>${esc(f.origin)}</p><p class="note">⏱ ${esc(f.fresh)}</p>${f.caution ? `<p class="cau">⚠️ ${esc(f.caution)}</p>` : ""}</details></div>`,
         bd.filter(d => mine(d, f.name))]));
-      const used = new Set(rows.flatMap(r => r[1]));
-      const rest = bd.filter(d => !used.has(d)); if (rest.length) rows.push([`<div class="bmo"><h4>그 밖의 형식</h4></div>`, rest]);
+      const used = new Set(rows.flatMap(r => r[1])), rest = bd.filter(d => !used.has(d));
+      if (rest.length) rows.push([`<div class="bmo"><h4>그 밖의 형식</h4></div>`, rest]);
     } else {
-      const items = trend.items;
       const groups = [];
-      td.forEach(d => { const it = items.find(i => mine(d, i.title)); const g = groups.find(x => x.it === it); g ? g.ds.push(d) : groups.push({it, ds: [d]}); });
+      td.forEach(d => { const it = trend.items.find(i => mine(d, i.title)); const g = groups.find(x => x.it === it); g ? g.ds.push(d) : groups.push({it, ds: [d]}); });
       groups.forEach(({it, ds}) => { const v = it && ((it.media || {}).videos || [])[0];
         rows.push([it ? `<div class="bmo"><div class="bmh"><h4>${esc(it.title)}</h4><span class="ht">${"🔥".repeat(it.heat)}</span><span class="k">${esc(it.kind)}</span></div>
           ${v ? `<div class="tmed"><button class="tmv" data-yt="${esc(v.id)}" style="background-image:url('${esc(v.thumb)}')"><span>▶</span></button></div>` : ""}
           <p class="tw">${esc(it.what)}</p><p class="note">${esc(it.why_hot)}</p></div>` : `<div class="bmo"><h4>${esc(ds[0].format)}</h4></div>`, ds]); });
     }
-    $("tbody").innerHTML = subBar + (!fmts.length && !OD.length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : `
-      <div class="tfil">${[["brand", `🏷️ 브랜드들이 하는 밈 따라하기 ${bd.length}`], ["trend", `🔥 오늘 트렌드로 직접 만들기 ${td.length}`]].map(([k, l]) => `<button data-bmode="${k}" aria-pressed="${bmode === k}">${l}</button>`).join("")}</div>
+    $("tbody").innerHTML = subBar + (!fmts.length && !OD.length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : OLD ? `<div class="empty">기획안을 새로 만드는 중이에요… 몇 분 뒤 새로고침해 주세요</div>` : `
+      <div class="tfil">${[["brand", `🏷️ 브랜드들이 하는 밈 따라하기 ${bd.length}`], ["trend", `🔥 오늘 트렌드로 기획 ${td.length}`]].map(([k, l]) => `<button data-bmode="${k}" aria-pressed="${bmode === k}">${l}</button>`).join("")}
+        <span class="note">기획안만 드려요 · 그림은 ‘🎨 만들기 요청’ → Claude가 힉스필드로 생성</span></div>
       ${(BM.lessons || []).length ? `<details class="lessons"><summary><b>💡 교육 브랜드가 재밌게 퍼지는 법</b> (오늘 사례에서)</summary><ul>${BM.lessons.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}
-      <div class="bmgrid"><div class="tph2"><b>${bmode === "brand" ? "원본 — 브랜드들이 실제로 올린 것" : "원본 — 오늘의 트렌드"}</b><b>우리 스티디 버전</b></div>
-      ${rows.map(([l, ds]) => `<div class="bmrow"><div>${l}</div><div class="bmr">${ds.length ? ds.map(draftCard).join("") : `<div class="empty">이 원본으로 만든 초안이 아직 없어요</div>`}</div></div>`).join("")}</div>`);
-    if (document.querySelector("#tbody .twitter-tweet")) {
-      if (window.twttr && twttr.widgets) twttr.widgets.load($("tbody"));
-      else if (!document.getElementById("twjs")) { const sc = document.createElement("script"); sc.id = "twjs"; sc.async = true; sc.src = "https://platform.twitter.com/widgets.js"; document.head.appendChild(sc); }
-    }
+      <div class="bmgrid"><div class="tph2"><b>${bmode === "brand" ? "원본 — 브랜드들이 실제로 올린 것" : "원본 — 오늘의 트렌드"}</b><b>우리 스티디 기획안</b></div>
+      ${rows.map(([l, ds]) => `<div class="bmrow"><div>${l}</div><div class="bmr">${ds.length ? ds.map(plan).join("") : `<div class="empty">이 원본으로 만든 기획안이 아직 없어요</div>`}</div></div>`).join("")}</div>`);
     return;
   }
   if (tsub === "google") {
@@ -933,6 +942,8 @@ $("tbody").addEventListener("click", e => {
   const k = e.target.closest("button[data-tk]"); if (k) { tkind = k.dataset.tk; renderTrend(); return; }
   const sb = e.target.closest("button[data-tsub]"); if (sb) { tsub = sb.dataset.tsub; renderTrend(); return; }
   const bmb = e.target.closest("button[data-bmode]"); if (bmb) { bmode = bmb.dataset.bmode; renderTrend(); return; }
+  const bq = e.target.closest("button[data-bmreq]"); if (bq) { const i = +bq.dataset.bmreq, d = trend.our_drafts[i];
+    run("brand-make.yml", {file: tfile, idx: String(i), note: ""}, `기획안 만들기 요청: ${d.title}`, {trend: 1, bmk: tfile + ":" + i}); renderTrend(); return; }
   const y = e.target.closest("[data-yt]"); if (!y) return;
   const box = (y.closest(".tcard") || y.closest(".bmo") || y.parentElement).querySelector(".tmed") || y.parentElement;
   box.innerHTML = `<div class="tplay"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe></div><button class="tback" data-back>✕ 닫기</button>`;
@@ -966,7 +977,7 @@ async function loadThreads(f){
   thr = thfile ? await thget(thfile) : null;
   renderThreads();
 }
-const cpBtn = t => `<button class="cpy" data-copy="${esc(t)}">복사</button>`;
+const cpBtn = (t, l = "복사") => `<button class="cpy" data-copy="${esc(t)}">${esc(l)}</button>`;
 let thsub = "refs";
 const thEdit = JSON.parse(localStorage.getItem("s365_thedit") || "{}");
 const saveThEdit = () => localStorage.setItem("s365_thedit", JSON.stringify(thEdit));
@@ -1058,8 +1069,8 @@ $("thgo").addEventListener("click", () => { run("threads-research.yml", {date: "
 document.addEventListener("click", async e => {
   const go = e.target.closest("[data-go]"); if (go) { e.preventDefault(); showPage(go.dataset.go); window.scrollTo(0, 0); return; }
   const b = e.target.closest("button[data-copy]"); if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "복사됨"; } catch { b.textContent = "직접 복사"; }
-  setTimeout(() => b.textContent = "복사", 1500);
+  const l0 = b.textContent; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "복사됨"; } catch { b.textContent = "직접 복사"; }
+  setTimeout(() => b.textContent = l0, 1500);
 });
 loadThreads();
 
