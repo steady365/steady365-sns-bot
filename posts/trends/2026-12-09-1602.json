@@ -1,0 +1,527 @@
+{
+ "summary": "AI 번역 논란(글항아리)과 AI 암호 보안 이슈가 구글 트렌드 상위권이고, SNS에서는 '산타 카리나 테스트'와 지수 '라우럴' 밈이 뜨거워요. 틱톡 연말 결산까지 겹친 결산 시즌이에요.",
+ "items": [
+  {
+   "title": "산타 카리나 테스트",
+   "kind": "밈",
+   "what": "에스파 카리나가 11월 28~29일 데뷔 6주년 팬미팅 크리스마스 무대에서 빨간 산타 드레스를 입은 직캠이 조회수 950만 회를 기록했어요. 이 영상이 아내·여자친구가 \"산타 카리나 봤어?\"라고 묻고 상대가 거짓말하는지 솔직한지 보는 '테스트' 밈으로 번졌어요.",
+   "why_hot": "팬미팅 직캠이 숏폼을 거쳐 커뮤니티의 커플 반응 테스트로 퍼졌어요. 베트남 브랜드 캐시 아틀리에가 의상을 예약 판매한다는 소식과 '17만 원' 가격 기사로 2차 화제가 됐어요.",
+   "where": "SNS 숏폼, 커뮤니티",
+   "when": "11월 말 팬미팅 이후",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.twig24.com/news/entertainments/celebrity/2026/12/08/20261208500103",
+     "site": "twig24.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.hankyung.com/article/2026120115517",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.sportsseoul.com/news/read/1654513",
+     "site": "sportsseoul.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "산타 카리나 테스트 영어 버전 — 토끼가 \"Did you see Santa Karina?\" 묻고 거북이가 \"Who's that?\" \"Never heard of her\"로 둘러대는 릴스"
+    },
+    {
+     "slot": "일본어",
+     "idea": "「サンタのカリナ見た？」에 대답하기 — 둘러대기 vs 솔직하게 일본어 표현 비교 캐러셀"
+    },
+    {
+     "slot": "중국어",
+     "idea": "\"你看到圣诞老人Karina了吗?\" — 당황했을 때 쓰는 중국어 둘러대기 표현"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "카리나 사진·영상 사용 금지. 의상이나 몸매가 아닌 '테스트 형식'만 빌려 쓰세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳"
+  },
+  {
+   "title": "글항아리 AI 딸깍 번역",
+   "kind": "경제·AI",
+   "what": "출판사 글항아리가 『분열하는 미국』을 AI로 번역하고 가상 인물을 번역가로 표기한 사실이 드러났어요. 출판사는 사과하고 판매를 중단한 뒤 재번역하며, 앞으로 번역에 AI를 쓰지 않겠다고 밝혔어요.",
+   "why_hot": "2026년 유행어 'AI 딸깍(클릭 한 번으로 끝)'과 겹쳐 \"터질 게 터졌다\"는 반응이 커뮤니티로 퍼지고 있어요. 구글 트렌드 2위예요.",
+   "where": "언론 보도, 커뮤니티",
+   "when": "오늘(12월 9일) 보도",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.munhwa.com/article/11637367",
+     "site": "munhwa.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.hankyung.com/article/202612098448i",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://biz.heraldcorp.com/article/10964379",
+     "site": "biz.heraldcorp.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "AI 번역 vs 사람 번역, 어디가 다를까? — 같은 영어 문장 직역 vs 자연스러운 번역 비교 캐러셀"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "토끼 \"딸깍이면 되잖아?\" vs 거북이 \"검증은 꾸준함이 필요해\" — 글항아리 AI 번역 논란 정리 + 쓰레드 질문 \"번역서에 AI 표기해야 할까?\""
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 2,
+     "title": "글 항아리",
+     "detail": "검색 1000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "가상 번역가 이름은 쓰지 마세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "지수 '라우럴' (Louder)",
+   "kind": "유행어",
+   "what": "SBS 예능 '비서진'에서 지수가 손을 귀에 대고 외친 \"Louder\"가 '라우럴'로 들려 밈이 됐어요. 방송 편집본에도 이 장면이 들어갔고 김광규가 \"라우럴?\"이라고 되묻기도 해요.",
+   "why_hot": "11월 중순 SNS 유행어가 됐고, 밈 사전 사이트에 따르면 넷플릭스 코리아 계정도 동참했어요.",
+   "where": "SNS, 예능 방송",
+   "when": "11월 중순부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.radiokorea.com/news/article.php?uid=510949",
+     "site": "radiokorea.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.instablank.com/meme?q=2026%EB%B0%88",
+     "site": "instablank.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "라우럴 아니고 라우더! — 거북이가 Louder / Loud / Aloud 발음 교정 릴스, 댓글 \"여러분 귀엔 뭐로 들려요?\""
+    },
+    {
+     "slot": "일본어",
+     "idea": "응원할 때 「もっと大きく！」 — 콘서트 응원 일본어"
+    },
+    {
+     "slot": "중국어",
+     "idea": "\"大声一点！\" — 'Say it louder!' 중국어로 말하기"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "언론 기사는 1곳만 확인됐어요. 지수 사진·방송 영상 사용 금지. 김광규의 오늘 검색량은 이 밈과 무관해요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "앤트로픽, 클로드 활용 암호 해독 연구 금지",
+   "kind": "경제·AI",
+   "what": "로이터·테크크런치 보도에 따르면 앤트로픽이 자사 AI 모델로 암호 해독 기법을 개발하는 것을 금지했어요. 앤트로픽은 10월 AI 연구에서 타원곡선 암호(ECC) 취약점을 발견했고 오픈AI도 11월 이를 재현한 것으로 알려졌어요.",
+   "why_hot": "'비트코인 흔든 AI'라는 기사 제목이 나올 만큼 화제고, '타원곡선 암호'가 구글 트렌드 10위예요.",
+   "where": "언론 보도",
+   "when": "12월 8일(현지시간) 보도",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://zdnet.co.kr/view/?no=20261209070027",
+     "site": "zdnet.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.kmib.co.kr/article/20261209500072",
+     "site": "kmib.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=721560",
+     "site": "digitaltoday.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "타원곡선 암호, 토끼가 30초 만에 설명해 줌 — 앤트로픽 암호 연구 금지 릴스"
+    },
+    {
+     "slot": "영어",
+     "idea": "AI 보안 뉴스 영어 단어 카드 — cryptography, elliptic curve, quantum-resistant, safeguard"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 10,
+     "title": "타원곡선 암호",
+     "detail": "검색 500+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "'암호 다 뚫림' 같은 과장·공포 마케팅은 피하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "메리츠증권, 삼성SDS 목표가 상향",
+   "kind": "경제·AI",
+   "what": "메리츠증권이 12월 8일 삼성SDS 목표주가를 29만 원에서 32만 원으로 올리고 '매수' 의견을 유지했어요. AI발 해킹 위협이 기업의 AI 전환(AX)을 앞당긴다는 논리예요.",
+   "why_hot": "삼성SDS가 오픈AI·구글·앤트로픽과 보안 제휴를 맺은 점이 근거로 제시됐고, 구글 트렌드 8위에 올랐어요.",
+   "where": "경제 언론",
+   "when": "12월 8일",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.ajunews.com/view/20261208080059156",
+     "site": "ajunews.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.ket.kr/news/article.html?no=42611",
+     "site": "ket.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "http://www.press9.kr/news/articleView.html?idxno=87841",
+     "site": "press9.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "AI 해킹 공포 → 보안주 주목 — 앤트로픽 이슈와 묶은 캐러셀"
+    },
+    {
+     "slot": "영어",
+     "idea": "목표주가는 영어로? — target price, AX 등 증권 뉴스 용어 사전"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 8,
+     "title": "삼성sds",
+     "detail": "검색 2000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "\"투자 권유 아님\"을 꼭 표기하세요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 4곳 (언론 1곳) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "베트남 하노이 '트럼프타워' 추진",
+   "kind": "경제·AI",
+   "what": "NYT 보도에 따르면 베트남이 하노이 서호 일대에 약 1조2141억 원을 들여 '외교단지 트럼프타워' 개발을 추진해요. 베트남 당국자들은 관세 협상을 유리하게 하려는 노력이라고 인정했어요.",
+   "why_hot": "관세 협상과 맞물린 이례적 개발 계획이라 주목받으며 구글 트렌드 4위에 올랐어요.",
+   "where": "언론 보도",
+   "when": "12월 8일 보도",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/202612098516i",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://m.news.nate.com/view/20261208n18099",
+     "site": "m.news.nate.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "영어 헤드라인 읽기 — 'Vietnam unveils plan for Trump Tower' 속 unveil, tariff, negotiate"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "이번 주 베트남이 두 번 검색된 이유 — 트럼프타워와 카리나 의상 브랜드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 4,
+     "title": "베트남",
+     "detail": "검색 200+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "'무역 합의 완료' 기사는 원문 미확인이라 '타워 추진'까지만 쓰세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음"
+  },
+  {
+   "title": "투어스 'OVERDRIVE' 앙탈 챌린지",
+   "kind": "챌린지",
+   "what": "후렴에 맞춰 어깨를 장난스럽게 흔드는 쉬운 동작의 챌린지예요. 시상식 무대에서 패러디될 만큼 퍼졌어요.",
+   "why_hot": "챌린지가 음원 차트 역주행으로 이어졌고 틱톡 연말 결산 국내 인기곡 6위에 올랐어요.",
+   "where": "틱톡, 숏폼",
+   "when": "2026년 연중, 연말 결산에서 재조명",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.econovill.com/news/articleView.html?idxno=759779",
+     "site": "econovill.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.ittimes.com/news/articleView.html?idxno=88369",
+     "site": "ittimes.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "앙탈 단어 암기 챌린지 — 토끼가 어깨를 흔들 때마다 영단어가 하나씩 뜨는 릴스"
+    },
+    {
+     "slot": "일본어",
+     "idea": "앙탈 챌린지로 일본어 단어 외우기 릴스"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "음원은 플랫폼 음원 라이브러리에 있는 경우에만 사용하세요. 아티스트 사진·영상 사용 금지.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  },
+  {
+   "title": "이어 온 틱톡 2026 (mosi mosi?)",
+   "kind": "노래·춤",
+   "what": "틱톡이 12월 7일 연말 결산을 발표했어요. 국내 인기곡 1위는 코르티스 'REDRED', 트렌드 1위는 두바이 쫀득 쿠키, TV·영화 1위는 넷플릭스 '참교육'이고, 일본 크리에이터 사사네의 'mosi mosi?'가 국내 4위에 올랐어요.",
+   "why_hot": "연말 결산 발표로, 전화 거는 손동작 안무로 퍼진 일본 곡이 국내 상위권에 든 점이 눈에 띄어요.",
+   "where": "틱톡",
+   "when": "12월 7일 발표",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://www.econovill.com/news/articleView.html?idxno=759779",
+     "site": "econovill.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.ittimes.com/news/articleView.html?idxno=88369",
+     "site": "ittimes.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.venturesquare.net/1134795",
+     "site": "venturesquare.net",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "일본어",
+     "idea": "もしもし는 왜 두 번 말할까? — 전화 일본어 표현 5개 캐러셀"
+    },
+    {
+     "slot": "영어",
+     "idea": "올해 틱톡 유행어를 영어로 하면? — Dubai chewy cookie 등 결산 캐러셀"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "1년 결산이라 지금 막 뜨는 밈이 아닌 '연말 결산 포맷'으로 쓰세요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 기사 없음) — 한 번 더 확인 추천"
+  }
+ ],
+ "charts": {
+  "google": [
+   {
+    "rank": 1,
+    "title": "황정민",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "잠정조치 기간에 또‥'황정민 스토킹' 40대 여성 구속",
+      "url": "https://imnews.imbc.com/news/2026/society/article/6872074_36918.html",
+      "source": "MBC 뉴스"
+     },
+     {
+      "title": "잠정조치 받고도 배우 황정민 협박성 게시글 40대 구속",
+      "url": "https://www.hani.co.kr/arti/area/capital/1291196.html",
+      "source": "한겨레"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "title": "글 항아리",
+    "traffic": "1000+",
+    "news": [
+     {
+      "title": "[단독] AI로 ‘딸깍 번역’, 김○○ 가짜 번역가…저자도 몰랐다",
+      "url": "https://www.hani.co.kr/arti/society/labor/1291141.html",
+      "source": "한겨레"
+     },
+     {
+      "title": "경영 전공한 번역가 '김주헌'? 알고 보니 가상 인물…AI 번역 논란",
+      "url": "https://www.mt.co.kr/culture/2026/12/09/2026120915123791366",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "title": "손빈",
+    "traffic": "100+",
+    "news": [
+     {
+      "title": "손빈아, '트롯스타' 11월 월간·49주차 주간 랭킹 동시 1위",
+      "url": "https://www.slist.kr/news/articleView.html?idxno=788436",
+      "source": "싱글리스트"
+     },
+     {
+      "title": "김용빈·손빈아, MBC드라마넷 ‘꽃미남 트롯여행’으로 의기투합",
+      "url": "https://www.munhwa.com/article/11637001",
+      "source": "문화일보"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "title": "베트남",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "Vietnam Says US Trade Deal Done Days After Unveiling Trump Tower",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/vietnam-says-us-trade-deal-done-days-after-unveiling-trump-tower",
+      "source": "Bloomberg"
+     },
+     {
+      "title": "Vietnam unveils plan for 86-story Trump Tower in Hanoi as it negotiates deal to reduce trade tariffs",
+      "url": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+      "source": "CBS News"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "title": "이혜숙",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "“아줌마가 막아줄게”…이혜숙, 성범죄 위기 여중생 구해",
+      "url": "https://www.donga.com/news/Society/article/all/20261209/135167747/2",
+      "source": "동아일보"
+     },
+     {
+      "title": "\"길 막아줄게\" 성범죄 위기 여중생 구한 여배우...20년만 미담 공개",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120906381621427",
+      "source": "머니투데이"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "title": "부총리",
+    "traffic": "200+",
+    "news": [
+     {
+      "title": "대외경제·비상경제 장관회의",
+      "url": "https://www.newsis.com/view/NISI20261209_0021561085",
+      "source": "뉴시스"
+     },
+     {
+      "title": "이형일 \"유가연동보조금 내년 3월 말까지 연장‥민생 안정·양극화 대응에 집중\"",
+      "url": "https://imnews.imbc.com/news/2026/econo/article/6872038_36932.html",
+      "source": "MBC 뉴스"
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "title": "김광규",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "김광규, 30년 된 연희동 집 싹 고쳤다...\"모델하우스 같아\" 만족",
+      "url": "https://www.mt.co.kr/entertainment/2026/12/09/2026120905390216605",
+      "source": "머니투데이"
+     },
+     {
+      "title": "\"심고 싶어도 못 심는다\"…김광규, '모발이식 포기' 이유 밝혔다",
+      "url": "https://www.newsis.com/view/NISX20261208_0003901049",
+      "source": "뉴시스"
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "title": "삼성sds",
+    "traffic": "2000+",
+    "news": [
+     {
+      "title": "메리츠증권, 삼성SDS 목표가↑…\"AI발 보안 위협이 AX 촉진\"",
+      "url": "https://www.yna.co.kr/view/AKR20261208033500008",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "AI發 해킹 위협 급증에… 삼성SDS·LG CNS 양자 사업 주목",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448491",
+      "source": "연합인포맥스"
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "title": "상속",
+    "traffic": "10000+",
+    "news": [
+     {
+      "title": "“부모님 집 물려받아 좋겠다” 했더니…3명 중 1명은 50대, 경기도 증가폭 최대",
+      "url": "https://www.mk.co.kr/news/realestate/12229653",
+      "source": "매일경제"
+     },
+     {
+      "title": "대구 부동산 상속인 넷 중 셋 50세 이상…달서구 '최다'",
+      "url": "https://www.news1.kr/local/daegu-gyeongbuk/6381284",
+      "source": "뉴스1"
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "title": "타원곡선 암호",
+    "traffic": "500+",
+    "news": [
+     {
+      "title": "앤트로픽, 클로드 활용한 현행 암호 공격 연구 금지",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147869",
+      "source": "보안뉴스"
+     },
+     {
+      "title": "NSA \"외국 정보기관, 오픈AI·앤트로픽 정조준\"…감속 요청설은 부인",
+      "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=03516166645676880",
+      "source": "마켓인"
+     }
+    ]
+   }
+  ],
+  "youtube": []
+ },
+ "date": "2026-12-09",
+ "at": "12-09 16:02"
+}
