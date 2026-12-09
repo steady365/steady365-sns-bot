@@ -203,6 +203,17 @@ details.legend summary{font-weight:700;min-height:28px}
 .tps{margin-top:8px;font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center}.tpw{margin-top:6px;font-size:13px}
 .than{margin:8px 16px 16px;border:1px solid var(--line);border-radius:14px}.than>summary{cursor:pointer;font-weight:800;padding:12px 14px}
 @media(max-width:900px){.tph{display:none}.tpr{grid-template-columns:1fr}}
+.tcard.bm .tcb{gap:6px}.tpl-box{background:var(--panel);border-radius:10px;padding:8px 10px;font-size:14px}.tpl-box div{white-space:pre-wrap;margin-top:4px}
+.bms{font-size:13px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:6px}
+.lessons{margin:4px 16px 0;padding:12px 16px;border-radius:14px;background:light-dark(#eef6ff,#14202e);font-size:14px}.lessons ul{margin:6px 0 0;padding-left:20px}
+.tgrid.od{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mc{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 16px;gap:2px;font-size:13px;line-height:1.5;position:relative;overflow:hidden}
+.mc p{margin:0}.mc b{font-weight:900}.mc p:first-child{font-size:20px;font-weight:900;margin-bottom:8px}
+.mc.black{background:#0b0b0c;color:#fff}.mc.white{background:#fff;color:#17171a;border-bottom:1px solid var(--line)}.mc.yellow{background:#ffe14d;color:#17171a}
+.mc.memo{background:#fff8c6;color:#333;text-align:left;align-items:flex-start;font-family:ui-monospace,monospace}
+.mc.news{background:#fff;color:#111;justify-content:flex-start;padding-top:0}.mc.news .brk{align-self:stretch;background:#d11;color:#fff;font-weight:900;padding:6px;margin:0 -16px 12px}
+.mc.kakao{background:#b2c7da;justify-content:flex-start;align-items:stretch;gap:8px;text-align:left}.bub{background:#fff;border-radius:12px;padding:6px 10px;max-width:80%;font-size:13px}.bub.r{background:#ffeb33;align-self:flex-end}
+.mlogo{position:absolute;bottom:10px;font-size:11px;font-weight:900;opacity:.6;letter-spacing:.08em}
 .tsub{display:flex;gap:4px;padding:0 16px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
 .tsub button{border:0;background:none;color:var(--sub);font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tsub button[aria-pressed=true]{background:var(--y);color:#17171a}.tsub small{opacity:.65}
@@ -798,8 +809,38 @@ function renderTrend(){
     + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
   const ch = trend.charts || {}, G = ch.google || [], Y = ch.youtube || [];
   const ytid = v => v.id || ((v.url || "").match(/v=([\w-]{11})/) || [])[1];
-  const subs = [["meme", `🔥 오늘 트렌드·밈 <small>${trend.items.length}</small>`], ["google", `📈 구글 급상승 검색어 <small>${G.length}</small>`], ["yt", `▶ 유튜브 인기 급상승 <small>${Y.length}</small>`]];
+  const BM = trend.brand_memes || {}, OD = trend.our_drafts || [];
+  const subs = [["meme", `🔥 오늘 트렌드·밈 <small>${trend.items.length}</small>`], ["brand", `🏷️ 브랜드 밈 따라하기 <small>${(BM.formats || []).length}</small>`], ["google", `📈 구글 급상승 검색어 <small>${G.length}</small>`], ["yt", `▶ 유튜브 인기 급상승 <small>${Y.length}</small>`]];
   const subBar = `<div class="tsub">${subs.map(([k, l]) => `<button data-tsub="${k}" aria-pressed="${tsub === k}">${l}</button>`).join("")}</div>`;
+  if (tsub === "brand") {
+    const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const card = d => d.card_style === "카톡 대화"
+      ? `<div class="mc kakao">${d.card.map((l, i) => `<div class="bub ${i % 2 ? "r" : ""}">${bold(l)}</div>`).join("")}</div>`
+      : `<div class="mc ${({"검정 공지": "black", "흰 공지": "white", "노랑 브랜드": "yellow", "뉴스 속보": "news", "메모장": "memo"})[d.card_style] || "black"}">${d.card_style === "뉴스 속보" ? `<div class="brk">속보</div>` : ""}${d.card.map(l => `<p>${bold(l)}</p>`).join("")}<div class="mlogo">🐢 STEADY365</div></div>`;
+    $("tbody").innerHTML = subBar + (!(BM.formats || []).length ? `<div class="empty">브랜드 밈은 다음 트렌드부터 나와요 (매일 아침 6시 30분)</div>` : `
+      <h3 class="sh">🏷️ 브랜드들이 지금 따라 하는 밈 형식 <small class="note">하나의 틀을 여러 브랜드가 자기 이야기로 바꿔 올리는 것</small></h3>
+      <div class="tgrid">${BM.formats.map(f => `<article class="tcard bm"><div class="tcb">
+        <h4>${esc(f.name)}</h4>
+        <div class="tmeta"><span class="ht">${"🔥".repeat(f.heat)}</span><span class="k">우리와 맞음 ${"★".repeat(f.fit)}${"☆".repeat(5 - f.fit)}</span></div>
+        <p class="tw"><b>시작</b> ${esc(f.origin)}</p><p class="tw"><b>방식</b> ${esc(f.how)}</p>
+        <div class="tpl-box"><b>따라 할 틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div>
+        <div class="note">⏱ ${esc(f.fresh)}</div>
+        ${f.brands.length ? `<div class="bms"><b>이미 한 곳</b>${f.brands.map(b => `<div>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>` : `<b>${esc(b.name)}</b>`} <span class="note">${esc(b.what)}</span></div>`).join("")}</div>` : ""}
+        ${f.caution ? `<div class="cau">⚠️ ${esc(f.caution)}</div>` : ""}
+      </div></article>`).join("")}</div>
+      ${(BM.lessons || []).length ? `<div class="lessons"><b>💡 교육 브랜드가 재밌게 퍼지는 법 (오늘 사례에서)</b><ul>${BM.lessons.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
+      <h3 class="sh">🐢 우리 스티디 초안 ${OD.length}개 <small class="note">바로 올릴 수 있게 완성한 글 · 마음에 드는 걸 말씀해 주시면 인스타 시안으로 만들어요</small></h3>
+      <div class="tgrid od">${OD.map(d => `<article class="tcard">${card(d)}<div class="tcb">
+        <h4>${esc(d.title)}</h4>
+        <div class="tmeta"><span class="chit">${esc(d.slot)}</span><span class="k">${esc(d.kind)}</span><span class="k">${esc(d.format)}</span></div>
+        <div class="tidea"><b>📚 배울 거리</b><div>${esc(d.lesson)}</div><b>🚀 왜 퍼질까</b><div>${esc(d.why_viral)}</div></div>
+        <div class="note">🛠 ${esc(d.effort)}</div>
+        <details class="tmore"><summary>인스타 캡션 · 쓰레드 글 보기</summary>
+          <p><b>인스타 캡션</b> ${cpBtn(d.caption)}</p><div class="tpt">${esc(d.caption)}</div>
+          <p><b>쓰레드</b> ${cpBtn(d.threads)}</p><div class="tpt">${esc(d.threads)}</div></details>
+      </div></article>`).join("")}</div>`);
+    return;
+  }
   if (tsub === "google") {
     $("tbody").innerHTML = subBar + (!G.length ? `<div class="empty">구글 트렌드를 못 가져왔어요</div>` : `<p class="note thsrc">지금 한국에서 검색이 갑자기 늘어난 검색어예요 (구글 트렌드 공식). 숫자는 대략의 검색 수.</p>
       <div class="tgrid">${G.map(g => `<article class="tcard">

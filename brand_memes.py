@@ -38,13 +38,13 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                               "origin": {"type": "string", "description": "어디서 시작됐나 (원래 밈·사건)"},
                               "how": {"type": "string", "description": "브랜드들이 어떻게 하나 (화면·글 구성)"},
                               "template": {"type": "string", "description": "따라 할 수 있는 틀 ([브랜드], [이유] 같은 빈칸 포함)"},
-                              "heat": {"type": "integer", "minimum": 1, "maximum": 5},
+                              "heat": {"type": "integer", "description": "1~5"},
                               "fresh": {"type": "string", "description": "언제부터 / 지금 따라 해도 늦지 않았나"},
                               "brands": {"type": "array", "description": "이미 한 브랜드·기관 (실제로 확인한 것만, 링크 있으면)",
                                          "items": {"type": "object", "additionalProperties": False, "required": ["name", "what", "url"],
                                                    "properties": {"name": {"type": "string"}, "what": {"type": "string", "description": "어떻게 했나 한 줄 + 반응(알면)"},
                                                                   "url": {"type": "string", "description": "게시물·기사 링크 (모르면 빈 문자열)"}}}},
-                              "fit": {"type": "integer", "minimum": 1, "maximum": 5, "description": "교육 브랜드 스티디365에 맞는 정도"},
+                              "fit": {"type": "integer", "description": "교육 브랜드 스티디365에 맞는 정도 1~5"},
                               "caution": {"type": "string", "description": "조심할 점 (저작권·초상권·논란 등, 없으면 빈 문자열)"}}}},
     "drafts": {"type": "array", "description": "스티디365 바이럴 초안 8~12개. 위 형식과 오늘 트렌드를 활용, 서로 다른 형식으로",
                "items": {"type": "object", "additionalProperties": False,
@@ -96,6 +96,8 @@ def run(day: date, trend_items: list[dict]) -> dict:
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))
     for d in out["drafts"]:
         d["threads"] = d["threads"][:500]
+    for f in out["formats"]:
+        f["heat"], f["fit"] = max(1, min(5, f["heat"])), max(1, min(5, f["fit"]))
     out["formats"].sort(key=lambda f: -f["heat"])
     out["notes"] = notes
     print(f"브랜드 밈 형식 {len(out['formats'])}개 · 우리 초안 {len(out['drafts'])}개: " + ", ".join(f["name"] for f in out["formats"]))
