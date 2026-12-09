@@ -36,8 +36,10 @@ POOL = DIR / "pool.json"
 MODEL = "claude-opus-5-5"
 KST = timezone(timedelta(hours=9))
 GROUPS = ["영어", "일본어", "중국어", "뉴스"]
-TOP_LIKES = int(os.environ.get("TOP_LIKES", 1000))  # 이 이상을 먼저
-MIN_LIKES = int(os.environ.get("MIN_LIKES", 100))   # 모자라면 여기까지 채움, 이보다 적으면 뺌
+FIND_GROUPS = GROUPS + ["일반"]  # 일반 = 분야는 달라도 1만+ 터진 글 (모양만 빌려 옴)
+TOP_LIKES = int(os.environ.get("TOP_LIKES", 10000))  # 이 이상을 먼저 (인스타와 같은 기준)
+MIN_LIKES = int(os.environ.get("MIN_LIKES", 1000))   # 모자라면 여기까지 채움, 이보다 적으면 뺌
+TOTAL = 12
 PER_GROUP = 3
 ABOUT = ("스티디365는 한국인 대상 외국어(영어·일본어·중국어) 학습 + 오늘의 경제·AI 뉴스 계정. "
          "캐릭터는 거북이(꾸준함)와 토끼(호기심). 쓰레드 글은 500자 이하.")
@@ -85,7 +87,7 @@ def read_post(url: str) -> dict | None:
 
 FIND_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["posts"], "properties": {"posts": {
     "type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["url", "group"],
-                               "properties": {"url": {"type": "string"}, "group": {"type": "string", "enum": GROUPS}}}}}}
+                               "properties": {"url": {"type": "string"}, "group": {"type": "string", "enum": FIND_GROUPS}}}}}}
 
 
 def find_urls(day: date, known: set[str]) -> list[dict]:
@@ -93,13 +95,16 @@ def find_urls(day: date, known: set[str]) -> list[dict]:
     client = anthropic.Anthropic()
     msgs = [{"role": "user", "content": (
         f"오늘은 {day}. 한국어 쓰레드(threads.com)에서 반응이 좋은(좋아요·답글이 많은) 공개 글 주소를 최대한 많이 찾아 주세요. "
-        "분야: 영어 공부·영어 표현 / 일본어 공부 / 중국어 공부 / 경제·재테크·AI 뉴스 해설. 분야마다 15개 이상이 목표. "
+        "목표는 좋아요 1만 개 이상 크게 터진 글이에요. 두 갈래로 찾으세요.\n"
+        "(1) 우리 분야: 영어 공부·영어 표현 / 일본어 공부 / 중국어 공부 / 경제·재테크·AI 뉴스 해설 (group은 영어·일본어·중국어·뉴스). 분야마다 15개 이상.\n"
+        "(2) 분야 상관없이 한국 쓰레드에서 크게 터진 글 (group은 '일반'): 기사 '스레드에서 화제', '스레드 좋아요 만 개', '쓰레드 난리 난 글', "
+        "뉴스레터·블로그의 '인기 쓰레드 모음', '스레드 최고 조회수 TOP', 커뮤니티에 퍼진 '쓰레드 캡처' 글 속 원글 링크. 30개 이상.\n"
         "web_search로 'site:threads.com 영어표현', 'site:threads.com 영어공부 꿀팁', 'site:threads.com 일본어 표현', "
         "'site:threads.com 중국어 공부', 'site:threads.com 경제뉴스 요약', 'site:threads.com 재테크', 'site:threads.com AI 뉴스' "
         "처럼 여러 번 검색하고, 쓰레드 인기 글을 모은 기사·블로그도 찾아 그 안의 쓰레드 링크를 쓰세요. "
         "주소는 https://www.threads.com/@아이디/post/코드 모양만, 실제로 검색 결과에서 본 것만 적으세요(지어내지 말 것). "
         f"이미 아는 글은 빼세요: {', '.join(sorted(known)[:150]) or '(없음)'}")}]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30}]
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 40}]
     for _ in range(6):
         resp = _final(client, model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
                                     output_config={"effort": "medium"}, tools=tools, messages=msgs)
@@ -140,7 +145,7 @@ def grow_pool(day: date) -> dict:
             continue
         p = read_post(f["url"])
         if p:
-            p["group"] = f["group"] if f["group"] in GROUPS else (guess_group(p["text"]) or "뉴스")
+            p["group"] = f["group"] if f["group"] in FIND_GROUPS else (guess_group(p["text"]) or "일반")
             p["found"] = day.isoformat()
             pool[p["id"]] = p
     # 오래된 글은 좋아요 다시 읽기 (하루 30개)
@@ -162,19 +167,23 @@ def pick(pool: dict, day: date) -> list[dict]:
     for f in sorted((DIR / "refs").glob("20*.json"))[-14:]:  # 최근 2주에 쓴 글은 다시 안 고름
         if f.stem != day.isoformat():
             used |= {r["id"] for r in json.loads(f.read_text(encoding="utf-8"))["refs"]}
-    out = []
-    for g in GROUPS:
-        cand = [p for p in pool.values() if p["group"] == g and p["id"] not in used and p["likes"] >= MIN_LIKES]
-        cand.sort(key=lambda p: (p["likes"] < TOP_LIKES, -(p["likes"] + 3 * p["replies"] + 5 * p["reposts"])))
-        out += cand[:PER_GROUP]
+    cand = [p for p in pool.values() if p["id"] not in used and p["likes"] >= MIN_LIKES]
+    # 1만+ 먼저 → 같은 줄에선 우리 분야 먼저 → 반응 큰 순
+    cand.sort(key=lambda p: (p["likes"] < TOP_LIKES, p["group"] == "일반", -(p["likes"] + 3 * p["replies"] + 5 * p["reposts"])))
+    out, n = [], {}
+    for p in cand:
+        cap = 6 if p["group"] == "일반" else PER_GROUP
+        if n.get(p["group"], 0) < cap and len(out) < TOTAL:
+            out.append(p); n[p["group"]] = n.get(p["group"], 0) + 1
     return out
 
 
 DRAFT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["drafts"], "properties": {"drafts": {
     "type": "array", "items": {"type": "object", "additionalProperties": False,
-                               "required": ["ref_id", "shape", "why", "text", "borrowed"],
+                               "required": ["ref_id", "slot", "shape", "why", "text", "borrowed"],
                                "properties": {
                                    "ref_id": {"type": "string"},
+                                   "slot": {"type": "string", "enum": GROUPS, "description": "우리 초안 분야. 원본이 우리 분야면 같게, '일반'이면 가장 어울리는 분야"},
                                    "shape": {"type": "string", "description": "원본 글 모양 한 줄 (예: '공감 첫 줄 → 번호 3개 → 질문으로 끝')"},
                                    "why": {"type": "string", "description": "원본이 잘 터진 이유 한 줄"},
                                    "text": {"type": "string", "description": "우리 쓰레드 글 (500자 이하, 원본과 같은 모양·길이·줄바꿈 리듬, 내용은 새로)"},
@@ -190,6 +199,7 @@ def drafts(refs: list[dict], trend: dict | None) -> dict:
         messages=[{"role": "user", "content": (
             "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
             "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
+            "- 분야가 '일반'인 원본(다른 주제로 크게 터진 글)은 모양만 빌리고, 영어·일본어·중국어·뉴스 중 가장 잘 어울리는 분야를 골라 slot에 적고 그 분야로 쓰세요.\n"
             "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
             "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
             f"- 500자 이하.\n\n{ABOUT}\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}")}],)
@@ -206,7 +216,7 @@ def main():
     for r in refs:
         d = ds.get(r["id"]) or {}
         r["draft"] = {**d, "text": (d.get("text") or "")[:500]}
-        r["tier"] = "1만+" if r["likes"] >= 10000 else "1천+" if r["likes"] >= 1000 else f"{MIN_LIKES}+"
+        r["tier"] = "1만+" if r["likes"] >= 10000 else "1천+" if r["likes"] >= 1000 else f"{MIN_LIKES:,}+"
     (DIR / "refs").mkdir(parents=True, exist_ok=True)
     out = {"date": day.isoformat(), "at": datetime.now(KST).strftime("%m-%d %H:%M"), "rule": {"top": TOP_LIKES, "min": MIN_LIKES},
            "pool": len(pool), "refs": refs}
