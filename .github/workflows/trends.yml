@@ -1,0 +1,35 @@
+name: 🔥 오늘의 트렌드·밈 (웹에서 찾기, 게시 안 함)
+run-name: 트렌드 ${{ inputs.date }} ${{ inputs.key }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "대시보드 작업 번호", required: false, default: ""}
+      date: {description: "날짜 (비우면 오늘)", required: false, default: ""}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 웹에서 트렌드 찾기 + 우리 아이디어
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          D: ${{ inputs.date }}
+        run: python trends.py "$D"
+      - name: 저장
+        env:
+          M: "trends: ${{ inputs.date }}"
+        run: bash save.sh "$M" posts/trends

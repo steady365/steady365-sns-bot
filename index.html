@@ -158,6 +158,17 @@ details.legend summary{font-weight:700;min-height:28px}
 .dh b{font-size:16px}.dst{margin-left:auto;font-weight:800;font-size:13px;background:#fff;border-radius:999px;padding:2px 10px}
 .dst.ed{background:#ff5722;color:#fff}.dst.ok{background:#d7f5e1;color:#0f6b35}
 .dc.editing .dh{background:#ff5722;color:#fff}
+.trend{margin:12px 0 0;border:1px solid var(--line);border-radius:18px;background:light-dark(#fff4ef,#2a1a14)}
+.trend>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;cursor:pointer;list-style:none}.trend>summary::-webkit-details-marker{display:none}
+.trend>summary b{font-size:17px}.trend>summary .note{flex:1;min-width:200px}
+.tgo{border:1px solid var(--o);background:var(--bg);color:var(--o);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.tgo:disabled{opacity:.6;cursor:default}
+.tchips{display:flex;gap:6px;flex-wrap:wrap;width:100%}.tchips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;padding:0 14px 14px}
+.ti2{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ti2 h4{margin:0;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ti2 .k{font-size:12px;background:#17171a;color:var(--y);border-radius:999px;padding:1px 8px}
+.ti2 .ht{margin-left:auto;font-size:13px}.ti2 .wh{color:var(--sub);font-size:13px}
+.ti2 ul{margin:0;padding-left:18px}.ti2 li b{color:var(--o)}.ti2 .cau{color:#c62828;font-size:13px}
+.ti2 .src a{font-size:12px;color:var(--sub);margin-right:8px}
 .tpls{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:light-dark(#fffbea,#26230f)}
 .tpls>summary{padding:12px 14px;font-weight:800;cursor:pointer;list-style:none}.tpls>summary::-webkit-details-marker{display:none}
 .tpls>summary small{font-weight:500;color:var(--sub);margin-left:6px}
@@ -222,6 +233,10 @@ details.legend summary{font-weight:700;min-height:28px}
   <nav class="days" id="days" aria-label="날짜"></nav>
   <div class="conn" id="conn"></div>
   <div class="jobs" id="jobs" aria-live="polite"></div>
+  <details class="trend" id="trend">
+    <summary><b>🔥 오늘의 트렌드·밈</b><span id="tsum" class="note">불러오는 중…</span><button type="button" id="tgo" class="tgo">새로 가져오기</button></summary>
+    <div id="tbody"></div>
+  </details>
   <div class="split">
     <section class="pane pl" aria-label="오늘의 레퍼"><div id="pr"></div></section>
     <div class="gut" id="gut" role="separator" aria-orientation="vertical" aria-label="왼쪽·오른쪽 크기 조절" title="잡아서 끌면 크기 조절 · 두 번 누르면 처음대로"></div>
@@ -453,7 +468,7 @@ $("tpls").addEventListener("click", e => {
   }
 });
 function renderDay(){
-  renderTpls();
+  renderTpls(); if (typeof renderTrend === "function" && $("tgo")) renderTrend();
   const list = cur ? cur.slots.flatMap(s => s.candidates.map(c => [s, c])) : [];
   $("meta").innerHTML = `<h3>우리 시안 ${list.length ? list.length + "개" : ""}</h3>${cur && list.length ? `<span class="note">${esc(fmt(cur.date))} · 왼쪽 레퍼로 만든 시안이 여기에 모여요</span>` : ""}`;
   if (!list.length && !jobs.some(j => (j.tmake || j.make) && j.date === (cur && cur.date) && !j.end)) { setHTML("cands", `<div class="empty">아직 시안이 없어요.<br>왼쪽에서 레퍼를 골라 <b>바로 만들기</b>를 눌러 주세요.</div>`); return; }
@@ -611,8 +626,9 @@ async function poll(){
     try {
       if (j.waitData) {  // 끝났고, 화면(GitHub Pages)에 새 결과가 올라오길 기다리는 중
         const head = await gh(`/commits/main`).then(r => r.json()).catch(() => ({}));
+        if (j.trend && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTrend(); }
         if ((j.tsave || j.tdel) && head.sha) { BASE = `https://raw.githubusercontent.com/${REPO}/${head.sha}/`; await loadTpls(); }
-        if ((j.tsave || j.tdel) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
+        if ((j.tsave || j.tdel || j.trend) || (head.sha && await load(true, head.sha)) || Date.now() - j.doneT > 3*60e3) { j.end = "ok"; j.endT = Date.now(); j.state = j.doneMsg; }
         continue;
       }
       const r = await gh(`/actions/workflows/${j.wf}/runs?event=workflow_dispatch&per_page=15`).then(r => r.json());
@@ -626,7 +642,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
+        j.doneMsg = j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -638,6 +654,32 @@ async function poll(){
   polling = setTimeout(poll, jobs.some(j => !j.end && j.waitData) ? 4000 : 8000);
 }
 renderConn(); syncSets(); renderJobs(); poll();
+// ───── 오늘의 트렌드·밈 ─────
+let trend = null;
+async function loadTrend(){
+  const base = BASE || "";
+  const dates = await fetch(base ? `${base}posts/trends/index.json` : `posts/trends/index.json?t=${Date.now()}`).then(r => r.ok ? r.json() : []).catch(() => []);
+  trend = dates.length ? await fetch(base ? `${base}posts/trends/${dates[0]}.json` : `posts/trends/${dates[0]}.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+  renderTrend();
+}
+function renderTrend(){
+  const tj = jobs.find(j => j.trend && !j.end);
+  $("tgo").disabled = !!tj; $("tgo").textContent = tj ? `찾는 중… ${mins(tj.t)}분째` : "새로 가져오기";
+  if (!trend) { $("tsum").textContent = "아직 없어요. ‘새로 가져오기’를 누르면 지금 뜨는 밈·트렌드를 찾아와요 (3~5분)"; $("tbody").innerHTML = ""; return; }
+  $("tsum").innerHTML = `${esc(fmt(trend.date))} ${esc(trend.at ? trend.at.slice(6) : "")} 기준 · ${esc(trend.summary)}`
+    + `<span class="tchips">${trend.items.slice(0, 6).map(i => `<span>${"🔥".repeat(Math.min(3, Math.ceil(i.heat / 2)))} ${esc(i.title)}</span>`).join("")}</span>`;
+  $("tbody").innerHTML = `<div class="tlist">${trend.items.map(i => `<article class="ti2">
+      <h4>${esc(i.title)}<span class="k">${esc(i.kind)}</span><span class="ht" title="화제성 ${i.heat}/5">${"🔥".repeat(i.heat)}</span></h4>
+      <div>${esc(i.what)}</div>
+      <div class="wh">${esc(i.why_hot)} · ${esc(i.where)} · ${esc(i.when)}</div>
+      <ul>${i.ideas.map(x => `<li><b>${esc(x.slot)}</b> ${esc(x.idea)}</li>`).join("")}</ul>
+      ${i.caution ? `<div class="cau">⚠️ ${esc(i.caution)}</div>` : ""}
+      <div class="src">${i.sources.map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">출처 ${k + 1}</a>`).join("")}</div>
+    </article>`).join("")}</div>`;
+}
+$("tgo").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); run("trends.yml", {date: ""}, "오늘의 트렌드·밈 찾기", {trend: 1}); renderTrend(); });
+loadTrend();
+
 }
 
 // 왼쪽·오른쪽 크기 조절 (가운데 막대를 잡아 끌기, 두 번 누르면 처음대로)
