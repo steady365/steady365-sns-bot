@@ -322,6 +322,16 @@ if __name__ == "__main__":
         from ref_flow import edit
         edit(_date.fromisoformat(args[1]), args[2], args[3], os.environ["EDIT_REQUEST"])
         build_index()
+    elif args[0] == "tpl-save" and len(args) == 4:  # 우리 양식 저장: tpl-save 날짜 슬롯 c1 (이름은 TPL_NAME)
+        from tpl import save
+        save(_date.fromisoformat(args[1]), args[2], args[3], os.environ.get("TPL_NAME", ""))
+    elif args[0] == "tpl-make" and len(args) == 4:  # 양식으로 만들기: tpl-make 날짜 양식id 슬롯
+        from tpl import make as tmake
+        tmake(_date.fromisoformat(args[1]), args[2], args[3], load_history())
+        build_index()
+    elif args[0] == "tpl-remove" and len(args) == 2:
+        from tpl import remove
+        remove(args[1])
     elif args[0] == "refstats" and len(args) == 2:  # 오늘의 레퍼 성적표만 다시
         from ref_flow import restat
         restat(_date.fromisoformat(args[1]))

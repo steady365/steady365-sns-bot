@@ -1,0 +1,64 @@
+name: ⑤ 우리 양식 (저장 · 이 양식으로 만들기, 게시 안 함)
+run-name: 양식 ${{ inputs.action }} ${{ inputs.date }} ${{ inputs.slot }} ${{ inputs.tpl }}${{ inputs.stem }} ${{ inputs.key }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "대시보드 작업 번호", required: false, default: ""}
+      action: {description: "save / make / remove", required: true, default: "make"}
+      date: {description: "날짜 (YYYY-MM-DD)", required: false, default: ""}
+      slot: {description: "슬롯 (en/ja/zh/news)", required: false, default: ""}
+      stem: {description: "저장할 시안 (c1 …) — save 때", required: false, default: ""}
+      name: {description: "양식 이름 — save 때", required: false, default: ""}
+      tpl: {description: "양식 id — make/remove 때", required: false, default: ""}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tpl-${{ inputs.action }}-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.tpl }}${{ inputs.stem }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 폰트·영상 도구 설치
+        if: inputs.action == 'make'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+      - name: 브라우저 저장본
+        if: inputs.action == 'make'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: 패키지 설치
+        run: |
+          pip install -r requirements.txt
+          if [ "${{ inputs.action }}" = "make" ]; then python -m playwright install --with-deps chromium; fi
+      - name: 실행
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          A: ${{ inputs.action }}
+          D: ${{ inputs.date }}
+          S: ${{ inputs.slot }}
+          C: ${{ inputs.stem }}
+          T: ${{ inputs.tpl }}
+          TPL_NAME: ${{ inputs.name }}
+        run: |
+          case "$A" in
+            save) python bot.py tpl-save "$D" "$S" "$C" ;;
+            make) python bot.py tpl-make "$D" "$T" "$S" ;;
+            remove) python bot.py tpl-remove "$T" ;;
+            *) echo "알 수 없는 action: $A"; exit 1 ;;
+          esac
+      - name: 저장
+        env:
+          M: "template: ${{ inputs.action }} ${{ inputs.date }} ${{ inputs.slot }} ${{ inputs.tpl }}${{ inputs.stem }}"
+        run: bash save.sh "$M" posts
