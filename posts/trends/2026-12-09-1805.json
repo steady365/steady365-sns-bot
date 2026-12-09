@@ -2880,129 +2880,183 @@
   "formats": [
    {
     "name": "공식 입장문 패러디: 〈어벤져스: 둠스데이〉 출연하지 않기로 결정했습니다",
-    "origin": "〈어벤져스: 둠스데이〉가 12/16 한국에서 세계 최초로 개봉하고, 예매량이 57만 장을 넘었어요(디스패치). 10월에는 제레미 레너가 '그 작품에는 출연하지 않는다'고 말했어요(마이데일리). 다만 이 발언이 밈의 출발점인지는 확인하지 못했어요(추정).",
-    "how": "연예 기사 같은 딱딱한 공문 형식을 그대로 씁니다. 아무도 섭외한 적 없는 출연을 진지하게 거절하고, 사유에 브랜드의 본업을 넣어요.",
-    "template": "안녕하세요, [브랜드]입니다. 당사는 〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다. 사유: [본업과 겹치는 이유]. 앞으로도 [브랜드의 본업]에 전념하겠습니다.",
-    "heat": 5,
-    "fresh": "개봉 직전인 12/15~16 전후가 정점이에요. 12/20이 지나면 식으니 지금이 적기예요.",
+    "origin": "제레미 레너의 '그 작품에는 출연하지 않는다'는 불참 발언(10월)과 크리스 에반스의 출연 고민 발언으로 출연 여부 자체가 화제가 되면서 나온 형식입니다. 12/16 한국 세계 최초 개봉을 앞두고 있습니다.",
+    "how": "소속사 공문체로 '최근 제기된 ○○ 출연설과 관련해 말씀드립니다… 내부 논의 끝에 출연하지 않기로 결정했습니다'라고 쓰고, 불참 이유에 자기 브랜드 이야기를 넣습니다. 흰 바탕 텍스트 공문 이미지가 기본입니다.",
+    "template": "[공식 입장] 최근 제기된 [브랜드/캐릭터]의 〈어벤져스: 둠스데이〉 합류설과 관련해 말씀드립니다. [황당하지만 납득되는 불참 이유]로 출연하지 않기로 결정했습니다. [개봉일]에는 관객으로 찾아뵙겠습니다. — [브랜드] 드림",
+    "heat": 4,
+    "fresh": "개봉 전 화제 국면. 12/16 개봉 후에는 스포일러 이야기로 관심이 옮겨가므로 이번 주 안(12/15까지)에 올려야 합니다.",
     "brands": [],
     "fit": 5,
-    "caution": "고려사이버대 사례를 포함해 이 틀을 쓴 브랜드 원문을 찾지 못했어요. 마블 로고·포스터·캐릭터 이미지는 쓰지 말고, 제목만 텍스트로 언급하세요."
+    "caution": "브랜드 게시물 사례는 아직 확인하지 못했습니다(고려사이버대학교는 계정만 확인). 마블 로고·포스터·배우 얼굴은 쓰지 말고, 실존 배우의 발언을 조롱하는 뉘앙스는 피해야 합니다."
+   },
+   {
+    "name": "늙크크 / 영크크 말투",
+    "origin": "코르티스 'YOUNGCREATORCREW'에서 나온 말로, '젊고 트렌디함(영크크)'과 그 반대(늙크크)를 가리키는 말로 넓어졌습니다.",
+    "how": "같은 뜻의 말을 '늙크크 버전 ↔ 영크크 버전'으로 나란히 놓아 세대 차이를 보여 줍니다. 비교표형 캐러셀이 잘 맞습니다.",
+    "template": "[뜻]: [늙크크 표현] ↔ [영크크 표현] (3~4줄 반복) → 마지막 장: [브랜드 캐릭터]의 한마디",
+    "heat": 4,
+    "fresh": "밈뉴스 기준 '절정' 단계입니다. 아는 사람이 많아 무난하지만 곧 꺾일 수 있으니 1~2주 안에 쓰는 게 좋습니다.",
+    "brands": [],
+    "fit": 5,
+    "caution": "브랜드 사례는 확인하지 못했습니다. 나이 든 사람을 비하하는 느낌이 나지 않게, 두 표현 모두 '현역'이라는 톤으로 마무리합니다."
+   },
+   {
+    "name": "엄마: 이거지 / 아빠: 이거지",
+    "origin": "가족 호칭을 줄줄이 적고 모두 '이거지'라고 답하게 하는 텍스트 밈입니다. (밈뉴스 memes/24)",
+    "how": "엄마·아빠·할머니 등 호칭을 나열하고 전부 '이거지'로 답하게 한 뒤, 마지막 줄에 브랜드나 AI 이름을 끼워 넣어 반전을 줍니다. 쓰레드 텍스트형이 기본입니다.",
+    "template": "[호칭1]: 이거지 / [호칭2]: 이거지 / [호칭3]: 이거지 / [브랜드·캐릭터]: (잠시 뒤) …이거지 + [공감 가는 그림 한 장]",
+    "heat": 4,
+    "fresh": "밈뉴스 기준 '뜨기 시작'(2026년 11월) 단계라 지금이 적기입니다.",
+    "brands": [],
+    "fit": 4,
+    "caution": "브랜드 사례는 확인하지 못했습니다. 가족 구성을 특정하는 표현(엄마·아빠만 정상 가족처럼 보이는 구도)은 호칭 대신 언어·캐릭터로 바꾸면 더 안전합니다."
+   },
+   {
+    "name": "독살 챌린지 (잔 바꾸기)",
+    "origin": "11월에 새로 생긴 무대사 상황극 밈입니다. 한 사람이 상대 잔에 몰래 독을 타고, 상대가 눈치채 잔을 바꿔 독을 탄 쪽이 쓰러집니다. (밈뉴스 memes/127)",
+    "how": "마주 앉은 두 사람이 대사 없이 연기하고 자막으로 관계·상황을 바꿔 자기 이야기로 만듭니다. 릴스 또는 4컷.",
+    "template": "[A]가 [B]의 잔에 몰래 [넣는 것] → [B]가 곁눈질 → 잔 바꿔치기 → [A]에게 [예상 밖 결과] (자막으로 마무리)",
+    "heat": 4,
+    "fresh": "11월에 생긴 밈이라 지금이 적기입니다.",
+    "brands": [],
+    "fit": 4,
+    "caution": "브랜드 사례는 확인하지 못했습니다. 교육 브랜드는 '독'을 반드시 에스프레소·매운 소스 등 무해한 것으로 바꾸고, 쓰러지는 연출 대신 '잠이 깬다' 같은 긍정적 결과로 바꿉니다."
+   },
+   {
+    "name": "'연애의 조건' 챌린지",
+    "origin": "2013년 베스티 곡 '연애의 조건'이 역주행하며 생긴 댄스 챌린지입니다. 11/14 베스티×리센느 영상, 11/29 에스파 팬미팅에서 윈터도 췄습니다.",
+    "how": "곡의 포인트 안무 구간을 따라 추는 릴스·쇼츠입니다.",
+    "template": "[상황 자막] → 포인트 안무 구간 → [마무리 자막]",
+    "heat": 4,
+    "fresh": "역주행 화제가 이어지는 중이지만 브랜드 사례는 확인되지 않았습니다.",
+    "brands": [
+     {
+      "name": "베스티 공식 (아티스트 계정)",
+      "what": "11/14 베스티와 리센느가 함께 찍은 챌린지 영상을 올렸습니다(브랜드 사례 아님).",
+      "url": "https://www.youtube.com/shorts/gWwmeqxl55w",
+      "ig_username": "",
+      "keywords": [
+       "연애의조건",
+       "베스티",
+       "챌린지"
+      ],
+      "post": null,
+      "preview": {
+       "site": "유튜브",
+       "text": "기다리던 챌린지 왔다, 베스티X리센느 연애의 조건 #베스티 #BESTie #리센느 #RESCENE #연애의조건 #다혜 #원이 #Shorts",
+       "author": "enterpocket",
+       "img": "https://i.ytimg.com/vi/gWwmeqxl55w/hqdefault.jpg",
+       "yt": "gWwmeqxl55w",
+       "short": true
+      }
+     }
+    ],
+    "fit": 3,
+    "caution": "댄스 중심이라 배울 거리가 억지로 붙고, 음원 사용 권리(공식 음원 라이브러리 여부) 확인이 필요합니다. 이번 기획에서는 쓰지 않습니다."
    },
    {
     "name": "난 여기서… 이런 선택을 해버려",
-    "origin": "웹예능 '예능의 기원'(유튜브 710house) 2화(11/18 공개)에서 선배 PD가 쓸 장면 없는 촬영분을 소박한 자막으로 살리며 한 대사예요.",
-    "how": "큰 결단을 내리는 것처럼 뜸을 들이다가 결론은 소박하고 귀엽게 끝내요. 캐릿(12/9)에 따르면 프로야구 구단부터 방송사 채널까지 여러 공식 계정이 쓰고 있어요.",
-    "template": "[곤란한 상황]? 난 여기서… 이런 선택을 해버려 → [소박하고 귀여운 결론]",
-    "heat": 4,
-    "fresh": "캐릿은 12/9에 '유행중'으로 분류했지만, 밈뉴스 언급량은 '조용함'으로 떨어졌어요. 정점은 지났으니 이번 주 안에 올리세요.",
+    "origin": "710house(TEO)의 웹예능 〈예능의 기원〉 2화(11/18)에서 쓸 장면이 없는 촬영분을 메인 PD가 편집실에서 자막으로 살려 내며 한 대사입니다.",
+    "how": "상황을 먼저 적고 뒤에 예상 밖이지만 납득되는 선택을 붙입니다. 망한 장면을 과한 자막으로 살리는 편집 패러디도 많습니다.",
+    "template": "[곤란한 상황]? 난 여기서… 이런 선택을 해버려 → [엉뚱하지만 납득되는 선택]",
+    "heat": 3,
+    "fresh": "밈뉴스 기준 '조용함' 단계로 최고점은 지났습니다. 문장 틀이 범용이라 이번 주 안이면 괜찮고, 다음 주부터는 늦습니다.",
     "brands": [
      {
       "name": "제주SK FC",
-      "what": "공식 인스타그램에서 이 대사 틀로 게시물을 올렸어요(밈뉴스·캐릿 수집 사례, 원문 미확인).",
+      "what": "밈뉴스가 '공식 계정 사례'로 분류한 인스타 게시물로 '이런 선택' 틀을 활용했습니다.",
       "url": "https://www.instagram.com/p/DgZtxUdRWOI/",
       "ig_username": "jejuskfc_official",
       "keywords": [
-       "이런 선택을",
-       "난 여기서"
+       "이런선택",
+       "난여기서"
       ],
       "post": {
        "permalink": "https://www.instagram.com/reel/DgZtxUdRWOI/",
-       "likes": 190759,
+       "likes": 190997,
        "comments": 2419,
        "caption": "여기서 난 뽀뽀를 해버려\n#세레스틴 #제주skfc",
        "at": "2026-12-01",
        "type": "VIDEO",
-       "img": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/936312120_18602671438067090_8403679910928291851_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=QqAFsV66ZKIQ7kNvwEc4h4u&_nc_oc=AdoIV7YsGSGVU6X_P0FaQ0FGirshUhCj0GZq6LFQ0BXy3fEMYzNGHp1zTQcVtsruWvI&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=w0BmoXE970vw4mEeIdSTvg&_nc_tpa=Q5bMBQKU2f-7R53ayEspcL9hev_T0kW93VyywPbrZc_yEpPS5g6o1VrVuxH53D9BF7ws07rF3aTnseZUbQ&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWyO7-4ujGPw_BzwsF8ftZNz1-gdsBuud2GpVATiPAyPw&oe=6B1EF6D5",
-       "followers": 55998
+       "img": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/936312120_18602671438067090_8403679910928291851_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=QqAFsV66ZKIQ7kNvwHg6k9z&_nc_oc=AdpIQELDPtUvJcwmZ3cL6s8BkDspnEOulS8DtTmeQp2DQfYpM77sJhtDtk6wLbc1U2I&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=w0yZeI3lezXjyuEQYsy2AQ&_nc_tpa=Q5bMBQKMcjRldPQ3ZKPgtPk9fASeIXpal9HAF_-hoHPzMByPT7yD-Fo7KR7PQd-LwHzwlCBV4VJgGVjD9Q&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQXJS_HUC3EHqAd77AzUznyZsKFRZDpe8S_GP5qqSb2M2w&oe=6B1F2F15",
+       "followers": 55999
       },
       "preview": {
        "site": "인스타",
        "text": "여기서 난 뽀뽀를 해버려\n#세레스틴 #제주skfc",
-       "likes": 190759,
+       "likes": 190997,
        "replies": 2419,
        "author": "제주SK FC",
-       "img": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/936312120_18602671438067090_8403679910928291851_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=QqAFsV66ZKIQ7kNvwEc4h4u&_nc_oc=AdoIV7YsGSGVU6X_P0FaQ0FGirshUhCj0GZq6LFQ0BXy3fEMYzNGHp1zTQcVtsruWvI&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=w0BmoXE970vw4mEeIdSTvg&_nc_tpa=Q5bMBQKU2f-7R53ayEspcL9hev_T0kW93VyywPbrZc_yEpPS5g6o1VrVuxH53D9BF7ws07rF3aTnseZUbQ&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWyO7-4ujGPw_BzwsF8ftZNz1-gdsBuud2GpVATiPAyPw&oe=6B1EF6D5",
+       "img": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/936312120_18602671438067090_8403679910928291851_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=QqAFsV66ZKIQ7kNvwHg6k9z&_nc_oc=AdpIQELDPtUvJcwmZ3cL6s8BkDspnEOulS8DtTmeQp2DQfYpM77sJhtDtk6wLbc1U2I&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=w0yZeI3lezXjyuEQYsy2AQ&_nc_tpa=Q5bMBQKMcjRldPQ3ZKPgtPk9fASeIXpal9HAF_-hoHPzMByPT7yD-Fo7KR7PQd-LwHzwlCBV4VJgGVjD9Q&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQXJS_HUC3EHqAd77AzUznyZsKFRZDpe8S_GP5qqSb2M2w&oe=6B1F2F15",
        "at": "2026-12-01"
       }
      },
      {
-      "name": "hipkr_",
-      "what": "인스타그램에서 이 대사 틀을 활용했어요(수집 사례, 원문 미확인).",
-      "url": "https://www.instagram.com/p/DgJx_qLmUD_/",
-      "ig_username": "hipkr_",
+      "name": "OKKY",
+      "what": "개발자 커뮤니티 OKKY가 쓰레드에서 '이런 선택' 틀을 활용했습니다(밈뉴스 공식 계정 사례).",
+      "url": "https://www.threads.com/@okky_korea/post/DgWRr1okm1U",
+      "ig_username": "okky_korea",
       "keywords": [
-       "이런 선택을",
-       "해버려"
+       "이런선택",
+       "난여기서"
       ],
       "post": {
-       "permalink": "https://www.instagram.com/reel/Dgr1SyfyTML/",
-       "likes": 5110,
-       "comments": 27,
-       "caption": "으른 남자란 이런 거지. 햄식이가 찍어준 셀카 너무 섹시해서 말이 안나오네요.. 토르 팬 에디터는 웁니다 💧\n\n📸 에이치아이피(hipkr_)",
-       "at": "2026-12-08",
-       "type": "VIDEO",
-       "img": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/952349687_18197599693417051_6611994462351066940_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-PwQab51y5YQ7kNvwG0pjYd&_nc_oc=AdraXkk4vZpSYXU4-393as4LugGvaqthIN56f8kxauQsU7iTedOsjm0dNot61meE8d8&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=zJr9OkkYgUPoWIxY9-Ex4w&_nc_tpa=Q5bMBQIdArc_fHbWC_seK3sQdZrwND7-QOVkYBOkY741OzmTzXxxeN3KxiXIvJLt8mS5MJVpEk34zDtU0w&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQVw5WHv_igKtV7QCbX3H0Jc0A2qHivwAXnKxQajyIZUmA&oe=6B1F1C24",
-       "followers": 636556
+       "permalink": "https://www.instagram.com/p/DgWRqr9kvWN/",
+       "likes": 0,
+       "comments": 0,
+       "caption": "난 AI시대에 이런 선택을 해버려\n\nAI로 프로토타입을 만들었다면, 그다음엔 어떤 선택을 할까요?\n\nOKKY 〈개발자랑〉 1편에서 국민대 이민석 교수님은 프로토타입과 실제 서비스의 차이를 비행기에 빗댔습니다. 프로토타입이 종이비행기라면, 실제 서비스는 사람을 태우고 태평양을 건너는 여객기라는 거죠.\n\n교수님과 프로젝트를 끝까지 해 봐야 비로소 배울 수 있는 게 뭔지 이야기했습니다. AI에게 고객 역할을 맡겨 내가 만든 서비스에 대한 피드백을 받아 보는 방법도 나왔어요.",
+       "at": "2026-11-30",
+       "type": "IMAGE",
+       "img": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/934743475_17980147704158815_3014705385143975804_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=OFqV0XIbLxcQ7kNvwGcyJtE&_nc_oc=AdowXAcv1F23oyN5A5xhQzUqw-Ma0GB6FuUvglmTGjWWWRaGMLfIlQS0HXpw0YR9dI8&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4EcBXGi61mdC5U919Iddew&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVWvHbDQ40-wR4pB0Cl6ATuNgwNRiKUHm6c5gcKtT_urA&oe=6B1F3176",
+       "followers": 54
       },
       "preview": {
        "site": "인스타",
-       "text": "으른 남자란 이런 거지. 햄식이가 찍어준 셀카 너무 섹시해서 말이 안나오네요.. 토르 팬 에디터는 웁니다 💧\n\n📸 에이치아이피(hipkr_)",
-       "likes": 5110,
-       "replies": 27,
-       "author": "hipkr_",
-       "img": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/952349687_18197599693417051_6611994462351066940_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-PwQab51y5YQ7kNvwG0pjYd&_nc_oc=AdraXkk4vZpSYXU4-393as4LugGvaqthIN56f8kxauQsU7iTedOsjm0dNot61meE8d8&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=zJr9OkkYgUPoWIxY9-Ex4w&_nc_tpa=Q5bMBQIdArc_fHbWC_seK3sQdZrwND7-QOVkYBOkY741OzmTzXxxeN3KxiXIvJLt8mS5MJVpEk34zDtU0w&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQVw5WHv_igKtV7QCbX3H0Jc0A2qHivwAXnKxQajyIZUmA&oe=6B1F1C24",
-       "at": "2026-12-08"
-      }
-     },
-     {
-      "name": "OKKY (개발자 커뮤니티)",
-      "what": "쓰레드에서 이 대사 틀로 글을 올렸어요(수집 사례, 원문 미확인).",
-      "url": "https://www.threads.com/@okky_korea/post/DgWRr1okm1U",
-      "ig_username": "",
-      "keywords": [
-       "난 여기서",
-       "이런 선택"
-      ],
-      "post": null,
-      "preview": {
-       "site": "쓰레드",
-       "text": "난 AI시대에 이런 선택을 해버려\n\nAI로 프로토타입까지 만들었다면, 누구한테 먼저 보여줄까요?\n\nOKKY 〈개발자랑〉 1편에서 국민대 이민석 교수님과 이야기한 방법이 하나 있어요. AI에게 고객 역할을 맡겨 보는 거예요. 내가 만든 서비스를 쓸 사람이라면 어디가 불편할지 물어보는 거죠.",
+       "text": "난 AI시대에 이런 선택을 해버려\n\nAI로 프로토타입을 만들었다면, 그다음엔 어떤 선택을 할까요?\n\nOKKY 〈개발자랑〉 1편에서 국민대 이민석 교수님은 프로토타입과 실제 서비스의 차이를 비행기에 빗댔습니다. 프로토타입이 종이비행기라면, 실제 서비스는 사람을 태우고 태평양을 건너는 여객기라는 거죠.\n\n교수님과 프로젝트를 끝까지 해 봐야 비로소 배울 수 있는 게 뭔지 이야기했습니다. AI에게 고객 역할을 맡겨 내가 만든 서비스에 대한 피드백을 받아 보는 방법도 나왔어요.",
        "likes": 0,
        "replies": 0,
-       "author": "@okky_korea",
-       "img": null,
-       "at": "5:57 PM · Nov 29, 2026"
+       "author": "OKKY",
+       "img": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/934743475_17980147704158815_3014705385143975804_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=OFqV0XIbLxcQ7kNvwGcyJtE&_nc_oc=AdowXAcv1F23oyN5A5xhQzUqw-Ma0GB6FuUvglmTGjWWWRaGMLfIlQS0HXpw0YR9dI8&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4EcBXGi61mdC5U919Iddew&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVWvHbDQ40-wR4pB0Cl6ATuNgwNRiKUHm6c5gcKtT_urA&oe=6B1F3176",
+       "at": "2026-11-30"
       }
      },
      {
-      "name": "at.eqpt",
-      "what": "쓰레드에서 이 대사 틀을 활용했어요(수집 사례, 원문 미확인).",
+      "name": "@at.eqpt (어떤 브랜드인지 미확인)",
+      "what": "쓰레드에서 '이런 선택' 틀을 활용했습니다(밈뉴스 공식 계정 사례).",
       "url": "https://www.threads.com/@at.eqpt/post/DgRhBsfDxm9",
-      "ig_username": "",
+      "ig_username": "at.eqpt",
       "keywords": [
-       "이런 선택을",
-       "해버려"
+       "이런선택",
+       "난여기서"
       ],
-      "post": null,
+      "post": {
+       "permalink": "https://www.instagram.com/reel/DgRg-BezIwU/",
+       "likes": 3,
+       "comments": 0,
+       "caption": "한국영화 위기? 나는 여기서 이런 선택을 해버려.\n\n2026년 한국영화 즐거우셨나요?\n\n한국 영화산업의 위기가 이야기되는 가운데, 각기 다른 선택으로 주목받은 네 편의 영화가 있습니다\n\n어떤 이유에서든 올해 한국 영화계는 이 네 편을 빼놓고 이야기할 수 없습니다.\n\n어떤 선택을 했고, 왜 많은 사람의 주목을 받았을까요?\n\n다음 주 EQPT에서는 이 네 편의 영화 중 하나를 주제로 이야기를 나눕니다.\n\n건대입구 EQPT\n모임 일정 및 참여 예약은 프로필 링크에서",
+       "at": "2026-11-28",
+       "type": "VIDEO",
+       "img": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/932687228_1866617571199579_5006265391296595788_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=zVTiSGad01YQ7kNvwETxG6o&_nc_oc=Ado5HRMPSt0R8JXDmKcl4_8dKej6VVoseyizkublDbcdpRfZJi62bAipM1kp6twGwt4&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=6Wc5iHG6a5ajFuwhw4TQAw&_nc_tpa=Q5bMBQJgpcXaCeiraM90eZFpFxAO6HUivgc4Y9TFsV_YxRLQnhRpDGKZ6addfgRrdXmUhnbc3gD68POe7Q&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQXG_ID3LFZyI2FL5tP33WYf1v0wGiTN7AwkXcXQvENLAg&oe=6B1F279B",
+       "followers": 34
+      },
       "preview": {
-       "site": "쓰레드",
+       "site": "인스타",
        "text": "한국영화 위기? 나는 여기서 이런 선택을 해버려.\n\n2026년 한국영화 즐거우셨나요?\n\n한국 영화산업의 위기가 이야기되는 가운데, 각기 다른 선택으로 주목받은 네 편의 영화가 있습니다\n\n어떤 이유에서든 올해 한국 영화계는 이 네 편을 빼놓고 이야기할 수 없습니다.\n\n어떤 선택을 했고, 왜 많은 사람의 주목을 받았을까요?\n\n다음 주 EQPT에서는 이 네 편의 영화 중 하나를 주제로 이야기를 나눕니다.\n\n건대입구 EQPT\n모임 일정 및 참여 예약은 프로필 링크에서",
-       "likes": 0,
+       "likes": 3,
        "replies": 0,
-       "author": "@at.eqpt",
-       "img": null,
-       "at": "9:35 PM · Nov 27, 2026"
+       "author": "@at.eqpt (어떤 브랜드인지 미확인)",
+       "img": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/932687228_1866617571199579_5006265391296595788_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=zVTiSGad01YQ7kNvwETxG6o&_nc_oc=Ado5HRMPSt0R8JXDmKcl4_8dKej6VVoseyizkublDbcdpRfZJi62bAipM1kp6twGwt4&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=6Wc5iHG6a5ajFuwhw4TQAw&_nc_tpa=Q5bMBQJgpcXaCeiraM90eZFpFxAO6HUivgc4Y9TFsV_YxRLQnhRpDGKZ6addfgRrdXmUhnbc3gD68POe7Q&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQXG_ID3LFZyI2FL5tP33WYf1v0wGiTN7AwkXcXQvENLAg&oe=6B1F279B",
+       "at": "2026-11-28"
       }
      },
      {
-      "name": "효린 공식",
-      "what": "X 공식 계정에서 이 대사를 썼어요(수집 사례, 원문 미확인).",
+      "name": "효린 공식 X",
+      "what": "아티스트 공식 X 계정이 '이런 선택' 틀로 게시물을 올렸습니다.",
       "url": "https://x.com/officialhyolyn_/status/2127326778536653256",
       "ig_username": "",
       "keywords": [
-       "난 여기서",
-       "이런 선택"
+       "이런선택",
+       "난여기서"
       ],
       "post": null,
       "preview": {
@@ -3016,1159 +3070,1324 @@
       }
      },
      {
-      "name": "LG트윈스",
-      "what": "캐릿 12/9 기사에 사용 계정으로 언급됐어요(링크 없음).",
-      "url": "",
+      "name": "TEO 공식 X",
+      "what": "원조 측 계정이 '난 화요일에 이런 선택을 해버려 살롱드립 본다'로 자기 프로그램을 홍보했습니다.",
+      "url": "https://x.com/TEO_universe_/status/2125148667057189148",
       "ig_username": "",
       "keywords": [
-       "이런 선택을"
-      ],
-      "post": null
-     },
-     {
-      "name": "디글 클래식",
-      "what": "캐릿 12/9 기사에 유튜브 사용 사례로 언급됐어요(링크 없음).",
-      "url": "",
-      "ig_username": "",
-      "keywords": [
-       "이런 선택을"
-      ],
-      "post": null
-     }
-    ],
-    "fit": 4,
-    "caution": "원본 영상 캡처나 자막 디자인은 그대로 쓰지 말고, 대사만 인용하세요."
-   },
-   {
-    "name": "엄마: 이거지 / 아빠: 이거지",
-    "origin": "가족 호칭을 할머니, 고조할아버지까지 줄줄이 적고 모두 '이거지'라고 답하게 하는 밈이에요. '온 집안이 인정했다'는 뜻으로 써요(밈뉴스).",
-    "how": "세로로 긴 가족 리스트를 만들고, 모든 칸에 같은 대답을 반복해 '만장일치'를 보여 줘요.",
-    "template": "[대상]: 이거지 / [대상]: 이거지 / … / [고조할아버지]: 이거지 → [브랜드가 말하고 싶은 것]",
-    "heat": 4,
-    "fresh": "밈뉴스는 '절정', kmeme은 '잠잠해짐'으로 표시해요. 이번 주가 마지막 기회예요.",
-    "brands": [
-     {
-      "name": "트리플에스",
-      "what": "공식 유튜브 쇼츠 'WAV: 이거지'에서 이 형식을 썼어요.",
-      "url": "https://youtube.com/shorts/iq1qtC7F5Bw",
-      "ig_username": "",
-      "keywords": [
-       "이거지",
-       "WAV"
-      ],
-      "post": null,
-      "preview": {
-       "site": "유튜브",
-       "text": "엄마: 이거지👩  아빠: 이거지👨 WAV: 이거지🌊",
-       "author": "tripleS official",
-       "img": "https://i.ytimg.com/vi/iq1qtC7F5Bw/hqdefault.jpg",
-       "yt": "iq1qtC7F5Bw",
-       "short": true
-      }
-     }
-    ],
-    "fit": 3,
-    "caution": "수명이 짧은 밈이에요. 다음 주로 넘기면 늦은 느낌이 나요."
-   },
-   {
-    "name": "\"○○\" ← 이 부분 진짜 감동",
-    "origin": "죠지 '좋아해..'에 맞춘 춤 릴스에 \"'말하고' 이 부분 진짜 감동\"이라는 댓글이 달리면서 퍼졌어요(고구마팜 11/24).",
-    "how": "화살표로 이미지나 문장의 한 부분을 콕 집어, 보는 사람의 시선을 원하는 곳으로 끌어요.",
-    "template": "[이미지나 문장] + \"[강조할 부분]\" ← 이 부분 진짜 감동",
-    "heat": 4,
-    "fresh": "밈뉴스 기준 '뜨기 시작'이에요. 오래 쓸 수 있는 틀이라 여유 있어요.",
-    "brands": [
-     {
-      "name": "르세라핌",
-      "what": "X 공식 계정에서 화살표 강조 틀을 썼어요.",
-      "url": "https://x.com/le_sserafim/status/2111774436408123493",
-      "ig_username": "",
-      "keywords": [
-       "이 부분",
-       "진짜 감동"
+       "이런선택",
+       "화요일",
+       "살롱드립"
       ],
       "post": null,
       "preview": {
        "site": "X",
-       "text": "[#LE_PLAY]\n에잇세컨즈 갓벽 핏 허윤진이 완성 ← 이 부분 진짜 감동\n\n📍 https://t.co/6lonLyAmFc\n\n#LE_SSERAFIM #르세라핌 \n#HUHYUNJIN #허윤진",
-       "likes": 2844,
-       "replies": 13,
-       "author": "@le_sserafim",
-       "img": null,
-       "at": "2026-10-18"
-      }
-     },
-     {
-      "name": "SBS (〈닥터X〉)",
-      "what": "SBSNOW X 계정에서 드라마 장면에 이 틀을 적용했어요.",
-      "url": "https://x.com/SBSNOW/status/2119582693700813184",
-      "ig_username": "",
-      "keywords": [
-       "이 부분",
-       "진짜 감동",
-       "닥터X"
-      ],
-      "post": null,
-      "preview": {
-       "site": "X",
-       "text": "아이를 살리기 위해 하나가 된 구서대병원\n외과의 장희숙 등장 &gt;&gt; 이 부분 진짜 감동🥹\n\nSBS 금토드라마 &lt;닥터X : 하얀 마피아의 시대&gt;\n☞ [금,토] 밤 9시 50분\n\n#SBS금토드라마 #닥터X하얀마피아의시대\n#DoctorX #김지원 #이정은 https://t.co/5xJKHFa9wT",
-       "likes": 773,
-       "replies": 4,
-       "author": "@SBSNOW",
-       "img": "https://pbs.twimg.com/media/HWpFKRZbMAANMVi.jpg",
-       "at": "2026-11-09"
-      }
-     }
-    ],
-    "fit": 5,
-    "caution": "원곡 음원이나 원본 릴스 영상은 쓰지 말고, 문구 형식만 가져오세요."
-   },
-   {
-    "name": "오늘 밤 바나나 54000개를 먹을 거야",
-    "origin": "AI에게 이 말을 했더니 AI가 기겁하며 말린 대화 캡처가 시작이에요. 말도 안 되게 큰 숫자 '54000'이 밈이 됐어요(고구마팜, 인크로스 '마마트' 11/4).",
-    "how": "터무니없는 숫자를 선언하고, 진지하게 말리는 반응을 붙여요.",
-    "template": "오늘 밤 [대상] 54000개를 [행동]할 거야 → [진지하게 말리는 반응]",
-    "heat": 3,
-    "fresh": "'뜨기 시작' 단계이고 캐릿 12/9 목록에도 있어요. 여유 있어요.",
-    "brands": [
-     {
-      "name": "디글",
-      "what": "〈유퀴즈〉 편집 영상에서 54000 밈을 썼어요.",
-      "url": "https://youtu.be/jqmrWxm-mUs",
-      "ig_username": "",
-      "keywords": [
-       "54000",
-       "유퀴즈"
-      ],
-      "post": null,
-      "preview": {
-       "site": "유튜브",
-       "text": "[#유퀴즈온더블럭] 수능 날 재난문자를 54000개 보낼 거야🔥 전 국민에게 재난문자를 발송하는 공무원의 정체🤳",
-       "author": "디글 :Diggle",
-       "img": "https://i.ytimg.com/vi/jqmrWxm-mUs/hqdefault.jpg",
-       "yt": "jqmrWxm-mUs",
-       "short": false
-      }
-     },
-     {
-      "name": "디글 클래식",
-      "what": "〈바퀴 달린 집4〉 '가래떡 54,000개' 편으로 활용했어요.",
-      "url": "https://youtu.be/uVAWu0PIIQg",
-      "ig_username": "",
-      "keywords": [
-       "54000",
-       "가래떡",
-       "바퀴 달린 집"
-      ],
-      "post": null,
-      "preview": {
-       "site": "유튜브",
-       "text": "오늘 밤 가래떡을 54,000개 먹을 거야...🔥 김하늘을 흥분시킨 한밤의 가래떡구이 파티🍡 #바퀴달린집4",
-       "author": "디글 클래식 :Diggle Classic",
-       "img": "https://i.ytimg.com/vi/uVAWu0PIIQg/hqdefault.jpg",
-       "yt": "uVAWu0PIIQg",
-       "short": false
+       "text": "난 화요일에 이런 선택을 해버려\n살롱드립 본다 이거야\n\n☕살롱드립 카이&amp;세훈 편은 TEO 유튜브에서 확인하세요!\n\n#카이 #세훈 #EXO #EXO_KASE #장도연 #살롱드립 #SalonDrip #TEO #테오 https://t.co/ch0OYxbbEX",
+       "likes": 2936,
+       "replies": 5,
+       "author": "@TEO_universe_",
+       "img": "https://pbs.twimg.com/media/HX25Vohb0AA_yST.jpg",
+       "at": "2026-11-24"
       }
      }
     ],
     "fit": 4,
-    "caution": "실제 AI 서비스 화면 캡처를 그대로 쓰지 말고, 가상의 말풍선으로 연출하세요."
+    "caution": "이미 많이 쓰여 신선도가 떨어지므로 배울 거리로 차별화해야 합니다. 원작 예능 화면 캡처는 쓰지 말고 대사 틀만 빌립니다."
    },
    {
-    "name": "○○에 와졌어",
-    "origin": "'출근했어'를 '회사에 와졌어'라고 쓴 대화가 퍼졌어요. 정신 차려 보니 어딘가에 와 있다는 뜻이에요.",
-    "how": "원하지 않았지만 어느새 도착해 있는 상황을 '와졌어'로 표현해요.",
-    "template": "[장소·시점]에 와졌어",
+    "name": "이 장면은 절대 유머로 소비될 장면이 아닙니다",
+    "origin": "우스운 장면에 일부러 엄숙한 경고문처럼 붙이는 문장 틀입니다. 11월 기준 X에서 하루 서너 건씩 꾸준히 쓰입니다. (밈뉴스 memes/31)",
+    "how": "웃긴 그림·사진 한 장에 진지한 경고문 자막을 얹어 반어로 웃깁니다.",
+    "template": "[웃긴 장면 한 장] + '이 장면은 절대 유머로 소비될 장면이 아닙니다' → (2장) [진지한 척하는 설명]",
     "heat": 3,
-    "fresh": "지금 해도 괜찮아요. 연말 버전('12월에 와졌어')으로 바꾸기 좋아요.",
-    "brands": [
-     {
-      "name": "안녕 자두야",
-      "what": "유튜브에 '학교에 와졌어' 콘텐츠를 올렸어요.",
-      "url": "https://youtu.be/M13wHaBHwS8",
-      "ig_username": "",
-      "keywords": [
-       "와졌어",
-       "학교"
-      ],
-      "post": null,
-      "preview": {
-       "site": "유튜브",
-       "text": "학교에 와졌어 / Hello Jadoo",
-       "author": "Hello Jadoo TV 안녕 자두야",
-       "img": "https://i.ytimg.com/vi/M13wHaBHwS8/hqdefault.jpg",
-       "yt": "M13wHaBHwS8",
-       "short": false
-      }
-     },
-     {
-      "name": "하이지음스튜디오",
-      "what": "X에서 '최종화 와졌어'로 활용했어요.",
-      "url": "https://x.com/highziumstudio/status/2122238240367214768",
-      "ig_username": "",
-      "keywords": [
-       "와졌어",
-       "최종화"
-      ],
-      "post": null,
-      "preview": {
-       "site": "X",
-       "text": "[#김지원] #BEHIND \n닥터X 최종회 와졌어😢\n오지 않았으면 했던 계수정과의 마지막이 오고야 말았어\n&lt;닥터X: 하얀 마피아의 시대&gt; 11,12회 비하인드👩🏻‍🌾\n\n🔗https://t.co/cdsRtw9bqC\n\n#KIMJIWON #하이지음스튜디오 #HighZiumstudio #드라마 #DRAMA #닥터X하얀마피아의시대 #DoctorX https://t.co/EhWSGYcoGN",
-       "likes": 1030,
-       "replies": 3,
-       "author": "@highziumstudio",
-       "img": "https://pbs.twimg.com/media/HW0QxD7a4AAAnSF.jpg",
-       "at": "2026-11-16"
-      }
-     }
-    ],
-    "fit": 4,
-    "caution": ""
-   },
-   {
-    "name": "라우럴",
-    "origin": "블랙핑크 지수가 무대에서 '라우더(louder)'를 굴리지 않고 정직하게 '라우럴'이라고 한 게 퍼졌어요. 최예나도 MMA 무대에서 썼어요(고구마팜, 캐릿 12/9).",
-    "how": "무대·현장 사진에 '라우럴'을 붙여 '더 크게, 당당하게'라는 응원으로 써요.",
-    "template": "[무대·현장 이미지] + 라우럴!",
-    "heat": 3,
-    "fresh": "지금 해도 괜찮아요.",
-    "brands": [
-     {
-      "name": "극지연구소",
-      "what": "X에서 무대 위 펭귄 사진에 '라우럴'을 붙였어요.",
-      "url": "https://x.com/kopripr/status/2120806807329480933",
-      "ig_username": "",
-      "keywords": [
-       "라우럴",
-       "펭귄"
-      ],
-      "post": null,
-      "preview": {
-       "site": "X",
-       "text": "라우럴. https://t.co/O37AsQDEBR",
-       "likes": 7163,
-       "replies": 42,
-       "author": "@kopripr",
-       "img": "https://pbs.twimg.com/media/HW6NCZHbkAA7F68.jpg",
-       "at": "2026-11-12"
-      }
-     },
-     {
-      "name": "시네큐브",
-      "what": "X에서 관객 반응을 소개하며 썼어요.",
-      "url": "https://x.com/icinecube/status/2122916563821216074",
-      "ig_username": "",
-      "keywords": [
-       "라우럴"
-      ],
-      "post": null,
-      "preview": {
-       "site": "X",
-       "text": "라우럴",
-       "likes": 2525,
-       "replies": 1,
-       "author": "@icinecube",
-       "img": null,
-       "at": "2026-11-18"
-      }
-     }
-    ],
-    "fit": 3,
-    "caution": "발음을 비웃는 느낌이 아니라 '당당함'으로 써야 해요. 실존 인물의 이름이나 영상은 쓰지 마세요."
-   },
-   {
-    "name": "릴스형 챌린지 (인형 포즈 따라 하기 등)",
-    "origin": "이케아 오랑우탄 인형을 던지고 떨어진 포즈를 그대로 따라 하는 '융엘스코그 카피 챌린지'예요. 독살 챌린지, 인형 확대 릴스, 흥 챌린지(음원 'Cundere')도 함께 유행 중이에요(고구마팜 12/1).",
-    "how": "인형을 던져 떨어진 모양을 사람이 똑같이 따라 하는 짧은 릴스예요.",
-    "template": "[브랜드 인형] 던지기 → 떨어진 포즈 → [브랜드 캐릭터]가 똑같이 따라 하기 ×3",
-    "heat": 3,
-    "fresh": "지금 해도 괜찮아요.",
-    "brands": [
-     {
-      "name": "경기도국민안전체험관",
-      "what": "'고숭이 따라하기'로 융엘스코그 카피 챌린지에 참여했어요.",
-      "url": "https://www.instagram.com/p/DfRRRqPvtKP/",
-      "ig_username": "",
-      "keywords": [
-       "고숭이",
-       "따라하기"
-      ],
-      "post": {
-       "permalink": "https://www.instagram.com/p/DfRRRqPvtKP/"
-      },
-      "preview": null
-     }
-    ],
-    "fit": 3,
-    "caution": "이케아 제품과 유행 음원은 저작권·상표를 확인하세요. 자체 캐릭터 인형으로 대체하는 것을 권해요."
-   },
-   {
-    "name": "1인칭 근무 시점 영상 (이순채 스타일)",
-    "origin": "이삭토스트 아르바이트생의 1인칭 근무 영상이 1,700만 회를 넘었고, 본사가 500만 원 포상으로 응답했어요(이투데이·머니투데이).",
-    "how": "일하는 사람의 눈높이에서 손과 작업만 보이게 찍어, 하루 일과를 리듬감 있게 보여 줘요.",
-    "template": "[직업] 1인칭 시점: [작업 1] → [작업 2] → [작업 3] → [완성물]",
-    "heat": 3,
-    "fresh": "따라 한 브랜드를 아직 못 찾았어요. 먼저 하면 유리해요.",
+    "fresh": "유행을 타지 않는 틀이라 언제 써도 됩니다.",
     "brands": [],
     "fit": 4,
-    "caution": "원 영상 장면이나 특정 매장·인물을 직접 패러디하지 말고, 시점 형식만 가져오세요."
+    "caution": "브랜드 사례는 확인하지 못했습니다. 실제 사고·재난 장면이나 실존 인물 사진에는 쓰지 않습니다(자사 캐릭터에만)."
    }
   ],
   "lessons": [
-   "타이밍이 반이에요: 입장문 패러디는 개봉일(12/16) 전후, '이런 선택을 해버려'와 '이거지'는 이번 주가 끝이에요. 밈은 정점 직전에 올라타야 하고, 늦게 따라 하면 촌스러워 보여요.",
-   "밈의 틀만 빌리고 원본 소스(영상·음원·인물 사진)는 쓰지 않아요. 공식 계정 사례들도 문구 구조만 가져와 자기 소재로 채웠어요.",
-   "웃음 끝에 저장할 이유 하나: 54000개, 라우럴처럼 웃긴 장면 끝에 '바로 써먹을 표현'이 붙어 있어야 교육 브랜드의 게시물이 저장돼요.",
-   "놀림처럼 보일 수 있는 밈은 뒤집어서 써요: 라우럴을 '사실 맞는 발음(플랩)'으로 바꾸면 비하 없이 정보가 되고, 공유도 기분 좋아져요.",
-   "캐릭터 정체성과 겹치는 소재가 가장 자연스러워요: 13년 만의 역주행, '12월에 와졌어', 출석 스탬프처럼 꾸준함을 말하는 거북이는 '버티면 온다' 이야기에서 힘이 세요.",
-   "아직 아무도 안 한 형식은 선점 효과가 있어요: 1인칭 근무 시점처럼 브랜드 사례가 없는 틀은 먼저 하는 계정이 레퍼런스가 돼요."
+   "밈의 구조가 곧 교재일 때 가장 자연스럽다: 입장문은 거절 표현, 반복 대사(이거지)는 3개 국어 비교, 늙크크/영크크는 표준어↔슬랭 비교처럼 형식이 배울 거리를 품고 있는 것을 고른다.",
+   "숫자 화제는 숫자 하나를 개념 하나로 번역한다: PBR 0.8배→장부가, 0.25%p 인상→매파, 사전예약 23%→가격 차별처럼 한 장에 개념 하나만 꽂는다.",
+   "타이밍이 형식의 수명을 정한다: '이런 선택'은 이번 주가 마지막, 둠스데이 입장문은 12/16 개봉 전, '이거지'·잔 바꾸기는 지금이 적기이니 마감 빠른 것부터 올린다.",
+   "확인된 틀을 빌리되 차별화는 배울 거리로 한다: 제주SK FC·OKKY 같은 공식 계정도 쓴 '이런 선택' 틀처럼 흔한 형식일수록 표현 하나(sleep on it 등)로 우리만의 이유를 만든다.",
+   "교육 브랜드의 선은 캐릭터가 지킨다: 독은 에스프레소로, 실존 인물·로고·출연자 대신 거북이와 토끼가 연기하고, 수능처럼 민감한 날엔 웃기지 않고 담백하게 간다."
   ],
-  "notes": "오늘(12/9) 기준으로 확인한 밈 형식 9개와 스티디365 기획안 18개를 정리했어요.\n\n먼저 알려드릴 것이 두 가지 있어요.\n- **고려사이버대 〈둠스데이〉 입장문은 웹에서 찾지 못했어요.** 같은 틀을 쓴 다른 브랜드도 못 찾았어요. 그래서 이 형식은 이미 한 브랜드 링크 없이 정리했어요.\n- **링크는 직접 열어 보지 못했어요.** 아래 게시물 링크는 대부분 밈뉴스(memenews.kr)와 고구마팜이 \"공식 계정 사례\"로 모아 둔 것을 옮겼어요. 조사 중간에 검색 도구 사용 한도가 차서 원문 확인을 못 했으니, 레퍼런스로 쓰기 전에 한 번씩 눌러 봐 주세요.\n\n---\n\n# 1부. 지금 브랜드들이 따라 하는 밈 형식\n\n| # | 형식 | 지금 해도 될까? |\n|---|---|---|\n| A | 공식 입장문 패러디 (\"〈둠스데이〉 출연하지 않기로 결정했습니다\") | 지금이 가장 좋아요. 개봉일 12/16 전후가 정점 |\n| B | \"난 여기서… 이런 선택을 해버려\" | 이번 주 안에. 정점은 지난 듯 |\n| C | \"○○\" ← 이 부분 진짜 감동 | 여유 있어요. 오래 쓸 수 있는 틀 |\n| D | 오늘 밤 바나나 54000개를 먹을 거야 | 여유 있어요 |\n| E | 라우럴 | 가능해요 |\n| F | 엄마: 이거지 / 아빠: 이거지 | 마지막 기회. 이번 주 |\n| G | ○○에 와졌어 | 가능해요. 연말 버전으로 바꾸기 좋아요 |\n| H | 릴스형 챌린지 (인형 포즈 따라 하기 등) | 가능해요 |\n| I | 1인칭 근무 시점 영상 (이순채 스타일) | 먼저 하면 유리해요. 따라 한 브랜드를 못 찾았어요 |\n\n### A. 공식 입장문 패러디: \"〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다\"\n- **어디서 시작됐나**: 〈둠스데이〉가 12/16 한국에서 세계 최초로 개봉하고, 예매량이 57만 장을 넘었어요(디스패치). 10월에 호크아이 역 제레미 레너가 \"그 작품에는 출연하지 않는다\", \"내가 안 나오니 어벤져스가 질 것\"이라고 말한 일도 있었어요(마이데일리). 이 발언이 밈의 출발점인지는 확인하지 못했어요. 제 추정이에요.\n- **브랜드들이 하는 방식**: 연예 기사 같은 딱딱한 입장문 형식을 그대로 쓰고, 아무도 섭외한 적 없는 걸 진지하게 거절해요.\n- **따라 할 틀**: \"안녕하세요, ○○입니다. 당사는 〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다. 사유: ○○. 앞으로도 ○○에 전념하겠습니다.\"\n- **이미 한 브랜드**: 확인 못 함\n- **지금 해도 되나**: 12/15~16 전후가 가장 좋고, 12/20이 넘으면 식어요.\n\n### B. \"난 여기서… 이런 선택을 해버려\"\n- **어디서 시작됐나**: 웹예능 '예능의 기원'(유튜브 710house) 2화, 11/18 공개. 선배 PD가 쓸 장면 없는 촬영분을 \"와앙\" 같은 소박한 자막으로 살리며 하는 대사예요. 캐릿이 12/9 기사에서 \"프로야구 구단부터 방송사 채널까지 다양한 공식 계정\"이 쓰고 있다고 정리했어요.\n- **브랜드들이 하는 방식**: 대단한 결단처럼 뜸을 들이다가, 결론은 소박하게 끝내요.\n- **따라 할 틀**: \"[곤란한 상황]? 난 여기서… 이런 선택을 해버려\" + 귀여운 결론\n- **이미 한 브랜드** (밈뉴스·캐릿 수집 사례):\n  - 인스타 @jejuskfc_official (제주SK FC): instagram.com/p/DgZtxUdRWOI/\n  - 인스타 @hipkr_: instagram.com/p/DgJx_qLmUD_/\n  - 쓰레드 @okky_korea (개발자 커뮤니티 OKKY): threads.com/@okky_korea/post/DgWRr1okm1U\n  - 쓰레드 @at.eqpt: threads.com/@at.eqpt/post/DgRhBsfDxm9\n  - X @officialhyolyn_ (효린 공식): x.com/officialhyolyn_/status/2127326778536653256\n  - LG트윈스, 디글 클래식 유튜브 (캐릿 언급, 링크 없음)\n- **지금 해도 되나**: 캐릿은 12/9에 '유행중'으로 분류했지만, 밈뉴스 언급량 지수는 '조용함'으로 떨어졌어요. 정점은 지났으니 이번 주 안에 올리세요.\n\n### C. \"○○\" ← 이 부분 진짜 감동\n- **어디서 시작됐나**: 죠지 '좋아해..'에 맞춘 춤 릴스에 \"'말하고' 이 부분 진짜 감동\"이라는 댓글이 달리며 퍼졌어요(고구마팜 11/24).\n- **브랜드들이 하는 방식**: 화살표로 한 부분을 콕 집어서 보는 사람 눈을 원하는 곳으로 끌어요.\n- **따라 할 틀**: [이미지나 문장] + \"○○\" ← 이 부분 진짜 감동\n- **이미 한 브랜드**:\n  - X @le_sserafim (르세라핌): x.com/le_sserafim/status/2111774436408123493\n  - X @SBSNOW (SBS 드라마 〈닥터X〉): x.com/SBSNOW/status/2119582693700813184\n- **지금 해도 되나**: 밈뉴스 기준 '뜨기 시작'이에요. 여유 있어요.\n\n### D. \"오늘 밤 바나나 54000개를 먹을 거야\"\n- **어디서 시작됐나**: AI에게 이 말을 했더니 AI가 기겁하며 말린 대화 캡처예요. 말도 안 되게 큰 숫자 '54000'이 밈이 됐어요(고구마팜). 인크로스 뉴스레터 '마마트'도 11/4에 소개했어요.\n- **따라 할 틀**: \"오늘 밤 ○○ 54000개를 ○○할 거야\"\n- **이미 한 브랜드**: 같은 디글 계열 채널 두 곳이 썼어요. 디글(〈유퀴즈〉 편, youtu.be/jqmrWxm-mUs)과 디글 클래식(〈바퀴 달린 집4〉 '가래떡 54,000개' 편, youtu.be/uVAWu0PIIQg).\n- **지금 해도 되나**: '뜨기 시작'이고, 캐릿 12/9 목록에도 있어요. 여유 있어요.\n\n### E. 라우럴\n- **어디서 시작됐나**: 블랙핑크 지수가 무대에서 '라우더(louder)'를 굴리지 않고 정직하게 \"라우럴\"이라고 한 게 퍼졌어요. 최예나도 MMA 무대에서 썼어요(고구마팜). 캐릿 12/9 목록에도 있어요.\n- **이미 한 브랜드**:\n  - X @kopripr (극지연구소, 무대 위 펭귄 사진): x.com/kopripr/status/2120806807329480933\n  - X @icinecube (시네큐브, 관객 반응 소개): x.com/icinecube/status/2122916563821216074\n- **주의**: 비웃는 느낌이 아니라 '당당함'으로 써야 해요.\n\n### F. 엄마: 이거지 / 아빠: 이거지\n- **어떤 밈인가**: 가족 호칭을 할머니, 고조할아버지까지 줄줄이 적고 모두 \"이거지\"라고 답하게 해서 '온 집안이 인정했다'는 뜻으로 써요(밈뉴스).\n- **이미 한 브랜드**: 트리플에스 공식 유튜브 쇼츠 'WAV: 이거지' (youtube.com/shorts/iq1qtC7F5Bw). 두 번째 브랜드는 확인하지 못했어요.\n- **지금 해도 되나**: 밈뉴스는 '절정', 다른 밈 사전 kmeme은 '잠잠해짐'으로 표시해요. 이번 주가 마지막이에요.\n\n### G. ○○에 와졌어\n- **어디서 시작됐나**: \"출근했어\"를 \"회사에 와졌어\"라고 쓴 대화가 퍼졌어요. 정신 차려 보니 어딘가에 와 있다는 뜻이에요.\n- **이미 한 브랜드**:\n  - 유튜브 〈안녕 자두야〉 '학교에 와졌어': youtu.be/M13wHaBHwS8\n  - X @highziumstudio (하이지음스튜디오) '최종화 와졌어': x.com/highziumstudio/status/2122238240367214768\n\n### H. 릴스형 챌린지 (고구마팜 12/1 정리)\n- **융엘스코그 카피 챌린지**: 이케아 오랑우탄 인형을 던지고, 떨어진 포즈를 그대로 따라 해요. 경기도국민안전체험관이 '고숭이 따라하기'로 했어요(instagram.com/p/DfRRRqPvtKP/).\n- **독살 챌린지**: 음료를 몰래 바꿔치기하는 반전극이에요. 나영석 PD도 참여했지만 개인 계정이라 브랜드 사례는 아니에요.\n- **인형 확대 릴스 / 흥 챌린지**: 같은 음원 'Cundere'를 써요. 브랜드 사례는 확인하지 못했어요.\n\n### I. 1인칭 근무 시점 (이순채 스타일)\n- 이삭토스트 아르바이트생의 1인칭 근무 영상이 1,700만 회를 넘었고, 본사가 500만 원 포상으로 응답했어요(이투데이, 머니투데이). 이 형식을 따라 한 브랜드는 아직 못 찾았어요. 먼저 하면 유리해요.\n\n---\n\n# 2부. 스티디365 기획안 18개\n\n### 공통 설정 (매번 같이 넣기)\n- **이미지 규칙**: 힉스필드에서 캐릭터 레퍼런스 이미지를 먼저 한 장 만들고, 매 컷에 같이 넣어 주세요. AI가 그린 글자는 깨지기 쉬우니 글자는 모두 후편집으로 넣어요.\n- **공통 프롬프트**:\n  > warm Korean webtoon illustration, clean line art, soft cel shading, cozy pastel palette, gentle lighting, vertical 4:5. Characters: a small round green turtle with a mint-green shell, big calm eyes, rosy cheeks, content smile; a cream-white rabbit with long pink-lined ears, sparkling curious eyes, mustard knit scarf. No text, no letters, empty space at top for caption.\n\n## (가) 브랜드 밈을 우리 식으로 (8개)\n\n**1. 〈어벤져스: 둠스데이〉 출연 관련 공식 입장** (A 형식, 12/15 전후 업로드)\n- **컨셉**: 아무도 섭외 안 했는데 정중하게 거절. 사유는 하루 15분 공부 시간과 겹쳐서.\n- **첫 화면**: 「스티디365 공식 입장」\n- **장면**:\n  1. 흰 바탕 공문 (\"당사 거북이는 〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다\")\n  2. 거북이가 정장 차림으로 마이크 앞에서 꾸벅\n  3. 사유: \"매일 저녁 9시 일정과 겹쳐서\"\n  4. 토끼가 팝콘을 들고 \"관객으로는 참여합니다\"\n- **배울 거리**: 공손한 거절 표현 — We respectfully decline. / 出演を辞退いたします(しゅつえんを じたいいたします) / 婉拒 wǎnjù\n- **프롬프트**: turtle in a tiny navy suit bowing politely at a press conference podium with microphones, camera flashes, serious atmosphere played cute / cut 2: rabbit in cinema seat holding popcorn, excited\n\n**2. 편집실의 선택** (B 형식)\n- **컨셉**: 원본 그대로 편집실 설정. 거북이 PD가 토끼의 망한 일본 여행 회화 영상을 자막으로 살려요.\n- **첫 화면**: 「쓸 장면이 없다고? 난 여기서… 이런 선택을 해버려」\n- **장면**:\n  1. 모니터 속 토끼가 계속 \"すみません\"만 반복\n  2. 거북이 PD가 진지하게 턱을 괴고 고민\n  3. 자막을 넣음: \"すみません (만능 열쇠)\"\n  4. 완성본을 보고 토끼가 뿌듯해함\n- **배울 거리**: すみません 하나로 세 가지가 돼요. 죄송해요 / 저기요 / 고마워요.\n- **프롬프트**: dim editing room, turtle as serious TV producer with headphones pointing at a monitor showing the rabbit in a Tokyo street, dramatic pause mood\n\n**3. \"でした\" ← 이 부분 진짜 감동** (C 형식)\n- **컨셉**: 글자 하나로 문장 뜻이 바뀌는 순간. 연애 예능 시즌이라 '고백'을 소재로.\n- **첫 화면**: 「好きでした」, 이어서 \"でした\" ← 이 부분 진짜 감동\n- **장면**:\n  1. 토끼가 받은 쪽지\n  2. 화살표 강조\n  3. 거북이 해설: \"좋아해요\"가 아니라 \"좋아했어요\". 과거형 하나로 끝난 이야기\n- **배울 거리**: 好きです(좋아해요) / 好きでした(좋아했어요). 영어로는 I liked you(좋아했었어).\n- **프롬프트**: rabbit holding a small folded letter under a winter streetlamp, wide-eyed, turtle beside her gently patting her back, soft snow\n\n**4. 오늘 밤 단어 54000개를 외울 거야** (D 형식)\n- **컨셉**: 토끼가 AI에게 선언하고, AI가 진지하게 말려요.\n- **첫 화면**: 「오늘 밤 영단어 54000개를 외울 거야」\n- **장면**:\n  1. 토끼 의욕 만렙\n  2. AI 말풍선: \"안 돼. 진짜로.\"\n  3. 거북이 계산: 하루 5개면 10,800일, 약 30년\n- **배울 거리**: Pace yourself. / 無理しないで(무리하지 마) / 别勉强 bié miǎnqiǎng\n- **프롬프트**: rabbit with headband surrounded by towering stacks of flashcards at night, a phone on desk glowing, turtle calmly sipping tea holding a single flashcard\n\n**5. 라우럴** (E 형식, 칭찬 톤으로)\n- **컨셉**: 연말 스터디 발표회. 토끼가 무대에서 당당하게 \"라우럴!\"\n- **첫 화면**: 「발음은 정직하게, 목소리는 라우럴」\n- **장면**:\n  1. 무대 위 토끼\n  2. 객석의 거북이가 응원봉을 흔듦\n  3. 미니 레슨\n- **배울 거리**: louder = loud + er(더 크게). 미국식 발음은 '라우덜'에 가까워요. 大声点 dàshēng diǎn(더 크게) / もっと大きく(더 크게)\n- **프롬프트**: rabbit on a tiny stage with spotlight holding a mic with arm raised, turtle in audience waving a green light stick, joyful concert vibe\n\n**6. 할머니: 이거지 / 할아버지: 이거지** (F 형식)\n- **컨셉**: 크리스마스 케이크 사전예약 23% 할인에 온 집안이 \"이거지\". 가족 호칭을 세 언어로.\n- **첫 화면**: 「케이크 사전예약 최대 23% 할인」\n- **장면**: 세로로 긴 가족 리스트\n  - 엄마: 이거지 / お母さん: これだね / 妈妈: 就是这个\n  - 아빠, 할머니(おばあちゃん / 奶奶)까지 이어감\n- **배울 거리**: 일본어 早割(はやわり, 조기 예약 할인) / 중국어 预订 yùdìng(예약)\n- **프롬프트**: big turtle-and-rabbit family portrait style gathered around a strawberry Christmas cake, all nodding in agreement, warm living room\n\n**7. 12월에 와졌어** (G 형식)\n- **컨셉**: 정신 차려 보니 연말에 와 있어요.\n- **첫 화면**: 「12월에 와졌어」\n- **장면**:\n  1. 달력 마지막 장 앞에 멍하니 선 거북이\n  2. 토끼가 \"그래도 매일 와졌잖아\" 하며 출석 스탬프판을 보여줌\n- **배울 거리**: I somehow ended up here. / いつの間にか(어느새) / 不知不觉 bùzhī bùjué(어느새)\n- **프롬프트**: turtle standing frozen in front of a wall calendar showing the last page, rabbit holding up a stamp card full of stamps, late afternoon light\n\n**8. 거북이 인형 카피 챌린지** (H 형식, 이미지 4컷 또는 짧은 영상)\n- **컨셉**: 거북이 인형을 던지고 토끼가 포즈를 따라 해요. 외국어도 똑같이 따라 하며 배운다는 이야기.\n- **첫 화면**: 「따라 하는 게 제일 빨라요」\n- **장면**: 인형 포즈 → 토끼가 따라 함, 이걸 세 번 반복 → 마지막 컷은 섀도잉하는 토끼\n- **배울 거리**: shadowing / 真似する(まねする, 따라 하다) / 模仿 mófǎng(모방하다)\n- **프롬프트**: plush turtle toy landed upside down on a rug, rabbit copying the exact pose upside down, playful split composition\n\n## (나) [오늘의 트렌드]로 직접 기획 (10개)\n\n**9. 매와 비둘기** (연준 금리, 12/10 업로드)\n- **컨셉**: 슈퍼 목요일. 매파와 비둘기파 캐릭터 설명.\n- **첫 화면**: 「오늘 밤, 매가 날아온대요」\n- **장면**:\n  1. 매(금리 인상)와 비둘기(금리 인하)\n  2. 0.25%p 인상하면 기준금리 4.00~4.25%\n  3. 한국 시간으로는 11일 새벽 발표\n- **배울 거리**: hawkish / dovish. 일본어 タカ派·ハト派, 중국어 鹰派 yīngpài·鸽派 gēpài. 0.25%p = 25bp(basis point)\n- **프롬프트**: turtle and rabbit on a park bench, a stern hawk on one side and a soft dove on the other, newspaper on lap\n\n**10. 84세? 우리 업계에선 신입인데** (기대수명)\n- **컨셉**: 장수 동물 거북이의 담담한 반응.\n- **첫 화면**: 「한국인 기대수명 84.0세, 역대 최고」\n- **장면**:\n  1. 남성 81.2세, 여성 86.9세\n  2. 30세부터 84세까지 하루 15분씩 공부하면 약 4,900시간\n- **배울 거리**: life expectancy / 平均寿命(へいきんじゅみょう) / 预期寿命 yùqī shòumìng\n- **프롬프트**: elderly-looking but cheerful turtle with tiny reading glasses beside a birthday cake with many candles, rabbit counting on fingers\n\n**11. 성적표가 다는 아니니까** (수능 성적표, 12/11)\n- **컨셉**: 웃기기보다 담백한 응원.\n- **첫 화면**: 「12월 11일, 성적표 받는 날」\n- **장면**:\n  1. 봉투를 든 토끼\n  2. 거북이가 따뜻한 차를 건넴\n- **배울 거리**: 수고했어 — Well done. / お疲れさま / 辛苦了 xīnkǔ le. 성적표는 成績表 / 成绩单\n- **프롬프트**: rabbit holding a sealed envelope by a school window in winter morning, turtle offering a warm mug, hopeful tone\n\n**12. 0.8배 할인 스티커** (PBR, 주가 누르기 방지법)\n- **장면**:\n  1. 가치가 1인 상자에 0.8 가격표를 붙인 토끼\n  2. PBR 0.8배 미만 상장사는 상속세 평가가 강화됨, 2028년 1월 1일 이후 상속·증여분부터, 311곳\n- **배울 거리**: PBR = 주가 ÷ 주당순자산(book value). 일본은 2023년 도쿄증권거래소가 'PBR 1배 미만(1倍割れ)' 기업에 개선을 요청했어요. 중국어 市净率 shìjìnglǜ\n- **프롬프트**: rabbit sticking a discount tag on a sturdy treasure chest, turtle with a magnifying glass inspecting the chest\n\n**13. cunning은 커닝이 아니에요** (AI 커닝)\n- **장면**:\n  1. 기말고사 교실의 'AI 커닝 잡는 교탁'\n  2. 거북이 영어 메모: 커닝은 cheating, cunning은 '교활한'\n- **배울 거리**: cheat on a test / 일본어도 カンニング이라고 써요 / 중국어 作弊 zuòbì\n- **프롬프트**: futuristic teacher's podium with a soft scanning glow in a quiet exam room, turtle writing calmly, rabbit peeking at a note card labeled with a question mark\n\n**14. 안녕, 예전 목소리** (챗GPT 음성 모드 종료, 12/11)\n- **장면**: 토끼가 휴대폰 속 기존 음성 모드에게 작별 인사, 그리고 새 GPT-Live 등장\n- **배울 거리**: 기능 종료 = sunset / 中文 下线 xiàxiàn / 日本語 提供終了(ていきょうしゅうりょう). 한 줄 표현: Thanks for all the small talk.\n- **프롬프트**: rabbit waving goodbye to a phone with a fading sound wave, turtle holding a new phone with a bright new wave, bittersweet cozy room\n\n**15. 13년 걸린 역주행** (연애의 조건)\n- **컨셉**: 꾸준히 버틴 것이 언젠가 다시 떠요. 거북이 정체성과 딱 맞는 소재.\n- **첫 화면**: 「2013년 노래가 지금 다시 1위 근처로」\n- **배울 거리**: get a second wind(다시 기운을 얻다) / 再ブレイク(다시 뜨다) / 翻红 fānhóng(다시 인기를 얻다)\n- **프롬프트**: turtle dusting off an old cassette tape, rabbit dancing in the background, retro 2013-style room\n\n**16. 당근 죄수의 딜레마** (데블스 플랜3)\n- **컨셉**: 끝난 예능이 4주째 화제성 1위. 게임 이론으로 풀기.\n- **장면**: 당근을 나눌지 독차지할지 고민하는 두 캐릭터. 둘 다 독차지하면 둘 다 손해예요.\n- **배울 거리**: prisoner's dilemma / 囚人のジレンマ / 囚徒困境 qiútú kùnjìng. 경제 용어 내시 균형(Nash equilibrium)\n- **프롬프트**: turtle and rabbit in separate interrogation-style rooms (cute), each staring at a carrot, dramatic game-show lighting\n\n**17. 시상식엔 勝負服** (골든글러브 흰 정장, 칭찬 톤)\n- **장면**: '올해의 꾸준상'을 받는 거북이가 흰 정장 차림\n- **배울 거리**: dress to impress / 勝負服(しょうぶふく, 중요한 날 입는 옷) / 战袍 zhànpáo(비유적으로 '결전의 옷')\n- **프롬프트**: turtle in a crisp white suit receiving a small golden trophy on stage, rabbit clapping proudly\n\n**18. 우리 계정 올해 결산** (틱톡 2026 결산)\n- **장면**:\n  1. 틱톡 국내 TOP3 (코르티스 'REDRED', 최예나 'Catch Catch', 에이티즈 'BAD')\n  2. \"스티디365 올해 가장 많이 저장된 표현 TOP3\" (실제 계정 데이터로 채우기)\n- **배울 거리**: year in review / 年間ランキング / 年度盘点 niándù pándiǎn\n- **프롬프트**: turtle and rabbit on a podium with three steps holding glowing cards, confetti, year-end party mood\n\n---\n\n**업로드 순서 제안**\n- 12/10: 9번 (FOMC 발표 전)\n- 12/11: 11번, 14번 (수능 성적표, 음성 모드 종료 당일)\n- 이번 주 안: 2번, 6번 (B·F 형식이 식기 전)\n- 12/14~15: 1번 (개봉 직전)\n- 나머지는 그 사이사이에\n\n뺀 소재와 이유:\n- **굿파트너2**: 외도 소재라서\n- **보스턴다이내믹스 청문회**: 군사·정치와 가까워서\n- **내 새끼의 연애3**: 실제 인물(특정인)을 소재로 삼을 위험이 있어서\n- **영크크/늙크크**: 나이로 비하하는 느낌이 날 수 있어서"
+  "notes": "조사 도중 검색 도구 사용 한도가 다 차서 중간에 멈췄습니다. 그래서 **브랜드 계정이 실제로 올린 게시물까지 확인한 형식은 1개뿐입니다.** 나머지는 확인된 만큼만 적고, 확인하지 못한 부분은 그렇다고 표시했습니다. 링크는 직접 찾은 것만 넣었습니다.\n\n---\n\n# 1부. 지금 브랜드 계정들이 따라 하는 밈 형식\n\n## ① \"난 여기서… 이런 선택을 해버려\" ✅ 브랜드 사례 확인\n- **시작:** 710house(TEO 운영)의 웹예능 〈예능의 기원〉 2화(11/18)에서 나왔습니다. 쓸 장면이 없는 촬영분을 메인 PD가 편집실에서 자막으로 살려 내며 하는 대사입니다. ([밈뉴스](https://www.memenews.kr/memes/23), [반론보도닷컴](https://www.banronbodo.com/news/articleView.html?idxno=33473))\n- **브랜드들이 하는 방식:** 상황을 먼저 적고, 뒤에 예상 밖의 선택을 붙입니다. 망한 장면을 과한 자막으로 살리는 편집 패러디도 많습니다.\n- **따라 할 틀:** \"○○? 난 여기서 이런 선택을 해버려 → (엉뚱하지만 납득되는 선택)\"\n- **실제로 올린 계정:** 밈뉴스가 '공식 계정 사례'로 분류한 게시물입니다.\n  - 제주SK FC **@jejuskfc_official** — [인스타 /p/DgZtxUdRWOI](https://www.instagram.com/p/DgZtxUdRWOI/)\n  - OKKY **@okky_korea** — [쓰레드](https://www.threads.com/@okky_korea/post/DgWRr1okm1U)\n  - **@at.eqpt** — [쓰레드](https://www.threads.com/@at.eqpt/post/DgRhBsfDxm9) (어떤 브랜드인지는 확인 못 함)\n  - 효린 공식 X **@officialhyolyn_** — [X](https://x.com/officialhyolyn_/status/2127326778536653256)\n  - 참고: TEO 공식 X — \"난 화요일에 이런 선택을 해버려 살롱드립 본다\" ([X](https://x.com/TEO_universe_/status/2125148667057189148))\n- **지금 해도 될까:** 밈뉴스는 이 밈을 '조용함' 단계로 분류합니다. 최고점은 지났습니다. 다만 문장 틀이 어디에나 쓰기 좋아서 **이번 주 안이면 괜찮고, 다음 주부터는 늦습니다.**\n\n## ② 공식 입장문 패러디: \"〈어벤져스: 둠스데이〉 출연하지 않기로 결정했습니다\" ⚠️ 확인 못 함\n- **배경:** 호크아이 배우 제레미 레너가 \"그 작품에는 출연하지 않는다\"며 불참을 밝혔고(10월), 크리스 에반스는 출연을 망설였다고 말했습니다. 출연 여부 자체가 화제가 된 상태라 '불참 입장문' 틀이 잘 통합니다.\n- **따라 할 틀:** 소속사 공문체로 \"최근 제기된 ○○의 출연설과 관련해 말씀드립니다… 내부 논의 끝에 출연하지 않기로 결정했습니다\"라고 쓰고, 불참 이유에 자기 브랜드 이야기를 넣습니다.\n- **실제로 올린 계정:** 말씀하신 고려사이버대학교(@korea_cyber_univ, [계정](https://www.instagram.com/korea_cyber_univ/))는 계정만 확인했고, **해당 게시물과 다른 브랜드 사례는 찾지 못했습니다.**\n- **지금 해도 될까:** 개봉일 12/16 전까지만 유효합니다. 개봉하면 스포일러 이야기로 관심이 옮겨가니 **이번 주 안에 올려야 합니다.**\n\n## ③ \"엄마: 이거지 / 아빠: 이거지\" ⚠️ 브랜드 사례 확인 못 함\n- **형식:** 엄마·아빠·할머니처럼 가족 호칭을 줄줄이 적고, 모두 \"이거지\"라고 답하게 하는 글입니다. 끝에 브랜드 이름이나 AI 이름을 끼워 넣어 바꿔 쓰기도 합니다. ([밈뉴스](https://www.memenews.kr/memes/24))\n- **지금 해도 될까:** 밈뉴스 기준 '뜨기 시작'(2026년 11월) 단계라 **지금이 적기**입니다.\n\n## ④ 독살 챌린지 ⚠️ 브랜드 사례 확인 못 함\n- **형식:** 마주 앉아 음료를 마시다가 한 사람이 상대 잔에 몰래 독을 탑니다. 상대가 눈치채고 잔을 바꿔서 독을 탄 쪽이 쓰러지는 무대사 상황극입니다. 관계와 자막을 바꿔 자기 이야기로 만듭니다. ([밈뉴스](https://www.memenews.kr/memes/127))\n- **지금 해도 될까:** 11월에 새로 생긴 밈이라 **적기**입니다. 교육 브랜드는 '독'을 다른 것으로 바꿔서 쓰세요.\n\n## ⑤ \"이 장면은 절대 유머로 소비될 장면이 아닙니다\" (오래가는 문장 틀)\n- 우스운 장면에 일부러 엄숙한 경고문처럼 붙이는 말입니다. 11월 기준 X에서 하루 서너 건씩 꾸준히 쓰입니다. ([밈뉴스](https://www.memenews.kr/memes/31))\n- **지금 해도 될까:** 유행을 타지 않는 틀이라 **언제 써도 됩니다.**\n\n## ⑥ 늙크크 / 영크크 말투\n- 코르티스 'YOUNGCREATORCREW'에서 나온 말입니다. 밈뉴스는 '늙크크 말투'를 '절정' 단계로 봅니다. 아는 사람이 많아 쓰기에 무난하지만, 곧 꺾일 수 있습니다.\n\n## ⑦ '연애의 조건' 챌린지\n- 11/14 베스티와 리센느가 함께 찍은 챌린지 영상이 베스티 공식 인스타에 올라왔습니다([쇼츠](https://www.youtube.com/shorts/gWwmeqxl55w)). 11/29 에스파 팬미팅에서 윈터도 췄습니다.\n- 아티스트 계정 사례만 확인했고, **브랜드 사례는 확인하지 못했습니다.**\n\n**참고할 만한 지난 사례**\n- '하겠습니다↔안 하겠습니다' 핑퐁 텍스트 밈: 8월에 해커스·듀오링고 등 브랜드 공식 계정이 많이 따라 했습니다([위픽 밈 아카이브](https://letter.wepick.kr/post/23942)). 지금은 지난 밈입니다.\n- 바세린: 한 크리에이터의 발음 밈을 영국·프랑스·인도·한국 등 여러 나라 공식 계정이 받아줬습니다([한국경제 11/19](https://www.hankyung.com/article/2026111981381)).\n- 마케팅 뉴스레터: 캐릿 '요즘 뜨는 밈'은 제가 볼 수 있었던 페이지가 10월 기준이었습니다. 오픈애즈 12월호는 미디어 뉴스 중심이라 밈 정보가 거의 없었습니다.\n\n**직접 확인하실 때 추천 검색어:** 인스타에서 `#난이런선택을해버려` `#둠스데이`와 함께 \"공식 입장\" 검색, 쓰레드에서 \"이거지 이거지\" 검색. 밈뉴스(memenews.kr)의 각 밈 페이지 아래에 있는 '공식 계정 사례'도 참고하세요.\n\n---\n\n# 2부. 스티디365 기획안 18개\n\n**공통 캐릭터 프롬프트** (모든 프롬프트 앞에 붙이기)\n> `Warm Korean webtoon style illustration, clean soft line art, gentle pastel coloring, cozy warm lighting. Characters: a small round green turtle with calm, kind eyes (steady and diligent), and a curious white rabbit with long ears and bright eyes. Hand-drawn feel, not photorealistic, no photo compositing. Leave empty space for text.`\n\n※ 글자는 이미지 생성으로 넣지 말고 디자인 툴에서 따로 얹으세요. 영화 포스터, 로고, 실존 인물의 얼굴은 그리지 않습니다.\n\n## (가) 브랜드 밈 형식을 우리 식으로 (7개)\n\n**가-1. [공식 입장] 거북이는 〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다**\n- **형식:** 캐러셀 3장 + 쓰레드에 본문\n- **첫 화면:** 흰 바탕에 공문체 제목, 우측 하단에 '스티디365 드림'\n- **장면 구성:**\n  - 1장: 입장문. \"최근 제기된 합류설에 대해 말씀드립니다. 제안받은 사실은 없습니다. 받았더라도 멀티버스 일정이 하루 15분 공부 시간과 겹쳐 정중히 고사했을 것입니다. 12월 16일, 극장에는 관객으로 가겠습니다.\"\n  - 2장: 기자회견 그림\n  - 3장: 오늘의 표현\n- **캐릭터 연출:** 거북이는 마이크 여러 개 앞에서 진지한 표정, 토끼는 뒤에서 팝콘을 들고 예매 화면을 봅니다.\n- **배울 거리:** 日 「出演を見送らせていただきます」(이번엔 사양하겠습니다, 공문 단골 표현) / 英 *respectfully decline*\n- **프롬프트:** `turtle at a press conference table with many microphones, serious face, rabbit behind holding popcorn and a phone, camera flashes`\n- **타이밍:** 12/15까지\n\n**가-2. 난 여기서… 이런 선택을 해버려 (편집실 버전)**\n- **형식:** 4컷 캐러셀\n- **첫 화면:** 편집실 모니터 속 거북이가 단어장을 편 채 잠든 장면\n- **장면 구성:**\n  - ① 토끼 PD: \"쓸 장면이 하나도 없네.\"\n  - ② 안경을 고쳐 쓰며 \"난 여기서… 이런 선택을 해버려.\"\n  - ③ 화면 자막 [수면 학습 중]\n  - ④ 깬 거북이: \"I'll sleep on it.\"\n- **배울 거리:** *sleep on it* = 하룻밤 자면서 생각해 보다\n- **프롬프트:** `dark editing room, rabbit as a TV producer with glasses in front of monitors, monitor shows the turtle asleep on an open vocabulary book`\n\n**가-3. 엄마: 이거지 / 아빠: 이거지 (3개 국어 버전)**\n- **형식:** 쓰레드 텍스트 + 그림 1장\n- **첫 화면 (텍스트):**\n  - 한국어: 이거지\n  - 영어: This is it.\n  - 일본어: これこれ。\n  - 중국어: 就是这个 (jiù shì zhège)\n  - 거북이: (3초 뒤) …이거지\n- **그림:** 코타츠에 들어가 귤을 까는 거북이와 토끼\n- **배울 거리:** 日 「こたつにみかん」 = 일본 겨울을 대표하는 장면\n- **프롬프트:** `turtle and rabbit inside a Japanese kotatsu, peeling mandarins, snowy window, blissful faces`\n\n**가-4. 잔 바꾸기 챌린지 (독 대신 에스프레소)**\n- **형식:** 무대사 4컷 또는 짧은 릴스\n- **장면 구성:**\n  - ① 토끼가 거북이 머그에 에스프레소 샷 4개를 몰래 넣습니다.\n  - ② 거북이가 곁눈질로 봅니다.\n  - ③ 잔이 바뀝니다.\n  - ④ 새벽 4시, 눈이 번쩍 뜨인 토끼가 단어 카드를 넘기고 있습니다. 자막: \"토끼는 그날 단어 300개를 외웠다\"\n- **배울 거리:** 中 调包 (diàobāo) = 몰래 바꿔치기\n- **프롬프트:** `rabbit secretly pouring espresso shots into turtle's mug at a cafe table, turtle side-eyeing` / `rabbit wide awake at 4am flipping word cards`\n\n**가-5. 이 장면은 절대 유머로 소비될 장면이 아닙니다**\n- **형식:** 단컷 + 문구 1장\n- **첫 화면:** 빙판에서 등껍질로 뒤집혀 버둥대는 거북이 + 경고문 자막\n- **2장:** \"거북이는 지금 *turn over a new leaf* 중입니다.\"\n- **배울 거리:** *turn over a new leaf* = 새 출발하다 (뒤집힌 거북이와 연말 결심을 한 번에)\n- **프롬프트:** `turtle flipped on its shell on an icy pond, legs paddling, rabbit trying not to laugh, a single leaf falling`\n\n**가-6. 영어도 늙크크 / 영크크가 있다**\n- **형식:** 비교표 캐러셀\n- **장면 구성:**\n  - 좋다: *Awesome!* ↔ *That's fire.*\n  - 진짜?: *Really?* ↔ *No cap?*\n  - 웃기다: *LOL* ↔ *I'm dead.*\n  - 마지막 장: 거북이 \"*Awesome*은 아직 현역입니다.\"\n- **캐릭터 연출:** 거북이는 니트 조끼, 토끼는 후드티\n- **확장:** 일본어 버전으로 시리즈를 이어갈 수 있습니다.\n- **프롬프트:** `split panel, turtle in a cardigan vest giving a thumbs up on the left, rabbit in a hoodie with headphones on the right`\n\n**가-7. 연애의 조건 챌린지 → Love Options**\n- **형식:** 릴스 (공식 음원 라이브러리 사용)\n- **장면 구성:** 토끼가 '연애의 조건' 체크리스트를 써 내려갑니다. '답장 빠른 사람'에서 펜이 멈추고, 거북이가 고개를 듭니다. 이어서 챌린지 안무 구간.\n- **배울 거리:** *deal-breaker* (절대 안 되는 조건) ↔ *green flag*\n- **프롬프트:** `rabbit writing a checklist titled love options, pausing at one line, turtle looking up hopefully holding a slow-loading phone`\n\n## (나) 오늘의 트렌드로 직접 기획 (11개)\n\n**나-1. 목요일 새벽, 미국에서 새 한 마리가 정해집니다 (FOMC)**\n- **장면 구성:** 거북이가 매 탈과 비둘기 탈을 양손에 들고 고민합니다. 시장은 0.25%p 인상을 사실상 확정으로 보고, 인상되면 기준금리는 4.00~4.25%가 됩니다. 결과는 10일(현지) 발표, 한국 시간으로는 11일 새벽입니다.\n- **배울 거리:** *hawkish / dovish*, 中 鹰派 (yīngpài) / 鸽派 (gēpài)\n- **주의:** \"투자 권유 아님\" 한 줄 넣기\n- **프롬프트:** `turtle holding a hawk mask and a dove mask, thinking, night city with a clock at 4am`\n\n**나-2. 84.0년, 역대 최고 기대수명**\n- **첫 화면:** \"하루 15분씩 84년이면, 7,665시간\"\n- **장면 구성:** 남성 81.2년, 여성 86.9년 수치 소개\n- **배울 거리:** *life expectancy* / 日 平均寿命(へいきんじゅみょう)\n- **프롬프트:** `elderly turtle with a tiny cane and young rabbit walking along a long gentle road with distance markers`\n\n**나-3. 60만 원 케이크와 1만 원 케이크 사이**\n- **장면 구성:** 사전예약하면 최대 23% 싸다는 점을 소개하면서, 같은 케이크인데 미리 사면 왜 싼지 설명합니다.\n- **배울 거리:** 경제 용어 *가격차별(price discrimination)*, *early bird*\n- **프롬프트:** `rabbit standing between a towering luxury cake and a tiny humble cake, turtle holding a pre-order ticket`\n\n**나-4. 숫자 한 장, 그 뒤의 1년 (수능 성적표, 12/11)**\n- **장면 구성:** 봉투를 쥔 토끼 옆에 거북이가 말없이 따뜻한 차를 건넵니다. 놀리거나 웃기려는 요소 없이 담백하게 갑니다.\n- **배울 거리:** 中 辛苦了 (xīnkǔ le) = 수고했어\n- **프롬프트:** `winter school hallway, rabbit holding a sealed envelope, turtle offering a warm cup of tea, soft snowfall outside`\n\n**나-5. 기능은 죽지 않는다, 노을 질 뿐 (챗GPT 음성 모드 → GPT-Live, 12/11)**\n- **배울 거리:** 테크 업계에서 쓰는 *sunset* = 서비스를 단계적으로 종료하다\n- **덤:** AI 음성으로 영어 회화 연습하는 문장 3개\n- **프롬프트:** `turtle and rabbit on a hill waving goodbye to a small glowing speech-bubble icon floating into the sunset`\n\n**나-6. AI에게 물어볼 건 정답이 아니라 '왜' (대학가 AI 커닝)**\n- **장면 구성:** 'AI 커닝 잡는 교탁' 앞에서 토끼가 노트북을 덮습니다. 특정 대학 이름은 언급하지 않습니다.\n- **배울 거리:** *academic integrity*, 中 作弊 (zuòbì)\n- **프롬프트:** `lecture hall, rabbit student closing a laptop, turtle professor at a high-tech podium, calm mood`\n\n**나-7. PBR 0.8배 = 1,000원짜리 가게가 800원에 팔리는 중**\n- **장면 구성:** 거북이의 붕어빵 가게로 비유합니다. 법은 12/2 국회를 통과했고, 2028.1.1 이후 상속·증여분부터 적용되며 해당 상장사는 311곳입니다.\n- **배울 거리:** *Price-to-Book Ratio*, *book value*(장부가)\n- **프롬프트:** `turtle running a bungeoppang stall, price tag crossed out, rabbit holding a ledger book`\n\n**나-8. 끝났는데 4주째 1위 (데블스 플랜3)**\n- **장면 구성:** 거북이 꾸준함과 연결합니다. 스포일러는 넣지 않습니다.\n- **배울 거리:** *staying power* / 日 ロングセラー\n- **프롬프트:** `turtle calmly standing on a podium after the race has ended, empty stadium, confetti still falling`\n\n**나-9. 先着順, 한국어와 한자가 똑같은 단어**\n- **장면 구성:** 선착순 레이스에서 거북이만 늦게 도착합니다. 예능 출연자 이름이나 모습은 쓰지 않습니다.\n- **배울 거리:** 日 先着順(せんちゃくじゅん), 先着1名\n- **프롬프트:** `rabbits rushing to a door with a first-come sign, turtle arriving last, holding a flower`\n\n**나-10. 스티디365 Year in Review (이어 온 틱톡 패러디)**\n- **장면 구성:** 틱톡 결산(1위 REDRED, 10곡 중 7곡이 K팝)을 소개하고, '거북이가 올해 제일 많이 외운 단어 TOP3'로 이어갑니다.\n- **배울 거리:** *recap / wrap-up*\n- **프롬프트:** `turtle and rabbit presenting a year-end ranking board with three trophies, festive lights`\n\n**나-11. 막차를 놓친 토끼 앞에 유령열차가**\n- **장면 구성:** 보카로 곡 '유령열차'를 일본어 단어 학습으로 연결합니다.\n- **배울 거리:** 日 幽霊(ゆうれい), 終電を逃した (막차를 놓쳤다)\n- **프롬프트:** `empty night train platform, a faintly glowing translucent train arriving, rabbit startled, turtle calmly checking the timetable`\n\n---\n\n**올리는 순서 추천 (마감 빠른 순)**\n\n| 날짜 | 기획안 |\n|---|---|\n| 12/10 | 나-1 FOMC |\n| 12/11 | 나-4 수능 성적표, 나-5 GPT-Live |\n| 이번 주 안 | 가-1 둠스데이 입장문, 가-2 이런 선택 |\n| 지금 바로 | 가-3 이거지, 가-4 잔 바꾸기 |\n| 12/20 전후 | 나-3 케이크 |\n| 시기 상관없음 | 나머지 |\n\n이번 주 안에 올리실 가-1과 가-2는 형식 확인부터 하시면 좋겠습니다. 인스타에서 `#둠스데이`를 \"공식 입장\"과 함께 검색해 브랜드 사례 1~2곳만 확인하면, 시기를 놓치지 않으면서 확인된 형식으로 올릴 수 있습니다."
  },
  "our_drafts": [
   {
-   "title": "스티디365 공식 입장",
+   "title": "이 발음은 유머가 아닙니다: th",
    "based_on": "브랜드 밈",
-   "format": "공식 입장문 패러디: 〈어벤져스: 둠스데이〉 출연하지 않기로 결정했습니다",
-   "slot": "공통",
-   "kind": "캐러셀",
-   "concept": "아무도 섭외하지 않은 블록버스터 출연을 정중히 거절해요. 사유는 매일 15분 공부 시간과 겹쳐서예요.",
-   "hook": "스티디365 공식 입장",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "흰 바탕의 공문 양식 위에 작은 거북이 도장",
-     "text": "당사 거북이는 〈어벤져스: 둠스데이〉에 출연하지 않기로 결정했습니다.",
-     "prompt": "minimal official notice paper on a clean desk, a tiny stamp shaped like the green turtle mascot in the corner, soft top light, flat lay, warm Korean webtoon illustration, clean line art, soft cel shading, cozy pastel palette, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "작은 남색 정장을 입은 거북이가 기자회견 단상 마이크 앞에서 꾸벅 인사하고, 카메라 플래시가 터짐",
-     "text": "사유: 매일 저녁 9시, 15분 공부 일정과 겹쳐서",
-     "prompt": "the green turtle mascot in a tiny navy suit bowing politely at a press conference podium with several microphones, camera flashes in background, serious mood played cute, eye-level medium shot, warm Korean webtoon illustration, clean line art, soft cel shading, pastel palette, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "영화관 좌석에서 팝콘을 안고 신난 토끼",
-     "text": "관객으로는 참여합니다 (12/16)",
-     "prompt": "the white fluffy bunny mascot sitting in a cinema seat hugging a big popcorn bucket, excited sparkling eyes, dim theater with glowing screen light on her face, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 4,
-     "visual": "정리 카드: 공손한 거절 표현 3개 언어",
-     "text": "We respectfully decline. / 出演を辞退いたします / 婉拒 wǎnjù",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot side by side giving a small polite bow, clean pastel background with empty space on top, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "공손한 거절: We respectfully decline. / 出演を辞退いたします(しゅつえんを じたいいたします, 출연을 사양하겠습니다) / 婉拒 wǎnjù(완곡하게 거절하다)",
-   "why_viral": "개봉 주간 타임라인에 쏟아지는 입장문 패러디에 자연스럽게 올라타면서, 거절 표현이라는 실용 정보도 남아요.",
-   "caption_dir": "첫 줄 '스티디365 공식 입장 드립니다.' → 정중한 공문 말투를 끝까지 유지 → 마지막에 '거절도 예의 있게, 3개 국어로' 표현 정리",
-   "hashtags": [
-    "#스티디365",
-    "#둠스데이",
-    "#공식입장",
-    "#영어표현",
-    "#일본어공부",
-    "#중국어공부"
-   ],
-   "threads_dir": "공문 텍스트만 그대로 올리고, 답글로 3개 국어 거절 표현을 이어 붙여요.",
-   "risk": "마블 로고·포스터·캐릭터 이미지는 쓰지 마세요. 실제 섭외가 있었던 것처럼 오해받지 않게 농담임이 분명한 톤을 유지하세요.",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "편집실의 선택",
-   "based_on": "브랜드 밈",
-   "format": "난 여기서… 이런 선택을 해버려",
-   "slot": "일본어",
-   "kind": "캐러셀",
-   "concept": "원본처럼 편집실이 배경이에요. 거북이 PD가 'すみません'만 반복한 토끼의 일본 여행 영상을 자막 하나로 살려요.",
-   "hook": "쓸 장면이 없다고? 난 여기서… 이런 선택을 해버려",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "편집실 모니터 속 도쿄 거리에서 토끼가 연신 고개를 숙이는 장면",
-     "text": "토끼의 일본 여행 촬영분: 'すみません'만 47번",
-     "prompt": "dim TV editing room, a monitor showing the white fluffy bunny mascot on a Tokyo street bowing repeatedly to shop staff, glowing screens, cinematic moody lighting, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "헤드폰을 낀 거북이 PD가 턱을 괴고 진지하게 고민",
-     "text": "난 여기서…",
-     "prompt": "the green turtle mascot as a serious TV producer wearing headphones, chin resting on hand, staring at the monitor, dramatic pause, close-up with rim light from screens, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "자막이 들어간 세 장면 분할: 부딪힘 / 점원 부르기 / 물 받기",
-     "text": "すみません = 죄송해요 / 저기요 / 고마워요",
-     "prompt": "three-panel split of the white fluffy bunny mascot in Japan: bumping into someone, raising hand to call a waiter, receiving a glass of water, bright cheerful lighting, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 4,
-     "visual": "완성본을 보고 뿌듯해하는 토끼와 엄지를 든 거북이",
-     "text": "이런 선택을 해버려: 만능 열쇠 자막",
-     "prompt": "the white fluffy bunny mascot watching the finished video proudly, the green turtle mascot giving a calm thumbs up, cozy editing room, warm lamp light, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "すみません 하나로 세 가지 상황: 사과(죄송해요), 부르기(저기요), 감사(고마워요). 받을 때의 すみません은 '수고를 끼쳐 미안하고 고맙다'는 뉘앙스예요.",
-   "why_viral": "지금 공식 계정들이 쓰는 밈을 원본 맥락(편집실) 그대로 살려서 알아보기 쉽고, 여행 전에 저장할 만한 정보가 남아요.",
-   "caption_dir": "첫 줄 '일본어 한마디로 버틴 여행, 편집으로 살려 봤습니다' → すみません 3가지 용법 → 저장 유도",
-   "hashtags": [
-    "#스티디365",
-    "#일본어공부",
-    "#すみません",
-    "#일본여행회화",
-    "#이런선택을해버려"
-   ],
-   "threads_dir": "'すみません만 47번 한 여행 영상을 살리는 방법' 한 줄 + 세 가지 용법을 리스트로.",
-   "risk": "원본 영상 캡처나 자막 디자인은 쓰지 마세요. 정점이 지났으니 이번 주 안에 올려야 해요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "\"でした\" ← 이 부분 진짜 감동",
-   "based_on": "브랜드 밈",
-   "format": "\"○○\" ← 이 부분 진짜 감동",
-   "slot": "일본어",
-   "kind": "캐러셀",
-   "concept": "글자 두 개로 고백의 시제가 바뀌어요. '좋아해요'가 '좋아했어요'가 되는 순간이에요.",
-   "hook": "好きでした",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "겨울 가로등 아래에서 접힌 쪽지를 펼친 토끼",
-     "text": "好きでした",
-     "prompt": "the white fluffy bunny mascot unfolding a small letter under a winter streetlamp, gentle snowfall, soft warm lamp glow against blue night, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "쪽지 클로즈업, 끝부분에 화살표",
-     "text": "\"でした\" ← 이 부분 진짜 감동",
-     "prompt": "close-up of a folded paper note held by the white fluffy bunny mascot's paws, blank paper, shallow depth of field, snowflakes, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "멍해진 토끼의 등을 거북이가 토닥임",
-     "text": "好きです 좋아해요 / 好きでした 좋아했어요",
-     "prompt": "the green turtle mascot gently patting the back of the white fluffy bunny mascot who looks stunned, snowy street, bittersweet soft lighting, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 4,
-     "visual": "정리 카드",
-     "text": "I like you. → I liked you. 과거형 하나로 끝난 이야기",
-     "prompt": "the green turtle mascot holding a small notebook like a teacher, calm smile, pastel background with empty space at top, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "好きです(좋아해요) / 好きでした(좋아했어요). です→でした 과거형. 영어 I like you / I liked you도 같은 구조예요.",
-   "why_viral": "한 글자 차이의 반전이 짧고 아릿해서, 연애 예능 시즌에 공유하기 좋아요.",
-   "caption_dir": "첫 줄 '이 쪽지, 기뻐해야 할까요?' → 화살표 부분 해설 → 영어 비교 → '현재형으로 고백합시다' 가벼운 마무리",
-   "hashtags": [
-    "#스티디365",
-    "#일본어공부",
-    "#일본어문법",
-    "#이부분진짜감동",
-    "#でした"
-   ],
-   "threads_dir": "'好きでした, 여기서 でした가 하는 일' 한 줄로 질문을 던지고, 답글로 해설.",
-   "risk": "특정 연애 예능 출연자나 장면은 언급하지 마세요.",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "오늘 밤 영단어 54000개",
-   "based_on": "브랜드 밈",
-   "format": "오늘 밤 바나나 54000개를 먹을 거야",
+   "format": "이 장면은 절대 유머로 소비될 장면이 아닙니다",
    "slot": "영어",
    "kind": "캐러셀",
-   "concept": "의욕이 넘치는 토끼의 선언에 AI가 진지하게 말리고, 거북이는 계산기로 현실을 보여 줘요.",
-   "hook": "오늘 밤 영단어 54000개를 외울 거야",
+   "one_line": "'유머로 소비될 장면이 아닙니다' 밈으로 think와 sink처럼 헷갈리는 th·s·f 발음 차이를 알려주는 영어 캐러셀",
+   "why_edu": "발음 실수로 생긴 웃긴 오해를 '진지하게 봐야 할 장면'이라고 뒤집어 말하는 구조가 발음 교정 메시지와 그대로 맞아떨어집니다.",
+   "concept": "'I think'를 'I sink'로 말해 구조대가 출동한 토끼를 엄숙하게 해설",
+   "hook": "이 장면은 절대 유머로 소비될 장면이 아닙니다",
    "scenes": [
     {
      "no": 1,
-     "visual": "머리띠를 질끈 묶고 단어 카드 탑에 둘러싸인 토끼",
-     "text": "오늘 밤 영단어 54000개를 외울 거야",
-     "prompt": "the white fluffy bunny mascot wearing a headband, fired up, surrounded by towering stacks of flashcards at night, desk lamp glow, dynamic low angle, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "이 장면은 절대 유머로 소비될 장면이 아닙니다 / 토끼: We're sinking! / 거북이: What are you sinking about?",
+     "visual": "물이 차오르는 작은 보트에서 다급히 손을 흔드는 토끼와, 선착장에서 휴대폰을 든 채 태평하게 고개를 갸웃하는 거북이가 보이는 장면이에요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot (pink inner ears, big round glossy dark eyes, small pink nose, chubby soft body) stands in a small wooden rowboat on a calm blue lake, water splashing in, waving both paws in panic. On a wooden dock in the foreground, the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) holds a smartphone and tilts its head calmly, an orange life ring hanging on a post beside it. Empty space at top for speech bubbles. Comedic but warm mood, bright daylight, warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 2,
-     "visual": "책상 위 휴대폰 화면에 말풍선 하나(후편집)",
-     "text": "AI: 안 돼. 진짜로.",
-     "prompt": "a smartphone glowing on a messy desk at night with an empty chat bubble shape on screen, the white fluffy bunny mascot leaning in surprised, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "th: 혀끝을 이 사이에 살짝 / s: 혀끝은 윗니 뒤 잇몸 쪽, 이에 안 닿게 / f: 윗니로 아랫입술 살짝",
+     "visual": "토끼가 거울 앞에서 혀끝을 윗니와 아랫니 사이에 살짝 내민 th 입 모양을 진지하게 연습하는 클로즈업이에요.",
+     "prompt": "Use the character reference images. Close-up of the white fluffy bunny mascot facing the viewer, very serious focused expression, gently placing the tip of its small pink tongue between its upper and lower front teeth as if pronouncing 'th', paws near its cheeks. Soft pastel background with plenty of empty space on both sides for diagrams. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
     },
     {
      "no": 3,
-     "visual": "차를 마시며 카드 한 장만 든 거북이",
-     "text": "하루 5개씩이면 10,800일, 약 30년",
-     "prompt": "the green turtle mascot calmly sipping tea and holding a single flashcard, peaceful expression, cozy lamp light, rabbit flashcard tower blurred in background, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "Pace yourself.(페이스 조절해) / 無理しないで(むりしないで, 무리하지 마) / 别勉强自己 bié miǎnqiǎng zìjǐ(무리하지 마)",
-   "why_viral": "뜨기 시작한 밈을 학습자라면 누구나 아는 '벼락치기 의욕'에 붙여 공감 댓글이 달리기 좋아요.",
-   "caption_dir": "첫 줄 '54000개 외우겠다는 토끼를 AI가 말렸습니다' → 현실 계산 → 무리하지 말라는 3개 국어 표현",
-   "hashtags": [
-    "#스티디365",
-    "#영단어",
-    "#54000",
-    "#영어공부",
-    "#꾸준함"
-   ],
-   "threads_dir": "'오늘 밤 영단어 54000개 외울 거야'만 올리고, 답글에서 거북이가 계산으로 말려요.",
-   "risk": "실제 AI 서비스 화면을 캡처한 것처럼 보이지 않게 가상 말풍선으로 연출하세요.",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "라우럴, 사실 꽤 미국식",
-   "based_on": "브랜드 밈",
-   "format": "라우럴",
-   "slot": "영어",
-   "kind": "캐러셀",
-   "concept": "연말 스터디 발표회에서 토끼가 당당하게 '라우럴!'을 외쳐요. 그런데 이 발음, 미국식 발음 규칙과도 닮았어요.",
-   "hook": "라우럴, 사실 꽤 미국식이에요",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "스포트라이트 아래 작은 무대에서 마이크를 들고 팔을 번쩍 든 토끼",
-     "text": "라우럴!",
-     "prompt": "the white fluffy bunny mascot on a tiny stage under a spotlight holding a mic with one arm raised confidently, joyful concert vibe, low angle, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "객석에서 초록 응원봉을 흔드는 거북이",
-     "text": "당당하면 됐어요",
-     "prompt": "the green turtle mascot in the audience waving a green light stick, happy, colorful stage lights in background, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "칠판 앞에서 설명하는 거북이",
-     "text": "미국 영어: 모음 사이의 d는 가볍게 튕겨요 → louder ≈ 라우러r",
-     "prompt": "the green turtle mascot pointing at a blank chalkboard like a teacher, the white fluffy bunny mascot listening with sparkling eyes, classroom afternoon light, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "think–sink / thank–sank / three–free",
+     "visual": "짝 단어 카드는 텍스트로 만들고 1장 그림을 흐리게 깔아 재활용해요.",
+     "prompt": "N/A — text-only card reusing blurred image from scene 1, no new generation."
     },
     {
      "no": 4,
-     "visual": "정리 카드",
-     "text": "louder 더 크게 / もっと大きな声で / 大声一点 dàshēng yìdiǎn",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot cheering together with raised fists, pastel background with empty space at top, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "오늘 미션: 거울 보고 think 3번!",
+     "visual": "",
+     "prompt": ""
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "플랩 현상: 미국 영어에서 강세 모음 뒤 모음 사이의 d·t는 혀를 가볍게 튕겨 'ㄹ'에 가깝게 소리 나요(water, louder). '더 크게'는 もっと大きな声で / 大声一点 dàshēng yìdiǎn.",
-   "why_viral": "놀림처럼 보일 수 있는 밈을 '사실 맞는 발음'이라는 반전으로 뒤집어서, 기분 좋게 공유할 수 있어요.",
-   "caption_dir": "첫 줄 '라우럴, 틀린 발음일까요?' → 플랩 설명 → water·better 예시 → '당당하게 크게' 응원",
+   "lesson": "th(혀끝을 이 사이에) vs s(윗니 뒤 잇몸 쪽, 이에 안 닿게) vs f(윗니로 아랫입술) 구분",
+   "why_viral": "3초 안에 터지는 오해 대사와 반어 밈이 겹쳐 웃기고, 거울 앞에서 바로 따라 해 볼 수 있어 저장·공유가 많이 될 안입니다.",
+   "caption_dir": "'가라앉는 중인데 무슨 생각이냐니…' 상황을 가볍게 짚고, th·s·f 입 모양 3가지를 한 줄씩 정리. 마지막에 '댓글로 three 발음 녹음 자랑해 주세요' 참여 유도.",
    "hashtags": [
-    "#스티디365",
-    "#라우럴",
     "#영어발음",
-    "#플랩",
-    "#영어공부"
-   ],
-   "threads_dir": "'라우럴이 사실 꽤 미국식인 이유' 한 줄 + water·better 예시.",
-   "risk": "지수·최예나 등 실존 인물의 이름·사진·영상은 쓰지 마세요. 비웃는 뉘앙스가 나지 않게 주의하세요.",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "케이크 사전예약, 온 집안이 이거지",
-   "based_on": "브랜드 밈",
-   "format": "엄마: 이거지 / 아빠: 이거지",
-   "slot": "공통",
-   "kind": "이미지 1장",
-   "concept": "크리스마스 케이크 사전예약 할인에 온 가족이 만장일치로 '이거지'. 가족 호칭을 세 언어로 배워요.",
-   "hook": "케이크 사전예약 최대 23% 할인",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "딸기 케이크를 둘러싼 거북이·토끼 대가족 단체 사진, 옆에 세로로 긴 호칭 리스트(후편집)",
-     "text": "엄마: 이거지 / お母さん: これだね / 妈妈: 就是这个 / 아빠: 이거지 / お父さん / 爸爸 / 할머니: 이거지 / おばあちゃん / 奶奶",
-     "prompt": "big family portrait of many turtles and rabbits including the green turtle mascot and the white fluffy bunny mascot gathered around a strawberry Christmas cake, everyone nodding in agreement, warm living room with tree lights, composition leaving a tall empty column on the right, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "早割(はやわり, 조기 예약 할인) / 预订 yùdìng(예약). 가족 호칭: お母さん·お父さん·おばあちゃん / 妈妈·爸爸·奶奶",
-   "why_viral": "연말 실용 정보(사전예약 할인)와 마지막 주의 밈이 겹쳐서, 가족 단톡방에 공유하기 좋아요.",
-   "caption_dir": "첫 줄 '케이크는 미리 예약하면 최대 23% 저렴해요' → 이거지 리스트 → 早割·预订 정리",
-   "hashtags": [
+    "#th발음",
     "#스티디365",
-    "#크리스마스케이크",
-    "#이거지",
-    "#일본어",
-    "#중국어"
-   ],
-   "threads_dir": "쓰레드에서는 '엄마: 이거지' 리스트를 텍스트로 길게 이어 쓰고, 마지막 줄에 早割.",
-   "risk": "할인율은 '최대' 수치이고 업체마다 달라요. 특정 호텔·브랜드명은 쓰지 마세요. 밈 수명이 이번 주까지예요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "12월에 와졌어",
-   "based_on": "브랜드 밈",
-   "format": "○○에 와졌어",
-   "slot": "공통",
-   "kind": "이미지 1장",
-   "concept": "정신 차려 보니 연말이에요. 그래도 매일 조금씩 와 있었다는 거북이다운 위로예요.",
-   "hook": "12월에 와졌어",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "마지막 장만 남은 벽 달력 앞에 멍하니 선 거북이, 옆에서 토끼가 도장이 꽉 찬 출석 카드를 들어 보임",
-     "text": "12월에 와졌어 / 그래도 매일 와졌잖아",
-     "prompt": "the green turtle mascot standing frozen in front of a wall calendar on its last page, the white fluffy bunny mascot beside him proudly holding up a stamp card full of stamps, late afternoon golden light through window, medium wide shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "I somehow ended up here.(어쩌다 보니 여기까지) / いつの間にか(いつのまにか, 어느새) / 不知不觉 bùzhī bùjué(어느새)",
-   "why_viral": "연말 공감 정서에 '꾸준히 와 있었다'는 위로가 더해져, 스토리 공유용으로 좋아요.",
-   "caption_dir": "첫 줄 '12월에 와졌어요.' → 어느새를 3개 국어로 → 올해 몇 번 와졌는지 댓글 유도",
-   "hashtags": [
-    "#스티디365",
-    "#12월",
-    "#와졌어",
-    "#연말",
-    "#일본어표현"
-   ],
-   "threads_dir": "'12월에 와졌어. 너는 올해 어디에 와졌어?' 질문형으로.",
-   "risk": "",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "따라 하는 게 제일 빨라요",
-   "based_on": "브랜드 밈",
-   "format": "릴스형 챌린지 (인형 포즈 따라 하기 등)",
-   "slot": "공통",
-   "kind": "릴스",
-   "concept": "거북이 인형을 던지고 토끼가 떨어진 포즈를 그대로 따라 해요. 외국어도 똑같이 따라 하며 배운다는 섀도잉 이야기예요.",
-   "hook": "따라 하는 게 제일 빨라요",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "러그 위에 뒤집혀 떨어진 거북이 인형",
-     "text": "",
-     "prompt": "a plush toy of the green turtle mascot landed upside down on a soft rug, top-down view, playful bright living room light, warm Korean webtoon illustration, soft cel shading, vertical 9:16, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "토끼가 같은 포즈로 거꾸로 따라 함(분할 화면)",
-     "text": "1회차: 완벽",
-     "prompt": "split composition, left the plush turtle toy upside down, right the white fluffy bunny mascot copying the exact upside-down pose, comedic, bright lighting, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "인형이 옆으로 누운 포즈, 토끼가 다시 따라 함",
-     "text": "2회차: 이것도 가능",
-     "prompt": "split composition, the plush turtle toy lying sideways with one leg up, the white fluffy bunny mascot mirroring the pose with determination, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
-    },
-    {
-     "no": 4,
-     "visual": "이어폰을 끼고 입 모양을 따라 하는 토끼",
-     "text": "외국어도 이렇게: shadowing",
-     "prompt": "the white fluffy bunny mascot wearing earphones mouthing words while looking at a phone, the green turtle mascot nodding beside her, cozy desk lamp light, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "shadowing(섀도잉) / 真似する(まねする, 따라 하다) / 模仿 mófǎng(모방하다)",
-   "why_viral": "유행 챌린지 포맷이라 알고리즘 노출에 유리하고, 마지막 섀도잉 메시지로 브랜드와 연결돼요.",
-   "caption_dir": "첫 줄 '따라 하기 하나는 자신 있습니다' → 섀도잉 방법 3줄 → 3개 국어 표현",
-   "hashtags": [
-    "#스티디365",
-    "#카피챌린지",
-    "#섀도잉",
     "#영어공부",
-    "#릴스"
+    "#하루15분",
+    "#발음교정"
    ],
-   "threads_dir": "'외국어는 인형 포즈처럼 따라 하는 게 제일 빨라요' + 섀도잉 3단계.",
-   "risk": "이케아 인형과 유행 음원('Cundere' 등)은 쓰지 마세요. 자체 거북이 인형과 저작권이 확인된 음원을 쓰세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "거북이 시점, 오늘의 표현 만드는 하루",
-   "based_on": "브랜드 밈",
-   "format": "1인칭 근무 시점 영상 (이순채 스타일)",
-   "slot": "공통",
-   "kind": "릴스",
-   "concept": "스티디365 거북이의 1인칭 출근 시점이에요. 표현 하나를 골라 카드로 완성하는 과정을 리듬감 있게 보여 줘요.",
-   "hook": "거북이 시점: 오늘의 표현 하나 만드는 하루",
-   "scenes": [
+   "threads_dir": "'think를 sink라고 하면 생기는 일' 한 줄 대화로 시작하고, th·s·f 입 모양 요약 3줄을 이어 붙이기.",
+   "risk": "특정 광고 장면을 그대로 복제하지 않도록 배경을 '호수 위 새는 보트 vs 선착장 거북이'로 바꿈. 발음 실수를 놀리는 톤이 아니라 함께 연습하는 톤 유지.",
+   "score": 5,
+   "id": 7,
+   "review": {
+    "id": 7,
+    "edu": 5,
+    "fun": 5,
+    "fresh": 4,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "'유머로 소비할 장면이 아니다'라는 반어와 발음 교정이 딱 맞물리는, 오늘 제일 공유될 만한 안이에요. 발음 설명만 조금 더 정확하게 다듬으면 돼요.",
+    "fix": "1장에 'We're sinking!' → 'What are you sinking about?'처럼 오해가 생기는 대사를 넣어 3초 안에 웃기게 해 주세요(특정 광고 장면 그대로 복제는 피하기). 2장 s 설명은 '혀끝을 윗니 뒤 잇몸 가까이, 이에 닿지 않게'로 바꾸고, three–free를 쓰려면 f(윗니로 아랫입술 살짝) 설명도 추가해 주세요.",
+    "total": 23
+   },
+   "log": [
     {
-     "no": 1,
-     "visual": "1인칭 시점, 작은 거북이 손이 출근 카드를 찍음",
-     "text": "clock in / 出勤 / 打卡",
-     "prompt": "first-person POV of small green turtle hands tapping an ID card on an office reader, morning sunlight, cozy tiny office, the green turtle mascot style hands, warm Korean webtoon illustration, soft cel shading, vertical 9:16, no text, no letters"
+     "who": "기획자",
+     "say": "'유머로 소비될 장면이 아닙니다' 밈 형식으로 think/sink 같은 th 발음 차이를 알려주는 캐러셀"
     },
     {
-     "no": 2,
-     "visual": "1인칭 시점, 책상 위 뉴스 스크랩과 사전을 넘기는 손",
-     "text": "오늘의 뉴스에서 표현 고르기",
-     "prompt": "first-person POV of green turtle hands flipping through a dictionary and newspaper clippings on a wooden desk, warm coffee, soft morning light, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
+     "who": "검수자",
+     "say": "'유머로 소비할 장면이 아니다'라는 반어와 발음 교정이 딱 맞물리는, 오늘 제일 공유될 만한 안이에요. 발음 설명만 조금 더 정확하게 다듬으면 돼요. → 1장에 'We're sinking!' → 'What are you sinking about?'처럼 오해가 생기는 대사를 넣어 3초 안에 웃기게 해 주세요(특정 광고 장면 그대로 복제는 피하기). 2장 s 설명은 '혀끝을 윗니 뒤 잇몸 가까이, 이에 닿지 않게'로 바꾸고, three–free를 쓰려면 f(윗니로 아랫입술 살짝) 설명도 추가해 주세요."
     },
     {
-     "no": 3,
-     "visual": "1인칭 시점, 맞은편 토끼가 발음 녹음 마이크 앞에서 엄지를 듦",
-     "text": "발음 체크",
-     "prompt": "first-person POV across a desk, the white fluffy bunny mascot in front of a small recording microphone giving a thumbs up, studio-like cozy lighting, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
+     "who": "디자이너",
+     "say": "검수대로 1장은 해안경비대 무전실 대신 '호수 위 새는 보트 vs 선착장에서 여유로운 거북이'로 바꿔 특정 광고 복제를 피하고, 'We're sinking!' / 'What are you sinking about?' 말풍선은 나중에 얹을게요. 2장은 토끼가 혀끝을 이 사이에 낸 th 입 모양만 그리고 s(윗니 뒤 잇몸 쪽, 이에 안 닿게)·f(윗니로 아랫입술) 단면 아이콘은 디자인 툴로 그려 정확도를 지키고, 3장 단어 카드는 1장 그림을 흐리게 깔아 재활용하겠습니다."
     },
     {
-     "no": 4,
-     "visual": "1인칭 시점, 완성된 카드를 들고 퇴근 카드를 찍음",
-     "text": "clock out / 退勤 / 下班",
-     "prompt": "first-person POV of green turtle hands holding a finished pastel flashcard while tapping out at the office reader, warm sunset light, warm Korean webtoon illustration, vertical 9:16, no text, no letters"
+     "who": "기획자",
+     "say": "검수 의견대로 1장에 'We're sinking!' / 'What are you sinking about?' 대사를 넣고, 2장 s 설명을 '윗니 뒤 잇몸 쪽, 이에 안 닿게'로 고치고 f 설명도 추가했어요. 디자이너님 호수 보트 구도와 단면 아이콘 방식 그대로 갑니다."
     }
    ],
-   "cast": "거북이+토끼",
-   "lesson": "clock in / clock out(출퇴근 찍다) / 出勤(しゅっきん)·退勤(たいきん) / 打卡 dǎkǎ(출근 체크)·下班 xiàbān(퇴근)",
-   "why_viral": "아직 따라 한 브랜드가 없는 형식이라 선점 효과가 있고, 브랜드의 제작 과정을 보여 주며 신뢰도 쌓여요.",
-   "caption_dir": "첫 줄 '스티디365 거북이의 하루를 1인칭으로 담았어요' → 오늘 만든 표현 공개 → 출퇴근 3개 국어",
-   "hashtags": [
-    "#스티디365",
-    "#1인칭시점",
-    "#출근룩아님",
-    "#직장인영어",
-    "#일본어"
-   ],
-   "threads_dir": "'표현 하나 만드는 데 걸리는 하루' 과정을 단계별 텍스트로.",
-   "risk": "이삭토스트나 원 영상 인물을 언급하거나 패러디하지 마세요. 형식만 가져와요.",
-   "score": 4,
+   "design": {
+    "style": "밝은 하늘색 호수와 주황 구명튜브 포인트, 코믹하고 따뜻한 웹툰 톤, 1장은 와이드 원경 2장은 입 클로즈업",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   },
   {
-   "title": "오늘 밤, 매가 날아온대요",
+   "title": "오늘 밤, 매냐 비둘기냐",
    "based_on": "오늘 트렌드",
    "format": "연준 '매파' 금리 인상 + 슈퍼 목요일",
    "slot": "뉴스",
    "kind": "캐러셀",
-   "concept": "FOMC 발표를 앞두고 매파(금리 인상 선호)와 비둘기파(금리 인하 선호)를 새 두 마리로 설명해요.",
-   "hook": "오늘 밤, 매가 날아온대요",
+   "one_line": "FOMC 금리 발표를 앞두고 매파·비둘기파의 뜻과 시장 예상 금리를 영어·중국어 표현과 함께 알려주는 경제 캐러셀",
+   "why_edu": "'매파'라는 말 자체가 뉴스 용어라 화제가 곧 배울 거리이고, 영어·중국어도 같은 새 비유를 써서 3개 국어 비교가 자연스럽습니다.",
+   "concept": "매 탈과 비둘기 탈을 든 거북이가 연준의 결정을 기다림",
+   "hook": "한국 시간 11일 새벽, 새 한 마리가 정해집니다",
    "scenes": [
     {
      "no": 1,
-     "visual": "공원 벤치의 거북이와 토끼, 한쪽에 매, 다른 쪽에 비둘기",
-     "text": "오늘 밤, 매가 날아온대요",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot on a park bench reading a newspaper, a stern hawk perched on one side and a soft dove on the other, crisp winter morning light, wide shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "한국 시간 11일 새벽, 새 한 마리가 정해집니다",
+     "visual": "창밖으로 밤 도시가 보이는 방에서 새벽 4시를 가리키는 시계 아래, 거북이가 양손에 매 탈과 비둘기 탈을 들고 고민하는 장면이에요.",
+     "prompt": "Use the character reference images. Night scene: the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) sits by a large window overlooking a glowing night city skyline, holding a stern reddish-brown hawk mask in one hand and a gentle light-grey dove mask in the other, looking back and forth thoughtfully. A round wall clock with hands pointing at 4 o'clock (clock face without numbers). Deep navy and warm lamp light palette. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 2,
-     "visual": "매(금리 인상)와 비둘기(금리 인하) 성격 비교 카드",
-     "text": "hawkish 매파 = 물가 잡기, 금리 ↑ / dovish 비둘기파 = 경기 살리기, 금리 ↓",
-     "prompt": "split panel, a determined hawk on a sharp blue background and a gentle dove on a soft pink background, the green turtle mascot as narrator in the middle, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "매파 = 금리 올려 물가 잡자 / 비둘기파 = 금리 인상에 신중, 경기 부양 중시(완화 선호)",
+     "visual": "매 탈을 쓰고 엄격하게 팔짱 낀 토끼와 비둘기 탈을 쓰고 신중하게 저울을 든 온화한 거북이가 나란히 선 장면이에요.",
+     "prompt": "Use the character reference images. Side by side: on the left, the white fluffy bunny mascot wears a reddish-brown hawk mask, arms crossed, stern determined look, pink ears poking out; on the right, the green turtle mascot wears a soft light-grey dove mask, calm gentle cautious expression, holding a small balance scale carefully. Simple split background, warm red tone on the left, soft sky-blue on the right, space at the bottom for captions. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 3,
-     "visual": "계단 그래프 위에서 한 칸 올라서는 토끼",
-     "text": "시장 예상: 0.25%p 인상 → 기준금리 4.00~4.25%",
-     "prompt": "the white fluffy bunny mascot stepping up one small stair on a pastel bar-graph staircase, the green turtle mascot watching with a notepad, clean bright lighting, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "시장 예상: 0.25%p 인상 / 인상 시 기준금리 4.00~4.25% / 발표: 10일(현지)",
+     "visual": "시장 예상 숫자 카드는 텍스트로 만들고 2장의 탈 아이콘을 재활용해요.",
+     "prompt": "N/A — text-only card reusing mask icons cropped from scene 2, no new generation."
     },
     {
      "no": 4,
-     "visual": "새벽 알람 시계 옆에서 졸린 거북이",
-     "text": "발표: 현지 10일 → 한국 11일 새벽",
-     "prompt": "the green turtle mascot sleepily holding an alarm clock at dawn, blue early-morning light through window, cozy bedroom, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "hawkish / dovish · 鹰派(yīngpài) / 鸽派(gēpài)",
+     "visual": "영어·중국어 표현 카드는 텍스트로 만들고 2장의 탈 아이콘을 재활용해요.",
+     "prompt": "N/A — text-only card reusing mask icons cropped from scene 2, no new generation."
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "hawkish / dovish, タカ派·ハト派, 鹰派 yīngpài·鸽派 gēpài. 0.25%p = 25bp(basis point, 1bp = 0.01%p)",
-   "why_viral": "발표 전날 '매파가 뭐였더라' 하는 사람들이 저장해 두기 좋은 한 장 요약이에요.",
-   "caption_dir": "첫 줄 '뉴스에 매와 비둘기가 나오는 이유' → 3개 국어 → bp 단위 → 발표 시각 안내",
+   "lesson": "hawkish·dovish / 中 鹰派·鸽派 / 기준금리",
+   "why_viral": "발표 직전 타이밍에 '매파가 뭐야?'를 30초 만에 해결해 주고, 3개 국어가 같은 새를 쓴다는 의외성이 공유 포인트입니다.",
+   "caption_dir": "'뉴스에서 매파, 비둘기파 들으면 새 얘기인 줄 알았던 사람?'으로 시작. 3장 숫자는 '시장 예상'이며 결과는 발표 후 확인하라고 분명히 적기. 투자 권유 문구 금지.",
    "hashtags": [
-    "#스티디365",
     "#FOMC",
     "#매파",
     "#비둘기파",
-    "#경제영어",
-    "#금리"
+    "#경제공부",
+    "#스티디365",
+    "#경제영어"
    ],
-   "threads_dir": "'hawkish/dovish 한 줄 정리 + 25bp가 뭔지' 짧은 설명글.",
-   "risk": "인상은 '시장 예상'일 뿐 확정이 아니에요. 투자 조언처럼 보이지 않게 쓰고, 발표 후 결과를 갱신하세요.",
-   "score": 4,
+   "threads_dir": "'오늘 새벽 매가 날까, 비둘기가 날까?' 질문형으로 열고 hawkish/dovish, 鹰派/鸽派 한 줄 정리.",
+   "risk": "금리 숫자가 확정처럼 보이지 않게 '시장 예상'·'인상 시' 표기 필수. 특정 정책 지지·투자 조언으로 읽히지 않게 중립 유지.",
+   "score": 5,
+   "id": 10,
+   "review": {
+    "id": 10,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 5,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "매파·비둘기파는 화제 자체가 배울 거리고, 3개 국어가 같은 새 비유를 쓴다는 게 아주 좋아요. 시차 계산(한국 11일 새벽)도 맞아요. 다만 비둘기파 정의가 너무 단순해요.",
+    "fix": "2장 비둘기파를 '금리 인상에 신중, 경기 부양을 중시(완화 선호)'로 바꿔 주세요. 3장은 '시장 예상'임을 분명히 하고 '인상 시'라는 조건을 붙여 주세요(확정처럼 보이지 않게).",
+    "total": 23
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "FOMC 발표를 앞두고 매파·비둘기파의 뜻과 금리 숫자를 영어·중국어로 알려주는 경제 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "매파·비둘기파는 화제 자체가 배울 거리고, 3개 국어가 같은 새 비유를 쓴다는 게 아주 좋아요. 시차 계산(한국 11일 새벽)도 맞아요. 다만 비둘기파 정의가 너무 단순해요. → 2장 비둘기파를 '금리 인상에 신중, 경기 부양을 중시(완화 선호)'로 바꿔 주세요. 3장은 '시장 예상'임을 분명히 하고 '인상 시'라는 조건을 붙여 주세요(확정처럼 보이지 않게)."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수 반영해 비둘기파 거북이는 '느긋함'이 아니라 '신중하게 저울질하는 온화한 표정'으로 그려 완화 선호를 정확히 보여 줄게요. 3·4장 숫자·표현 카드는 2장의 매·비둘기 탈만 잘라 아이콘으로 재활용해 비용을 아낍니다."
+    },
+    {
+     "who": "기획자",
+     "say": "2장 비둘기파 정의를 '금리 인상에 신중, 경기 부양 중시(완화 선호)'로 바꾸고, 3장에 '시장 예상'과 '인상 시' 조건을 붙였어요. 디자이너님의 '신중하게 저울질하는 거북이' 표정이 새 정의와 딱 맞습니다."
+    }
+   ],
+   "design": {
+    "style": "남색 밤하늘과 도시 불빛, 매는 붉은 갈색·비둘기는 연회색으로 대비, 중앙 집중 구도",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   },
   {
-   "title": "84세? 거북이 기준으론 아직 청춘",
+   "title": "음성 모드가 노을 지는 날",
    "based_on": "오늘 트렌드",
-   "format": "한국인 기대수명 84세, 역대 최고",
+   "format": "챗GPT 기존 음성 모드 종료 → GPT-Live 통합",
    "slot": "뉴스",
    "kind": "캐러셀",
-   "concept": "장수 동물 거북이의 담담한 반응과 '긴 인생, 하루 15분이면' 계산이에요.",
-   "hook": "한국인 기대수명 84.0세, 역대 최고",
+   "one_line": "챗GPT 기존 음성 모드 종료 소식으로 테크 영어 sunset(서비스 단계적 종료)과 AI 음성 영어 연습 문장을 알려주는 캐러셀",
+   "why_edu": "서비스 종료 뉴스는 테크 영어 'sunset'을 배우기 딱 좋은 상황이고, 음성 AI는 바로 회화 연습 도구가 됩니다.",
+   "concept": "노을 속으로 떠나는 말풍선 아이콘에 손 흔드는 거북이와 토끼",
+   "hook": "12월 11일, 음성 모드가 sunset 됩니다",
    "scenes": [
     {
      "no": 1,
-     "visual": "돋보기 안경을 쓰고 케이크 촛불을 보는 거북이와 손가락으로 세는 토끼",
-     "text": "84.0세 (+0.3년) · 남성 81.2 · 여성 86.9",
-     "prompt": "the green turtle mascot wearing tiny reading glasses smiling at a birthday cake with many candles, the white fluffy bunny mascot counting on her fingers, warm candlelight, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "12월 11일, 음성 모드가 sunset 됩니다",
+     "visual": "노을 진 언덕 위에서 하늘로 떠오르는 빛나는 말풍선 아이콘에 거북이와 토끼가 손을 흔드는 장면이에요.",
+     "prompt": "Use the character reference images. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) and the white fluffy bunny mascot (pink inner ears, big round glossy dark eyes, chubby soft body) stand on a grassy hilltop seen from behind at a slight angle, waving goodbye to a softly glowing generic round speech-bubble icon with sound-wave lines, floating up into a large orange and pink sunset sky. Gentle nostalgic mood, wide sky space at top. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 2,
-     "visual": "모래시계 옆에서 공책을 든 거북이",
-     "text": "30세부터 하루 15분이면 약 4,900시간",
-     "prompt": "the green turtle mascot holding a small notebook beside a big hourglass, calm confident expression, soft afternoon light, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "기존 어드밴스드·스탠다드 음성 모드 종료 → GPT-Live로 통합",
+     "visual": "종료 설명 카드는 텍스트로 만들고 1장 노을 하늘을 배경으로 재활용해요.",
+     "prompt": "N/A — text-only card reusing sky background from scene 1, no new generation."
     },
     {
      "no": 3,
-     "visual": "정리 카드",
-     "text": "life expectancy / 平均寿命 / 预期寿命",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot walking on a long gentle path toward a sunrise, hopeful wide shot, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "sunset (v.) = 서비스를 단계적으로 종료하다 / We're sunsetting this feature.",
+     "visual": "sunset 표현 카드는 텍스트로 만들고 1장 노을 하늘을 배경으로 재활용해요.",
+     "prompt": "N/A — text-only card reusing sky background from scene 1, no new generation."
+    },
+    {
+     "no": 4,
+     "text": "AI랑 연습할 문장 3개: Can you correct my sentence? / Speak a bit slower, please. / Let's role-play ordering coffee.",
+     "visual": "아늑한 방에서 토끼가 휴대폰에 대고 즐겁게 말을 거는 장면이에요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot sits cross-legged on a cozy bed with warm lamp light, holding a smartphone up near its mouth and happily speaking into it, a small glowing round speech-bubble icon with sound waves floating from the phone screen (screen without text). Empty space in the upper half for three sentences. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "life expectancy / 平均寿命(へいきんじゅみょう) / 预期寿命 yùqī shòumìng",
-   "why_viral": "숫자 뉴스에 '그럼 나는 몇 시간 공부할 수 있나'라는 개인적인 계산이 붙어 공유하고 싶어져요.",
-   "caption_dir": "첫 줄 '기대수명 84세, 역대 최고' → 남녀 수치 → 하루 15분 계산 → 3개 국어",
+   "lesson": "tech 영어 sunset / AI 회화 연습 요청 문장 3개",
+   "why_viral": "'노을'과 '서비스 종료'의 이중 의미가 예쁘고, 마지막 장 문장을 바로 복사해 쓸 수 있어 저장 가치가 높습니다.",
+   "caption_dir": "'sunset이 동사로도 쓰인다는 거 알았나요?'로 시작, 뉴스 한 줄 요약 후 오늘 AI한테 문장 하나 말해 보기 미션.",
    "hashtags": [
+    "#챗GPT",
+    "#AI뉴스",
+    "#테크영어",
+    "#영어회화",
     "#스티디365",
-    "#기대수명",
-    "#경제뉴스",
-    "#영어단어",
-    "#꾸준함"
+    "#AI영어공부"
    ],
-   "threads_dir": "'하루 15분 × 54년 = 약 4,900시간' 계산 한 줄로 시작.",
-   "risk": "수치는 국가데이터처 2025년 생명표 기준이에요. 출처를 표기하세요.",
-   "score": 3,
+   "threads_dir": "'회사 메일에서 sunset 보면 노을 아님' 한 줄로 열고 예문과 연습 문장 3개 나열.",
+   "risk": "실제 로고 사용 금지(둥근 일반 말풍선으로 대체). 날짜·서비스명은 업로드 직전 공식 공지로 재확인.",
+   "score": 5,
+   "id": 14,
+   "review": {
+    "id": 14,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 5,
+    "clear": 4,
+    "verdict": "통과",
+    "comment": "sunset이라는 실제 테크 영어를 '노을'과 겹친 게 깔끔하고, 마지막 장에서 바로 실천할 문장까지 줘서 완성도가 높아요. 로고 대신 말풍선 아이콘을 쓴 것도 좋아요.",
+    "fix": "",
+    "total": 23
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "챗GPT 음성 모드 종료 소식으로 테크 용어 sunset(단계적 종료)과 AI 음성 영어 연습법을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "sunset이라는 실제 테크 영어를 '노을'과 겹친 게 깔끔하고, 마지막 장에서 바로 실천할 문장까지 줘서 완성도가 높아요. 로고 대신 말풍선 아이콘을 쓴 것도 좋아요."
+    },
+    {
+     "who": "디자이너",
+     "say": "말풍선 아이콘은 실제 로고와 닮지 않은 둥근 일반 말풍선으로 그릴게요. 2·3장 텍스트 카드는 1장 노을 하늘만 잘라 배경으로 재활용해 시리즈 톤을 맞추겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "검수 통과 그대로 확정했어요. 디자이너님 말씀대로 로고와 안 닮은 둥근 말풍선과 노을 하늘 재활용 배경으로 갑니다."
+    }
+   ],
+   "design": {
+    "style": "주황·분홍 노을 그라데이션, 잔잔하고 아련한 분위기, 언덕 실루엣 원경",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   },
   {
-   "title": "성적표가 다는 아니니까",
-   "based_on": "오늘 트렌드",
-   "format": "2027 수능 성적표 발표",
+   "title": "메뉴판 앞, 3개 국어의 선택",
+   "based_on": "브랜드 밈",
+   "format": "난 여기서… 이런 선택을 해버려",
    "slot": "공통",
-   "kind": "이미지 1장",
-   "concept": "웃기기보다 담백한 응원이에요. 성적표를 받는 날 건네는 '수고했어'를 3개 국어로 전해요.",
-   "hook": "12월 11일, 성적표 받는 날",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "겨울 아침 교실 창가에서 봉투를 쥔 토끼에게 거북이가 따뜻한 머그를 건넴",
-     "text": "수고했어 · Well done. · お疲れさま · 辛苦了",
-     "prompt": "the white fluffy bunny mascot holding a sealed envelope by a school window on a winter morning, the green turtle mascot gently offering a warm steaming mug, soft hopeful sunlight, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "수고했어: Well done. / お疲れさま(おつかれさま) / 辛苦了 xīnkǔ le. 성적표: 成績表(せいせきひょう) / 成绩单 chéngjìdān",
-   "why_viral": "수험생과 가족이 서로에게 보내기 좋은 응원 카드예요.",
-   "caption_dir": "첫 줄 '오늘 성적표 받는 모든 분께' → 짧은 응원 → 3개 국어 '수고했어'",
-   "hashtags": [
-    "#스티디365",
-    "#수능",
-    "#수고했어",
-    "#수험생응원",
-    "#お疲れさま"
-   ],
-   "threads_dir": "'수고했어를 세 나라 말로' 짧은 응원 글.",
-   "risk": "성적·대학을 서열화하는 표현은 피하세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "0.8배 할인 스티커",
-   "based_on": "오늘 트렌드",
-   "format": "주가 누르기 방지법 국회 통과 (PBR)",
-   "slot": "뉴스",
    "kind": "캐러셀",
-   "concept": "가치가 1인 상자에 0.8 가격표가 붙은 상황으로 PBR과 이번 법 개정을 설명해요.",
-   "hook": "가치 1짜리 상자에 0.8 가격표",
+   "one_line": "'이런 선택을 해버려' 밈으로 영어·일본어·중국어 '이걸로 할게요'와 '같은 걸로요' 주문 표현을 알려주는 캐러셀",
+   "why_edu": "밈의 핵심 단어 '선택'이 여행에서 가장 많이 쓰는 주문 표현으로 바로 이어집니다.",
+   "concept": "카페 메뉴판 앞에서 고민하던 토끼가 3개 국어로 선택을 해버림",
+   "hook": "메뉴판 앞에서 10분째",
    "scenes": [
     {
      "no": 1,
-     "visual": "튼튼한 보물상자에 할인 스티커를 붙이는 토끼",
-     "text": "PBR = 주가 ÷ 주당순자산",
-     "prompt": "the white fluffy bunny mascot sticking a discount tag on a sturdy treasure chest, curious expression, bright clean background, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "메뉴판 앞에서 10분째",
+     "visual": "외국 카페 카운터의 긴 메뉴판 앞에서 눈이 핑핑 도는 토끼와 뒤에서 기다리는 거북이예요.",
+     "prompt": "Use the character reference images. Inside a cozy foreign cafe, the white fluffy bunny mascot stands at the counter staring up at a huge long chalkboard menu filled with blank illustrated drink icons, dizzy swirly eyes, sweat drop. Behind it in line, the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) waits patiently holding a smartphone. Cream and brown palette. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters on the menu, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 2,
-     "visual": "돋보기로 상자를 살피는 거북이",
-     "text": "PBR 0.8배 미만 상장사: 상속세 평가 강화 · 2028.1.1 이후 상속·증여분부터 · 311곳",
-     "prompt": "the green turtle mascot inspecting the treasure chest closely with a magnifying glass, focused, soft spotlight, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "난 여기서… 이런 선택을 해버려",
+     "visual": "토끼가 결연한 표정으로 검지를 높이 드는 클로즈업이에요.",
+     "prompt": "Use the character reference images. Dramatic close-up of the white fluffy bunny mascot with a determined heroic expression, one paw raising its index finger high, dramatic light rays behind, cafe background blurred. Funny serious mood. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
     },
     {
      "no": 3,
-     "visual": "정리 카드",
-     "text": "book value / 1倍割れ / 市净率",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot standing beside the treasure chest with notebooks, pastel background with empty top space, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "I'll go with this. / これにします。/ 我要这个。(wǒ yào zhège) · 팁: 我想要~가 더 부드러워요",
+     "visual": "런던·도쿄·상하이 카페 세 칸에서 토끼가 똑같이 메뉴를 손가락으로 가리키는 장면이에요.",
+     "prompt": "Use the character reference images. Three horizontal panels stacked vertically: top, a London cafe with red brick and rainy window; middle, a Tokyo cafe with wooden interior and noren curtain; bottom, a Shanghai cafe with lattice windows and lanterns. In each panel the white fluffy bunny mascot points confidently at an item on a menu board with blank icons, same pose. Space on one side of each panel for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
+    },
+    {
+     "no": 4,
+     "text": "결론: 앞사람이랑 같은 거 / Same, please. / 同じのください。/ 我要一样的 (wǒ yào yíyàng de)",
+     "visual": "결국 거북이와 똑같은 음료를 받아 든 토끼와 그걸 곁눈질하는 거북이예요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot and the green turtle mascot stand side by side at the cafe pickup counter, each holding an identical drink cup. The bunny smiles sheepishly, the turtle gives a slow deadpan side-eye toward the bunny's cup. Cozy cafe background, space at bottom for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "PBR = Price to Book Ratio, book value(장부가치). 일본은 2023년 도쿄증권거래소가 'PBR 1倍割れ(1배 미만)' 기업에 개선을 요청했어요. 중국어 市净率 shìjìnglǜ",
-   "why_viral": "어려운 법안 뉴스를 '할인 스티커' 하나로 이해시키는 저장용 설명이에요.",
-   "caption_dir": "첫 줄 'PBR 0.8배 미만이 왜 뉴스가 됐을까요' → PBR 뜻 → 법 내용 → 일본 사례",
+   "lesson": "I'll go with~ / ~にします / 我要~(부드럽게 我想要~) = '~로 할게요' + '같은 걸로요' 3개 국어",
+   "why_viral": "결정 장애 공감 + 결국 앞사람 따라 하는 반전이 웃기고, 여행 전 저장해 두는 실용 표현입니다.",
+   "caption_dir": "'메뉴판 앞에서 결국 같은 거 시킨 경험 있는 사람 손!' 공감으로 열고, 주문 표현 2세트를 3개 국어로 정리.",
    "hashtags": [
+    "#여행영어",
+    "#여행일본어",
+    "#여행중국어",
+    "#주문표현",
     "#스티디365",
-    "#PBR",
-    "#경제뉴스",
-    "#경제용어",
-    "#주식공부"
+    "#밈으로배우기"
    ],
-   "threads_dir": "'PBR 1보다 작다 = 장부가보다 싸게 거래된다' 한 줄 정의로 시작.",
-   "risk": "특정 종목은 언급하지 마세요. 투자 권유가 아님을 명시하고, 법 세부 내용은 기사 원문으로 확인하세요.",
-   "score": 3,
+   "threads_dir": "'해외 카페에서 제일 많이 쓰는 말은 결국 Same, please.' 한 줄 + 3개 국어 표현 리스트.",
+   "risk": "특정 국가 카페 문화 희화화 금지, 도시 배경은 일반적인 카페로.",
+   "score": 4,
+   "id": 3,
+   "review": {
+    "id": 3,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "'선택'을 '주문 표현'으로 잇는 연결이 자연스럽고, 여행에서 바로 쓸 수 있는 실용 표현이라 좋아요. 마지막 반전 컷에도 배울 거리를 하나 얹으면 완성이에요.",
+    "fix": "4장 '앞사람이랑 같은 거'에 3개 국어 표현을 추가해 주세요: Same, please. / 同じのください。/ 我要一样的 (wǒ yào yíyàng de). 3장 중국어에는 '我要~가 직설적이니 我想要~를 쓰면 더 부드럽다'는 한 줄 팁도 넣어 주세요.",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "'이런 선택을 해버려' 밈 형식으로 영어·일본어·중국어 '이걸로 할게요' 주문 표현을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "'선택'을 '주문 표현'으로 잇는 연결이 자연스럽고, 여행에서 바로 쓸 수 있는 실용 표현이라 좋아요. 마지막 반전 컷에도 배울 거리를 하나 얹으면 완성이에요. → 4장 '앞사람이랑 같은 거'에 3개 국어 표현을 추가해 주세요: Same, please. / 同じのください。/ 我要一样的 (wǒ yào yíyàng de). 3장 중국어에는 '我要~가 직설적이니 我想要~를 쓰면 더 부드럽다'는 한 줄 팁도 넣어 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "3장 세 칸에서 토끼가 모두 메뉴를 손가락으로 '이거' 가리키는 동작을 통일해 I'll go with this / これ / 这个의 '이것'을 그림으로 꽂을게요. 4장은 똑같은 음료를 든 두 캐릭터와 거북이의 곁눈질로 반전을 살리고, 我想要~ 팁과 Same, please 3개 국어는 하단에 텍스트로 얹겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "4장에 Same, please. / 同じのください。/ 我要一样的 3개 국어를 넣고, 3장에 '我想要~가 더 부드럽다' 팁을 추가했어요. 디자이너님의 '이거' 가리키기 동작 통일과 하단 텍스트 배치 그대로 갑니다."
+    }
+   ],
+   "design": {
+    "style": "크림·브라운 카페 톤, 밝고 코믹한 표정 연기, 3장은 3분할 도시 배경",
+    "images": 4,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 3.0,
+    "images": 4,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   },
   {
-   "title": "cunning은 커닝이 아니에요",
+   "title": "AI에게 물을 건 정답이 아니라 '왜'",
    "based_on": "오늘 트렌드",
    "format": "대학가 'AI 커닝' 비상",
    "slot": "영어",
    "kind": "캐러셀",
-   "concept": "AI 커닝 뉴스를 계기로, 콩글리시 '커닝'의 진짜 영어 표현을 바로잡아요.",
-   "hook": "cunning은 커닝이 아니에요",
+   "one_line": "대학가 AI 커닝 뉴스로 academic integrity·作弊 같은 표현과 AI를 '설명기'로 쓰는 공부법을 알려주는 캐러셀",
+   "why_edu": "부정행위 뉴스 용어를 배우면서 AI를 정답기가 아닌 설명기로 쓰는 공부법을 제안할 수 있습니다.",
+   "concept": "AI 커닝 잡는 교탁 앞에서 노트북을 덮고 질문을 바꾸는 토끼",
+   "hook": "AI에게 물어볼 건 정답이 아니라 '왜'",
    "scenes": [
     {
      "no": 1,
-     "visual": "조용한 시험장의 은은하게 빛나는 'AI 커닝 잡는 교탁'",
-     "text": "기말고사, 'AI 커닝 잡는 교탁' 등장",
-     "prompt": "a futuristic teacher's podium with a soft scanning glow in a quiet exam room, rows of empty desks, calm cool lighting, wide shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "AI에게 물어볼 건 정답이 아니라 '왜'",
+     "visual": "첨단 교탁 앞의 거북이 교수와 노트북을 조용히 덮는 토끼 학생이 있는 차분한 강의실이에요.",
+     "prompt": "Use the character reference images. A calm university lecture room with soft window light. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) as a gentle professor wearing small round glasses stands behind a sleek high-tech lectern with a glowing panel. In the front row, the white fluffy bunny mascot calmly closes its laptop with a thoughtful, composed expression. Blue-grey and warm beige palette, quiet mood. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
     },
     {
      "no": 2,
-     "visual": "차분히 시험지를 푸는 거북이, 물음표 카드를 들고 갸웃하는 토끼",
-     "text": "커닝 = cheating / cunning = 교활한, 꾀 많은",
-     "prompt": "the green turtle mascot writing calmly at an exam desk, the white fluffy bunny mascot holding a small card with a question mark shape, puzzled, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "첫 전수조사: 대학 AI 부정행위 최소 19건 / 'AI 커닝 잡는 교탁' 등장",
+     "visual": "뉴스 요약 카드는 텍스트로 만들고 1장 교탁 부분을 잘라 재활용해요.",
+     "prompt": "N/A — text-only card reusing a cropped lectern from scene 1, no new generation."
     },
     {
      "no": 3,
-     "visual": "정리 카드",
-     "text": "cheat on a test / カンニング / 作弊 zuòbì",
-     "prompt": "the green turtle mascot as a teacher with a pointer, the white fluffy bunny mascot nodding, pastel background with empty space on top, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "cheat on a test(시험에서 부정행위하다) / cunning(교활한) / 일본어도 カンニング이라고 써요 / 중국어 作弊 zuòbì",
-   "why_viral": "'평생 틀리게 쓴 영어'류 콘텐츠는 저장률이 높고, 기말 시즌 뉴스와도 맞물려요.",
-   "caption_dir": "첫 줄 '커닝을 영어로 cunning이라고 하면 안 되는 이유' → 뉴스 한 줄 → 일·중 비교",
-   "hashtags": [
-    "#스티디365",
-    "#콩글리시",
-    "#영어표현",
-    "#AI커닝",
-    "#cheating"
-   ],
-   "threads_dir": "'cunning ≠ 커닝' 퀴즈형으로 질문하고, 답글로 정답 공개.",
-   "risk": "특정 대학명은 강조하지 마세요(조롱처럼 보일 수 있어요).",
-   "score": 4,
-   "status": ""
-  },
-  {
-   "title": "안녕, 예전 목소리",
-   "based_on": "오늘 트렌드",
-   "format": "챗GPT 기존 음성 모드 종료 → GPT-Live 통합",
-   "slot": "뉴스",
-   "kind": "이미지 1장",
-   "concept": "기존 음성 모드와 작별하는 날, 기능 종료를 뜻하는 단어를 3개 국어로 배워요.",
-   "hook": "12/11, 예전 음성 모드와 작별",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "희미해지는 음파가 뜬 휴대폰에 손을 흔드는 토끼, 밝은 새 음파의 휴대폰을 든 거북이",
-     "text": "sunset 기능 종료 · 提供終了 · 下线 / Thanks for all the small talk.",
-     "prompt": "the white fluffy bunny mascot waving goodbye to a phone with a fading sound wave glow, the green turtle mascot holding a new phone with a bright vivid sound wave, bittersweet cozy room at dusk, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "sunset(동사, 서비스·기능을 종료하다) / 提供終了(ていきょうしゅうりょう) / 下线 xiàxiàn. small talk(가벼운 잡담)",
-   "why_viral": "당일 이슈에 IT 업계 용어 'sunset'을 곁들인 짧고 정확한 정보예요.",
-   "caption_dir": "첫 줄 '오늘 사라지는 기능을 영어로 하면?' → sunset 용법 → 일·중 표현",
-   "hashtags": [
-    "#스티디365",
-    "#챗GPT",
-    "#AI뉴스",
-    "#IT영어",
-    "#sunset"
-   ],
-   "threads_dir": "'IT에서 sunset은 노을이 아니에요' 한 줄로.",
-   "risk": "실제 앱 UI나 로고는 쓰지 마세요. 종료 일정은 공지로 한 번 더 확인하세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "13년 만의 다시 한번",
-   "based_on": "오늘 트렌드",
-   "format": "베스티 '연애의 조건' 13년 만의 역주행",
-   "slot": "공통",
-   "kind": "이미지 1장",
-   "concept": "꾸준히 버틴 것은 언젠가 다시 떠요. 거북이 정체성과 딱 맞는 소재예요.",
-   "hook": "2013년 노래가 13년 만에 다시",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "2013년풍 방에서 오래된 카세트테이프 먼지를 터는 거북이, 뒤에서 춤추는 토끼",
-     "text": "get a second wind · 再ブレイク · 翻红",
-     "prompt": "the green turtle mascot dusting off an old cassette tape in a retro early-2010s styled room, the white fluffy bunny mascot dancing happily in the background, warm nostalgic lighting, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "get a second wind(다시 기운을 얻다) / 再ブレイク(さいブレイク, 다시 뜨다) / 翻红 fānhóng(다시 인기를 얻다)",
-   "why_viral": "'버티면 다시 온다'는 메시지가 연말 감성과 맞고, 응원 공유를 부르기 좋아요.",
-   "caption_dir": "첫 줄 '13년 만에 다시 불려 나온 노래' → 꾸준함 메시지 → 3개 국어 표현",
-   "hashtags": [
-    "#스티디365",
-    "#역주행",
-    "#연애의조건",
-    "#영어표현",
-    "#꾸준함"
-   ],
-   "threads_dir": "'역주행을 영어·일본어·중국어로' 한 줄 정리.",
-   "risk": "음원과 멤버 사진은 쓰지 마세요. 순위 같은 수치는 확인된 내용만 쓰세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "당근 죄수의 딜레마",
-   "based_on": "오늘 트렌드",
-   "format": "데블스 플랜3",
-   "slot": "공통",
-   "kind": "캐러셀",
-   "concept": "두뇌 서바이벌 예능의 열기를 이어받아, 당근 나눠 갖기로 게임 이론을 풀어요.",
-   "hook": "나눌까, 독차지할까",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "각자 귀여운 취조실 같은 방에서 당근을 노려보는 거북이와 토끼",
-     "text": "둘 다 나누면 3개씩, 혼자 배신하면 5개, 둘 다 배신하면 1개씩",
-     "prompt": "two separate cute interrogation-style rooms side by side, the green turtle mascot in one and the white fluffy bunny mascot in the other, each staring intensely at a single carrot on the table, dramatic game-show spotlight, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "둘 다 당근을 꼭 쥐고 있지만 당근이 작아진 결과",
-     "text": "각자 최선을 택했는데, 둘 다 손해",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot each clutching a tiny shrunken carrot, awkward glance at each other, soft comedic lighting, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "정리 카드",
-     "text": "prisoner's dilemma · 囚人のジレンマ · 囚徒困境 / Nash equilibrium",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot sharing a big carrot happily, pastel background with empty top space, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "prisoner's dilemma / 囚人のジレンマ(しゅうじんのジレンマ) / 囚徒困境 qiútú kùnjìng. 내시 균형(Nash equilibrium)",
-   "why_viral": "예능 화제성에 올라타면서도 스포일러 없이 '아는 척할 수 있는' 경제 개념을 줘요.",
-   "caption_dir": "첫 줄 '당신이라면 당근을 나눌까요?' → 결과 공개 → 게임 이론 용어 3개 국어",
-   "hashtags": [
-    "#스티디365",
-    "#죄수의딜레마",
-    "#게임이론",
-    "#경제상식",
-    "#데블스플랜"
-   ],
-   "threads_dir": "'나눈다 vs 독차지' 투표형으로 시작하고, 답글로 해설.",
-   "risk": "출연자나 실제 게임 장면은 언급하지 마세요. 프로그램 로고도 쓰지 마세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "시상식엔 勝負服",
-   "based_on": "오늘 트렌드",
-   "format": "2026 KBO 골든글러브",
-   "slot": "일본어",
-   "kind": "이미지 1장",
-   "concept": "시상식 시즌의 '결전의 옷'을 칭찬 톤으로 다뤄요. 거북이가 흰 정장 차림으로 '올해의 꾸준상'을 받아요.",
-   "hook": "중요한 날엔 勝負服",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "흰 정장 차림으로 무대에서 작은 금색 트로피를 받는 거북이, 객석에서 박수 치는 토끼",
-     "text": "勝負服 · dress to impress · 战袍",
-     "prompt": "the green turtle mascot in a crisp white suit receiving a small golden trophy on a stage, the white fluffy bunny mascot clapping proudly in the front row, warm stage spotlight, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    }
-   ],
-   "cast": "거북이+토끼",
-   "lesson": "勝負服(しょうぶふく, 승부를 거는 날 입는 옷) / dress to impress(멋지게 차려입다) / 战袍 zhànpáo(비유적으로 '결전의 옷')",
-   "why_viral": "연말 시상식 시즌 내내 쓸 수 있는 표현이라 저장 가치가 있어요.",
-   "caption_dir": "첫 줄 '중요한 날 입는 옷, 일본어로는 한 단어' → 勝負服 뜻 → 영어·중국어",
-   "hashtags": [
-    "#스티디365",
-    "#勝負服",
-    "#일본어단어",
-    "#골든글러브",
-    "#연말시상식"
-   ],
-   "threads_dir": "'여러분의 勝負服은?' 질문형.",
-   "risk": "실제 선수 사진·이름·구단 로고는 쓰지 마세요. 의상을 평가하지 말고 칭찬 톤을 유지하세요.",
-   "score": 3,
-   "status": ""
-  },
-  {
-   "title": "우리 계정 올해 결산",
-   "based_on": "오늘 트렌드",
-   "format": "이어 온 틱톡 2026",
-   "slot": "공통",
-   "kind": "캐러셀",
-   "concept": "플랫폼 연말 결산에 맞춰, 스티디365 팔로워가 올해 가장 많이 저장한 표현 TOP3를 발표해요.",
-   "hook": "스티디365 올해의 표현 TOP3",
-   "scenes": [
-    {
-     "no": 1,
-     "visual": "3단 시상대에 선 거북이와 토끼, 빛나는 카드를 들고 있고 꽃가루가 날림",
-     "text": "틱톡 국내 인기곡 TOP3: REDRED · Catch Catch · BAD (10곡 중 7곡이 K팝)",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot on a three-step podium holding glowing blank cards, confetti falling, festive year-end party lighting, wide shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 2,
-     "visual": "3위 카드 공개",
-     "text": "3위: [실제 저장 수 데이터로 채우기]",
-     "prompt": "the white fluffy bunny mascot dramatically flipping a big blank card, spotlight, drumroll mood, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
-    },
-    {
-     "no": 3,
-     "visual": "1위 카드를 든 거북이",
-     "text": "1위: [실제 데이터]",
-     "prompt": "the green turtle mascot proudly holding up a big blank card on the top podium step, golden confetti, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "academic integrity(학업 윤리) · cheating · 中 作弊(zuòbì)",
+     "visual": "표현 카드는 텍스트로만 구성해요.",
+     "prompt": "N/A — text-only card, no new generation."
     },
     {
      "no": 4,
-     "visual": "정리 카드",
-     "text": "year in review · 年間ランキング · 年度盘点",
-     "prompt": "the green turtle mascot and the white fluffy bunny mascot waving goodbye to the year with sparklers, night sky, warm Korean webtoon illustration, vertical 4:5, no text, no letters"
+     "text": "Explain why this answer is wrong.",
+     "visual": "토끼가 노트북 속 AI 채팅창에 호기심 가득한 표정으로 '왜'를 묻는 장면이에요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot sits at a desk typing on a laptop, screen showing a simple chat layout with blank message bubbles (no readable text), curious bright expression, a glowing question mark and small lightbulb floating above its head. Warm desk lamp, notebook and pen beside it. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "year in review(한 해 결산) / 年間ランキング(ねんかんランキング) / 年度盘点 niándù pándiǎn",
-   "why_viral": "결산 시즌에 '내가 저장한 표현이 순위에 있나' 확인하려고 들어오고, 복습 효과도 있어요.",
-   "caption_dir": "첫 줄 '올해 여러분이 가장 많이 저장한 표현은?' → TOP3 공개 → 내년 다짐 댓글 유도",
+   "lesson": "academic integrity / 中 作弊 / AI에 '설명'을 요청하는 영어 문장",
+   "why_viral": "뉴스를 훈계 대신 '이렇게 쓰면 진짜 실력 는다'는 팁으로 바꿔, 학생·직장인 모두 공감하고 저장할 만합니다.",
+   "caption_dir": "뉴스는 한 줄로만, 핵심은 'AI한테 답 말고 이유를 물어보자'. 비슷한 요청 문장 1~2개(Why is this correct?)를 덧붙이기.",
    "hashtags": [
-    "#스티디365",
-    "#연말결산",
-    "#yearinreview",
+    "#AI공부법",
+    "#academicintegrity",
     "#영어표현",
-    "#틱톡결산"
+    "#중국어단어",
+    "#스티디365",
+    "#AI뉴스"
    ],
-   "threads_dir": "틱톡 결산 소식 한 줄 + '우리 계정 1위 표현은' 예고.",
-   "risk": "순위는 반드시 실제 계정 데이터로 채우세요. 곡의 음원·앨범 이미지는 쓰지 마세요.",
-   "score": 3,
+   "threads_dir": "'AI한테 정답 물어보는 사람 vs 이유 물어보는 사람, 1년 뒤 차이' 질문으로 시작.",
+   "risk": "학교명·개인 특정 금지, '최소 19건' 표현 유지. 학생을 비난하는 톤 피하기.",
+   "score": 4,
+   "id": 15,
+   "review": {
+    "id": 15,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 5,
+    "clear": 4,
+    "verdict": "통과",
+    "comment": "부정행위 뉴스를 'AI는 설명기로 쓰자'는 공부법 제안으로 돌린 게 교육 브랜드다워요. 학교 이름을 빼고 '최소 19건'으로 표현한 것도 신중해서 좋아요.",
+    "fix": "",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "대학가 AI 커닝 이슈로 academic integrity·作弊 같은 표현과 AI 올바른 활용법을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "부정행위 뉴스를 'AI는 설명기로 쓰자'는 공부법 제안으로 돌린 게 교육 브랜드다워요. 학교 이름을 빼고 '최소 19건'으로 표현한 것도 신중해서 좋아요."
+    },
+    {
+     "who": "디자이너",
+     "say": "1장 토끼는 '들킨' 표정이 아니라 스스로 노트북을 덮고 생각하는 차분한 표정으로 그려 훈계보다 공부법 제안 톤을 지킬게요. 4장은 화면 속 글자 없이 토끼 머리 위 물음표·전구로 '왜'를 묻는 모습을 강조하고, 문장은 나중에 얹겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "검수 통과 그대로 확정했어요. 디자이너님 말씀대로 1장 토끼는 차분히 생각하는 표정, 4장은 물음표·전구로 '왜'를 강조하고 문장은 나중에 얹습니다."
+    }
+   ],
+   "design": {
+    "style": "차분한 블루그레이 강의실과 따뜻한 창빛, 정돈된 정면 구도",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   },
   {
-   "title": "Love is blind, 3개 국어",
+   "title": "PBR 0.8배, 1,000원 가게가 800원",
    "based_on": "오늘 트렌드",
-   "format": "코드 쿤스트 'Love is Blind (Feat. 정국)'",
-   "slot": "영어",
-   "kind": "이미지 1장",
-   "concept": "화제의 신곡 제목이 원래 오래된 영어 관용구라는 점에서 출발해, 같은 뜻의 일·중 표현을 비교해요.",
-   "hook": "Love is blind, 원래는 속담이에요",
+   "format": "주가 누르기 방지법 국회 통과 (PBR)",
+   "slot": "뉴스",
+   "kind": "캐러셀",
+   "one_line": "주가 누르기 방지법 통과 소식으로 PBR과 book value(장부상 순자산)를 붕어빵 가게에 빗대 알려주는 경제 캐러셀",
+   "why_edu": "'0.8배'라는 숫자가 법의 기준이라, 숫자를 이해하는 것이 곧 뉴스를 이해하는 일입니다.",
+   "concept": "거북이 붕어빵 가게의 장부가와 시장 가격 비교",
+   "hook": "1,000원어치 가게가 800원에 팔린다면?",
    "scenes": [
     {
      "no": 1,
-     "visual": "눈을 가린 토끼가 하트 풍선을 들고 걷고, 거북이가 옆에서 길을 잡아 줌",
-     "text": "Love is blind · 恋は盲目 · 爱情是盲目的",
-     "prompt": "the white fluffy bunny mascot wearing a soft blindfold holding a heart-shaped balloon, the green turtle mascot gently guiding her by the paw along a pastel path, dreamy soft lighting, medium shot, warm Korean webtoon illustration, soft cel shading, vertical 4:5, no text, no letters"
+     "text": "1,000원어치 가게가 800원에 팔린다면?",
+     "visual": "붕어빵 노점의 거북이와 장부를 든 토끼, 가격표가 고쳐진 장면이에요.",
+     "prompt": "Use the character reference images. A cozy Korean street fish-shaped bread (bungeoppang) stall on a winter evening with warm orange light. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) runs the stall, holding tongs. Beside it, the white fluffy bunny mascot holds an open ledger book, looking surprised at a blank price sign hanging on the stall that has a crossed-out line and a new blank tag. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no numbers, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 2,
+     "text": "PBR = 주가 ÷ 주당 순자산(장부가) / 0.8배 = 장부가보다 싸게 평가",
+     "visual": "1장 그림을 재활용해 장부(동전 더미)와 시세(가격표) 비교 그래픽을 얹어요.",
+     "prompt": "N/A — reuse scene 1 image with overlaid graphics, no new generation."
+    },
+    {
+     "no": 3,
+     "text": "왜 문제? 주가가 낮으면 상속세도 줄어서, 일부러 주가를 눌러 둔다는 지적이 있었어요",
+     "visual": "하늘에서 내려온 커다란 그림자 손이 가게 가격표를 꾹 누르고, 토끼가 장부를 든 채 놀라는 배경 설명 장면이에요.",
+     "prompt": "Use the character reference images. The same bungeoppang stall at evening; a large soft shadowy cartoon hand reaches down from above and presses a blank price sign down low. The white fluffy bunny mascot clutches its ledger book with a shocked expression, and the green turtle mascot peeks out from the stall with a worried look. Slightly dramatic but friendly lighting, space at top for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no numbers, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 4,
+     "text": "12/2 국회 통과 · PBR 0.8배 미만 상장사 상속세 평가 강화 · 2028.1.1 이후 상속·증여분부터 · 해당 311곳",
+     "visual": "국회 통과 뉴스 카드는 텍스트로만 구성해요.",
+     "prompt": "N/A — text-only card, no new generation."
+    },
+    {
+     "no": 5,
+     "text": "Price-to-Book Ratio · book value(장부상 순자산)",
+     "visual": "Price-to-Book Ratio · book value(장부상 순자산) 표현 카드는 텍스트로 만들고 1장 장부 부분을 잘라 재활용해요.",
+     "prompt": "N/A — text-only card reusing a cropped ledger from scene 1, no new generation."
     }
    ],
    "cast": "거북이+토끼",
-   "lesson": "Love is blind(사랑하면 단점이 안 보인다, 셰익스피어 작품에도 나오는 표현) / 恋は盲目(こいはもうもく) / 爱情是盲目的 àiqíng shì mángmù de",
-   "why_viral": "신곡 발매 화제에 올라타면서 '제목의 원래 뜻'이라는 저장할 만한 정보를 줘요.",
-   "caption_dir": "첫 줄 '신곡 제목 Love is Blind, 사실 오래된 속담이에요' → 뜻 → 일·중 같은 표현",
+   "lesson": "PBR(Price-to-Book Ratio) / book value(장부상 순자산) / 주가 누르기의 의미",
+   "why_viral": "어려운 법 이름을 붕어빵 가게 하나로 이해시키고 '왜 이런 법이 생겼나'까지 풀어 줘서 경제 초보가 공유하기 좋습니다.",
+   "caption_dir": "'뉴스에 나온 PBR 0.8배, 붕어빵으로 설명해 볼게요'로 시작. 배경→내용→용어 순서로 3줄 요약, 투자 권유 문구 금지.",
    "hashtags": [
+    "#PBR",
+    "#경제공부",
+    "#주가누르기방지법",
+    "#경제영어",
     "#스티디365",
-    "#영어속담",
-    "#LoveisBlind",
-    "#恋は盲目",
-    "#중국어표현"
+    "#오늘의경제"
    ],
-   "threads_dir": "'Love is blind를 세 나라 말로' 한 줄.",
-   "risk": "음원·아트워크·가수와 출연 배우의 이미지는 쓰지 마세요.",
-   "score": 3,
+   "threads_dir": "'1,000원어치 가게를 800원에 판다면?' 질문으로 열고 PBR 정의·법 배경 각 한 줄.",
+   "risk": "특정 기업·인물 언급 및 로고 금지. 시행 시점·대상 숫자는 업로드 전 재확인. 특정 정당 입장으로 읽히지 않게 사실만 전달.",
+   "score": 4,
+   "id": 16,
+   "review": {
+    "id": 16,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 5,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "붕어빵 비유로 PBR을 설명한 건 훌륭해요. 그런데 '왜 주가를 누르면 문제인지'가 빠져서 법 이름이 이해되지 않아요.",
+    "fix": "3장 앞에 '주가가 낮으면 상속세도 적어져서 일부러 주가를 눌러 둔다는 지적이 있었다'는 배경을 한 장 추가해 주세요. book value 옆에 '장부상 순자산'이라는 풀이도 붙여 주세요.",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "주가 누르기 방지법 통과 소식으로 PBR과 장부가(book value) 개념을 붕어빵 가게에 빗대 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "붕어빵 비유로 PBR을 설명한 건 훌륭해요. 그런데 '왜 주가를 누르면 문제인지'가 빠져서 법 이름이 이해되지 않아요. → 3장 앞에 '주가가 낮으면 상속세도 적어져서 일부러 주가를 눌러 둔다는 지적이 있었다'는 배경을 한 장 추가해 주세요. book value 옆에 '장부상 순자산'이라는 풀이도 붙여 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수에서 추가된 '왜 주가를 누르나' 배경 장은 거대한 그림자 손이 가게 가격표를 꾹 누르고 토끼가 장부를 들고 놀라는 그림으로 한 장 새로 그려 법 이름을 직관적으로 보이게 할게요. 2장 장부 vs 시세는 1장 그림에 1,000원 동전 더미·800원 가격표 그래픽을 얹어 재활용하고, 실존 인물·기업 로고는 넣지 않겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "3장에 '주가가 낮으면 상속세도 줄어 일부러 주가를 누른다는 지적' 배경 장을 새로 넣고, book value 옆에 '장부상 순자산' 풀이를 붙였어요. 디자이너님의 그림자 손 장면이 바로 그 3장에 들어갑니다."
+    }
+   ],
+   "design": {
+    "style": "겨울 저녁 붕어빵 노점의 주황 불빛, 친근한 생활 웹툰 톤, 정보 카드는 크림 배경",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "영어에도 늙크크가 있다",
+   "based_on": "브랜드 밈",
+   "format": "늙크크 / 영크크 말투",
+   "slot": "영어",
+   "kind": "캐러셀",
+   "one_line": "늙크크/영크크 밈으로 같은 뜻의 기본 영어 표현과 요즘 슬랭을 비교하고 언제 써도 되는지 알려주는 캐러셀",
+   "why_edu": "늙크크↔영크크 대비가 그대로 '표준 표현 ↔ 슬랭' 비교표가 되어 뉘앙스 차이를 한눈에 보여 줍니다.",
+   "concept": "니트 조끼 거북이(늙크크)와 후드티 토끼(영크크)의 영어 대결",
+   "hook": "영어에도 늙크크가 있다",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "영어에도 늙크크가 있다",
+     "visual": "왼쪽엔 니트 조끼 입고 엄지 든 거북이, 오른쪽엔 후드티에 헤드폰 낀 토끼가 있는 분할 화면이에요.",
+     "prompt": "Use the character reference images. Vertical split screen. Left half: warm beige retro living room, the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) wears a knitted sweater vest and gives a cheerful thumbs-up. Right half: neon purple street-style background, the white fluffy bunny mascot wears an oversized hoodie and big headphones, cool half-smile. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 2,
+     "text": "좋다: Awesome! ↔ That's fire. / 진짜?: Really? ↔ No cap? / 웃기다: That's hilarious. ↔ I'm dead.",
+     "visual": "표 레이아웃은 텍스트로 만들고 1장 캐릭터를 잘라 아이콘으로 재활용해요.",
+     "prompt": "N/A — text-only table reusing character crops from scene 1, no new generation."
+    },
+    {
+     "no": 3,
+     "text": "Awesome은 아직 현역입니다. / 슬랭은 친구끼리만, 회사·어른께는 X",
+     "visual": "안경 너머로 여유롭게 미소 짓는 거북이 뒤로, 정장 입은 토끼가 회사에서 꾸벅 인사하는 장면이에요.",
+     "prompt": "Use the character reference images. Foreground: the green turtle mascot in a knitted sweater vest, peering over small round glasses with a warm knowing smile. Background: a bright office where the white fluffy bunny mascot in a neat suit politely bows to a colleague. Soft warm palette, space at top for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "That's fire(끝내준다) / No cap(진짜로) / I'm dead(웃겨 죽겠다) + 슬랭 사용 맥락",
+   "why_viral": "'나는 늙크크 쪽이다' 자기 고백 댓글이 달리기 쉽고, 비교표 한 장이라 저장률이 높습니다.",
+   "caption_dir": "'당신의 영어는 늙크크? 영크크?' 질문으로 열고 댓글로 본인 쪽 고르게 유도. 슬랭 사용 주의 한 줄 반복.",
+   "hashtags": [
+    "#영어슬랭",
+    "#늙크크",
+    "#영크크",
+    "#영어표현",
+    "#스티디365",
+    "#생활영어"
+   ],
+   "threads_dir": "'Awesome 쓰면 늙크크인가요?' 질문 + 비교 3줄.",
+   "risk": "세대 비하로 보이지 않게 '둘 다 맞는 영어'라는 톤 유지.",
+   "score": 4,
+   "id": 8,
+   "review": {
+    "id": 8,
+    "edu": 4,
+    "fun": 4,
+    "fresh": 5,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "늙크크 트렌드를 표준어↔슬랭 비교표로 쓰는 건 지금 딱 맞아요. 다만 LOL은 '클래식 표현'이라기보다 인터넷 약어라 대비가 어색해요.",
+    "fix": "'웃기다' 줄을 That's hilarious. ↔ I'm dead.로 바꿔 주세요. 마지막 장에 '슬랭은 친구끼리만, 회사·어른께는 X'라는 사용 맥락 한 줄을 넣어 주세요.",
+    "total": 21
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "늙크크/영크크 밈 형식으로 같은 뜻의 클래식 영어와 요즘 슬랭을 비교해 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "늙크크 트렌드를 표준어↔슬랭 비교표로 쓰는 건 지금 딱 맞아요. 다만 LOL은 '클래식 표현'이라기보다 인터넷 약어라 대비가 어색해요. → '웃기다' 줄을 That's hilarious. ↔ I'm dead.로 바꿔 주세요. 마지막 장에 '슬랭은 친구끼리만, 회사·어른께는 X'라는 사용 맥락 한 줄을 넣어 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "마지막 장은 안경 너머 미소 짓는 거북이 뒤로, 정장 차림 토끼가 회사에서 꾸벅 인사하는 작은 컷을 넣어 '슬랭은 친구끼리만, 회사·어른께는 X' 사용 맥락을 그림으로도 보여 줄게요. 2장 비교표는 1장의 두 캐릭터를 잘라 표 머리 아이콘으로 재활용합니다."
+    },
+    {
+     "who": "기획자",
+     "say": "'웃기다' 줄을 That's hilarious. ↔ I'm dead.로 바꾸고, 마지막 장에 '슬랭은 친구끼리만, 회사·어른께는 X'를 넣었어요. 디자이너님의 정장 토끼 인사 컷이 이 문장을 그림으로 받쳐 줍니다."
+    }
+   ],
+   "design": {
+    "style": "왼쪽 베이지·브라운 레트로, 오른쪽 네온 퍼플 스트릿 톤의 좌우 대비 분할",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "거북이, 둠스데이 불참 공식 입장",
+   "based_on": "브랜드 밈",
+   "format": "공식 입장문 패러디: 〈어벤져스: 둠스데이〉 출연하지 않기로 결정했습니다",
+   "slot": "일본어",
+   "kind": "캐러셀",
+   "one_line": "영화 출연 불참 공식 입장문 밈으로 일본어·영어의 정중한 거절 표현을 알려주는 캐러셀",
+   "why_edu": "입장문은 원래 정중하게 거절하는 글이라, 공문·비즈니스에서 실제 쓰는 거절 표현을 그대로 배울 수 있습니다.",
+   "concept": "합류설에 휩싸인 거북이가 '하루 15분 공부 시간과 겹쳐' 출연을 고사하는 공문",
+   "hook": "[공식 입장] 〈어벤져스: 둠스데이〉 출연 관련 안내",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "[공식 입장] 합류 제안은 없었습니다. 있었어도 하루 15분 공부 시간과 겹쳐 고사했을 것입니다. — 스티디365",
+     "visual": "흰 바탕 공문 레이아웃에 작은 거북이 도장만 찍힌 카드예요.",
+     "prompt": "N/A — text-only document layout with existing turtle mascot asset as a red stamp, no new generation."
+    },
+    {
+     "no": 2,
+     "text": "질문은 받지 않겠습니다",
+     "visual": "마이크 여러 개 앞에서 진지한 거북이와, 뒤에서 팝콘 들고 휴대폰 예매 화면을 보는 토끼, 플래시가 터지는 장면이에요.",
+     "prompt": "Use the character reference images. A press conference: the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) in a small necktie sits behind a table crowded with many microphones, very serious solemn face, camera flashes bursting. Behind it, the white fluffy bunny mascot casually holds a big popcorn bucket and looks at a smartphone showing a blank seat-selection grid. Comedic contrast. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, no movie characters, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 3,
+     "text": "出演を見送らせていただきます (이번엔 출연을 사양하겠습니다) / I must respectfully decline. · 見送る = '이번엔 패스', 완전 거절보다 부드러워요",
+     "visual": "노트 스타일 배경 위에서 거북이가 미안한 미소로 정중히 고개 숙여 인사하는 모습이에요.",
+     "prompt": "Use the character reference images. The green turtle mascot bows politely at a 30-degree angle with a gentle apologetic smile, paws together in front, on a clean lined-notebook paper background with lots of empty space above for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "日 見送らせていただきます = 정중한 보류·사양(완전 거절보다 부드러움) / 英 respectfully decline",
+   "why_viral": "아무도 안 불렀는데 진지하게 거절하는 공문 패러디라 3초 안에 웃기고, 회사에서 바로 쓰는 표현이라 저장도 됩니다.",
+   "caption_dir": "'아무도 안 물어봤지만 입장 밝힙니다' 톤으로 짧게, 見送る 뉘앙스와 비즈니스 메일 예문 한 줄 추가.",
+   "hashtags": [
+    "#비즈니스일본어",
+    "#일본어표현",
+    "#거절표현",
+    "#스티디365",
+    "#공식입장",
+    "#하루15분"
+   ],
+   "threads_dir": "입장문 2줄을 그대로 올리고 댓글에 見送らせていただきます 설명 달기.",
+   "risk": "마블 로고·캐릭터·포스터 요소 일절 사용 금지. 실제 배우 언급 금지. 개봉일 등 사실 정보는 넣지 않음.",
+   "score": 4,
+   "id": 0,
+   "review": {
+    "id": 0,
+    "edu": 4,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 3,
+    "verdict": "수정 후 통과",
+    "comment": "입장문 형식 자체를 거절 표현 교재로 쓰는 발상이 좋아요. 見送らせていただきます처럼 실제 비즈니스에서 바로 쓰는 표현이라 기억에도 남겠어요. 다만 1장 본문이 길어서 3초 안에 웃음 포인트까지 가지 못해요.",
+    "fix": "1장 본문을 2~3줄로 줄여 주세요. 예: '합류 제안은 없었습니다. 있었어도 하루 15분 공부 시간과 겹쳐 고사했을 것입니다.' 3장에는 見送る가 '이번엔 보류·패스'라는 뉘앙스이고 완전한 거절보다 부드럽다는 한 줄 설명을 넣어 주세요. 둠스데이 기획은 이 안 하나만 가져갑니다.",
+    "total": 19
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "둠스데이 불참 입장문 밈 형식으로 일본어·영어의 정중한 거절 표현을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "입장문 형식 자체를 거절 표현 교재로 쓰는 발상이 좋아요. 見送らせていただきます처럼 실제 비즈니스에서 바로 쓰는 표현이라 기억에도 남겠어요. 다만 1장 본문이 길어서 3초 안에 웃음 포인트까지 가지 못해요. → 1장 본문을 2~3줄로 줄여 주세요. 예: '합류 제안은 없었습니다. 있었어도 하루 15분 공부 시간과 겹쳐 고사했을 것입니다.' 3장에는 見送る가 '이번엔 보류·패스'라는 뉘앙스이고 완전한 거절보다 부드럽다는 한 줄 설명을 넣어 주세요. 둠스데이 기획은 이 안 하나만 가져갑니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "1장 거북이 도장은 기존 마스코트 이미지를 붉은 인장 스타일로 처리해 새로 그리지 않고, 마블 로고·캐릭터·포스터 요소는 일절 넣지 않을게요. 3장 고개 숙인 거북이는 '완전 거절'보다 부드러운 見送る 뉘앙스에 맞게 미안한 미소로 그리겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "1장 본문을 검수 예시대로 2줄로 줄이고 날짜 문구는 빼서 바로 웃음이 오게 했고, 3장에 見送る가 '이번엔 패스'라 완전 거절보다 부드럽다는 설명을 넣었어요. 디자이너님의 인장 도장과 미안한 미소 거북이 그대로 갑니다."
+    }
+   ],
+   "design": {
+    "style": "흰 공문 레이아웃과 플래시 터지는 기자회견장의 진지함을 대비시킨 패러디 톤",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "잔 바꾸기: 한약 调包",
+   "based_on": "브랜드 밈",
+   "format": "독살 챌린지 (잔 바꾸기)",
+   "slot": "중국어",
+   "kind": "릴스",
+   "one_line": "잔 바꾸기 챌린지 형식으로 중국어 调包(=掉包, 몰래 바꿔치기)를 알려주는 무대사 릴스",
+   "why_edu": "밈의 핵심 동작이 '바꿔치기'라 그 동작을 뜻하는 단어 하나를 정확히 꽂을 수 있습니다.",
+   "concept": "토끼가 거북이 잔에 에스프레소를 몰래 넣었다가 잔이 바뀌어 새벽까지 단어를 외움",
+   "hook": "(무대사) 토끼의 수상한 손",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "(무대사) 토끼가 거북이 잔에 쓴 한약을 몰래 쭉",
+     "visual": "카페 테이블에서 토끼가 거북이 머그에 쓴 한약 파우치를 몰래 짜 넣는 장면이에요.",
+     "prompt": "Use the character reference images. Bright sunny cafe table with two mugs: one sweet hot chocolate with whipped cream and marshmallows, one plain mug. The white fluffy bunny mascot sneakily squeezes a brown Korean herbal medicine pouch (no writing on it) into the plain mug in front of the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back), mischievous grin, tiptoe body language. Playful, light mood. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband. Animate: bunny squeezes the pouch slowly and glances around."
+    },
+    {
+     "no": 2,
+     "text": "(무대사) 거북이의 조용한 곁눈질",
+     "visual": "모든 걸 본 거북이의 조용한 곁눈질 클로즈업이에요.",
+     "prompt": "Use the character reference images. Close-up of the green turtle mascot's face, tiny black dot eyes slowly sliding sideways in a calm knowing side-eye, holding a smartphone, cafe background softly blurred. Deadpan comedic mood. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband. Animate: slow eye movement to the side, slight pause."
+    },
+    {
+     "no": 3,
+     "text": "调包 (diàobāo) = 掉包 · 몰래 바꿔치기",
+     "visual": "토끼가 창밖을 보며 한눈판 사이 거북이가 두 머그를 슬쩍 바꾸는 장면이에요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot turns its head away to look out the cafe window at something cute. Meanwhile the green turtle mascot smoothly swaps the hot chocolate mug and the plain herbal medicine mug on the table with quick precise paws. Bright cafe, empty space at top for a large caption. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband. Animate: quick smooth swapping motion of the two mugs."
+    },
+    {
+     "no": 4,
+     "text": "토끼: …써!!!",
+     "visual": "토끼가 머그를 한 모금 마시고 한약 쓴맛에 귀가 쭈뼛 서며 놀라는 반전 장면이에요.",
+     "prompt": "Use the character reference images. The white fluffy bunny mascot sips from the mug and reacts to the bitter taste: ears shooting straight up, eyes squeezed shut, cheeks puffed, comedic shiver lines. Across the table the green turtle mascot calmly sips the sweet hot chocolate with a tiny satisfied smile. Bright cafe. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband. Animate: bunny sips, then ears pop up and body shivers."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "中 调包/掉包(diàobāo) = 몰래 바꿔치기 / 英 switch the cups",
+   "why_viral": "대사 없이 표정과 반전만으로 웃겨서 끝까지 보게 되고, 자기 꾀에 넘어가는 결말이 다시 보기를 부릅니다.",
+   "caption_dir": "'몰래 바꾸려다 바뀐 건 토끼였다'로 시작, 调包=掉包 두 표기와 예문(他把杯子调包了) 한 줄. '독살' 등 원래 밈 이름 언급 금지.",
+   "hashtags": [
+    "#중국어단어",
+    "#중국어공부",
+    "#릴스",
+    "#스티디365",
+    "#잔바꾸기",
+    "#调包"
+   ],
+   "threads_dir": "'중국어로 바꿔치기는?' 퀴즈로 열고 답 调包(=掉包).",
+   "risk": "독살·독병·해골 등 소품과 표현 전면 배제, 밝은 조명 유지. 한약을 나쁘게 묘사하지 않고 '쓴맛' 리액션만.",
+   "score": 4,
+   "id": 5,
+   "review": {
+    "id": 5,
+    "edu": 4,
+    "fun": 4,
+    "fresh": 3,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "调包 하나를 동작에 정확히 꽂는 구조는 좋아요. 다만 원래 밈이 '독살 챌린지'라는 점, 그리고 에스프레소 4샷 마시고 새벽 4시까지 밤샘하는 결말은 교육 브랜드와 거북이의 '꾸준함' 메시지 둘 다와 충돌해요.",
+    "fix": "기획서와 캡션에서 '독살' 언급을 완전히 빼 주세요. 잔 내용물은 커피 대신 '쓴 한약 vs 달달한 핫초코'처럼 바꾸고, 결말은 밤샘 대신 가벼운 반전(예: 토끼가 한약 맛에 놀라는 장면)으로 바꿔 주세요. 调包는 掉包로도 쓴다는 점도 표기해 주세요.",
+    "total": 19
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "잔 바꾸기 챌린지 형식으로 중국어 调包(바꿔치기)를 알려주는 무대사 릴스"
+    },
+    {
+     "who": "검수자",
+     "say": "调包 하나를 동작에 정확히 꽂는 구조는 좋아요. 다만 원래 밈이 '독살 챌린지'라는 점, 그리고 에스프레소 4샷 마시고 새벽 4시까지 밤샘하는 결말은 교육 브랜드와 거북이의 '꾸준함' 메시지 둘 다와 충돌해요. → 기획서와 캡션에서 '독살' 언급을 완전히 빼 주세요. 잔 내용물은 커피 대신 '쓴 한약 vs 달달한 핫초코'처럼 바꾸고, 결말은 밤샘 대신 가벼운 반전(예: 토끼가 한약 맛에 놀라는 장면)으로 바꿔 주세요. 调包는 掉包로도 쓴다는 점도 표기해 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수대로 '독살' 뉘앙스가 나는 어두운 조명·해골·독병 소품은 전부 빼고, 토끼가 자기 핫초코 옆 거북이 잔에 쓴 한약 파우치를 몰래 짜 넣다가 잔이 바뀌어 본인이 한약 맛에 놀라는 반전으로 그릴게요. 4컷을 키프레임으로 그리고 각 5초 클립으로 만들며, 调包(=掉包) 자막은 3컷에 얹겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "'독살' 언급을 기획·캡션에서 모두 빼고, 내용물을 쓴 한약 vs 핫초코로, 결말을 토끼가 한약 맛에 놀라는 반전으로 바꿨어요. 3컷 자막에 调包=掉包 표기도 넣었고 디자이너님 4컷 키프레임안 그대로 갑니다."
+    }
+   ],
+   "design": {
+    "style": "햇살 드는 밝은 카페, 무대사 슬랩스틱 웹툰 톤, 클로즈업 위주 4컷 영상",
+    "images": 4,
+    "video_clips": 4
+   },
+   "cost": {
+    "credits": 143.0,
+    "images": 4,
+    "video_clips": 4,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "막차를 놓친 토끼 앞에 유령열차",
+   "based_on": "오늘 트렌드",
+   "format": "유령열차 (TRAP CHICK, 하츠네 미쿠·카사네 테토)",
+   "slot": "일본어",
+   "kind": "이미지 1장",
+   "one_line": "보카로 곡 '유령열차'를 계기로 일본어 幽霊列車·終電を逃した(막차를 놓쳤다)를 알려주는 이미지 한 장",
+   "why_edu": "곡 제목이 일본어 생활 단어(유령·막차)로 바로 이어져 억지 없이 실생활 표현을 배울 수 있습니다.",
+   "concept": "텅 빈 밤 승강장에 들어오는 반투명 열차, 놀란 토끼와 시간표를 보는 거북이",
+   "hook": "幽霊列車",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "幽霊列車(ゆうれいれっしゃ) 유령열차 / 終電(しゅうでん)を逃した 막차를 놓쳤다",
+     "visual": "텅 빈 밤 승강장으로 반투명하게 빛나는 유령 열차가 들어오고, 깜짝 놀란 토끼와 침착하게 휴대폰 시간표를 보는 거북이가 있어요.",
+     "prompt": "Use the character reference images. An empty Japanese-style train platform late at night, a station clock showing just past midnight (no numbers), a softly glowing translucent ghostly train gliding in with pale teal light and faint mist. The white fluffy bunny mascot jumps in surprise, ears straight up, big glossy eyes wide. Next to it the green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) calmly checks a timetable on its smartphone (blank screen). Mysterious but cute mood, large empty dark sky area at top for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no signs with writing, no logos, no anime idol characters, not a photo composite. The turtle wears NO headband."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "日 幽霊列車(ゆうれいれっしゃ) / 終電(しゅうでん) 막차 / 終電を逃した",
+   "why_viral": "요즘 화제인 곡 제목이라 팬들이 알아보고, 終電を逃した는 일본 생활 공감 표현이라 저장됩니다.",
+   "caption_dir": "첫 줄에 'TRAP CHICK의 보카로 곡 「유령열차」가 화제라서 준비했어요' 한 줄로 곡 맥락 설명, 이후 단어 3개 정리.",
+   "hashtags": [
+    "#일본어단어",
+    "#유령열차",
+    "#보카로",
+    "#일본어공부",
+    "#스티디365",
+    "#終電"
+   ],
+   "threads_dir": "'일본에서 제일 무서운 건 유령이 아니라 終電を逃した' 한 줄 + 읽는 법.",
+   "risk": "미쿠·테토 캐릭터 이미지 및 연상 요소(트윈테일·드릴머리·특정 색 조합) 사용 금지. 곡 음원·가사 인용 금지.",
+   "score": 4,
+   "id": 20,
+   "review": {
+    "id": 20,
+    "edu": 4,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 3,
+    "verdict": "수정 후 통과",
+    "comment": "終電を逃した는 실생활에서 진짜 쓰는 표현이라 좋아요. 다만 곡과의 연결이 이미지 안에 안 보여서, 트렌드를 모르는 사람에게는 맥락이 약해요.",
+    "fix": "幽霊列車(ゆうれいれっしゃ)라는 단어를 메인으로 올리고, 캡션에 곡 이야기를 한 줄 넣어 주세요. 미쿠·테토 캐릭터 이미지는 절대 쓰지 말아 주세요(저작권). 終電(しゅうでん) 읽기는 이미지에도 표기해 주세요.",
+    "total": 19
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "보카로 곡 '유령열차'를 계기로 일본어 幽霊·終電を逃した 표현을 알려주는 이미지"
+    },
+    {
+     "who": "검수자",
+     "say": "終電を逃した는 실생활에서 진짜 쓰는 표현이라 좋아요. 다만 곡과의 연결이 이미지 안에 안 보여서, 트렌드를 모르는 사람에게는 맥락이 약해요. → 幽霊列車(ゆうれいれっしゃ)라는 단어를 메인으로 올리고, 캡션에 곡 이야기를 한 줄 넣어 주세요. 미쿠·테토 캐릭터 이미지는 절대 쓰지 말아 주세요(저작권). 終電(しゅうでん) 읽기는 이미지에도 표기해 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "미쿠·테토를 연상시키는 트윈테일·드릴머리·특정 색 조합은 일절 넣지 않고, 반투명 유령 열차만으로 幽霊列車를 보여 줄게요. 상단을 비워 幽霊列車(ゆうれいれっしゃ)를 메인으로, 하단에 終電(しゅうでん)を逃した를 얹고, 시계는 자정을 막 넘긴 모습으로 '막차 놓침'을 그림으로도 보여 주겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "幽霊列車(ゆうれいれっしゃ)를 메인 단어로 올리고 終電(しゅうでん) 읽기를 이미지에 넣었으며, 캡션 첫 줄에 곡 이야기를 넣었어요. 캐릭터 연상 요소를 빼는 디자이너님 방향 그대로 갑니다."
+    }
+   ],
+   "design": {
+    "style": "푸른 달빛과 형광 청록 유령 열차의 몽환적 밤, 상단 여백 큰 원경 구도",
+    "images": 1,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 0.75,
+    "images": 1,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "이거지, 3개 국어로",
+   "based_on": "브랜드 밈",
+   "format": "엄마: 이거지 / 아빠: 이거지",
+   "slot": "공통",
+   "kind": "쓰레드 글",
+   "one_line": "'이거지' 밈 형식으로 영어·일본어·중국어의 '바로 이거야' 표현과 맛있을 때 쓰는 말을 비교해 알려주는 쓰레드 글",
+   "why_edu": "같은 말을 반복하는 구조라 언어만 바꿔 나열하면 그대로 표현 비교표가 됩니다.",
+   "concept": "호칭 대신 언어를 줄 세우고, 마지막은 느린 거북이의 '…이거지'",
+   "hook": "한국어: 이거지",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "한국어: 이거지 / 영어: This is it. / 일본어: これこれ。/ 중국어: 就是这个 (jiù shì zhège) / 거북이: (3초 뒤) …이거지",
+     "visual": "텍스트",
+     "prompt": ""
+    },
+    {
+     "no": 2,
+     "text": "영어 팁: This is it. = 찾던 게 바로 이거 / That's the stuff. = (먹고 마시고) 아 이 맛이지",
+     "visual": "눈 오는 창가, 코타츠에 들어가 귤을 까며 행복한 표정의 거북이와 토끼",
+     "prompt": ""
+    },
+    {
+     "no": 3,
+     "text": "뜨끈한 국물 한입 → That's the stuff. / これこれ。/ 就是这个味儿!",
+     "visual": "",
+     "prompt": ""
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "This is it vs That's the stuff / これこれ / 就是这个(味儿)",
+   "why_viral": "밈 리듬 그대로라 읽자마자 따라 하게 되고, 댓글로 '다른 언어 버전' 이어 쓰기가 잘 붙습니다.",
+   "caption_dir": "쓰레드 본문이 곧 콘텐츠. 마지막에 '여러분의 이거지 순간은?' 질문으로 댓글 유도.",
+   "hashtags": [
+    "#이거지",
+    "#영어표현",
+    "#일본어표현",
+    "#중국어표현",
+    "#스티디365"
+   ],
+   "threads_dir": "1번 비교표를 본문, 2·3번을 이어지는 답글로 올리는 3단 구성. 이미지는 필요 시 기존 거북이 마스코트 썸네일만.",
+   "risk": "특별한 리스크 없음. 밈 원본 인물 사진은 사용하지 않음.",
+   "score": 4,
+   "id": 4,
+   "review": {
+    "id": 4,
+    "edu": 4,
+    "fun": 3,
+    "fresh": 3,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "반복 구조가 그대로 비교표가 되는 건 좋아요. 그런데 2번째 장면의 こたつにみかん이 '이거지'와 따로 놀아서 초점이 흐려져요.",
+    "fix": "こたつにみかん은 빼거나 '음식·상황에 만족할 때' 예시로 묶어 주세요. 영어는 음식 만족 맥락이면 That's the stuff.가 더 자연스러우니 This is it.과 뉘앙스 차이를 한 줄 넣어 주세요. 쓰레드 글이니 비주얼 지시는 정리해 주세요.",
+    "total": 18
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "'이거지' 밈 형식으로 영어·일본어·중국어의 '바로 이거야' 표현을 알려주는 쓰레드 글"
+    },
+    {
+     "who": "검수자",
+     "say": "반복 구조가 그대로 비교표가 되는 건 좋아요. 그런데 2번째 장면의 こたつにみかん이 '이거지'와 따로 놀아서 초점이 흐려져요. → こたつにみかん은 빼거나 '음식·상황에 만족할 때' 예시로 묶어 주세요. 영어는 음식 만족 맥락이면 That's the stuff.가 더 자연스러우니 This is it.과 뉘앙스 차이를 한 줄 넣어 주세요. 쓰레드 글이니 비주얼 지시는 정리해 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "쓰레드 글이라 검수 의견대로 비주얼 지시를 정리하고 새로 그리지 않을게요. 필요하면 기존 거북이 마스코트 썸네일만 첨부하는 걸 추천합니다."
+    },
+    {
+     "who": "기획자",
+     "say": "こたつにみかん은 빼고 '맛있을 때 쓰는 말' 예시로 묶었고, This is it.과 That's the stuff.의 뉘앙스 차이를 한 줄 넣었어요. 비주얼 지시는 정리하고 디자이너님 추천대로 마스코트 썸네일만 선택 사항으로 둡니다."
+    }
+   ],
+   "design": {
+    "style": "텍스트 전용 쓰레드 글, 그림 없음",
+    "images": 0,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 0.0,
+    "images": 0,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "84.0년, 그리고 하루 15분",
+   "based_on": "오늘 트렌드",
+   "format": "한국인 기대수명 84세, 역대 최고",
+   "slot": "뉴스",
+   "kind": "캐러셀",
+   "one_line": "역대 최고 기대수명 발표로 '기대수명'의 뜻과 영어·일본어 표현, 통계 읽는 법을 알려주는 캐러셀",
+   "why_edu": "숫자 화제라 통계 용어와 수치 읽기를 배우기 좋고, '하루 15분' 꾸준함 메시지와도 이어집니다.",
+   "concept": "84년을 하루 15분으로 환산해 보는 거북이",
+   "hook": "84년 × 하루 15분 = 7,665시간",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "84년 × 하루 15분 = 7,665시간",
+     "visual": "거리 표지가 이어진 긴 길을 지팡이 짚은 할아버지 거북이와 어린 토끼가 나란히 걷는 장면이에요.",
+     "prompt": "Use the character reference images. A long winding countryside road stretching to the horizon under soft morning sunlight, lined with small blank wooden milestone posts. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) as a gentle grandpa with a small wooden cane and tiny round glasses walks hand in hand with a smaller young white fluffy bunny mascot, both smiling warmly, seen from a three-quarter back view. Fresh green and apricot palette, hopeful mood, sky space at top for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no numbers, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 2,
+     "text": "기대수명 = 올해 태어난 아이가 앞으로 살 것으로 예상되는 평균 햇수 / 2025년 생명표: 84.0년(+0.3년, 역대 최고) · 남 81.2년 · 여 86.9년",
+     "visual": "생명표 인포그래픽은 텍스트·그래프로 만들고 1장 길 끝부분을 배경으로 재활용해요.",
+     "prompt": "N/A — infographic card reusing cropped road background from scene 1, no new generation."
+    },
+    {
+     "no": 3,
+     "text": "life expectancy · 平均寿命(へいきんじゅみょう) = 0세 기대여명",
+     "visual": "표현 카드는 텍스트로 만들고 1장 배경을 재활용해요.",
+     "prompt": "N/A — text-only card reusing scene 1 background, no new generation."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "기대수명 정의 / life expectancy / 日 平均寿命(0세 기대여명) / 생명표",
+   "why_viral": "'평생 15분씩이면 7,665시간'이라는 계산이 의외로 커서 동기부여 공유가 잘 됩니다.",
+   "caption_dir": "뉴스 숫자 한 줄 → '기대수명은 지금 어른의 남은 수명이 아니라 올해 태어난 아이 기준'이라는 오해 풀기 → 하루 15분 꾸준함 메시지.",
+   "hashtags": [
+    "#기대수명",
+    "#통계읽기",
+    "#경제뉴스",
+    "#일본어단어",
+    "#스티디365",
+    "#하루15분"
+   ],
+   "threads_dir": "'84년 × 15분 = ?' 퀴즈로 열고 답과 기대수명 정의 한 줄.",
+   "risk": "성별 차이 수치는 사실만 전달하고 해석·비교 발언 금지. 수치는 통계청 발표로 재확인.",
+   "score": 4,
+   "id": 11,
+   "review": {
+    "id": 11,
+    "edu": 4,
+    "fun": 3,
+    "fresh": 4,
+    "clear": 3,
+    "verdict": "수정 후 통과",
+    "comment": "7,665시간 계산은 맞고, 꾸준함 메시지와도 잘 이어져요. 그런데 '기대수명'이 뭔지 정의가 빠져서 통계 읽는 법이라는 교육 포인트가 약해요.",
+    "fix": "2장에 '기대수명 = 올해 태어난 아이가 앞으로 살 것으로 예상되는 평균 햇수'라는 정의를 추가해 주세요. 日 平均寿命이 0세 기대여명을 뜻한다는 점도 한 줄 넣어 주세요. 훅은 '84년 × 하루 15분 = 7,665시간'처럼 식으로 보여 주면 더 빨리 읽혀요.",
+    "total": 18
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "역대 최고 기대수명 발표로 '기대수명'의 영어·일본어 표현과 통계 읽는 법을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "7,665시간 계산은 맞고, 꾸준함 메시지와도 잘 이어져요. 그런데 '기대수명'이 뭔지 정의가 빠져서 통계 읽는 법이라는 교육 포인트가 약해요. → 2장에 '기대수명 = 올해 태어난 아이가 앞으로 살 것으로 예상되는 평균 햇수'라는 정의를 추가해 주세요. 日 平均寿命이 0세 기대여명을 뜻한다는 점도 한 줄 넣어 주세요. 훅은 '84년 × 하루 15분 = 7,665시간'처럼 식으로 보여 주면 더 빨리 읽혀요."
+    },
+    {
+     "who": "디자이너",
+     "say": "길가 거리 표지판을 빈칸으로 그려 두고 0 → 15분 → 84년 숫자를 나중에 얹어 '84년 × 하루 15분 = 7,665시간' 식이 길 위에서 읽히게 할게요. 2·3장 정보·표현 카드는 이 길 그림의 끝부분을 잘라 배경으로 재활용합니다."
+    },
+    {
+     "who": "기획자",
+     "say": "2장에 기대수명 정의를 넣고, 3장에 平均寿命이 0세 기대여명이라는 설명을 추가했어요. 훅도 '84년 × 하루 15분 = 7,665시간' 식으로 바꿔 디자이너님의 길 위 표지판 숫자와 맞췄습니다."
+    }
+   ],
+   "design": {
+    "style": "아침 햇살의 긴 시골길, 따뜻한 연두·살구 톤, 원근감 있는 소실점 구도",
+    "images": 1,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 0.75,
+    "images": 1,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "같은 케이크, 왜 미리 사면 쌀까?",
+   "based_on": "오늘 트렌드",
+   "format": "크리스마스 케이크 대전",
+   "slot": "뉴스",
+   "kind": "캐러셀",
+   "one_line": "크리스마스 케이크 사전예약 할인으로 시간에 따른 가격 차별과 제품 차별화의 차이를 알려주는 경제 캐러셀",
+   "why_edu": "같은 케이크가 언제 사느냐에 따라 값이 달라지는 현상 자체가 경제 개념 설명이 됩니다.",
+   "concept": "초고가·가성비 케이크 사이에 선 토끼, 사전예약권을 든 거북이",
+   "hook": "같은 케이크, 왜 미리 사면 쌀까?",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "같은 케이크, 언제 사느냐에 따라 값이 달라요",
+     "visual": "똑같은 크리스마스 케이크 두 개가 서로 다른 날짜 달력 앞에 놓여 있고, 토끼가 그 사이에서 갸웃하는 장면이에요.",
+     "prompt": "Use the character reference images. In a festive bakery, two identical Christmas strawberry cakes sit side by side on a counter, each with a blank price tag; behind the left cake hangs a calendar page for early December, behind the right one a calendar page for Christmas Eve (dates drawn as simple circled shapes, no readable numbers). The white fluffy bunny mascot stands between them tilting its head, puzzled. Red and green holiday palette, cozy lights. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite."
+    },
+    {
+     "no": 2,
+     "text": "사전예약 최대 23% 할인",
+     "visual": "거북이가 사전예약 티켓을 신나게 흔드는 장면이에요.",
+     "prompt": "Use the character reference images. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) wears a small Santa hat and happily waves a festive pre-order ticket (blank, no writing) high in the air, smartphone in the other hand, snowflakes and holiday lights around. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 3,
+     "text": "미리 팔면 수요 예측·재고 감소 / 시간에 따라 값을 달리 받는 것도 가격 차별의 한 형태",
+     "visual": "제빵사 거북이가 달력을 보며 딱 맞게 쌓인 케이크 상자를 정리하는 깔끔한 가게 창고예요.",
+     "prompt": "Use the character reference images. A tidy bakery stockroom: the green turtle mascot in a baker's apron checks a wall calendar with neatly marked days (no numbers), next to an exactly right-sized stack of cake boxes, nothing wasted. The white fluffy bunny mascot peeks in, impressed. Warm lighting, organized mood. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    },
+    {
+     "no": 4,
+     "text": "price discrimination(가격 차별) · early bird discount / 참고: 60만 원 vs 1만 원 케이크는 '제품 차별화'",
+     "visual": "표현 카드는 텍스트로만 구성해요.",
+     "prompt": "N/A — text-only card, no new generation."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "가격 차별(price discrimination) vs 제품 차별화 / early bird discount / 수요 예측",
+   "why_viral": "연말 케이크 예약 시즌과 딱 맞물려 '나도 미리 살까' 실용 공유가 됩니다.",
+   "caption_dir": "'케이크 예약 하셨나요?'로 열고 가격 차별과 제품 차별화를 한 줄씩 구분 설명. 특정 브랜드 홍보처럼 보이지 않게.",
+   "hashtags": [
+    "#경제공부",
+    "#가격차별",
+    "#크리스마스케이크",
+    "#얼리버드",
+    "#스티디365",
+    "#경제영어"
+   ],
+   "threads_dir": "'같은 케이크인데 12월 1일엔 싸고 24일엔 비싼 이유' 한 줄 + 개념 정리.",
+   "risk": "특정 호텔·브랜드명·로고 노출 금지. 할인율은 기사 기준 '최대'로 표기.",
+   "score": 4,
+   "id": 12,
+   "review": {
+    "id": 12,
+    "edu": 4,
+    "fun": 3,
+    "fresh": 4,
+    "clear": 3,
+    "verdict": "수정 후 통과",
+    "comment": "사전예약 할인으로 수요 예측을 설명하는 흐름은 좋아요. 그런데 60만 원과 1만 원 케이크는 서로 다른 상품이라 '가격 차별'의 예가 아니어서 개념이 섞여요.",
+    "fix": "1장은 '같은 케이크, 언제 사느냐에 따라 값이 다르다'로 초점을 바꾸고, 60만 원 vs 1만 원은 '제품 차별화'로 따로 구분하거나 빼 주세요. 3장에 '시간에 따라 값을 달리 받는 것도 가격 차별의 한 형태'라는 연결을 넣어 주세요.",
+    "total": 18
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "크리스마스 케이크 가격 차이로 가격 차별·얼리버드 할인 같은 경제 개념을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "사전예약 할인으로 수요 예측을 설명하는 흐름은 좋아요. 그런데 60만 원과 1만 원 케이크는 서로 다른 상품이라 '가격 차별'의 예가 아니어서 개념이 섞여요. → 1장은 '같은 케이크, 언제 사느냐에 따라 값이 다르다'로 초점을 바꾸고, 60만 원 vs 1만 원은 '제품 차별화'로 따로 구분하거나 빼 주세요. 3장에 '시간에 따라 값을 달리 받는 것도 가격 차별의 한 형태'라는 연결을 넣어 주세요."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수대로 1장을 '똑같은 케이크 두 개, 달력 날짜만 다름'으로 바꿔 시간에 따른 가격 차별을 한눈에 보이게 하고, 60만 원 vs 1만 원 비교는 그림에서 빼서 4장 카드에 '제품 차별화'로 따로 적을게요. 가격표는 비워 두고 숫자는 나중에 얹습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "1장을 '같은 케이크, 언제 사느냐에 따라 값이 다르다'로 바꾸고 3장에 시간별 가격 차별 연결을 넣었어요. 60만 원 vs 1만 원은 디자이너님 제안대로 그림에서 빼고 4장에 '제품 차별화'로 따로 적습니다."
+    }
+   ],
+   "design": {
+    "style": "레드·그린 크리스마스 베이커리 톤, 아기자기한 겨울 소품, 대칭 비교 구도",
+    "images": 3,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 2.25,
+    "images": 3,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
+   "status": ""
+  },
+  {
+   "title": "숫자 한 장, 그 뒤의 1년",
+   "based_on": "오늘 트렌드",
+   "format": "2027 수능 성적표 발표",
+   "slot": "중국어",
+   "kind": "이미지 1장",
+   "one_line": "수능 성적표 배부일에 중국어 '辛苦了(수고했어)'를 건네는 담백한 응원 이미지 한 장",
+   "why_edu": "수험생에게 가장 필요한 말이 '수고했어'라, 그 한마디를 다른 언어로 배우는 것이 자연스럽습니다.",
+   "concept": "봉투를 쥔 토끼에게 거북이가 말없이 차를 건넴",
+   "hook": "수고했어",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "辛苦了 (xīnkǔ le) — 수고했어",
+     "visual": "눈 내리는 학교 복도에서 봉인된 봉투를 쥔 토끼에게 거북이가 따뜻한 차를 건네는 장면이에요.",
+     "prompt": "Use the character reference images. A quiet school hallway in winter, snow falling softly outside large windows, cool blue-grey tones. The white fluffy bunny mascot holds a sealed plain envelope close to its chest with a tired but relieved expression. The green turtle mascot (bright green glossy round turtle, tiny black dot eyes, orange-brown shell on its back) gently offers it a warm steaming cup of tea with a kind smile, the cup glowing warm orange. Calm, comforting mood, empty space at top for text. Warm webtoon illustration, soft 3D-like shading, 4:5 vertical, no text, no letters, no logos, not a photo composite. The turtle wears NO headband."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "中 辛苦了 = 수고했어 / 英 You did great. / 日 お疲れさま",
+   "why_viral": "결과와 상관없이 건네는 따뜻한 한마디라 수험생·가족이 서로에게 공유하기 좋습니다.",
+   "caption_dir": "점수 이야기는 하지 않고 '결과가 어떻든 1년 동안 정말 수고했어요'로 짧게. 영어·일본어 표현은 캡션에 한 줄씩.",
+   "hashtags": [
+    "#수능",
+    "#수고했어",
+    "#辛苦了",
+    "#중국어한마디",
+    "#스티디365"
+   ],
+   "threads_dir": "'辛苦了 한마디, 오늘 수험생에게 보내 주세요' 한 줄.",
+   "risk": "성적·대학 서열 언급 금지. 봉투는 열지 않은 상태로 결과 중립 유지.",
+   "score": 4,
+   "id": 13,
+   "review": {
+    "id": 13,
+    "edu": 4,
+    "fun": 2,
+    "fresh": 3,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "담백하고 따뜻해서 수험생 시즌에 딱 맞는 한 장이에요. 辛苦了 하나에 집중한 것도 좋아요. 이대로 가요.",
+    "fix": "",
+    "total": 18
+   },
+   "log": [
+    {
+     "who": "기획자",
+     "say": "수능 성적표 배부일에 중국어 '辛苦了(수고했어)'를 건네는 담백한 응원 이미지"
+    },
+    {
+     "who": "검수자",
+     "say": "담백하고 따뜻해서 수험생 시즌에 딱 맞는 한 장이에요. 辛苦了 하나에 집중한 것도 좋아요. 이대로 가요."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수 의견처럼 담백하게 가되, 토끼가 쥔 봉투는 열지 않은 상태로 그려 결과와 상관없이 '수고했어'라는 메시지가 되게 할게요. 창밖 눈과 김 오르는 찻잔으로 온기를 살리고 상단에 辛苦了 자리를 비워 두겠습니다."
+    },
+    {
+     "who": "기획자",
+     "say": "검수 통과 그대로 확정했어요. 디자이너님 말씀대로 봉투는 닫힌 채로, 찻잔 온기와 상단 辛苦了 자리로 담백하게 갑니다."
+    }
+   ],
+   "design": {
+    "style": "눈 내리는 겨울 복도의 차분한 회청색과 찻잔의 따뜻한 주황빛 대비, 담백한 중거리 구도",
+    "images": 1,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 0.75,
+    "images": 1,
+    "video_clips": 0,
+    "image": 0.75,
+    "video_5s": 35
+   },
    "status": ""
   }
  ]
