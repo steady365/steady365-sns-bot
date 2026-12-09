@@ -104,7 +104,7 @@ def run(day: date, trend_items: list[dict]) -> dict:
             break
         msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
     notes = "\n".join(b.text for b in resp.content if b.type == "text")
-    r2 = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
+    r2 = _final(client, model=MODEL, max_tokens=64000, thinking={"type": "adaptive"},
                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
                 messages=[{"role": "user", "content": (
                     "당신은 스티디365의 **기획자**입니다. 아래 조사 메모를 정해진 모양으로 정리하고, 기획안 1차 후보 20~24개(브랜드 밈 9+, 오늘 트렌드 11+)를 짜 주세요. "
@@ -156,7 +156,7 @@ FINAL = {"type": "object", "additionalProperties": False, "required": ["plans"],
 
 
 def _json(client, schema, prompt, effort="medium"):
-    r = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
+    r = _final(client, model=MODEL, max_tokens=64000, thinking={"type": "adaptive"},
                output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
                messages=[{"role": "user", "content": prompt}])
     return json.loads(next(b.text for b in r.content if b.type == "text"))
