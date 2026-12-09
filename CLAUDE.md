@@ -14,7 +14,8 @@
 - 대시보드: `index.html` → https://steady365.github.io/steady365-sns-bot/ (버튼 → GitHub Actions 실행)
 - 매일 자동: 트렌드·밈 + 브랜드 밈 기획안(`trends.py`, `brand_memes.py`), 레퍼(`refs-daily`), 쓰레드 분석·레퍼(`threads_research.py`, `threads_refs.py`)
 - 결과 파일: `posts/` 아래 (트렌드 `posts/trends/`, 쓰레드 `posts/threads/`, 만들기 요청 대기열 `posts/trends/make_queue.json`)
-- 수정 후: `git pull --rebase` → 커밋 → `git push` (Actions도 같은 저장소에 커밋하므로 항상 먼저 pull)
+- **바꾼 건 바로바로 GitHub에 올림** (담당자가 집 컴퓨터·노트북 등 어디서든 `git pull`로 최신을 받음). 순서: `git pull --rebase` → 커밋 → `git push` → 동기화 확인. 문서·가이드도 저장소에 올림 (임시 미리보기만 제외).
+- 작업 시작 전에도 먼저 `git pull` (다른 컴퓨터나 Actions가 올린 것 받기).
 
 ## 정해진 기준
 - 인스타 레퍼: 하루 12개, 한국어 계정만, 담당자가 3~4개 고름. 뉴스 슬롯 = 경제·부동산·AI만.
