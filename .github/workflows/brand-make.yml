@@ -1,0 +1,23 @@
+name: brand-make
+concurrency: {group: brand-make, cancel-in-progress: false}
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "작업 표시", required: false, default: ""}
+      file: {description: "트렌드 파일 이름", required: true}
+      idx: {description: "기획안 번호(0부터)", required: true}
+      note: {description: "추가 요청", required: false, default: ""}
+run-name: "기획안 만들기 요청 ${{ inputs.key }}"
+permissions: {contents: write}
+jobs:
+  req:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q anthropic requests
+      - env: {NOTE: "${{ inputs.note }}"}
+        run: python brand_memes.py request "${{ inputs.file }}" "${{ inputs.idx }}"
+      - run: bash save.sh "기획안 만들기 요청" posts/trends

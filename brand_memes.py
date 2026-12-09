@@ -48,22 +48,32 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                                                                   "keywords": {"type": "array", "items": {"type": "string"}, "description": "그 게시물 캡션에 있을 법한 단어 2~4개 (예: 어벤져스, 둠스데이, 출연)"}}}},
                               "fit": {"type": "integer", "description": "교육 브랜드 스티디365에 맞는 정도 1~5"},
                               "caution": {"type": "string", "description": "조심할 점 (저작권·초상권·논란 등, 없으면 빈 문자열)"}}}},
-    "drafts": {"type": "array", "description": "스티디365 바이럴 초안 14~16개: 브랜드 밈 형식 따라 하기 8개 이상(형식마다 1~2개) + 오늘 트렌드로 직접 만든 것 6개 이상",
+    "drafts": {"type": "array", "description": "스티디365 기획안 16~20개: 브랜드 밈 형식 따라 하기 7개 이상(형식마다 1~2개) + 오늘 트렌드로 직접 기획 9개 이상",
                "items": {"type": "object", "additionalProperties": False,
-                         "required": ["title", "based_on", "format", "slot", "kind", "card", "card_style", "caption", "threads", "lesson", "why_viral", "effort"],
+                         "required": ["title", "based_on", "format", "slot", "kind", "concept", "hook", "scenes", "cast", "lesson",
+                                      "why_viral", "caption_dir", "hashtags", "threads_dir", "risk", "score"],
                          "properties": {
-                             "title": {"type": "string", "description": "초안 이름"},
-                             "based_on": {"type": "string", "enum": ["브랜드 밈", "오늘 트렌드"], "description": "브랜드들이 하는 형식을 따라 한 것인지, 오늘 트렌드로 우리가 직접 만든 것인지"},
+                             "title": {"type": "string", "description": "기획안 이름 (짧게)"},
+                             "based_on": {"type": "string", "enum": ["브랜드 밈", "오늘 트렌드"]},
                              "format": {"type": "string", "description": "브랜드 밈이면 위 formats의 name 그대로, 오늘 트렌드면 [오늘의 트렌드]의 제목 그대로"},
                              "slot": {"type": "string", "enum": ["영어", "일본어", "중국어", "뉴스", "공통"]},
-                             "kind": {"type": "string", "enum": ["글자 카드 1장", "캐러셀", "릴스", "쓰레드 글"]},
-                             "card": {"type": "array", "description": "카드(첫 장) 위 글자 줄들. 굵게는 **두 별표**로 감싸기", "items": {"type": "string"}},
-                             "card_style": {"type": "string", "enum": ["검정 공지", "흰 공지", "노랑 브랜드", "카톡 대화", "뉴스 속보", "메모장"]},
-                             "caption": {"type": "string", "description": "인스타 캡션 (해시태그 3~5개 포함)"},
-                             "threads": {"type": "string", "description": "쓰레드 글 (500자 이하)"},
-                             "lesson": {"type": "string", "description": "이 글에 슬쩍 넣은 배울 거리 (표현·뜻)"},
-                             "why_viral": {"type": "string", "description": "왜 공유·저장될지"},
-                             "effort": {"type": "string", "description": "만들기 난이도·필요한 것 (예: 글자만 → 10분, 캐릭터 그림 1장 필요)"}}}},
+                             "kind": {"type": "string", "enum": ["이미지 1장", "캐러셀", "릴스", "쓰레드 글"]},
+                             "concept": {"type": "string", "description": "한 줄 컨셉 (무엇을 어떻게 비틀었나)"},
+                             "hook": {"type": "string", "description": "첫 화면 핵심 문구 (짧고 세련되게, 억지 말장난 금지)"},
+                             "scenes": {"type": "array", "description": "장면(장·컷) 구성 1~6개",
+                                        "items": {"type": "object", "additionalProperties": False, "required": ["no", "visual", "text", "prompt"],
+                                                  "properties": {"no": {"type": "integer"},
+                                                                 "visual": {"type": "string", "description": "화면에 보이는 것 (한국어, 구체적으로: 장소·구도·캐릭터 표정/포즈·소품)"},
+                                                                 "text": {"type": "string", "description": "화면 위 글자 (없으면 빈 문자열)"},
+                                                                 "prompt": {"type": "string", "description": "힉스필드 이미지 생성용 영어 프롬프트 (캐릭터 참조 이미지를 함께 넣는다고 가정, 'the green turtle mascot' / 'the white fluffy bunny mascot'으로 지칭, 그림체·조명·구도·비율 포함, 글자는 넣지 말 것)"}}}},
+                             "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]},
+                             "lesson": {"type": "string", "description": "슬쩍 넣는 배울 거리 (표현·뜻·읽는 법)"},
+                             "why_viral": {"type": "string", "description": "왜 공유·저장될지 (한 줄)"},
+                             "caption_dir": {"type": "string", "description": "캡션 방향 (첫 줄 + 흐름, 완성 글 아님)"},
+                             "hashtags": {"type": "array", "items": {"type": "string"}},
+                             "threads_dir": {"type": "string", "description": "쓰레드로 올릴 때 방향 한 줄"},
+                             "risk": {"type": "string", "description": "주의점 (저작권·초상권·사실 확인 등, 없으면 빈 문자열)"},
+                             "score": {"type": "integer", "description": "바이럴 가능성 자체 평가 1~5 (냉정하게)"}}}},
     "lessons": {"type": "array", "description": "교육 브랜드가 재밌게 바이럴되는 원칙 4~6개 (오늘 본 사례 근거)", "items": {"type": "string"}},
 }}
 
@@ -79,8 +89,10 @@ def run(day: date, trend_items: list[dict]) -> dict:
         "'출연하지 않기로 결정 패러디', '마케팅 밈 트렌드 12월'. 마케팅 뉴스레터(캐릿, 오픈애즈, 아이보스, 마케팅 기사)도 확인하세요. "
         "형식마다: 시작된 밈, 브랜드들이 하는 방식, 따라 할 틀, 이미 한 브랜드(실제로 확인한 것만, 링크), 지금 해도 늦지 않은지.\n"
         "이미 한 브랜드는 실제 게시물 링크(인스타 /p/·/reel/, 쓰레드, 쇼츠)를 최대한 찾고, 인스타 아이디도 적어 주세요. 형식마다 브랜드 2곳 이상이 목표.\n"
-        "그다음 교육 브랜드 스티디365 초안 14~16개를 직접 써 주세요: (가) 브랜드 밈 형식을 우리 식으로 따라 한 것 8개 이상, (나) 브랜드들이 안 해도 [오늘의 트렌드] 중 하나로 우리가 직접 만든 것 6개 이상. "
-        "웃기되 배울 거리(영어·일본어·중국어 표현, 경제 용어)를 하나씩 꼭 슬쩍 넣고, 브랜드를 억지로 홍보하지 말고, 바로 올릴 수 있게 완성된 글로.\n\n"
+        "그다음 교육 브랜드 스티디365 **기획안** 16~20개를 짜 주세요(완성 글이 아니라 기획안: 컨셉·첫 화면 문구·장면 구성·캐릭터 연출·이미지 프롬프트): (가) 브랜드 밈 형식을 우리 식으로 따라 한 것 7개 이상, (나) 브랜드들이 안 해도 [오늘의 트렌드] 중 하나로 우리가 직접 기획한 것 9개 이상. "
+        "톤 기준: 촌스러운 말장난·억지 드립·이모지 남발 금지. 토스·배민·29CM·무신사 같은 세련된 브랜드 계정처럼 담백하고 위트 있게, 밈은 원본의 맛을 살리고 우리 이야기는 한 끗만. "
+        "그림은 힉스필드로 그려요: 거북이·토끼 캐릭터가 나오는 따뜻한 웹툰풍 장면(사진 합성 아님). "
+        "웃기되 배울 거리(영어·일본어·중국어 표현, 경제 용어)를 하나씩 꼭 슬쩍 넣고, 브랜드를 억지로 홍보하지 마세요.\n\n"
         f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}")}]
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
@@ -94,17 +106,18 @@ def run(day: date, trend_items: list[dict]) -> dict:
     r2 = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
                 messages=[{"role": "user", "content": (
-                    "아래 조사 메모를 정해진 모양으로 정리하고, 초안은 메모의 것을 다듬어 14~16개(브랜드 밈 8+, 오늘 트렌드 6+) 완성해 주세요. "
+                    "아래 조사 메모를 정해진 모양으로 정리하고, 기획안은 메모의 것을 다듬어 16~20개(브랜드 밈 7+, 오늘 트렌드 9+)로 완성해 주세요. 촌스러운 말장난은 빼고 세련되게. "
                     "브랜드 사례·링크는 메모에 있는 것만(지어내지 말 것).\n\n"
                     f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[조사 메모]\n{notes}")}])
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))
     for d in out["drafts"]:
-        d["threads"] = d["threads"][:500]
+        d["score"] = max(1, min(5, d["score"]))
+        d["status"] = ""
     for f in out["formats"]:
         f["heat"], f["fit"] = max(1, min(5, f["heat"])), max(1, min(5, f["fit"]))
     out["formats"].sort(key=lambda f: -f["heat"])
     out["notes"] = notes
-    print(f"브랜드 밈 형식 {len(out['formats'])}개 · 우리 초안 {len(out['drafts'])}개: " + ", ".join(f["name"] for f in out["formats"]))
+    print(f"브랜드 밈 형식 {len(out['formats'])}개 · 우리 기획안 {len(out['drafts'])}개: " + ", ".join(f["name"] for f in out["formats"]))
     return out
 
 
@@ -159,10 +172,45 @@ def find_posts(formats: list[dict], day: date):
                 print(f"  @{u}: 최근 글에서 못 찾음 ({', '.join(kws)})")
 
 
+def preview(url: str) -> dict | None:
+    """원본 게시물 미리보기 (로그인 없이 공개된 것): X·유튜브·쓰레드."""
+    import re
+    import requests
+    try:
+        m = re.search(r"(?:x|twitter)\.com/\w+/status/(\d+)", url)
+        if m:
+            d = requests.get("https://cdn.syndication.twimg.com/tweet-result", params={"id": m.group(1), "lang": "ko", "token": "a"},
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=15).json()
+            img = next((x.get("media_url_https") for x in d.get("mediaDetails", [])), None) or (d.get("video") or {}).get("poster")
+            return {"site": "X", "text": d.get("text", "")[:400], "likes": d.get("favorite_count"), "replies": d.get("conversation_count"),
+                    "author": "@" + d.get("user", {}).get("screen_name", ""), "img": img, "at": d.get("created_at", "")[:10]}
+        m = re.search(r"(?:youtu\.be/|shorts/|[?&]v=)([\w-]{11})", url)
+        if m:
+            d = requests.get("https://www.youtube.com/oembed", params={"url": f"https://www.youtube.com/watch?v={m.group(1)}", "format": "json"}, timeout=15).json()
+            return {"site": "유튜브", "text": d.get("title", ""), "author": d.get("author_name", ""), "img": f"https://i.ytimg.com/vi/{m.group(1)}/hqdefault.jpg",
+                    "yt": m.group(1), "short": "shorts" in url}
+        if re.search(r"threads\.(?:com|net)/@[\w.]+/post/", url):
+            from threads_refs import read_post
+            p = read_post(url)
+            if p:
+                return {"site": "쓰레드", "text": p["text"][:400], "likes": p["likes"], "replies": p["replies"], "author": "@" + p["username"],
+                        "img": (p["images"] or [None])[0], "at": p["when"]}
+    except Exception as ex:  # noqa: BLE001
+        print(f"  미리보기 실패 {url}: {ex}")
+    return None
+
+
 def attach(data: dict, day: date) -> dict:
     try:
         bm = run(day, data["items"])
         find_posts(bm["formats"], day)
+        for f in bm["formats"]:
+            for b in f["brands"]:
+                if b.get("post") and b["post"].get("img"):
+                    b["preview"] = {"site": "인스타", "text": b["post"].get("caption", ""), "likes": b["post"].get("likes"),
+                                    "replies": b["post"].get("comments"), "author": b["name"], "img": b["post"]["img"], "at": b["post"].get("at")}
+                elif b.get("url"):
+                    b["preview"] = preview(b["url"])
         data["brand_memes"] = {k: bm[k] for k in ("formats", "lessons", "notes")}
         data["our_drafts"] = bm["drafts"]
     except Exception as ex:  # noqa: BLE001 — 트렌드 본체는 살림
@@ -170,7 +218,27 @@ def attach(data: dict, day: date) -> dict:
     return data
 
 
+def request(name: str, idx: int, note: str = ""):
+    """대시보드 '만들기 요청' 버튼: 기획안에 요청 표시 + 만들기 대기열(make_queue.json)에 넣기 → 채팅에서 힉스필드로 생성."""
+    from datetime import datetime, timezone, timedelta
+    f = OUT / name
+    d = json.loads(f.read_text(encoding="utf-8"))
+    pl = d["our_drafts"][idx]
+    at = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+    pl["status"], pl["requested"], pl["req_note"] = "요청됨", at, note
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    q = OUT / "make_queue.json"
+    ql = json.loads(q.read_text(encoding="utf-8")) if q.exists() else []
+    ql = [x for x in ql if not (x["file"] == name and x["idx"] == idx)]
+    ql.append({"file": name, "idx": idx, "title": pl["title"], "kind": pl["kind"], "at": at, "note": note, "done": False})
+    q.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"만들기 요청: {pl['title']}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "request":
+        request(sys.argv[2], int(sys.argv[3]), __import__("os").environ.get("NOTE", ""))
+        sys.exit()
     f = OUT / sys.argv[1]
     d = json.loads(f.read_text(encoding="utf-8"))
     attach(d, date.fromisoformat(d["date"]))
