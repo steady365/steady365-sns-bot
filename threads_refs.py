@@ -116,6 +116,8 @@ def find_urls(day: date, known: set[str]) -> list[dict]:
     r2 = _final(client, model=MODEL, max_tokens=8000, output_config={"effort": "low", "format": {"type": "json_schema", "schema": FIND_SCHEMA}},
         messages=[{"role": "user", "content": f"아래 메모와 주소 목록에서 쓰레드 글 주소와 분야를 정리해 주세요. 목록에 없는 주소는 만들지 마세요.\n\n[메모]\n{notes}\n\n[검색에서 본 주소]\n" + "\n".join(sorted(seen))}],)
     out = json.loads(next(b.text for b in r2.content if b.type == "text"))["posts"]
+    got = {o["url"].split("?")[0].rstrip("/") for o in out}
+    out += [{"url": u, "group": ""} for u in sorted(seen) if u.rstrip("/") not in got]  # 정리에서 빠진 주소도 직접 읽어 봄
     print(f"웹 검색으로 찾은 쓰레드 글 주소 {len(out)}개 (검색 결과 속 주소 {len(seen)}개)")
     return out
 
