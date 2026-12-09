@@ -85,7 +85,7 @@ SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["summary", "items"],
     "properties": {
         "summary": {"type": "string", "description": "오늘 분위기 한 줄 요약"},
-        "items": {"type": "array", "description": "지금 뜨는 것 8~12개, 뜨거운 순",
+        "items": {"type": "array", "description": "지금 뜨는 것 10~12개 (SNS 놀이거리 6개 이상 + 경제·AI 3~4개, 정치·사건사고·개별 종목 제외), 뜨거운 순",
                   "items": {"type": "object", "additionalProperties": False,
                             "required": ["title", "kind", "what", "why_hot", "where", "when", "heat", "sources", "ideas", "chart_hits", "caution"],
                             "properties": {
@@ -160,8 +160,10 @@ def research(day: date, ch: dict) -> str:
         "개인 블로그·자동으로 만든 요약 페이지(github.io 등)만 있는 건 빼거나 '확인 못 함'이라고 적으세요. 숫자(금액·환율·날짜)는 기사에 나온 그대로만. "
         "각 항목마다 무엇인지, 왜 뜨는지, 어디서 퍼졌는지, 근거 링크를 적고, "
         f"이걸 우리 계정이 바이럴에 어떻게 쓸 수 있을지 아이디어도 붙여 주세요. "
-        "아래 공식 순위(구글 트렌드·유튜브 인기 급상승)는 지금 실제 데이터예요. 여기 오른 것 중 SNS에서 밈·화제로 번진 게 있으면 꼭 넣고, "
-        "그 항목이 순위 몇 위에 있는지 적어 주세요. (단순 사건사고·정치·범죄는 우리 계정에 맞지 않으니 빼세요)\n\n"
+        "모두 10~12개: 밈·유행어·챌린지·노래/춤·드라마/예능 같은 SNS 놀이거리를 6개 이상, 경제·AI 이슈를 3~4개. "
+        "아래 공식 순위(구글 트렌드·유튜브 인기 급상승)는 지금 실제 데이터예요. 목록을 이것으로 채우라는 게 아니라 근거 보강용이에요: "
+        "찾은 항목이 순위에 있으면 몇 위인지 적고, 순위에 오른 것 중 SNS에서 밈·화제로 번진 게 있으면 넣어 주세요. "
+        "단순 사건사고·정치·범죄·외교·주가 개별 종목은 우리 계정에 맞지 않으니 빼세요.\n\n"
         f"{ABOUT}\n\n{charts_text(ch)}")}]
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 15},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
