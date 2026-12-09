@@ -1,11 +1,11 @@
 {
  "date": "2026-12-09",
- "at": "12-09 17:24",
+ "at": "12-09 17:50",
  "rule": {
   "top": 10000,
   "min": 1000
  },
- "pool": 161,
+ "pool": 325,
  "refs": [
   {
    "id": "DBOVYr6vCNK",
@@ -22,10 +22,10 @@
    "draft": {
     "ref_id": "DBOVYr6vCNK",
     "slot": "뉴스",
-    "shape": "<꺾쇠 제목> → 짧은 단계 문장 → 같은 줄 반복으로 시각적 리듬 → 규모 바꿔 적용 → '일단 이것부터' 권유로 끝",
-    "why": "누구나 내일 바로 따라 할 수 있을 만큼 쉽고 구체적인 공식을 반복 줄로 보여줘서 저장·공유하기 좋음",
-    "text": "<세상에서 제일 쉽고 오래가는 경제뉴스 읽는 법>\n\n하루 10분을 준비한다.\n이걸 5등분 한다.\n2분\n2분\n2분\n2분\n2분\n\n첫 2분, 오늘 경제면 헤드라인만 훑는다.\n둘째 2분, AI 기사 하나 골라 제목만 노트에 적는다.\n셋째 2분, 모르는 단어 하나만 검색한다.\n넷째 2분, 그 기사 본문 첫 문단만 읽는다.\n마지막 2분, 한 줄로 내 말로 요약한다.\n\n그럼 끝이다. 시간이 20분이면 4분씩, 30분이면 6분씩 하면 된다.\n\n뉴스가 너무 어렵다? 일단 이것부터 해보시길. 🐢",
-    "borrowed": "모양: 꺾쇠 제목, 'N등분' 후 같은 줄 반복, 단계별 짧은 문장, 규모 확장 공식, '일단 이것부터' 마무리 / 내용: 주식 매수법 → 하루 10분 경제·AI 뉴스 읽기 루틴"
+    "shape": "<꺾쇠 제목> → 쪼개기 숫자를 한 줄씩 반복 → 단계별 지시 → '그럼 끝이다' → '아무것도 모른다? 일단 이것부터'로 마무리",
+    "why": "누구나 따라 할 수 있을 만큼 단순한 공식이고, 숫자가 반복되는 줄 리듬이 눈에 잘 들어와요",
+    "text": "<세상에서 제일 쉽고 안 질리는 경제뉴스 공부법>\n\n하루 10분을 준비한다.\n이걸 5등분 한다.\n2분\n2분\n2분\n2분\n2분\n첫 2분은 경제 헤드라인만 훑는다.\n다음 2분은 모르는 단어 딱 하나만 찾는다.\n다음 2분은 그 뉴스가 내 지갑에 어떤 영향을 주는지 한 줄로 적는다.\n다음 2분은 AI 뉴스 하나를 읽는다.\n마지막 2분은 오늘 본 것 하나를 누군가한테 말해 본다.\n그럼 끝이다. 30분 할 거면 6분씩, 1시간이면 12분씩 하면 된다.\n경제뉴스가 무섭다? 일단 이것부터 해 보시길.",
+    "borrowed": "모양: 꺾쇠 제목, N등분 후 숫자 반복 나열, '그럼 끝이다', 규모 바꿔 적용하는 문장, 마지막 권유 / 내용: 주식 투자법 대신 하루 10분 경제뉴스 읽기 루틴"
    },
    "tier": "1천+"
   },
@@ -44,10 +44,63 @@
    "draft": {
     "ref_id": "DEfLkZpPxmR",
     "slot": "뉴스",
-    "shape": "'당장 멈춰' 경고 훅 → 고수 방법 알려준다는 약속 → '~가지👇'로 끝나 다음 글 유도",
-    "why": "흔한 습관을 틀렸다고 찌르며 호기심을 만들고, 👇로 스레드 클릭을 유도함",
-    "text": "AI한테 \"번역해줘\" 한마디만 던지는 거 당장 멈춰야 해!\n\n이번에 출판사 글항아리가 책을 AI로 번역하고, 있지도 않은 번역가 '김주헌'까지 이력 지어서 내세운 게 드러나 논란이잖아. 원저자한테도 안 알렸고.\n\nAI 번역 자체보다 문제는 '검수 없이 그대로 쓰는 것'.\n\n토끼가 알려주는 AI 번역 결과 제대로 검수하는 프롬프트 5가지👇",
-    "borrowed": "모양: '당장 멈춰' 경고형 첫 줄, 방법 공개 약속, 'N가지👇' 마무리 / 내용: ChatGPT 결과 향상 → 글항아리 AI 번역 논란과 엮은 AI 번역 검수 프롬프트"
+    "shape": "'~하는 거 당장 멈춰야 해!' 경고 훅 → 알려줄게 → 'N가지👇'로 스레드 유도",
+    "why": "흔히 하는 습관을 콕 집어 멈추라고 해서 불안과 호기심을 같이 건드리고, 👇로 다음 글을 열게 만들어요",
+    "text": "AI한테 \"이거 번역해 줘\" 한 마디 던지고 그대로 쓰는 거 당장 멈춰야 해! 출판사 글항아리가 AI로 번역한 책에 있지도 않은 번역가 '김주헌'을 내세웠다가 논란이 된 거 봤지? AI 번역은 쓰는 것보다 '검수'가 실력이야. 거북이처럼 꼼꼼하게 확인하는 법 알려줄게.\n\nAI 번역 결과 제대로 검수하는 프롬프트 5가지👇",
+    "borrowed": "모양: '당장 멈춰야 해!' 경고형 첫 줄, 반말, '알려줄게', 숫자+👇 마무리 / 내용: 결과 뻥튀기 프롬프트 대신 글항아리 AI 번역 논란과 번역 검수 프롬프트"
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DKykNI0P81H",
+   "username": "today_good_tip",
+   "url": "https://www.threads.com/@today_good_tip/post/DKykNI0P81H",
+   "text": "영어 회화 고수되는 유튜브 채널 모음🔠\n@@오늘부터 유튜브로 영어공부한다ヽ(•̀ω•́ )ゝ",
+   "when": "11:07 PM · Jun 11, 2025",
+   "images": [
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.75761-15/506041116_17913843912109931_471575964286543864_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=trbeBVjFAUgQ7kNvwG8ONqd&_nc_oc=Adr4mHQfbcvoDNLAXCdSgd1ZtKgR8I4UN-MFOHzyMBTQlvjOauwZkTECmoinLCn63AU&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=6XHUqlG7zeP4HOJEed3Egg&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVfd2j2ZmhThNaum7ur2Ovogf1O1HEzbWM4FUYfhEAjdQ&oe=6B1ED183",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.75761-15/504986506_17913843921109931_8688824554747222677_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=vlkWSZVC4mUQ7kNvwEYjQRq&_nc_oc=Ado_hRb0Hn7Q350UVNpvapBNbWy0UajvNZCs_abU1LgdJedfOKuKNxBpw7_4Yk2KxnU&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=6XHUqlG7zeP4HOJEed3Egg&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUZeJ8UxpPoip8rasiUJ3i-NWwFJUxqSXaQpFTs0f75HQ&oe=6B1EE064",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.75761-15/506067534_17913843936109931_3039487968084170141_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=lqAwKOehakYQ7kNvwHASGy6&_nc_oc=Adp4s3ayi-mA7My3iiY6u--fqPlNqgsPHTYDTgePtVCaULlomvjX46UMIHEBv8iz0c4&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=6XHUqlG7zeP4HOJEed3Egg&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV-hMny9lBs8jfqLQZPDtm40STq9xanLFQZcWIKoofu8A&oe=6B1EDD08",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.75761-15/504329615_17913843939109931_7589451796128582553_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=YgHPSDS4m04Q7kNvwEOW6yq&_nc_oc=AdrQH_Ggl-CSiHV3KKXobpwqkLPr-3UstrwGaQIq4XztVZnKNAyFbkLsbv-1IBoeHgA&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=6XHUqlG7zeP4HOJEed3Egg&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUr1kkh_Dty_gRX07ap_kNTksjwzUYhzH-AmYBUS50kPg&oe=6B1F0178"
+   ],
+   "likes": 1600,
+   "replies": 2,
+   "reposts": 801,
+   "group": "영어",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "DKykNI0P81H",
+    "slot": "영어",
+    "shape": "'~ 모음' 한 줄 + 이모지 → @@다짐 한 줄 + 얼굴 이모티콘",
+    "why": "아주 짧은 저장용 큐레이션이라 일단 저장하고 보게 돼요",
+    "text": "영어 귀 뚫리는 마블 영화 모음🎬\n@@둠스데이 개봉 전에 영어 자막으로 정주행한다ヽ(•̀ω•́ )ゝ",
+    "borrowed": "모양: 두 줄 구성, '~ 모음'+이모지, @@다짐 문장, 얼굴 이모티콘 / 내용: 유튜브 채널 대신 어벤져스: 둠스데이 트렌드를 엮은 영어 자막 마블 영화 모음"
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "Dgm8XHYEjV_",
+   "username": "kim_spoon__",
+   "url": "https://www.threads.com/@kim_spoon__/post/Dgm8XHYEjV_",
+   "text": "ISA 드디어 1억 다 채웠습니다!\n딱 35개월 걸렸네요.\n\n해지 후 재가입하지 않고\n장기 보유할 예정입니다.\n\n이제 아내 ISA 계좌\n1억 만들기 시작합니다.",
+   "when": "5:17 AM · Dec 6, 2026",
+   "images": [
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/941958675_17959114437311562_4908007703337523462_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=u5mthLZRbGMQ7kNvwFUQZbe&_nc_oc=AdqRvi69CklM_BoRM49s3QXo86K_uPBEkgcwxGMiDjrMGGoOzOrzBQ78JAY9FNZvUoc&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=UU3GmapPhMrPRJTt72nnuA&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXTdJLTCCWpyrNhyqD_8XjJCsyhQlzPXm-TcCnxfXV9XA&oe=6B1ECBF2"
+   ],
+   "likes": 2600,
+   "replies": 225,
+   "reposts": 169,
+   "group": "뉴스",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "Dgm8XHYEjV_",
+    "slot": "뉴스",
+    "shape": "'~ 드디어 해냈다!' 성과 발표 → 걸린 기간·사실 한 줄 → 의미 → 다음 목표, 짧은 문단 넷",
+    "why": "구체적인 달성 소식을 담백하게 전해서 축하 댓글과 '나도' 반응이 많이 붙어요",
+    "text": "AI 음원이 드디어 유튜브 결산에 들어갔습니다!\n'GG EZ'가 쇼츠 인기곡 8위예요.\n\nAI로 만든 M.Sasuke의 곡이\n댄스 챌린지 배경음악으로 쓰이면서 올라왔어요.\n\n결산 순위에는\nAI 크리에이터도 들어갔습니다.\n\n이제 AI가 노래를 만드는 걸 넘어\n차트를 만드는 시대가 시작됩니다.",
+    "borrowed": "모양: 존댓말, 성과 첫 줄 + 짧은 문단 4개, 줄바꿈 리듬, 다음 단계로 끝맺기 / 내용: ISA 1억 대신 AI 음원 'GG EZ'의 유튜브 결산 진입 소식"
    },
    "tier": "1천+"
   },
@@ -67,78 +120,134 @@
    "draft": {
     "ref_id": "DXB8V9Uk7DS",
     "slot": "일본어",
-    "shape": "(정기글) 태그 + 한 줄 주제만, 나머지는 댓글로 참여 유도",
-    "why": "짧고 열린 한 줄이라 누구나 답글로 자기 경험·조언을 달기 쉬워 댓글이 폭발함",
-    "text": "(정기글) 일본어 공부하다 막힌 거 하나씩 털어놓기 🐢🐰",
-    "borrowed": "모양: (정기글) 태그, 한 줄짜리 참여형 주제 / 내용: 훈수두기 → 막힌 부분 털어놓기(질문 모으기)"
+    "shape": "(정기글) 말머리 + 한 줄 주제",
+    "why": "정기 참여형 글이라 답글로 질문과 조언이 몰려요",
+    "text": "(정기글) 일본어 공부 막힌 곳 털어놓기 🐢",
+    "borrowed": "모양: (정기글) 말머리, 한 줄, 답글 참여 유도 / 내용: 훈수 대신 막힌 곳 고민 나누기"
    },
    "tier": "1천+"
   },
   {
-   "id": "DIFdn3Dy9W0",
-   "username": "ky._.u_n",
-   "url": "https://www.threads.com/@ky._.u_n/post/DIFdn3Dy9W0",
-   "text": "재테크 공부 어떻게 하나요?\n\n뉴스, 신문 보고 유튜브도 좋습니다. 그렇지만 가장 좋은 건 독서!📚\n1년에 70~100권 읽는 독서광이 경제책 마구마구 추천해봅니다. 작가별로 먼저 생각나는 책을 추천하지만 아래 작가님들의 책은 다 읽는 것을 추천합니다.\n\n1. 돈의 속성 - 김승호\n2. 다큐프라임 자본주의 - EBS\n3. 돈의 심리학 - 모건하우절\n4. 부의 삼각형 - 권은진\n5. 레버리지 - 롭 무어\n6. 돈, 뜨겁게 사랑하고 차갑게 다루어라 - 코스톨라니\n7. 나는 배당투자로 매일 스타벅스 커피를 공짜로 마신다 - 송민섭\n8. 거인의 포트폴리오 - 강환국\n9. 저스트 킵 바잉 - 닉 매기울리\n10. 환율의 대전환 - 오건영\n11. 부의 인문학 - 우석\n12. 올웨더 투자법 - 판교불패\n13. 돈 공부는 처음이라 - 김종봉\n14. 가난한 찰리의 연감 - 찰리 멍거\n\n그리고 아직 안읽어봤지만\n좋을 것 같은(읽고 싶은 책) 1권\n\n15. 단 3개의 미국 ETF로 은퇴하라 - 김지훈",
-   "when": "5:40 PM · Apr 5, 2025",
-   "images": [
-    "https://scontent-dfw6-1.cdninstagram.com/v/t51.75761-15/489349768_17909018982100553_1225541546496376343_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=GiFXbwCiswMQ7kNvwHheS5k&_nc_oc=AdpS9OghkWJ2QRc0IAkVkwXzEp00RKYRaFZePK5grfbm2eW8vKGDIvd6RXQ8rkzuxh8&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=yrRO1pcKr_OlyJv7qsQADg&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWI9hPFdDKJfg7tBSXf_TIAGA01XSDvy7z4jCJGPcNRdw&oe=6B1EDA12"
-   ],
-   "likes": 1000,
-   "replies": 109,
-   "reposts": 142,
-   "group": "뉴스",
-   "found": "2026-12-09",
-   "draft": {
-    "ref_id": "DIFdn3Dy9W0",
-    "slot": "뉴스",
-    "shape": "질문형 첫 줄 → 짧은 답과 📚 이모지 → 번호 목록(책 - 저자) → '아직 안 읽었지만 읽고 싶은 책' 보너스",
-    "why": "모두가 궁금한 질문에 바로 저장할 만한 구체적 책 목록을 줘서 저장·리포스트가 많음",
-    "text": "AI 시대 경제 공부 뭐부터 하나요?\n\n뉴스 매일 보는 거 좋아요. 그런데 흐름을 잡으려면 결국 책!📚\n거북이처럼 한 권씩 천천히 읽어도 충분해요. 경제·AI 감 잡는 책 추천해봅니다.\n\n1. 칩 워 - 크리스 밀러\n2. 코인텔리전스 - 이선 몰릭\n3. 넥서스 - 유발 하라리\n4. 더 커밍 웨이브 - 무스타파 술레이만\n5. AI 2041 - 리카이푸, 천치우판\n6. 넛지 - 리처드 탈러, 캐스 선스타인\n7. 괴짜경제학 - 스티븐 레빗, 스티븐 더브너\n8. 인플레이션에서 살아남기 - 오건영\n\n그리고 아직 안 읽어봤지만\n연말에 꼭 읽고 싶은 책 1권\n\n9. 트렌드 코리아 2026 - 김난도 외",
-    "borrowed": "모양: 질문형 첫 줄, 📚 한 개, '책 - 저자' 번호 목록, 마지막 '읽고 싶은 책' 보너스 / 내용: 재테크 책 → 경제·AI 흐름 잡는 책"
-   },
-   "tier": "1천+"
-  },
-  {
-   "id": "DEixpfBzyM1",
-   "username": "lawyer_victorialan88",
-   "url": "https://www.threads.com/@lawyer_victorialan88/post/DEixpfBzyM1",
-   "text": "미국 뉴욕 대형로펌에서 제일 많이 쓰는 영어\n\n-Will do. 한국의 전문직 친구들은 이걸 “넵”으로 대신하더라. 상사의, 고객의 요구에 언제나 “넵”으로 답해서 스스로 넵충이라고 그러던데, 미국의 우리는 우리를 “윌두쟁이”라고 한다.\n\n-Noted/understood. 잘 알겠습니다 정도의 느낌. 위에서 뭐라고 지적이 오거나 다른 지시가 왔을때, 알겠다고 얘기는 해야 하는데 더이상 따지거나 follow up 하기는 싫을 때 사용.\n\n-Thanks. 진짜 고마울때 땡스. 뭐라고 답변할지 애매할때도 땡스. 언제나 절반은 먹고가는 땡스. \n\n그래서 내 이메일 답장의 80% 는 “Will do. Thanks.” 혹은 “Noted. Thanks” 혹은 ”Noted. Will do. Thanks.”\n\n한국이나 미국이나 직원의 고충은 똑같다 😅",
-   "when": "3:48 PM · Jan 7, 2025",
+   "id": "DCeMLxZSwXE",
+   "username": "dugong.lee",
+   "url": "https://www.threads.com/@dugong.lee/post/DCeMLxZSwXE",
+   "text": "도쿄대 졸업생이 말아주는 일본어 테크트리\n\n〰️노베에서 중수까지 6개월컷〰️\n\n1. 히라가나를 외운다.\n\n2. 서점에서 일본어 초급 책을 사서 2회독 한다(아무 책이나 가능 본인이 보기 편한 것).\n\n3. N2 책을 사서 읽고 문제 쭉 풀고 단어 외운다(단어 하나하나 세월에네월아 외우지말고 빠르게 여러번 훑는다).\n\n4. 3.과 동시에 놀이용 컨텐츠를 다 일본어로 바꾸기(일본어더빙 일본어자막. language reactor라는 크롬 익스텐션으로 일본어/한국어 동시에 켜놓고 보면 단어 안 찾아도 돼서 편함)\n\n5. 3. 4. 와 동시에 ChatGPT로 단어시험/회화연습을 추가로 해준다.\n\n6. 아웃풋을 늘리자. 혼잣말을 일본어로 전환한다. 길 가면서도 통화하는 척 일본어로 혼자 지껄여보자.\n\n(이제 넷플릭스 드라마 정도는 일본어자막으로만 볼 수 있게 될 실력이 되었을 것이다).\n\n7. 여기서부턴 생업에 도움이 되는 컨텐츠를 따로 익혀보자(무역/마케팅/생산등등).\n\n8. 하산.",
+   "when": "4:01 AM · Nov 17, 2024",
    "images": [],
-   "likes": 1100,
-   "replies": 102,
-   "reposts": 30,
+   "likes": 2000,
+   "replies": 265,
+   "reposts": 263,
+   "group": "일본어",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "DCeMLxZSwXE",
+    "slot": "일본어",
+    "shape": "'~가 말아주는 ~ 테크트리' 제목 → 〰️부제〰️ → 번호 1~8 단계(괄호 팁) → 중간 실력 체크 → '하산'",
+    "why": "단계가 구체적인 로드맵이라 저장하기 좋고, 말투가 가벼워서 친근해요",
+    "text": "거북이가 말아주는 일본어 리스닝 테크트리\n\n〰️자막 없이 애니 보기까지〰️\n\n1. 히라가나·가타카나를 끝낸다.\n\n2. 좋아하는 애니 한 편을 정한다(이미 본 걸로 하면 내용을 알아서 편함).\n\n3. 한국어 자막으로 한 번, 일본어 자막으로 한 번 본다.\n\n4. 자주 나오는 대사만 모아서 따라 말한다(전부 외우지 말고 입에 붙는 것만).\n\n5. 같은 에피소드를 자막 없이 틀어 놓고 설거지한다.\n\n6. 들리는 단어를 하루 3개씩 적는다.\n\n(이쯤 되면 '이 말 아는데?' 하는 순간이 늘어날 거다).\n\n7. 처음 보는 작품을 일본어 자막으로만 본다.\n\n8. 하산.",
+    "borrowed": "모양: '~가 말아주는 테크트리' 제목, 〰️부제〰️, 번호 단계와 괄호 팁, 중간 실력 체크 괄호, '하산' 마무리 / 내용: 전체 로드맵 대신 애니로 하는 리스닝 단계"
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DfgU3xVk3IO",
+   "username": "emily.newyorker",
+   "url": "https://www.threads.com/@emily.newyorker/post/DfgU3xVk3IO",
+   "text": "학교에서 \n이렇게 알려줬으면 \n쉬웠을 텐데.\n\n했어? → Did you ~?\n해? → Do you ~?\n하는 중이야? → Are you ~ing?\n할 거야? → Will you ~?",
+   "when": "7:05 PM · Nov 8, 2026",
+   "images": [],
+   "likes": 2700,
+   "replies": 3,
+   "reposts": 168,
    "group": "영어",
    "found": "2026-12-09",
+   "via": "앱 둘러보기",
    "draft": {
-    "ref_id": "DEixpfBzyM1",
+    "ref_id": "DfgU3xVk3IO",
     "slot": "영어",
-    "shape": "'OO에서 제일 많이 쓰는 영어' 제목 → 대시(-) 표현 3개 + 한국 상황 비유 수다 → 실제 조합 예시 → 공감 한 줄 + 😅",
-    "why": "현장감 있는 짧은 표현에 한국 직장인 공감(넵충) 비유를 붙여 웃기고 바로 써먹을 수 있음",
-    "text": "미국 회사 슬랙에서 제일 많이 쓰는 영어\n\n-On it. 한국 직장인의 \"확인했습니다, 바로 하겠습니다\"를 두 단어로 끝냄. 메시지 오자마자 일단 이걸 쳐놓고 그다음에 고민 시작.\n\n-Circling back. \"아까 그 건 다시 여쭙니다\" 느낌. 답장 안 온 상대한테 독촉은 하고 싶은데 티는 안 내고 싶을 때 쓰는 마법의 말.\n\n-Looping in ○○. \"○○님도 참조로 넣을게요\". 책임을 살짝 나눠 들고 싶을 때 자주 등장.\n\n그래서 슬랙 답장의 대부분이 \"On it!\" 아니면 \"Circling back on this 🙏\"\n\n한국이나 미국이나 메신저 눈치싸움은 똑같다 😅",
-    "borrowed": "모양: 제목 한 줄, 대시 표현 3개 + 한국 직장 비유 수다, 실제 답장 조합, '한국이나 미국이나' 공감 마무리 😅 / 내용: 로펌 이메일 표현 → 미국 회사 슬랙 표현"
+    "shape": "'학교에서 이렇게 알려줬으면 쉬웠을 텐데' 3줄 → 한국어 → 영어 패턴 4줄 매핑",
+    "why": "한국어 뉘앙스에 영어 틀을 바로 짝지어 줘서 한눈에 이해되고 저장하게 돼요",
+    "text": "처음부터\n이렇게 외웠으면\n덜 헷갈렸을 텐데.\n\n해 봤어? → Have you ever ~?\n해도 돼? → Can I ~?\n해야 돼? → Do I have to ~?\n하는 게 어때? → Why don't you ~?",
+    "borrowed": "모양: 짧은 3줄 훅, 한국어 → 영어 4줄 대응표, 이모지 없음 / 내용: 시제 질문 대신 경험·허락·의무·제안 질문 패턴"
    },
    "tier": "1천+"
   },
   {
-   "id": "DFVLYTShSB9",
-   "username": "sherrylimc",
-   "url": "https://www.threads.com/@sherrylimc/post/DFVLYTShSB9",
-   "text": "미국 Gen Z가 자주 쓰는 표현 5가지!✨ \n\n1. It's giving~ (~감성이다) \n • It’s giving luxury. (고급 감성이다) \n\n2. Sending me (웃겨 자빠진다) \n • That meme is sending me!* (저 밈 때문에 웃겨 주겠어) \n\n3. I’m in my ___ era. (무언가에 몰두하는 시기) \n • I’m in my it girl era. (나 갓생러 모드야) \n\n4. Main character energy (존재감 넘치는 사람) \n • He showed up with main character energy. (그는 존재감 드러내며 등장했다) \n\n5. Ate and left no crumbs (완벽하게 해내다/찢었다) \n • Omg, she ate and left no crumbs. (대박, 쟤 완전 찢었다) \n\n미국 MZ들이 쓰는 트렌디한 영어 배우고 싶으면 쓰팔❤️\n영어",
-   "when": "5:35 AM · Jan 27, 2025",
+   "id": "DgsgrV9k745",
+   "username": "ironboy1971",
+   "url": "https://www.threads.com/@ironboy1971/post/DgsgrV9k745",
+   "text": "일본어",
+   "when": "9:11 AM · Dec 8, 2026",
    "images": [],
-   "likes": 1000,
-   "replies": 31,
-   "reposts": 60,
+   "likes": 1400,
+   "replies": 49,
+   "reposts": 375,
+   "group": "일본어",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "DgsgrV9k745",
+    "slot": "일본어",
+    "shape": "분야명 한 단어(이미지 중심 글)",
+    "why": "텍스트를 최소로 줄이고 이미지로 승부해서 저장·리포스트가 많아요",
+    "text": "일본어 🐢",
+    "borrowed": "모양: 분야명만 쓰는 초미니 캡션(이미지 카드는 따로 첨부) / 내용: 거북이 이모지로 계정 캐릭터 표시"
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DgLqLOzEmXc",
+   "username": "jiwonnnnieee",
+   "url": "https://www.threads.com/@jiwonnnnieee/post/DgLqLOzEmXc",
+   "text": "나 이 영어 앱 이제서야 맘에 든다. \n\n개발자 칭찬해.\n\n- 매주 팟캐스트 / 통화영어로 원어민 영어 익숙해지기\n- 한국어/영어 자막 + 핵심표현 예문 + 통문장 외우기\n- 하루 3번 공부 알림 \n- 캐나다 정부 개발자도 사용하는 비즈니스 영어\n- 대기업 앱 사이에서 5만 명이 사용한 영어 앱\n- 사진에는 없지만 문법, 단어, 주말 테스트까지\n\n캐나다 정부 개발자의 공부법은 잉센스 영어 앱으로",
+   "when": "2:59 PM · Nov 25, 2026",
+   "images": [
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/932262632_17948170857367327_387449379424076013_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=yC0WnoFpM9sQ7kNvwFFUEn2&_nc_oc=AdptEMv09yeEOSM2YhQhvnnQOrbOtLTl-DuT178YfOkoBIszqANank4cXPu9c2ZNeYI&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=r21GoaJHS__4bmE8cBjvNA&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjCV9DRT3oNV8nonPNTzyJyk1BPbXP4OQyvp72Je7T6A&oe=6B1EE75D",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/930123938_17948170884367327_8531684054678004397_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=wVb2yxJhmnwQ7kNvwGZkAST&_nc_oc=Adq59X3eFGIjOZNBAAjih10--LaIUIUozlVlxjoHrN71e0TstjhnZ3hOKtuSZaNhY5E&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=r21GoaJHS__4bmE8cBjvNA&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVJ8-onHIrj3YNVIb7AfoqbG6T46FDB18SiqmsWvo286A&oe=6B1EE2A5",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/928375786_17948170908367327_5016579880505748496_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kIlbqP8t0VoQ7kNvwEEOeoP&_nc_oc=AdoSEL32CAUCfWDxAu53-q5ejJZOj8qv8z8k3pVKfq6ED4BVD3ohrqls6F62xdMrW5w&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=r21GoaJHS__4bmE8cBjvNA&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXAiZb46GB_-BrPMsPc0uRsob54BGh7t0eCyZy0ITD87A&oe=6B1EE937",
+    "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/927432508_17948170935367327_8434811672469448172_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=owD4-9BpwMoQ7kNvwGUTxV0&_nc_oc=AdqxZGw_QE3TtY-QDuY-TAou7fZLnaPin8zkI0Fen9jxQPZ0MPFH0phUIT9Tf7igyXI&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=r21GoaJHS__4bmE8cBjvNA&_nc_ss=7e30f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUZJlvmmaDxKfoUIpvo9kYAxm1HEGxcoB4hJHoMzE1mNA&oe=6B1EF30E"
+   ],
+   "likes": 1300,
+   "replies": 124,
+   "reposts": 205,
    "group": "영어",
    "found": "2026-12-09",
+   "via": "앱 둘러보기",
    "draft": {
-    "ref_id": "DFVLYTShSB9",
+    "ref_id": "DgLqLOzEmXc",
+    "slot": "영어",
+    "shape": "'나 이거 이제서야 맘에 든다' 반말 훅 → 'OO 칭찬해' → 하이픈 목록 5~6개 → 한 줄 마무리",
+    "why": "친구가 추천하듯 솔직한 말투에 장점이 목록으로 정리돼 있어서 믿고 읽게 돼요",
+    "text": "나 영어 공부법 이제서야 맘에 든다.\n\n마블 예고편 칭찬해.\n\n- 둠스데이 예고편을 영어 자막으로 3번 돌려 보기\n- 대사 한 줄 받아 적기\n- 모르는 단어는 딱 2개만 찾기\n- 배우 톤 그대로 섀도잉하기\n- 다음 날 자막 없이 다시 듣기\n- 개봉 전까지 매일 2분이면 끝\n\n영어 공부는 예고편 2분부터",
+    "borrowed": "모양: 반말 첫 줄, 'OO 칭찬해', 하이픈 목록 6개, 짧은 마무리 한 줄 / 내용: 앱 광고 대신 어벤져스: 둠스데이 예고편으로 하는 영어 루틴"
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DZrzm4RmAg3",
+   "username": "_studywithmit_9",
+   "url": "https://www.threads.com/@_studywithmit_9/post/DZrzm4RmAg3",
+   "text": "✨Tài liệu học HSK1 3.0: drive.google.com/file…\n\n✨ SBT HSK2 3.0: drive.google.com/file…\n\nLộ trình học : drive.google.com/drive…\n\nCre: học tiếng trung",
+   "when": "3:57 AM · Jun 17, 2026",
+   "images": [
+    "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/725985395_17951873397176034_8730582403273461089_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=krjCnhOBmn0Q7kNvwEgxK4m&_nc_oc=Adr24OYp3xjItXMvauBu47LGU2RdxL2H-eXHgFvBg_bBCBkWL03tceTJYswk4xlzlXM&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=wd9lzebxxvjBkJ2_dRCeFQ&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXwFqQe2vr0Aa-owNO5rpIxpE19VgRBtu2yMx0msAsNTw&oe=6B1EF193",
+    "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/724992740_17951873388176034_3678900679487835645_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=MLeN1x_-yIUQ7kNvwH7IIKQ&_nc_oc=AdqYFWbnp1ZsIEoQGs-LgVRVNP7yb2yi9QycbsRpB-lMETskwnEGo47gr3HdOV68nzw&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=wd9lzebxxvjBkJ2_dRCeFQ&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWCruSPwqtKVsVJkruiNL6_lDMfYMKHyVPUIGsjegM5wA&oe=6B1EF07F",
+    "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/724818202_17951873415176034_2450635510646877097_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=HhKSwCB8brsQ7kNvwHqD7Ch&_nc_oc=AdrSLzS5fKTWz5NuECoYiNKatSB2Zvh2RMezCRv5nlZsmhxbQzHEqJIq-Gtd59NIRM8&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=wd9lzebxxvjBkJ2_dRCeFQ&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVhvEqbrczZC_4Qche2ICyDzE4wCTkiTQ-CBJqR28x78g&oe=6B1ED5C1",
+    "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/726937546_17951873406176034_5193620785796605524_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=0FGHvhYrC7sQ7kNvwGd-q1U&_nc_oc=AdqwrJrQCZDpx9m1QaFAJKf8gBejLsNNvkOz3Qb6lxsEfTkZQe-nNZt_jaCxVBmEDic&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=wd9lzebxxvjBkJ2_dRCeFQ&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXj-EAev4gGLg3KLIRtiREKWyAz-SI1sPgHoU-GAeygSQ&oe=6B1EE926"
+   ],
+   "likes": 1400,
+   "replies": 46,
+   "reposts": 814,
+   "group": "일반",
+   "found": "2026-12-09",
+   "draft": {
+    "ref_id": "DZrzm4RmAg3",
     "slot": "중국어",
-    "shape": "'~가 자주 쓰는 표현 5가지!✨' → 번호 + 뜻 + • 예문(해석) → 쓰팔❤️ 유도로 끝",
-    "why": "트렌디한 신조어를 짧은 예문과 함께 정리해 저장 가치가 높고 팔로우 유도가 자연스러움",
-    "text": "중국 MZ가 자주 쓰는 유행어 5가지!✨\n\n1. yyds 永远的神 (영원한 신, 레전드)\n • 安洗莹yyds! (안세영 레전드!)\n\n2. 绝绝子 juéjuézǐ (완전 최고)\n • 这首歌绝绝子! (이 노래 완전 미쳤다!)\n\n3. 破防了 pòfáng le (마음 방어선 무너짐, 울컥함)\n • 看完我直接破防了。(보고 나서 바로 울컥했어)\n\n4. 躺平 tǎngpíng (다 내려놓고 드러눕기)\n • 周末我要躺平。(주말엔 그냥 누워 있을래)\n\n5. 打工人 dǎgōngrén (직장인, 일개미)\n • 打工人加油! (직장인들 힘내!)\n\n중국 MZ 감성 중국어 배우고 싶으면 쓰팔❤️",
-    "borrowed": "모양: 'OO가 자주 쓰는 표현 5가지!✨', 번호+뜻+• 예문(해석), 쓰팔❤️ 마무리 / 내용: 미국 Gen Z 영어 → 중국 MZ 유행어(안세영 연승 트렌드 예문 활용)"
+    "shape": "✨ 자료명: 링크 줄 나열 → 학습 순서 → 출처 표기",
+    "why": "HSK 무료 자료를 바로 받을 수 있게 모아 둬서 리포스트(저장 겸 공유)가 폭발했어요",
+    "text": "✨ HSK1 필수 단어 정리: 댓글 1번\n\n✨ HSK2 빈출 문장 모음: 댓글 2번\n\n공부 순서: 댓글 3번\n\nCre: 스티디365 토끼🐰",
+    "borrowed": "모양: ✨ 자료명 + 위치 줄 나열, 학습 순서 한 줄, Cre 출처 표기 / 내용: 베트남어 HSK 드라이브 링크 대신 우리 HSK 자료를 댓글로 안내"
    },
    "tier": "1천+"
   }
