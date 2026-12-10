@@ -443,7 +443,87 @@
       "hashtag_summary": "검색량이 큰 일본어·JLPT 대표 태그로 노출을 넓히고, 성과 배수가 높은 회화·표현 태그로 일본어 학습자를 정확히 겨냥했습니다. 겉말과 속뜻·일드 같은 틈새 태그로는 상위 노출을 노렸습니다. 아이돌·캐릭터·과외 태그는 주제와 맞지 않아 뺐습니다.",
       "ref_pick": 4,
       "ref_copied": "표지는 검정 격자 배경 위 상단에 작은 흰 글씨, 그 아래 검은·흰 이중 테두리의 흰 큰 제목과 흰 테두리 빨간 초대형 제목을 가운데 정렬하고, 아래쪽은 인물 일러스트로 채우는 구성을 그대로 옮겼습니다. 본문은 #161616 검정 배경에 맨 위 가운데 빨간 번호 원, 화면 폭을 거의 채우는 흰·연분홍·흰 카드 3개(빨간 삼각 아이콘 + 굵은 큰 글씨, 들여쓴 회색 발음, 굵은 뜻)를 같은 위치·비율로 쌓았습니다. 맨 아래 가운데에는 빨간 원 로고와 계정명을 두고, 표지 → 번호별 카드 장을 반복하는 순서를 유지했습니다.",
-      "art_status": "그림 대기"
+      "art_status": "그림 대기",
+      "hf_guide": {
+       "style": "전체 톤: 따뜻한 웹툰풍 디지털 일러스트. 선은 깔끔한 갈색·진회색 외곽선, 부드러운 셀 채색과 은은한 그라데이션 하이라이트. 사진 합성, 실사 배경, 클립아트, 스톡 아이콘 느낌은 금지. 레퍼런스에서 가져온 배치: (1) 표지는 검정 바탕에 가는 진회색 격자무늬. 화면 위쪽 절반에 흰 두꺼운 테두리를 두른 빨간(#E53935) 굵은 한글 제목을 크게 넣고, 그 아래 보기 3개를 흰 글씨 알약 버튼으로 세로 정렬. 아래쪽 1/3에는 캐릭터. (2) 본문(2~7장)은 단색 검정(#111) 배경. 왼쪽 위에 빨간 원 안에 흰 번호(①~⑥ 순서). 가운데에 둥근 모서리 카드 3장을 세로로 쌓음: 흰 카드는 일본어 원문(가장 큰 글씨), 흰 카드는 히라가나 읽기와 한글 발음, 연분홍(#F8D7DA) 카드는 겉뜻→속뜻. 카드 아래에는 작은 회색·흰 글씨로 상황과 팁. 오른쪽 아래 구석에 캐릭터 작은 장면(화면의 약 1/4)을 배치하고 장마다 같은 위치로 통일. (3) 마무리는 검정 배경, 위에 정리 문구, 가운데 두 캐릭터 대화(말풍선), 아래에 저장·공유 유도 문구. 글자: 한글은 굵고 둥근 고딕(배민 주아·나눔스퀘어라운드 느낌), 일본어는 또렷한 고딕(Noto Sans JP 느낌). 카드 안 글자는 진한 검정. 화면 가장자리에서 여백 6% 이상. 레퍼런스의 문구·로고·양아치 캐릭터는 사용하지 않음. 모든 장 4:5 세로.",
+       "characters": "거북이: 밝은 초록 광택의 동글동글한 몸, 작은 검은 점 눈, 등에 주황갈색 등껍질. 머리띠는 없음. 차분하고 다 아는 듯한 '선배' 역할로 표정은 잔잔한 미소나 담담한 얼굴. 자주 스마트폰을 들고 있음. 1장에서는 보기 ③을 손가락으로 가리키고, 4장에서는 손바닥을 살짝 들어 '좀…' 하는 제스처, 5장에서는 정중한 사양과 끄덕임, 7장에서는 편의점 계산대에서 봉투를 손짓으로 거절, 8장에서는 웃으며 책을 펼침. 토끼: 하얗고 복슬복슬한 몸, 귀 안쪽은 분홍, 크고 동그란 광택 있는 검은 눈, 작은 분홍 코, 통통하고 말랑한 몸. 순진한 '학습자' 역할로 기대·당황·의심 표정을 크게 보여 줌. 1장에서는 서류를 들고 갸웃, 2장에서는 기대에 차서 휴대폰을 봄, 3장에서는 약속 장소에서 혼자 시계를 봄, 5장에서는 간식을 내밂, 6장에서는 달력을 넘김, 8장에서는 눈을 가늘게 뜨고 거북이를 쳐다봄. 두 캐릭터 모두 참고 그림의 생김새는 유지하되, 그림체는 웹툰풍 부드러운 채색으로 통일(토끼만 3D 렌더처럼 튀지 않게).",
+       "slides": [
+        {
+         "no": 1,
+         "role": "표지",
+         "text_on_image": "'検討します' 들으면\n연락 올 확률은?\n① 높다\n② 반반\n③ 기대 말기\n겉말·속뜻 사전",
+         "layout": "검정 격자 배경. 위쪽 40%에 흰 두꺼운 테두리의 빨간 큰 제목 2줄. 그 아래 흰 테두리 알약 버튼 3개를 세로로 놓고(① 높다 / ② 반반 / ③ 기대 말기), ③ 버튼만 살짝 노란 하이라이트. 제목 위 작은 흰 라벨 '겉말·속뜻 사전'. 아래 1/3에서 왼쪽 토끼가 서류를 들고 고개를 갸웃하고, 오른쪽 거북이가 조용히 ③ 버튼을 손가락으로 가리킴.",
+         "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean outlines, soft cel shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel cover. Background: solid black with a subtle thin dark-gray grid pattern. At the very top center, a small white rounded label with black Korean text \"겉말·속뜻 사전\". Below it, a huge bold rounded Korean headline in red (#E53935) with a thick white outline, two lines, centered: line 1 \"'検討します' 들으면\", line 2 \"연락 올 확률은?\" (the Japanese 検討します must be spelled exactly). Under the headline, three white-outlined pill-shaped buttons stacked vertically, white bold Korean text: \"① 높다\", \"② 반반\", \"③ 기대 말기\"; the third pill has a soft yellow glow highlight. Bottom third: on the left, the fluffy white bunny with pink inner ears holding a paper document, head tilted in confusion with a small question mark; on the right, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, calm knowing smile, quietly pointing a finger up at the \"③ 기대 말기\" pill. Keep generous margins, all text crisp and legible, no other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "거북이+토끼"
+        },
+        {
+         "no": 2,
+         "role": "본문 ①",
+         "text_on_image": "정답 ③\n①\n検討します\nけんとうします\n켄토-시마스\n겉: 검토할게요 → 속: 이번엔 어려워요\n제안하고 답을 기다릴 때\n정답 ③! 단, 진짜 검토 중일 때도 있어요",
+         "layout": "검정 배경. 맨 위 가운데에 작은 빨간 라벨 '정답 ③'. 왼쪽 위에 빨간 번호 원 ①. 그 옆에 회색 작은 글씨로 상황 '제안하고 답을 기다릴 때'. 가운데에 카드 3장을 세로로: 흰 카드(検討します 크게), 흰 카드(けんとうします / 켄토-시마스), 연분홍 카드(겉→속). 카드 아래에 흰 작은 글씨로 팁. 오른쪽 아래 구석에서 토끼가 기대에 찬 얼굴로 휴대폰을 봄.",
+         "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page. Background: solid black (#111). Top center: a small red rounded label with white bold Korean text \"정답 ③\". Top left: a red circle with a white number \"①\"; next to it small light-gray Korean text \"제안하고 답을 기다릴 때\". Center: three rounded-corner cards stacked vertically with small gaps, each about 80% of the width. Card 1 (white): very large bold black Japanese text \"検討します\". Card 2 (white): black Japanese hiragana \"けんとうします\" and below it bold Korean \"켄토-시마스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 검토할게요 → 속: 이번엔 어려워요\", with the part after the arrow slightly larger. Below the cards, small white Korean text: \"정답 ③! 단, 진짜 검토 중일 때도 있어요\". Bottom right corner (about a quarter of the frame): the fluffy white bunny with pink inner ears and big glossy dark eyes, staring hopefully at a smartphone with sparkly expectant eyes. Spell all Japanese exactly as given. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "토끼"
+        },
+        {
+         "no": 3,
+         "role": "본문 ②",
+         "text_on_image": "②\n行けたら行く\nいけたらいく\n이케타라 이쿠\n겉: 갈 수 있으면 갈게 → 속: 못 갈 듯\n모임에 초대했을 때\n일본에서도 '안 온다'는 농담으로 유명해요",
+         "layout": "2장과 같은 배치. 왼쪽 위에 빨간 번호 원 ②와 상황 '모임에 초대했을 때'. 카드 3장(원문/발음/속뜻), 아래에 팁. 오른쪽 아래 구석에서 토끼가 약속 장소(가로등·작은 시계탑)에서 혼자 손목시계를 봄.",
+         "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous page. Background: solid black (#111). Top left: a red circle with a white number \"②\"; next to it small light-gray Korean text \"모임에 초대했을 때\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"行けたら行く\". Card 2 (white): black hiragana \"いけたらいく\" and below it bold Korean \"이케타라 이쿠\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 갈 수 있으면 갈게 → 속: 못 갈 듯\". Below the cards, small white Korean text: \"일본에서도 '안 온다'는 농담으로 유명해요\". Bottom right corner (about a quarter of the frame): the fluffy white bunny standing alone at a meeting spot under a street lamp, checking a wristwatch with a slightly lonely, waiting face, a few falling leaves. Spell all Japanese exactly as given. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "토끼"
+        },
+        {
+         "no": 4,
+         "role": "본문 ③",
+         "text_on_image": "③\nちょっと…\nちょっと\n촛토…\n겉: 좀… → 속: 어려워요\n부탁을 거절하기 곤란할 때\n말끝을 흐리는 것 자체가 거절 신호예요",
+         "layout": "같은 배치. 빨간 번호 원 ③과 상황 '부탁을 거절하기 곤란할 때'. 원문 카드의 'ちょっと…'에서 말줄임표 '…'만 빨간색으로 크게 강조. 아래 팁. 오른쪽 아래 구석에서 거북이가 곤란한 미소로 손바닥을 살짝 들어 보임.",
+         "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"③\"; next to it small light-gray Korean text \"부탁을 거절하기 곤란할 때\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"ちょっと…\" where the ellipsis \"…\" is drawn extra large in red (#E53935) for emphasis. Card 2 (white): black hiragana \"ちょっと\" and below it bold Korean \"촛토…\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 좀… → 속: 어려워요\". Below the cards, small white Korean text: \"말끝을 흐리는 것 자체가 거절 신호예요\". Bottom right corner (about a quarter of the frame): the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, awkward polite smile, gently raising one open palm in a soft 'well...' gesture, a small sweat drop. Spell all Japanese exactly as given. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "거북이"
+        },
+        {
+         "no": 5,
+         "role": "본문 ④",
+         "text_on_image": "④\n結構です\nけっこうです\n켁코-데스\n겉: 충분해요 → 속: 됐어요, 사양할게요\n무언가를 권유받았을 때\n같은 말, 반대 뜻\n結構です = 사양\nそれで結構です\n소레데 켁코-데스\n= 그걸로 좋아요(OK)",
+         "layout": "같은 배치를 조금 압축해 위쪽 60%에 번호 원 ④, 상황, 카드 3장. 그 아래 흰 작은 제목 '같은 말, 반대 뜻'. 맨 아래에 작은 카드 2장을 좌우로 나란히. 왼쪽 카드: 토끼가 내민 간식을 거북이가 손을 저으며 정중히 사양 + '結構です = 사양'. 오른쪽 카드: 거북이가 서류를 보며 고개를 끄덕임 + 'それで結構です / 소레데 켁코-데스 / = 그걸로 좋아요(OK)'. 이 장은 구석 캐릭터 대신 아래 카드 2장 안에 캐릭터를 넣음.",
+         "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page. Background: solid black (#111). Upper 60%: top left a red circle with a white number \"④\" and next to it small light-gray Korean text \"무언가를 권유받았을 때\"; then three slightly compact rounded cards stacked vertically. Card 1 (white): large bold black Japanese \"結構です\". Card 2 (white): black hiragana \"けっこうです\" and bold Korean \"켁코-데스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 충분해요 → 속: 됐어요, 사양할게요\". Below that, a small bold white Korean heading \"같은 말, 반대 뜻\". Bottom area: two small rounded cream cards side by side. Left card: a tiny scene of the fluffy white bunny offering a cookie and the bright green glossy turtle with orange-brown shell politely waving one hand to decline; caption in black \"結構です = 사양\". Right card: a tiny scene of the turtle looking at a document and nodding with a smile; caption in black on three short lines \"それで結構です\", \"소레데 켁코-데스\", \"= 그걸로 좋아요(OK)\". Spell all Japanese exactly as given. All text crisp and legible, no other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "거북이+토끼"
+        },
+        {
+         "no": 6,
+         "role": "본문 ⑤",
+         "text_on_image": "⑤\nまた今度\nまたこんど\n마타 콘도\n겉: 다음에 → 속: 날짜는 아직 미정",
+         "layout": "같은 배치. 빨간 번호 원 ⑤ (시안에 상황 문구가 없어 상황 줄은 비움). 카드 3장. 오른쪽 아래 구석에서 토끼가 벽 달력 앞에서 '다음에'가 언제인지 찾으며 페이지를 넘김(달력 칸은 비어 있고 물음표).",
+         "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"⑤\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"また今度\". Card 2 (white): black hiragana \"またこんど\" and below it bold Korean \"마타 콘도\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 다음에 → 속: 날짜는 아직 미정\". Bottom right corner (about a quarter of the frame): the fluffy white bunny with pink inner ears flipping through pages of a wall calendar with blank date squares, puzzled face, a small question mark above its head. Do not write any numbers or words on the calendar. Spell all Japanese exactly as given. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "토끼"
+        },
+        {
+         "no": 7,
+         "role": "본문 ⑥",
+         "text_on_image": "⑥\n大丈夫です\nだいじょうぶです\n다이죠-부데스\n겉: 괜찮아요 → 속: 필요 없어요\n'봉투 드릴까요?'에 대한 답",
+         "layout": "같은 배치. 빨간 번호 원 ⑥. 카드 3장 아래에 흰 작은 글씨로 \"'봉투 드릴까요?'에 대한 답\". 오른쪽 아래 구석에서 거북이가 편의점 계산대 앞에서 비닐봉투를 손짓으로 거절, 다른 손엔 스마트폰.",
+         "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"⑥\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"大丈夫です\". Card 2 (white): black hiragana \"だいじょうぶです\" and below it bold Korean \"다이죠-부데스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 괜찮아요 → 속: 필요 없어요\". Below the cards, small white Korean text: \"'봉투 드릴까요?'에 대한 답\". Bottom right corner (about a quarter of the frame): the bright green glossy round turtle with tiny black dot eyes and orange-brown shell at a cozy convenience store counter, holding a smartphone in one hand and politely waving off a plastic bag with the other, relaxed smile. No store signs or text in the scene. Spell all Japanese exactly as given. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "거북이"
+        },
+        {
+         "no": 8,
+         "role": "마무리",
+         "text_on_image": "속뜻은 말끝과 표정에!\n상황에 따라 진짜 수락일 수도 있고요.\n토끼: 그럼 내일도 같이 공부할 거지?\n거북이: 検討します. …농담. 매일 와.\n일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기",
+         "layout": "검정 배경. 맨 위에 빨간 굵은 제목 '속뜻은 말끝과 표정에!'와 그 아래 흰 작은 글씨 한 줄. 가운데에 왼쪽 토끼(눈을 가늘게 뜨고 의심) 말풍선, 오른쪽 거북이(웃으며 책을 펼쳐 보임) 말풍선. 하단에 흰 테두리 띠 안에 공유·저장 문구.",
+         "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean outlines, soft cel shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel closing page. Background: solid black with a subtle thin dark-gray grid pattern. Top center: bold rounded Korean headline in red (#E53935) with a white outline: \"속뜻은 말끝과 표정에!\"; below it one line of smaller white Korean text: \"상황에 따라 진짜 수락일 수도 있고요.\" Middle: on the left, the fluffy white bunny with pink inner ears squinting suspiciously at the turtle, with a white speech bubble containing black Korean text \"그럼 내일도 같이 공부할 거지?\". On the right, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, grinning warmly and holding an open book toward the bunny, with a white speech bubble containing two lines: \"検討します.\" then \"…농담. 매일 와.\" (Japanese spelled exactly). Bottom: a white-outlined rounded banner with white Korean text \"일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기\" and small bookmark and paper-plane icons drawn in the same webtoon style. Do not write the labels '토끼:' or '거북이:' in the image; the speech bubbles point to each character. No other text, no logos.",
+         "aspect_ratio": "4:5",
+         "cast": "거북이+토끼"
+        }
+       ],
+       "check": "① 시안 items에는 표현이 4개(①~④)뿐이고, ⑤また今度·⑥大丈夫です는 기획안에만 있습니다. 6~7장을 넣을지 확정해 주세요(6장은 시안에 상황·팁 문구가 없어 비워 둠). ② 표지 보기 ③은 시안 문구 '기대 말기'로 넣었습니다(기획안은 '기대하지 않는 게 좋다'). 마무리 제목도 시안 closing을 따랐으니 원하는 쪽으로 고르세요. ③ 생성 후 일본어 철자(検討します·行けたら行く·結構です·それで結構です·大丈夫です)와 히라가나·장음 표기(켄토-시마스 등)가 한 글자도 틀리지 않았는지 확대해서 확인해 주세요. ④ 거북이에 머리띠가 생기지 않았는지, 토끼만 3D처럼 튀지 않고 웹툰풍으로 통일됐는지, 계정명·로고를 넣을지 여부도 확인해 주세요.",
+       "made_at": "2026-12-10 08:38"
+      }
      },
      {
       "n": 2,
