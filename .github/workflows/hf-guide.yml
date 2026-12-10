@@ -1,0 +1,32 @@
+name: 힉스필드 요청서 (만들기·고친 것 저장, 그림은 안 그림)
+run-name: 힉스필드 요청서 ${{ inputs.mode }} ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} ${{ inputs.key }}
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "대시보드 작업 번호", required: false, default: ""}
+      mode: {description: "guide = 새로 만들기 / guide-save = 고친 것 저장", required: true, default: "guide"}
+      date: {description: "날짜", required: true}
+      slot: {description: "슬롯", required: true}
+      stem: {description: "시안 (c1 …)", required: true}
+      data: {description: "고친 요청서 (base64 JSON, 저장할 때만)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: "edit-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.stem }}", cancel-in-progress: false}
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GUIDE: ${{ inputs.data }}
+          MODE: ${{ inputs.mode }}
+          D: ${{ inputs.date }}
+          S: ${{ inputs.slot }}
+          C: ${{ inputs.stem }}
+        run: python ref_flow.py "$MODE" "$D" "$S" "$C"
+      - env: {M: "힉스필드 요청서 ${{ inputs.mode }}: ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }}"}
+        run: bash save.sh "$M" posts
