@@ -1,0 +1,466 @@
+{
+  "hook": "うるせぇ, 원래는 うるさい였다고?",
+  "cover_title": "うるせぇ, 원래는\nうるさい였다고?",
+  "cover_sub": "애니 양아치 말투 15, 듣기만 하고 말은 원래대로",
+  "items": [
+    {
+      "situation": "끝소리 い가 ぇ로 늘어질 때",
+      "expression": "知らねぇよ・うるせぇ・すげぇ",
+      "reading": "しらねぇよ・うるせぇ・すげぇ",
+      "pron_ko": "시라네-요 · 우루세- · 스게-",
+      "meaning": "몰라 · 시끄러워 · 쩐다(대박)",
+      "note": "うざい→うぜぇ·ダサい→ダセぇ·くさい→くせぇ도 같아요"
+    },
+    {
+      "situation": "る가 ん으로 뭉개질 때",
+      "expression": "ざけんな・やんのか・文句あんのか",
+      "reading": "ざけんな・やんのか・もんくあんのか",
+      "pron_ko": "자켄나 · 얀노카 · 몬쿠 안노카",
+      "meaning": "장난하냐 · 해보자는 거냐 · 불만 있냐",
+      "note": "ふざけるな·やるのか·あるのか의 る가 ん으로"
+    },
+    {
+      "situation": "ている까지 줄어들 때",
+      "expression": "調子乗んなよ・何見てんだよ・何してんだよ",
+      "reading": "ちょうしのんなよ・なにみてんだよ・なにしてんだよ",
+      "pron_ko": "쵸-시 논나요 · 나니 미텐다요 · 나니 시텐다요",
+      "meaning": "까불지 마 · 뭘 봐 · 뭐 하냐",
+      "note": "見ている→見てる→見てん, 줄임이 두 번 겹쳐요"
+    },
+    {
+      "situation": "양아치 세계 단어",
+      "expression": "タイマン・パシリ・ガン飛ばす",
+      "reading": "たいまん・ぱしり・がんとばす",
+      "pron_ko": "타이만 · 파시리 · 간 토바스",
+      "meaning": "1대1 맞짱 · 셔틀 · 째려보다",
+      "note": "パシリ=使い走り 줄임, ガン=눈(眼)의 속어"
+    }
+  ],
+  "closing": "いてぇ·たけぇ·やべぇ, 원래 말은? 댓글로 맞혀요",
+  "ig_caption": "うるせぇ, 원래는 うるさい였다고?\n애니에서 양아치 캐릭터 대사만 유독 안 들렸다면, 소리 규칙 세 가지만 알면 돼요 😎\n\n① い→ぇ: うるさい→うるせぇ, 知らない→知らねぇ\n② る→ん: やるのか→やんのか\n③ ている→てる→てん: 見ている→見てんだ\n\n어휘 정리\nタイマン(たいまん) 1대1 맞짱\nパシリ(使い走り) 셔틀, 심부름꾼\nガン飛ばす(がんとばす) 째려보다\n\n친구 사이에서도 무례하게 들리는 말이라 듣기용으로만 챙기고, 말할 땐 うるさい·知らない처럼 원래대로 써요 🙏\n마지막 장 퀴즈 정답은 댓글로! 저장해 두면 다음 애니 볼 때 귀가 확 트여요.\n매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 스티디365를 만나보세요.\n듣기 추천 레벨: JLPT N3 이상",
+  "threads_text": "애니 양아치 대사, 왜 그렇게 안 들리나 했더니 규칙이 있더라고요.\nうるさい→うるせぇ, やるのか→やんのか, 見ている→見てんだ.\n끝소리 い는 ぇ로, る는 ん으로, ている는 てる로 줄면 끝이에요.\n다만 친구끼리도 거칠게 들리니까 듣기용으로만요!\n그럼 퀴즈 하나: いてぇ·たけぇ·やべぇ의 원래 말, 몇 개 맞힐 수 있어요?",
+  "pattern_id": "mistake-warning",
+  "reference_note": "자극적 주제 표지 후 번호별 카드 3개를 장마다 반복하는 양아치 말투 캐러셀이 계정 평균 69.9배를 기록해, 같은 소재·장 구조에 '소리 규칙'과 '실제로는 원래 말로' 경고를 얹었습니다.",
+  "ref_id": "18144949858432273",
+  "ref_borrowed": "검정 격자 배경 표지의 큰 테두리 제목과 본문 장마다 번호 원+카드 3개(원문·한글 발음·뜻)를 반복하는 구성을 그대로 따랐습니다.",
+  "ref_changed": "표현 나열 대신 번호를 소리 규칙(い→ぇ, る→ん, ている→てん)으로 묶고 거북이·토끼가 원래 말로 정정하는 장치를 넣었으며, 스키마상 본문 4장이라 기획안 ④(형용사 ぇ)는 ①에 합쳐 note·캡션으로 옮기고 정리·퀴즈는 마무리 장에 담았습니다.",
+  "ref": {
+    "id": "18144949858432273",
+    "username": "yuhadayo_japanese",
+    "group": "일본어",
+    "format": "carousel",
+    "like_count": 25289,
+    "x_median": 69.9,
+    "permalink": "https://www.instagram.com/p/DRO2Et-kuOL/",
+    "production": "텍스트·모션그래픽",
+    "people": "없음",
+    "layout": "표지는 검정 격자 배경에 흰 테두리 빨간 큰 제목과 양아치 일러스트, 본문은 검정 배경 위 번호 원과 흰·연분홍 카드 3개에 일본어·한글 발음·뜻.",
+    "structure": "자극적 주제 표지 → 번호별 표현 카드 3개씩 반복",
+    "duration": null
+  },
+  "language": "일본어",
+  "theme": "일드 속 생활 표현",
+  "format": "carousel",
+  "hashtags": [
+    "#jlpt",
+    "#일본어공부",
+    "#일본어",
+    "#일본어회화",
+    "#일본어표현",
+    "#일본어단어",
+    "#일본어독학",
+    "#일본어능력시험",
+    "#애니일본어",
+    "#일본어반말",
+    "#스티디365"
+  ],
+  "expression": "うるせぇ, 원래는\nうるさい였다고?",
+  "meaning": "애니 양아치 말투 15, 듣기만 하고 말은 원래대로",
+  "plan": {
+    "pick": {
+      "title": "애니 양아치 말투, 소리 규칙으로 외우기",
+      "one_line": "애니 속 일본 양아치 말투 15개를 원문·발음·뜻 카드와 '왜 이렇게 들리는지' 소리 규칙으로 알려 주는 캐러셀",
+      "why_edu": "거친 말투를 통째로 외우게 하지 않고 소리가 바뀌는 규칙 3가지로 묶어서, 애니 대사를 들으면 원래 단어가 역으로 떠오르는 듣기 실력이 남습니다.",
+      "topic": "일본 양아치(ヤンキー) 말투: うるせぇ(시끄러워), 知らねぇよ(몰라), すげぇ(쩐다), ざけんな(장난하냐), やんのか(해보자는 거냐), 文句あんのか(불만 있냐), 調子乗んなよ(까불지 마), 何見てんだよ(뭘 봐), 何してんだよ(뭐 하냐), うぜぇ(짜증 나), ダセぇ(촌스러워), くせぇ(냄새나), タイマン(1대1 맞짱), パシリ(셔틀), ガン飛ばす(째려보다)",
+      "hook": "うるせぇ, 원래는 うるさい였다고?",
+      "slides": [
+        {
+          "no": 1,
+          "text": "うるせぇ, 원래는 うるさい였다고? 애니 양아치 말투 15 | 듣기만 하세요. 말은 원래대로.",
+          "visual": "검정 격자 배경에 흰 테두리 초록 큰 제목, 선글라스 낀 거북이가 팔짱 끼고 'うるせぇ' 말풍선을 띄우고, 옆에서 토끼가 'うるさい?' 하고 고개를 갸웃한다."
+        },
+        {
+          "no": 2,
+          "text": "① 끝소리 'い'가 'ぇ(에-)'로 늘어진다 | うるせぇ 우루세- '시끄러워'(うるさい) | 知らねぇよ 시라네-요 '몰라'(知らない) | すげぇ 스게- '쩐다, 대박'(すごい)",
+          "visual": "검정 배경에 번호 원 1과 흰색·연두색 카드 3장, 카드 아래 원래 말을 회색 작은 글씨로 넣고, 구석에서 거북이가 'すげぇ'라고 하자 토끼가 'すごい'로 받아쳐 거북이가 머쓱해한다."
+        },
+        {
+          "no": 3,
+          "text": "② 'る'가 'ん'으로 뭉개진다 | ざけんな 자켄나 '장난하냐'(ふざけるな) | やんのか 얀노카 '해보자는 거냐'(やるのか) | 文句あんのか 몬쿠 안노카 '불만 있냐'(文句あるのか)",
+          "visual": "번호 원 2와 카드 3장, 각 카드 위에 'る→ん' 화살표 스티커를 붙이고, 거북이가 'やんのか'라고 하자 토끼가 'やるの?'라고 되물어 거북이가 땀을 흘린다."
+        },
+        {
+          "no": 4,
+          "text": "③ 'る→ん'에 'ている→てる'까지 겹친다 | 調子乗んなよ 쵸-시 논나요 '까불지 마'(乗るな) | 何見てんだよ 나니 미텐다요 '뭘 봐'(見ている→見てる→見てん) | 何してんだよ 나니 시텐다요 '뭐 하냐'(している→してる→してん)",
+          "visual": "번호 원 3과 카드 3장, 두·세 번째 카드에 'ている→てる→てん' 세 칸 화살표를 작게 넣고, 거북이가 째려보자 토끼가 '何見ているの?'라고 또박또박 받아친다."
+        },
+        {
+          "no": 5,
+          "text": "④ 형용사도 끝을 'ぇ'로 꺾는다 | うぜぇ 우제- '짜증 나'(うざい) | ダセぇ 다세- '촌스러워'(ダサい) | くせぇ 쿠세- '냄새나'(くさい)",
+          "visual": "번호 원 4와 카드 3장, 'うざい→うぜぇ'처럼 바뀌는 글자만 빨간색으로 강조하고, 거북이가 'くせぇ'라며 코를 막자 토끼가 'くさい'라고 정정한다."
+        },
+        {
+          "no": 6,
+          "text": "⑤ 양아치 세계 단어 | タイマン 타이만 '1대1 맞짱' | パシリ 파시리 '셔틀, 심부름꾼'(使い走り의 줄임) | ガン飛ばす 간 토바스 '째려보다'(ガン=눈)",
+          "visual": "번호 원 5와 카드 3장, 맨 끝 카드 옆에서 거북이가 선글라스를 살짝 내리며 째려보는 시늉을 하고 토끼는 웃음을 참는다."
+        },
+        {
+          "no": 7,
+          "text": "정리: ない→ねぇ / さい→せぇ / ごい→げぇ / るな·るの→んな·んの / ている→てる | 퀴즈: 원래 말은? ① いてぇ ② たけぇ ③ やべぇ (정답: いたい·たかい·やばい) | 실생활에선 원래 말로!",
+          "visual": "같은 카드 레이아웃에 정리표 카드와 퀴즈 카드를 놓고, 거북이가 선글라스를 벗고 미소 짓고 토끼가 '저장 완료' 표지판을 들고 있다."
+        }
+      ],
+      "lesson": "일본어 반말이 거칠어질 때 생기는 소리 변화 세 가지: ① 끝소리 'い'가 'ぇ(에-)'로 늘어짐(知らない→知らねぇ, うるさい→うるせぇ, すごい→すげぇ, くさい→くせぇ), ② 'る'가 'ん'으로 뭉개짐(やるのか→やんのか, ふざけるな→ふざけんな→ざけんな, 乗るな→乗んな), ③ 'ている'가 'てる'로 줄고 거기에 ②가 겹침(見ているんだ→見てるんだ→見てんだ). 'ガン'은 '눈(眼)'을 뜻하는 속어, 'パシリ'는 使い走り(심부름꾼)의 줄임말. 모두 친구 사이에서도 실례가 되는 말이라 듣고 이해하는 용도로만 쓰고, 실제 대화에서는 うるさい·知らない처럼 원래 형태를 씁니다.",
+      "cast": "거북이+토끼",
+      "by": "기획자 A",
+      "review": {
+        "id": 0,
+        "edu": 5,
+        "fun": 4,
+        "fresh": 4,
+        "clear": 4,
+        "verdict": "수정 후 통과",
+        "comment": "레퍼런스의 번호+카드 3장 구조를 지키면서 소리 규칙별로 묶어, 단순한 말투 모음이 아니라 듣기 공부가 되는 안이에요. 셋 중 교육 가치가 가장 높습니다. 다만 규칙 묶음이 몇 군데 안 맞아서, 지금 상태로는 공식을 배우려는 사람에게 혼란을 줄 수 있어요.",
+        "fix": "① 2번 장 제목은 'い→ぇ'인데 ざけんな는 る→ん 축약이니 3번 장으로 옮기고, 2번 장에는 すげぇ(すごい)처럼 규칙에 맞는 예를 넣어 주세요. ② 4번 장 '형용사도 ぇ로' 묶음에 있는 調子乗んなよ(乗るな→乗んな)는 형용사가 아니니 3번 장 'る→ん' 그룹으로 옮기고, 4번 장에는 くせぇ(くさい)나 いてぇ(いたい) 같은 형용사를 채워 주세요. ③ 何見てんだよ는 ている→てる 축약도 함께 들어가 있으니 카드에 짧게 표시하고, 6번 장 정리표에도 'ている→てる'를 한 줄 추가해 주세요. ④ 표지 훅의 '나이→네-'는 영어 표기(ai→ee)와 맞춰 한 가지로 통일해 주세요.",
+        "total": 22
+      },
+      "log": [
+        {
+          "who": "기획자 A",
+          "say": "애니 속 일본 양아치 말투 12개를 원문·발음·뜻 카드와 '왜 이렇게 들리는지' 발음 규칙으로 알려 주는 캐러셀"
+        },
+        {
+          "who": "검수자",
+          "say": "[22점] 레퍼런스의 번호+카드 3장 구조를 지키면서 소리 규칙별로 묶어, 단순한 말투 모음이 아니라 듣기 공부가 되는 안이에요. 셋 중 교육 가치가 가장 높습니다. 다만 규칙 묶음이 몇 군데 안 맞아서, 지금 상태로는 공식을 배우려는 사람에게 혼란을 줄 수 있어요. → ① 2번 장 제목은 'い→ぇ'인데 ざけんな는 る→ん 축약이니 3번 장으로 옮기고, 2번 장에는 すげぇ(すごい)처럼 규칙에 맞는 예를 넣어 주세요. ② 4번 장 '형용사도 ぇ로' 묶음에 있는 調子乗んなよ(乗るな→乗んな)는 형용사가 아니니 3번 장 'る→ん' 그룹으로 옮기고, 4번 장에는 くせぇ(くさい)나 いてぇ(いたい) 같은 형용사를 채워 주세요. ③ 何見てんだよ는 ている→てる 축약도 함께 들어가 있으니 카드에 짧게 표시하고, 6번 장 정리표에도 'ている→てる'를 한 줄 추가해 주세요. ④ 표지 훅의 '나이→네-'는 영어 표기(ai→ee)와 맞춰 한 가지로 통일해 주세요."
+        },
+        {
+          "who": "기획자 B",
+          "say": "첫 장 훅을 실제 애니에서 많이 들은 대사 한 줄로 바꿔 'うるせぇ! 이거 원래 うるさい였다고?'처럼 반전으로 열고, 마지막 장에는 '애니 볼 때 친구 옆에서 아는 척하기용' 퀴즈 3문제(すげぇ·いてぇ·くせぇ 원형 맞히기)를 넣어 저장·공유 이유를 만들어 주세요."
+        },
+        {
+          "who": "기획자 C",
+          "say": "선글라스 거북이가 장마다 거칠게 말하다가 토끼가 원래 말(うるさい)로 받아치면 머쓱해지는 두 컷 흐름을 깔아, 6번 장에서 선글라스를 벗는 장면이 '실생활에선 원래 말로'라는 메시지로 자연스럽게 이어지게 해 주세요. 표지 문구도 '따라 하면 큰일 나요' 대신 '듣기만 하세요. 말은 원래대로.'처럼 짧고 담백하게 다듬으면 좋겠어요."
+        },
+        {
+          "who": "기획자 A",
+          "say": "검수 의견 4개를 모두 반영해 규칙별로 표현을 다시 묶고(ざけんな·調子乗んなよ를 る→ん 쪽으로, すげぇ·くせぇ 추가, 何見てんだよ에 ている→てる 표시와 정리표 추가), 표지 훅은 B 의견대로 'うるせぇ, 원래는 うるさい였다고?'로 바꿔 표기 문제를 해결했고, C의 두 컷 흐름과 표지 문구도 받았습니다. 다만 B의 퀴즈는 본문에 이미 나온 단어를 맞히면 규칙을 써먹을 기회가 없어서, 새 단어(いてぇ·たけぇ·やべぇ)로 바꿨고, 표현을 빼지 않으려고 카드 장을 하나 늘려 7장으로 만들었습니다."
+        }
+      ]
+    },
+    "alts": [
+      {
+        "title": "애니 속 양아치 말투 해석본",
+        "one_line": "일본 애니에서 들어본 양아치 말투 9개를 원문·발음·뜻 카드로 풀고, 말투가 거칠어지는 발음 공식까지 알려주는 일본어 캐러셀",
+        "why_edu": "귀에 익은 애니 대사라 호기심으로 들어왔다가 '아이→에-' 발음 변화라는 실제 구어체 규칙까지 챙겨 가게 되어 저장 가치가 높습니다.",
+        "topic": "일본 양아치(ヤンキー) 말투: 何見てんだよ(뭘 봐), 喧嘩売ってんのか(시비 거냐), ツラ貸せや(따라 나와), 上等だ(해보자는 거지), 調子乗んなよ(까불지 마), かかってこいや(덤벼 봐), ダセェ(쪽팔리게), 夜露死苦(잘 부탁한다), タイマン(1대1 맞짱) + うるさい→うるせぇ 발음 공식",
+        "hook": "애니 속 그 말투, 해석해 드립니다 (실사용은 금지)",
+        "slides": [
+          {
+            "no": 1,
+            "text": "애니에서 들어본 일본 양아치 말투 9\n(따라 하지는 마세요)",
+            "visual": "검정 격자 배경에 흰 테두리 초록 큰 제목, 리젠트 머리에 가죽 재킷을 입은 토끼가 껌을 씹으며 째려보고, 옆에서 거북이가 '해석 중' 팻말을 들고 담담하게 서 있다."
+          },
+          {
+            "no": 2,
+            "text": "① 何見てんだよ | 나니 미텐다요 | 뭘 봐?\n② 喧嘩売ってんのか | 켄카 웃텐노카 | 지금 시비 거냐?\n③ ツラ貸せや | 츠라 카세야 | 따라 나와 (직역: 낯짝 좀 빌려라)",
+            "visual": "검정 배경에 번호 원과 흰·연두 카드 3장이 세로로 놓이고, 카드 옆 구석에서 토끼가 고개를 삐딱하게 들이밀고 있다."
+          },
+          {
+            "no": 3,
+            "text": "④ 上等だ | 죠-토-다 | 그래, 해보자는 거지\n⑤ 調子乗んなよ | 쵸-시 논나요 | 까불지 마\n⑥ かかってこいや | 카캇테 코이야 | 덤벼 봐",
+            "visual": "같은 카드 3장 구성에, 토끼가 소매를 걷어붙이자 거북이가 등껍질 속으로 슬쩍 들어가는 모습이 한쪽에 작게 들어간다."
+          },
+          {
+            "no": 4,
+            "text": "⑦ ダセェ | 다세- | 촌스럽네, 쪽팔리게\n⑧ 夜露死苦 | 요로시쿠 | 잘 부탁한다 (한자로 멋 부린 よろしく)\n⑨ タイマン | 타이만 | 1대1 맞짱",
+            "visual": "같은 카드 3장 구성에, 토끼가 등에 '夜露死苦'라고 수놓인 특공복을 입고 뒤돌아 포즈를 잡고 있다."
+          },
+          {
+            "no": 5,
+            "text": "말투가 거칠어지는 공식\n'아이' 소리 → '에-'\nうるさい 우루사이 → うるせぇ 우루세-\nすごい 스고이 → すげぇ 스게-\n知らない 시라나이 → 知らねぇ 시라네-",
+            "visual": "검정 배경 가운데 화살표 도식이 있고, 거북이가 칠판 앞에서 지시봉으로 '아이→에-'를 짚으며 설명한다."
+          },
+          {
+            "no": 6,
+            "text": "알아듣는 건 OK, 쓰는 건 애니 속에서만.\n현실에선 이거 하나면 충분해요.\nよろしくお願いします 요로시쿠 오네가이시마스",
+            "visual": "재킷을 벗고 단정해진 토끼와 거북이가 나란히 고개 숙여 인사하고, 아래에 '저장해 두고 애니 볼 때 꺼내 보기' 문구가 작게 들어간다."
+          }
+        ],
+        "lesson": "양아치 말투 9개의 원문·발음·뜻과, 구어체에서 '-아이/-오이' 소리가 '-에-'로 바뀌는 규칙(うるさい→うるせぇ, すごい→すげぇ, ない→ねぇ). 夜露死苦처럼 같은 발음에 센 한자를 덮어쓰는 '아테지(当て字)' 문화도 함께. 모두 무례한 표현이라 듣기용으로만 익히고, 실제로는 정중형(よろしくお願いします)을 쓴다는 점까지 정리.",
+        "cast": "거북이+토끼",
+        "by": "기획자 C",
+        "review": {
+          "id": 2,
+          "edu": 4,
+          "fun": 4,
+          "fresh": 3,
+          "clear": 5,
+          "verdict": "수정 후 통과",
+          "comment": "카드 반복 구조가 레퍼런스와 가장 닮아 3초 만에 읽히고, 마지막 장을 よろしくお願いします로 정중하게 마무리한 점이 교육 브랜드답게 깔끔해요. 다만 규칙이 하나뿐이고 예시 표기와 뜻풀이가 조금 거칩니다.",
+          "fix": "① 5번 장 공식 '아이→에-'에 すごい(오이)가 들어가 있으니 제목을 '-아이·-오이 → -에-'로 고쳐 주세요. ② ダセェ 뜻은 '쪽팔리게'보다 '구려, 촌스러워'가 정확합니다. ③ 何見てんだよ·調子乗んなよ 카드에 'ている→てる', 'るな→んな' 축약을 회색 작은 글씨로 덧붙여 공식을 하나 더 보강해 주세요.",
+          "total": 20
+        }
+      },
+      {
+        "title": "애니 속 양키 말투 해석집",
+        "one_line": "애니 소년만화에서 들리는 일본 양키(양아치) 말투 9개를 원문·발음·뜻 카드로 풀어 주는 저장용 캐러셀",
+        "why_edu": "애니에서 귀로만 듣던 거친 대사를 실제 단어 뜻과 축약 공식(ない→ねえ)까지 풀어 줘서, 재미로 들어와도 일본어 구어체 변형 규칙을 배우고 나갈 수 있다.",
+        "topic": "일본 양키 말투: ガン飛ばしてんじゃねえよ(뭘 째려봐), 喧嘩売ってんのか(시비 거냐), ツラ貸せや(잠깐 따라 나와), ダチ(친구), パシリ(심부름꾼), タイマン(1대1 맞짱), 上等じゃねえか(좋다, 해보자 이거지), 夜露死苦(요로시쿠, 잘 부탁한다), 調子乗ってんじゃねえぞ(까불지 마)",
+        "hook": "애니에서 들은 그 거친 대사, 무슨 뜻이었을까 (실사용 금지)",
+        "slides": [
+          {
+            "no": 1,
+            "text": "애니에서 들어 본 그 말투\n일본 양키 말투 해석집\n(*알아듣기용, 실사용 주의)",
+            "visual": "검정 격자 배경에 흰 테두리를 두른 굵은 형광 초록 제목이 있고, 리젠트 머리에 긴 교복 코트를 입은 토끼가 쪼그려 앉아 노려보며, 구석의 거북이는 안경을 고쳐 쓰며 해석 노트를 들고 있다."
+          },
+          {
+            "no": 2,
+            "text": "① 시비 걸 때\n1. ガン飛ばしてんじゃねえよ [간 토바시텐 쟈 네-요] 뭘 째려봐 (ガン=눈, 눈빛을 날리다)\n2. 喧嘩売ってんのか [켄카 웃텐노카] 시비 거냐? (직역: 싸움을 파는 거냐)\n3. ツラ貸せや [츠라 카세야] 잠깐 따라 나와 (직역: 얼굴 좀 빌려줘)",
+            "visual": "검정 배경에 번호 원 1·2·3과 흰·연초록 카드 3장이 세로로 놓이고, 카드마다 일본어 원문·한글 발음·뜻이 적혀 있으며 '직역' 부분만 작은 회색 글씨로 붙어 있다."
+          },
+          {
+            "no": 3,
+            "text": "② 양키 세계 단어\n4. ダチ [다치] 친구 (友達를 줄인 말)\n5. パシリ [파시리] 심부름꾼, 셔틀 (使い走り의 줄임)\n6. タイマン [타이만] 1대1 맞짱",
+            "visual": "같은 카드 레이아웃이고, 카드 옆에 양키 토끼가 거북이에게 빵 봉지를 건네받는 작은 그림이 있으며 거북이 머리 위에 '나 파시리 아님'이라는 말풍선이 떠 있다."
+          },
+          {
+            "no": 4,
+            "text": "③ 허세 대사\n7. 上等じゃねえか [죠-토- 쟈 네-카] 좋다, 해보자 이거지\n8. 夜露死苦 [요로시쿠] 잘 부탁한다 (よろしく를 센 한자로 바꿔 쓴 양키식 표기)\n9. 調子乗ってんじゃねえぞ [쵸-시 놋텐 쟈 네-조] 까불지 마, 우쭐대지 마",
+            "visual": "같은 카드 레이아웃이고, 8번 카드에는 夜露死苦 네 글자를 붓글씨처럼 크게 넣고 그 아래 작게 'よろしく'를 적어 두었다."
+          },
+          {
+            "no": 5,
+            "text": "양키 말투 공식 3개만 알면 다 들린다\nない → ねえ (すごい→すげえ)\nている → てる (乗っている→乗ってる)\nのか → んのか (売るのか→売ってんのか)\n실제로는 알아듣기만 하기",
+            "visual": "검정 배경에 변환 공식 3줄이 화살표로 정리되어 있고, 아래쪽에서 교복 코트를 벗은 토끼가 거북이 옆에 얌전히 앉아 '저장해 두고 애니 볼 때 꺼내 보기'라는 문구를 가리킨다."
+          }
+        ],
+        "lesson": "구어체 축약 규칙: ない→ねえ, ている→てる, のか→んのか. 단어 유래: ガン(眼)を飛ばす=노려보다, 喧嘩を売る=시비 걸다, ツラ(面)=얼굴의 거친 말, ダチ=友達 줄임, パシリ=使い走り 줄임, 夜露死苦=よろしく의 아테지(뜻과 상관없이 소리만 빌려 쓴 한자) 표기. 모두 친한 사이에서도 무례하게 들리니 실제로는 듣기용으로만 익힐 것.",
+        "cast": "거북이+토끼",
+        "by": "기획자 B",
+        "review": {
+          "id": 1,
+          "edu": 4,
+          "fun": 4,
+          "fresh": 3,
+          "clear": 4,
+          "verdict": "탈락",
+          "comment": "직역 풀이(싸움을 판다, 얼굴을 빌려라)와 아테지 설명은 좋지만, C안과 표현 구성이 거의 같습니다(喧嘩売ってんのか·ツラ貸せや·上等·夜露死苦·タイマン·調子乗る). 게다가 공식 예시에 오류가 있고, 셔틀 장면 그림은 학교폭력을 연상시켜 브랜드에 부담이 됩니다.",
+          "fix": "다시 낸다면 다음을 고쳐 주세요. ① 'ない→ねえ'의 예시로 すごい→すげえ를 든 것은 맞지 않으니 'ai·oi→ee' 규칙으로 바꿔 주세요. ② '売るのか→売ってんのか'는 のか→んのか가 아니라 ている→てる와 の→ん이 합쳐진 것이니 예시를 바로잡아 주세요. ③ 거북이가 빵 봉지를 건네는 파시리 그림은 빼 주세요.",
+          "total": 19
+        }
+      }
+    ]
+  },
+  "hashtag_notes": [
+    {
+      "tag": "#일본어회화",
+      "size": "중간 태그",
+      "why": "잘된 글 26개, 평균의 15.4배, 좋아요 중앙값 1668",
+      "data": {
+        "posts": 26,
+        "median_likes": 1668,
+        "median_x": 15.4,
+        "top_median_likes": 792,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
+      },
+      "score": 95
+    },
+    {
+      "tag": "#일본어공부",
+      "size": "큰 태그",
+      "why": "잘된 글 87개, 평균의 3.5배, 상위 글 좋아요 중앙값 1628",
+      "data": {
+        "posts": 87,
+        "median_likes": 1125,
+        "median_x": 3.5,
+        "top_median_likes": 1628,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
+      },
+      "score": 74
+    },
+    {
+      "tag": "#일본어",
+      "size": "큰 태그",
+      "why": "잘된 글 97개로 가장 많이 쓰임, 평균의 3.2배, 상위 글 좋아요 중앙값 984",
+      "data": {
+        "posts": 97,
+        "median_likes": 980,
+        "median_x": 3.2,
+        "top_median_likes": 984,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
+      },
+      "score": 73
+    },
+    {
+      "tag": "#jlpt",
+      "size": "큰 태그",
+      "why": "상위 글 좋아요 중앙값 2955로 표에서 가장 높고, 잘된 글 88개에 붙음. N3 추천 게시물과 맞음",
+      "data": {
+        "posts": 88,
+        "median_likes": 1661,
+        "median_x": 2.5,
+        "top_median_likes": 2955,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
+      },
+      "score": 70
+    },
+    {
+      "tag": "#일본어표현",
+      "size": "중간 태그",
+      "why": "잘된 글 16개, 평균의 10.9배, 좋아요 중앙값 6245",
+      "data": {
+        "posts": 16,
+        "median_likes": 6245,
+        "median_x": 10.9,
+        "top_median_likes": null,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+      },
+      "score": 61
+    },
+    {
+      "tag": "#일본어단어",
+      "size": "중간 태그",
+      "why": "잘된 글 23개, 평균의 5.9배, 좋아요 중앙값 3515. 어휘 정리 파트와 맞음",
+      "data": {
+        "posts": 23,
+        "median_likes": 3515,
+        "median_x": 5.9,
+        "top_median_likes": null,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+      },
+      "score": 54
+    },
+    {
+      "tag": "#일본어능력시험",
+      "size": "작은 태그",
+      "why": "잘된 글 8개뿐이지만 평균의 66배, 좋아요 중앙값 2019",
+      "data": {
+        "posts": 8,
+        "median_likes": 2019,
+        "median_x": 66.0,
+        "top_median_likes": null,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+      },
+      "score": 51
+    },
+    {
+      "tag": "#일본어독학",
+      "size": "중간 태그",
+      "why": "잘된 글 10개, 평균의 8.7배, 좋아요 중앙값 960",
+      "data": {
+        "posts": 10,
+        "median_likes": 960,
+        "median_x": 8.7,
+        "top_median_likes": null,
+        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+      },
+      "score": 48
+    },
+    {
+      "tag": "#애니일본어",
+      "size": "작은 태그",
+      "why": "주제 맞춤. 애니 양아치 대사 듣기라는 핵심 주제",
+      "data": null,
+      "score": 0
+    },
+    {
+      "tag": "#일본어반말",
+      "size": "작은 태그",
+      "why": "주제 맞춤. うるせぇ·知らねぇ 같은 거친 반말 규칙을 다룸",
+      "data": null,
+      "score": 0
+    },
+    {
+      "tag": "#스티디365",
+      "size": "브랜드",
+      "why": "필수 브랜드 태그",
+      "data": null,
+      "score": 0
+    }
+  ],
+  "hashtag_summary": "일본어 학습자가 가장 많이 찾는 큰 태그 3개로 노출 범위를 넓혔습니다. 회화·표현·단어·독학 같은 중간 태그로 학습 수요를 잡고, 애니 반말이라는 틈새 태그로 상위 노출을 노리는 조합입니다. 아이돌·캐릭터·수능 태그는 주제와 맞지 않아 뺐습니다.",
+  "ref_pick": 4,
+  "ref_copied": "레퍼의 검정 격자 표지(위 가는 흰 글씨 한 줄, 흰 이중 테두리 큰 제목 두 줄 중 둘째 줄은 빨강, 오른쪽 작은 괄호 주의 문구, 아래 절반에 쪼그려 앉은 양아치 일러스트, 맨 아래 가운데 로고)를 그대로 옮겼습니다. 본문은 #161616 검정 배경 위 가운데 빨간 번호 원, 그 아래 흰색·연분홍·흰색 카드 3장을 같은 폭과 간격으로 세로로 쌓았습니다. 카드마다 왼쪽에 빨간 삼각 악마 아이콘, 굵은 일본어(후리가나), 회색 자간 넓은 한글 발음, 굵은 검정 뜻 순서이며, 장 순서도 표지 다음 번호 카드 장이 반복되는 흐름을 지켰습니다.",
+  "art_status": "그림 대기",
+  "hf_guide": {
+    "style": "따뜻한 웹툰풍 2D 일러스트입니다. 선은 깔끔하고 부드럽게, 명암은 은은하게 넣어 따뜻한 느낌을 냅니다. 사진 합성, 싸구려 클립아트, 과한 광택은 쓰지 않습니다. 레퍼런스(@yuhadayo_japanese)에서는 배치만 가져옵니다. 표지는 검정 바탕에 옅은 회색 격자 무늬를 깔고, 흰 테두리를 두른 큰 제목을 화면 상단 중앙에 놓고, 아래쪽에 캐릭터를 둡니다. 본문은 검정 단색 배경입니다. 왼쪽 위에 번호 원을 두고 그 오른쪽에 소제목을 씁니다. 그 아래로 가로로 긴 둥근 모서리 카드 3장을 세로로 쌓습니다. 카드 색은 흰색 → 연두색(#E3F4CF) → 흰색 순서입니다. 레퍼런스의 빨강 대신 포인트 색은 초록(#3DBE4A)을 쓰고, 제목도 흰 테두리를 두른 초록 글자로 합니다. 바뀌는 글자 강조에만 빨강(#E53935)을 씁니다. 카드 안 글자 순서와 위계는 다음과 같습니다. ① 일본어 표현: 가장 크게, 굵은 검정 고딕 ② 한글 발음: 중간 크기, 진회색 ③ 뜻: 작은 따옴표 포함, 굵은 진초록 ④ 원래 말: 괄호 포함, 작은 회색 글씨. 글자는 모두 또렷하고 읽기 쉬운 산세리프체로 쓰고, 일본어 가나·한자와 장음 기호(ー, -, ぇ)를 정확히 표기합니다. 캐릭터는 각 장 오른쪽 아래 구석에 작게(화면의 약 20~25%) 넣어 카드를 가리지 않게 합니다. 말풍선은 흰 바탕에 검정 테두리입니다. 레퍼런스의 문구, 로고, 양아치 캐릭터, 워터마크는 넣지 않습니다. 모든 장의 비율은 4:5입니다.",
+    "characters": "거북이: 밝은 초록색에 윤기 나는 동그란 몸, 작은 검정 점 눈, 등에 주황빛 갈색 등껍질입니다. 머리띠는 절대 없습니다. 이번 편에서는 검정 선글라스를 끼고 '센 척하는 양아치' 역할을 합니다. 1장에서는 팔짱을 끼고 거들먹거리고, 2~6장에서는 거친 말투를 쓰다가 토끼에게 정정당해 머쓱해하거나 땀을 흘리고, 6장에서는 선글라스를 살짝 내리고 째려보는 시늉을 합니다. 7장에서는 선글라스를 벗고 미소 짓습니다. 스마트폰은 이번 편에서는 들지 않습니다. 토끼: 복슬복슬한 흰 토끼, 분홍 속귀, 크고 동그란 윤기 있는 검은 눈, 작은 분홍 코, 통통하고 말랑한 몸입니다. 웹툰 화풍에 맞춰 부드럽게 표현합니다. 또박또박 원래 말로 받아치는 차분하고 귀여운 '정정 담당'입니다. 1장에서는 고개를 갸웃하고, 2~5장에서는 침착하게 정정하고, 6장에서는 입을 가리고 웃음을 참고, 7장에서는 '저장 완료' 표지판을 듭니다. 두 캐릭터 모두 힉스필드에 넣는 참고 그림과 똑같은 생김새를 유지합니다.",
+    "slides": [
+      {
+        "no": 1,
+        "role": "표지",
+        "text_on_image": "うるせぇ, 원래는\nうるさい였다고?\n애니 양아치 말투 15, 듣기만 하고 말은 원래대로\nうるせぇ\nうるさい?",
+        "layout": "검정 바탕에 옅은 회색 격자 무늬를 깝니다. 상단 중앙에는 흰 테두리를 두른 초록색 굵은 제목 2줄('うるせぇ, 원래는' / 'うるさい였다고?')을 화면 폭의 85% 크기로 넣습니다. 제목 바로 아래에 흰 글씨로 부제 한 줄을 넣습니다. 하단 중앙 왼쪽에는 선글라스를 낀 거북이가 팔짱을 끼고 'うるせぇ' 말풍선을 띄웁니다. 오른쪽에는 토끼가 고개를 갸웃하며 'うるさい?' 말풍선을 띄웁니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean soft linework, gentle shading, no photo compositing, no clipart look. Instagram carousel cover, 4:5. Background: solid black with a subtle thin gray grid pattern. Top center: a huge bold title in bright green (#3DBE4A) with a thick white outline, two lines exactly: \"うるせぇ, 원래는\" (line 1) and \"うるさい였다고?\" (line 2), filling about 85% of the width. Directly below the title, smaller white bold Korean text: \"애니 양아치 말투 15, 듣기만 하고 말은 원래대로\". Lower half: on the left, the bright green glossy round turtle with tiny black dot eyes and an orange-brown shell, wearing black sunglasses, arms crossed with a cocky tough-guy pose. Above it is a white speech bubble with black outline saying \"うるせぇ\" in bold black. The turtle wears NO headband. On the right, the fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose and chubby soft body tilts its head curiously, with a speech bubble saying \"うるさい?\". Render all text sharply and spelled exactly as quoted. No other text, no logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 2,
+        "role": "본문 ① 끝소리 い→ぇ",
+        "text_on_image": "①\n끝소리 'い'가 'ぇ(에-)'로 늘어진다\nうるせぇ\n우루세-\n'시끄러워'\n(うるさい)\n知らねぇよ\n시라네-요\n'몰라'\n(知らない)\nすげぇ\n스게-\n'쩐다, 대박'\n(すごい)\nすげぇ\nすごい",
+        "layout": "검정 배경입니다. 왼쪽 위에 초록 원 안 흰 숫자 '①'을 두고, 그 오른쪽에 흰 굵은 소제목을 넣습니다. 그 아래로 가로로 긴 카드 3장(흰 / 연두 / 흰)을 세로로 쌓습니다. 각 카드는 일본어(크게) / 한글 발음 / '뜻' / (원래 말, 회색 작게) 순서로 씁니다. 오른쪽 아래 구석에서는 거북이가 'すげぇ' 말풍선을 띄우고, 토끼가 'すごい' 말풍선으로 받아치며, 거북이는 머쓱한 표정을 짓습니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean and highly readable typography, 4:5 Instagram carousel page. Background: solid black. Top left: a green (#3DBE4A) circle with a white numeral \"①\". To its right, a bold white Korean subtitle: \"끝소리 'い'가 'ぇ(에-)'로 늘어진다\". Below, three wide rounded-corner cards stacked vertically: card 1 white, card 2 light green (#E3F4CF), card 3 white. Inside each card, left-aligned, from top to bottom: a large bold black Japanese expression, then the Korean pronunciation in medium dark gray, then the meaning in bold dark green, then the original word in small gray text. Card 1: \"うるせぇ\" / \"우루세-\" / \"'시끄러워'\" / \"(うるさい)\". Card 2: \"知らねぇよ\" / \"시라네-요\" / \"'몰라'\" / \"(知らない)\". Card 3: \"すげぇ\" / \"스게-\" / \"'쩐다, 대박'\" / \"(すごい)\". Bottom right corner, small (about 20% of frame) and not covering the cards: the bright green glossy round turtle with tiny black dot eyes, an orange-brown shell and black sunglasses says \"すげぇ\" in a white speech bubble. The fluffy white bunny with pink inner ears and big glossy dark eyes calmly replies \"すごい\" in a speech bubble. The turtle looks awkward and embarrassed. The turtle wears NO headband. All text exactly as quoted, crisp and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 3,
+        "role": "본문 ② る→ん",
+        "text_on_image": "②\n'る'가 'ん'으로 뭉개진다\nる→ん\nざけんな\n자켄나\n'장난하냐'\n(ふざけるな)\nる→ん\nやんのか\n얀노카\n'해보자는 거냐'\n(やるのか)\nる→ん\n文句あんのか\n몬쿠 안노카\n'불만 있냐'\n(文句あるのか)\nやんのか\nやるの?",
+        "layout": "검정 배경입니다. 왼쪽 위에 초록 번호 원 '②'와 흰 소제목을 넣습니다. 카드 3장(흰 / 연두 / 흰)을 세로로 쌓고, 각 카드 오른쪽 위 모서리에 'る→ん' 화살표 스티커(노란 바탕, 살짝 기울어짐)를 붙입니다. 오른쪽 아래 구석에서는 거북이가 'やんのか' 말풍선을 띄우고, 토끼가 'やるの?'라고 되묻자 거북이가 땀을 흘립니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean readable typography, 4:5 Instagram carousel page. Background: solid black. Top left: a green (#3DBE4A) circle with a white numeral \"②\". To its right, a bold white Korean subtitle: \"'る'가 'ん'으로 뭉개진다\". Below, three wide rounded cards stacked vertically (white, light green #E3F4CF, white). Each card has a small tilted yellow sticker on its top-right corner reading \"る→ん\". Inside each card from top to bottom: a large bold black Japanese expression, the Korean pronunciation in medium dark gray, the meaning in bold dark green, and the original form in small gray text. Card 1: \"ざけんな\" / \"자켄나\" / \"'장난하냐'\" / \"(ふざけるな)\". Card 2: \"やんのか\" / \"얀노카\" / \"'해보자는 거냐'\" / \"(やるのか)\". Card 3: \"文句あんのか\" / \"몬쿠 안노카\" / \"'불만 있냐'\" / \"(文句あるのか)\". Bottom right corner, small and not covering the cards: the bright green glossy round turtle with tiny black dot eyes, an orange-brown shell and black sunglasses says \"やんのか\" in a white speech bubble. The fluffy white bunny with pink inner ears and big glossy dark eyes innocently asks back \"やるの?\". The turtle sweats nervously with a sweat drop. The turtle wears NO headband. All text exactly as quoted and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 4,
+        "role": "본문 ③ る→ん + ている→てる",
+        "text_on_image": "③\n'る→ん'에 'ている→てる'까지 겹친다\n調子乗んなよ\n쵸-시 논나요\n'까불지 마'\n(乗るな)\n何見てんだよ\n나니 미텐다요\n'뭘 봐'\n(見ている→見てる→見てん)\nている→てる→てん\n何してんだよ\n나니 시텐다요\n'뭐 하냐'\n(している→してる→してん)\nている→てる→てん\n何見ているの?",
+        "layout": "검정 배경입니다. 왼쪽 위에 초록 번호 원 '③'과 흰 소제목을 넣습니다. 카드 3장(흰 / 연두 / 흰)을 세로로 쌓습니다. 두 번째와 세 번째 카드 오른쪽에는 'ている→てる→てん' 세 칸 화살표 도식(작은 칸 3개를 화살표로 연결)을 작게 넣습니다. 오른쪽 아래 구석에서는 선글라스 거북이가 째려보고, 토끼가 '何見ているの?' 말풍선으로 또박또박 받아칩니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean readable typography, 4:5 Instagram carousel page. Background: solid black. Top left: a green (#3DBE4A) circle with a white numeral \"③\". To its right, a bold white Korean subtitle: \"'る→ん'에 'ている→てる'까지 겹친다\". Below, three wide rounded cards stacked vertically (white, light green #E3F4CF, white). Inside each card from top to bottom: a large bold black Japanese expression, the Korean pronunciation in medium dark gray, the meaning in bold dark green, and the original form in small gray text. Card 1: \"調子乗んなよ\" / \"쵸-시 논나요\" / \"'까불지 마'\" / \"(乗るな)\". Card 2: \"何見てんだよ\" / \"나니 미텐다요\" / \"'뭘 봐'\" / \"(見ている→見てる→見てん)\". Card 3: \"何してんだよ\" / \"나니 시텐다요\" / \"'뭐 하냐'\" / \"(している→してる→してん)\". On the right side of cards 2 and 3, add a small three-box arrow diagram reading \"ている→てる→てん\": three small rounded boxes connected by green arrows. Bottom right corner, small and not covering the cards: the bright green glossy round turtle with tiny black dot eyes, an orange-brown shell and black sunglasses glares with a tough look. The fluffy white bunny with pink inner ears and big glossy dark eyes replies politely and clearly in a speech bubble: \"何見ているの?\". The turtle wears NO headband. All text exactly as quoted and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 5,
+        "role": "본문 ④ 형용사 い→ぇ",
+        "text_on_image": "④\n형용사도 끝을 'ぇ'로 꺾는다\nうぜぇ\n우제-\n'짜증 나'\n(うざい→うぜぇ)\nダセぇ\n다세-\n'촌스러워'\n(ダサい→ダセぇ)\nくせぇ\n쿠세-\n'냄새나'\n(くさい→くせぇ)\nくせぇ\nくさい",
+        "layout": "검정 배경입니다. 왼쪽 위에 초록 번호 원 '④'와 흰 소제목을 넣습니다. 카드 3장(흰 / 연두 / 흰)을 세로로 쌓습니다. 각 카드의 'うざい→うぜぇ' 같은 변화 줄에서는 바뀌는 글자(ぜぇ / セぇ / せぇ)만 빨간색으로 강조합니다. 오른쪽 아래 구석에서는 거북이가 'くせぇ'라며 코를 막고, 토끼가 'くさい' 말풍선으로 정정합니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean readable typography, 4:5 Instagram carousel page. Background: solid black. Top left: a green (#3DBE4A) circle with a white numeral \"④\". To its right, a bold white Korean subtitle: \"형용사도 끝을 'ぇ'로 꺾는다\". Below, three wide rounded cards stacked vertically (white, light green #E3F4CF, white). Inside each card from top to bottom: a large bold black Japanese expression, the Korean pronunciation in medium dark gray, the meaning in bold dark green, and a change line in small gray text. Card 1: \"うぜぇ\" / \"우제-\" / \"'짜증 나'\" / \"(うざい→うぜぇ)\". Card 2: \"ダセぇ\" / \"다세-\" / \"'촌스러워'\" / \"(ダサい→ダセぇ)\". Card 3: \"くせぇ\" / \"쿠세-\" / \"'냄새나'\" / \"(くさい→くせぇ)\". In each change line, only the changed ending after the arrow is red (#E53935): \"ぜぇ\" in うぜぇ, \"セぇ\" in ダセぇ, \"せぇ\" in くせぇ. Everything else in the line stays gray. Bottom right corner, small and not covering the cards: the bright green glossy round turtle with tiny black dot eyes, an orange-brown shell and black sunglasses pinches its nose and says \"くせぇ\" in a white speech bubble. The fluffy white bunny with pink inner ears and big glossy dark eyes corrects it calmly in a speech bubble: \"くさい\". The turtle wears NO headband. All text exactly as quoted and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 6,
+        "role": "본문 ⑤ 양아치 세계 단어",
+        "text_on_image": "⑤\n양아치 세계 단어\nタイマン\n타이만\n'1대1 맞짱'\nパシリ\n파시리\n'셔틀, 심부름꾼'\n(使い走り의 줄임)\nガン飛ばす\n간 토바스\n'째려보다'\n(ガン=눈)",
+        "layout": "검정 배경입니다. 왼쪽 위에 초록 번호 원 '⑤'와 흰 소제목을 넣습니다. 카드 3장(흰 / 연두 / 흰)을 세로로 쌓고, 세 번째 카드는 오른쪽 여백을 조금 비워 둡니다. 맨 끝(세 번째) 카드 오른쪽 옆에서 거북이가 선글라스를 살짝 내리며 째려보는 시늉을 하고, 그 뒤에서 토끼가 입을 가리고 웃음을 참습니다. 말풍선은 없습니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean readable typography, 4:5 Instagram carousel page. Background: solid black. Top left: a green (#3DBE4A) circle with a white numeral \"⑤\". To its right, a bold white Korean subtitle: \"양아치 세계 단어\". Below, three wide rounded cards stacked vertically (white, light green #E3F4CF, white). Inside each card from top to bottom: a large bold black Japanese word, the Korean pronunciation in medium dark gray, the meaning in bold dark green, and an optional note in small gray text. Card 1: \"タイマン\" / \"타이만\" / \"'1대1 맞짱'\". Card 2: \"パシリ\" / \"파시리\" / \"'셔틀, 심부름꾼'\" / \"(使い走り의 줄임)\". Card 3: \"ガン飛ばす\" / \"간 토바스\" / \"'째려보다'\" / \"(ガン=눈)\". Right next to the third card, at the bottom right: the bright green glossy round turtle with tiny black dot eyes and an orange-brown shell pulls its black sunglasses slightly down its face and pretends to glare. Behind it, the fluffy white bunny with pink inner ears and big glossy dark eyes covers its mouth with a paw, trying not to laugh. No speech bubbles. The turtle wears NO headband. All text exactly as quoted and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      },
+      {
+        "no": 7,
+        "role": "마무리 (정리+퀴즈)",
+        "text_on_image": "정리\nない→ねぇ\nさい→せぇ\nごい→げぇ\nるな·るの→んな·んの\nている→てる\n퀴즈: 원래 말은?\n① いてぇ ② たけぇ ③ やべぇ\n댓글로 맞혀요\n실생활에선 원래 말로!\n저장 완료",
+        "layout": "검정 배경에 같은 카드 레이아웃을 씁니다. 위쪽 큰 흰 카드에는 '정리' 제목(초록)과 변화 규칙 5줄을 표처럼 넣고, 화살표 앞은 검정, 뒤는 빨강으로 씁니다. 가운데 연두 카드에는 퀴즈 제목, 보기 3개, '댓글로 맞혀요'를 넣습니다. 맨 아래에는 흰 테두리를 두른 초록 큰 글씨로 '실생활에선 원래 말로!'를 넣습니다. 오른쪽 아래 구석에서는 거북이가 선글라스를 벗어 손에 들고 미소 짓고, 토끼가 '저장 완료' 표지판을 듭니다. 정답은 그림에 넣지 않습니다.",
+        "prompt": "Use the character reference images. Warm webtoon-style 2D illustration, clean readable typography, 4:5 Instagram carousel final page. Background: solid black. Top: a large white rounded card with the heading \"정리\" in bold green (#3DBE4A). Below the heading, five rule rows in a neat table, each written exactly: \"ない→ねぇ\", \"さい→せぇ\", \"ごい→げぇ\", \"るな·るの→んな·んの\", \"ている→てる\". In each row, the part before the arrow is black and the part after the arrow is red (#E53935). Middle: a light green (#E3F4CF) rounded card with a bold black heading \"퀴즈: 원래 말은?\", below it one line \"① いてぇ ② たけぇ ③ やべぇ\" in large bold black, and under that a small dark green line \"댓글로 맞혀요\". Do NOT show any answers. Bottom: a big bold green line with a white outline: \"실생활에선 원래 말로!\". Bottom right corner, small and not covering the cards: the bright green glossy round turtle with tiny black dot eyes and an orange-brown shell has taken off its black sunglasses, holds them in one hand, and smiles warmly. Next to it, the fluffy white bunny with pink inner ears and big glossy dark eyes happily holds up a small wooden sign reading \"저장 완료\". The turtle wears NO headband. All text exactly as quoted and correctly spelled. No logos, no watermark.",
+        "aspect_ratio": "4:5",
+        "cast": "거북이+토끼"
+      }
+    ],
+    "check": "① 기획안의 2~6장 소제목·카드 문구를 그대로 옮겼습니다. 시안 items에 따로 없는 ④ 형용사 장(うぜぇ·ダセぇ·くせぇ)은 시안 note를 근거로 독립 장으로 넣었으니 확인 부탁드립니다. ② 7장 퀴즈 정답(いたい·たかい·やばい)은 '댓글로 맞혀요' 흐름에 맞춰 그림에서 뺐습니다. 캡션이나 고정 댓글에 넣어 주세요. ③ 시안 theme이 '일드 속 생활 표현'으로 되어 있어 내용(애니 양아치 말투)과 다릅니다. 캡션 작성 시 확인 부탁드립니다. ④ 생성 후 일본어 장음 'ぇ', 'ん', 한자(調子·文句·使い走り·飛ばす)와 빨강 강조 위치가 틀리지 않았는지 장마다 확대해서 확인하세요.",
+    "made_at": "2026-12-10 08:45"
+  }
+}
