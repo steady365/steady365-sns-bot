@@ -347,20 +347,25 @@ def attach(data: dict, day: date) -> dict:
 
 
 def request(name: str, idx: int, note: str = ""):
-    """대시보드 '만들기 요청' 버튼: 기획안에 요청 표시 + 만들기 대기열(make_queue.json)에 넣기 → 채팅에서 힉스필드로 생성."""
+    """대시보드 '진행' 버튼 (APPROVE=1): 대기열(make_queue.json)에 승인으로 넣음 → 이 컴퓨터의 Claude 예약 작업(make_art.py)이 힉스필드로 그림."""
     from datetime import datetime, timezone, timedelta
     f = OUT / name
     d = json.loads(f.read_text(encoding="utf-8"))
     pl = d["our_drafts"][idx]
     at = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
-    pl["status"], pl["requested"], pl["req_note"] = "요청됨", at, note
+    go = __import__("os").environ.get("APPROVE") == "1"
+    n = len([c for c in pl.get("scenes", []) if (c.get("prompt") or "").strip() and not c["prompt"].strip().upper().startswith("N/A")])
+    credits = round(n * (pl.get("cost") or {}).get("image", 0.75), 2)
+    pl["status"], pl["requested"], pl["req_note"] = ("진행 승인 · 곧 그려요" if go else "요청됨"), at, note
+    pl.pop("hold", None)
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     q = OUT / "make_queue.json"
     ql = json.loads(q.read_text(encoding="utf-8")) if q.exists() else []
     ql = [x for x in ql if not (x["file"] == name and x["idx"] == idx)]
-    ql.append({"file": name, "idx": idx, "title": pl["title"], "kind": pl["kind"], "at": at, "note": note, "done": False})
+    ql.append({"file": name, "idx": idx, "title": pl["title"], "kind": pl["kind"], "at": at, "note": note, "done": False,
+               "approved": go, "credits": credits, "images": n})
     q.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"만들기 요청: {pl['title']}")
+    print(f"만들기 {'진행 승인' if go else '요청'}: {pl['title']} · 그림 {n}장 · {credits}크레딧")
 
 
 if __name__ == "__main__":

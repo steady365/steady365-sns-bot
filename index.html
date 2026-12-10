@@ -266,6 +266,9 @@ details.lessons summary{cursor:pointer}
 .p1{margin:0;font-size:16px;font-weight:700;line-height:1.5}.pedu{margin:0;font-size:14px;background:light-dark(#eef6ff,#14202e);border-radius:10px;padding:8px 12px;line-height:1.55}
 .mtg summary{cursor:pointer;font-size:13.5px;font-weight:800}.mtg[open]{display:flex;flex-direction:column;gap:6px}.mt{max-width:88%;border-radius:12px;padding:7px 11px;font-size:13.5px;background:var(--panel)}.mt p{margin:2px 0 0;line-height:1.5}.mt b{font-size:12px}
 .mt.r{align-self:flex-end;background:light-dark(#f3efff,#221b3a)}.pln2{margin:-4px 0 0;font-size:12px}
+.mk{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}.mk.est{border:2px solid #7c5cff;background:light-dark(#f6f3ff,#1d1833)}
+.mk table{border-collapse:collapse;font-size:14px}.mk td{padding:3px 12px 3px 0}.mk.wait{background:light-dark(#fff7e0,#2c2410)}.mk.hold{background:light-dark(#ffecec,#331a1a)}.mk.done{background:light-dark(#eafaf0,#132a1d)}
+.pla .go.big{font-size:15px;padding:10px 18px}.mk .ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;color:inherit}.mkgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.mkgal a{position:relative;display:block}.mkgal img{width:100%;border-radius:8px;display:block}.mkgal b{position:absolute;left:6px;top:6px;background:#000a;color:#fff;font-size:11px;border-radius:6px;padding:1px 6px}
 /* 트렌드·밈 기획: 위(원본 트렌드·밈) → 아래(우리 기획안) */
 .bmrow{display:flex!important;flex-direction:column;gap:14px!important}
 .tph2{display:none!important}
@@ -904,7 +907,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.bmk ? "요청했어요! Claude에게 ‘요청한 기획안 만들어줘’라고 하시면 힉스필드 견적부터 알려 드려요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
+        j.doneMsg = j.bmk ? "진행 승인됐어요! 10분 안에 이 컴퓨터의 Claude가 그려서 기획안 카드에 붙여요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 아래에 시안이 나타났어요 (그림이 필요한 시안은 Claude에게 '그림 그려줘'라고 말해 주세요)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "완료! 고친 시안이 아래에 반영됐어요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -919,8 +922,10 @@ renderConn(); syncSets(); renderJobs(); poll();
 // ───── 오늘의 트렌드·밈 ─────
 let trend = null, tlist = [], tfile = null;
 const tget = f => fetch(BASE ? `${BASE}posts/trends/${f}` : `posts/trends/${f}?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null);
+let mkOpen = -1, HFB = null;
 async function loadTrend(f){
   tlist = (await tget("index.json")) || [];
+  HFB = await tget("hf_balance.json");
   if (tlist.length && typeof tlist[0] === "string") tlist = tlist.map(d => ({file: d + ".json", date: d, at: ""}));
   tfile = f || (tlist[0] && tlist[0].file) || null;
   trend = tfile ? await tget(tfile) : null;
@@ -974,9 +979,23 @@ function renderTrend(){
           <p><b>캡션 방향</b> ${esc(d.caption_dir)}</p><p class="note">${(d.hashtags || []).map(h => esc(h.startsWith("#") ? h : "#" + h)).join(" ")}</p>
           <p><b>쓰레드 방향</b> ${esc(d.threads_dir)}</p>
           ${(d.scenes || []).filter(c => c.prompt).map(c => `<p><b>${c.no}장 프롬프트</b> ${cpBtn(c.prompt)}</p><div class="tpt">${esc(c.prompt)}</div>`).join("")}</details>
-        <div class="pla"><button class="go" data-bmreq="${i}" ${st ? "disabled" : ""}>${st ? "🎨 만들기 요청됨" : `🎨 힉스필드로 만들기 요청${C ? ` (약 ${C.credits}크레딧)` : ""}`}</button>${cpBtn(allP, "프롬프트 전체 복사")}</div>
-        <p class="note pln2">요청하면 Claude가 힉스필드 견적을 다시 확인해 알려 드리고, ‘진행’이라고 하셔야 그려요.</p>
+        ${makeBox(d, i, st, allP)}
       </article>`; };
+    // 🎨 만들기: 견적 → 진행 → (이 컴퓨터의 Claude가 10분 안에 힉스필드로 그림) → 완성 그림이 카드에 붙음
+    const makeBox = (d, i, st, allP) => {
+      const sc = (d.scenes || []).filter(c => (c.prompt || "").trim() && !/^N\/A/i.test(c.prompt.trim()));
+      const unit = (d.cost && d.cost.image) || 0.75, cr = Math.round(sc.length * unit * 100) / 100;
+      const imgs = (d.images || []).map(m => `<a href="${esc(BASE + m.path)}" target="_blank" rel="noopener"><img src="${esc(BASE + m.path)}" alt="${m.no}장" loading="lazy"><b>${m.no}장</b></a>`).join("");
+      const gal = imgs ? `<div class="mkgal">${imgs}</div>` : "";
+      if (d.status === "완성") return `<div class="mk done"><b>✅ 완성 · ${esc((d.made_at || "").slice(5))}</b> <span class="note">${d.spent != null ? `${d.spent}크레딧 사용` : ""}${d.made_note ? " · " + esc(d.made_note) : ""}</span>${gal}<div class="pla">${cpBtn(allP, "프롬프트 전체 복사")}</div></div>`;
+      if (d.status === "멈춤") return `<div class="mk hold"><b>⏸ 못 그렸어요</b> <span>${esc(d.hold || "")}</span>${gal}<div class="pla"><button class="go" data-bmgo="${i}">다시 진행 (약 ${cr}크레딧)</button></div></div>`;
+      if (/승인|그리는 중|진행 중/.test(st)) return `<div class="mk wait"><b>⏳ ${esc(st)}</b> <span class="note">이 컴퓨터의 Claude가 10분 안에 힉스필드로 그려서 여기에 붙여요 (컴퓨터·Claude 앱이 켜져 있어야 해요)</span>${gal}</div>`;
+      if (mkOpen === i) return `<div class="mk est"><b>💰 힉스필드 견적</b>
+        <table><tr><td>그림</td><td>${sc.length}장 × ${unit}</td><td><b>${cr} 크레딧</b></td></tr>${HFB ? `<tr><td>남은 크레딧</td><td colspan="2">${HFB.credits} <span class="note">(${esc((HFB.at || "").slice(5))} 기준)</span> → 그린 뒤 약 ${Math.round((HFB.credits - cr) * 100) / 100}</td></tr>` : ""}</table>
+        <p class="note">${sc.map(c => `${c.no}장`).join(" · ")}을 그려요 (글자만 있는 장은 그림 없이 만들어요)${(d.cost || {}).video_clips ? ". 영상 클립은 비용이 커서(5초 35크레딧) 그림 완성 후 따로 요청해 주세요" : ""}. 실제로 그리기 직전에 견적을 다시 확인하고, 이보다 비싸면 그리지 않고 멈춰요.</p>
+        <div class="pla"><button class="go big" data-bmgo="${i}">✅ 진행 — ${cr}크레딧으로 그리기</button><button class="ghost" data-bmx>취소</button></div></div>`;
+      return `<div class="pla"><button class="go" data-bmest="${i}">🎨 이 기획안 만들기 (견적 보기)</button>${cpBtn(allP, "프롬프트 전체 복사")}</div>`;
+    };
     const orig = b => { const v = b.preview, u = b.url || "";
       if (!v) return `<div class="bnopost"><b>${esc(b.name)}</b> <span class="note">${esc(b.what)}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">보러 가기 ↗</a>` : ""}</div>`;
       return `<a class="op ${v.img ? "" : "noimg"}" href="${esc(u || "#")}" target="_blank" rel="noopener">
@@ -1088,8 +1107,10 @@ $("tbody").addEventListener("click", e => {
   const dy = e.target.closest("button[data-tday]"); if (dy) { loadTrend(dy.dataset.tday); return; }
   const bmb = e.target.closest("button[data-bmode]"); if (bmb) { bmode = bmb.dataset.bmode; renderTrend(); return; }
   const pg = e.target.closest("a[data-plgo]"); if (pg) { e.preventDefault(); const el = $("pl" + pg.dataset.plgo); if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
-  const bq = e.target.closest("button[data-bmreq]"); if (bq) { const i = +bq.dataset.bmreq, d = trend.our_drafts[i];
-    run("brand-make.yml", {file: tfile, idx: String(i), note: ""}, `기획안 만들기 요청: ${d.title}`, {trend: 1, bmk: tfile + ":" + i}); renderTrend(); return; }
+  const be = e.target.closest("button[data-bmest]"); if (be) { mkOpen = +be.dataset.bmest; renderTrend(); return; }
+  if (e.target.closest("button[data-bmx]")) { mkOpen = -1; renderTrend(); return; }
+  const bq = e.target.closest("button[data-bmgo]"); if (bq) { const i = +bq.dataset.bmgo, d = trend.our_drafts[i]; mkOpen = -1;
+    run("brand-make.yml", {file: tfile, idx: String(i), note: "", approve: "1"}, `기획안 만들기 진행: ${d.title}`, {trend: 1, bmk: tfile + ":" + i}); renderTrend(); return; }
   const y = e.target.closest("[data-yt]"); if (!y) return;
   const box = (y.closest(".tcard") || y.closest(".bmo") || y.parentElement).querySelector(".tmed") || y.parentElement;
   box.innerHTML = `<div class="tplay"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="영상"></iframe></div><button class="tback" data-back>✕ 닫기</button>`;
