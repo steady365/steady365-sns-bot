@@ -1,0 +1,817 @@
+{
+ "date": "2026-12-10",
+ "at": "12-10 16:24",
+ "rule": {
+  "top": 1000,
+  "min": 1000
+ },
+ "pool": 402,
+ "refs": [
+  {
+   "id": "DbD-U9WE6Cn",
+   "username": "ruby_raki",
+   "url": "https://www.threads.com/@ruby_raki/post/DbD-U9WE6Cn",
+   "text": "여러분, 안녕하세요.\n\n저는 지금 대만에서 새로운 작품의 첫 촬영을 시작했습니다.\n\n오랜만에 새로운 환경에서 촬영하다 보니 쉽지 않은 중국어 대사로 고생도 하고 있지만, 많은 분의 따뜻한 배려와 사랑 속에서 좋은 모습으로 인사드리기 위해 하루하루 최선을 다하고 있습니다.\n\n한국에 연일 많은 비가 내리면서 곳곳에서 피해가 이어지고 있다는 소식을 접했습니다. 여러분이 계신 곳은 괜찮은지, 혹시 불편이나 피해를 겪고 계신 분은 없는지 마음이 많이 쓰입니다.\n\n더 이상 큰 피해가 발생하지 않기를 바라며, 보이지 않는 곳에서 구조와 복구를 위해 애쓰고 계신 모든 분의 안전도 함께 기도하겠습니다.\n\n멀리 떨어져 있지만, 여러분과 여러분의 가정에 하나님의 보호하심과 평안이 함께하기를 기도합니다. 모두 부디 건강하고 안전하게 지내시길 바랍니다.",
+   "when": "9:06 AM · Jul 21, 2026",
+   "images": [
+    "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/753583405_18144447310517626_4454092669790148662_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=jFAGy8zE82IQ7kNvwFz-PhE&_nc_oc=AdpYLMnM6ELRC1YKtKTJVrXhUwFxz-FiFn4VqT1z2Q5_GE7fpf1CYPeQl3pRtt5xMVs&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=dhs0UAcVh5o_dkPedQ745Q&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWNryc7h1VqKk3JarAf6SE-h5V1CodBix9KdEt4QrayCQ&oe=6B203216",
+    "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/753204613_18144447334517626_8480686039797223051_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PCzVEluXr10Q7kNvwGS0JYM&_nc_oc=AdoeMlo8BbChEOI3bKJen3K22ckfy4G55yoctRKDWO3v6mLKnliyf234SP_oZa3JpMw&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=dhs0UAcVh5o_dkPedQ745Q&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXP68WLOMVw7LTcQJ9xb-QrAxZtWIcCdSC9FjZ63UnQZg&oe=6B2019F8",
+    "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/752839434_18144447325517626_1875411276751214758_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=2IOaT_-1DzEQ7kNvwFP0qda&_nc_oc=Ado1veK7UaQKvErMoXjPd1HfC3xKMJrpP05Oa9PJseS_OlYnBxR3G8fZRwEK5aozMNs&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=dhs0UAcVh5o_dkPedQ745Q&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVjrl_mlblo7O8VZGEX09SsmMo5AhOlFeSJn99jvx3sfQ&oe=6B20220A",
+    "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/753169448_18144447349517626_3646728657032945566_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=hgaux29Sdy4Q7kNvwGb4D5f&_nc_oc=AdqO4HXpSSPBDHkz0-U6qD5R0OH0jsnPfaoBfavZYFv8sCSHZqAxECwwcOgtXJDznww&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=dhs0UAcVh5o_dkPedQ745Q&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXZWrZ6Pphze3dlKGn83f-rQ3YSpUM_j5PSsr9Yu3SNog&oe=6B2012B7"
+   ],
+   "likes": 39000,
+   "replies": 784,
+   "reposts": 649,
+   "group": "중국어",
+   "found": "2026-12-10",
+   "draft": {
+    "ref_id": "DbD-U9WE6Cn",
+    "slot": "중국어",
+    "shape": "'여러분, 안녕하세요' 인사 → 근황 → 안부 걱정 → 바람과 기원으로 끝나는 긴 편지형 존댓말, 문단 줄바꿈, 이모지 없음",
+    "why": "꾸밈없는 진심 어린 편지 톤과 상대 안부를 먼저 묻는 따뜻함이 공감을 샀다",
+    "borrowed": "모양: 편지형 인사·근황·안부·기원 구조, 문단 리듬, 차분한 존댓말 / 내용: 연말 안부 중국어 保重·平安 어원 풀이로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 0,
+     "edu": 5,
+     "fun": 3,
+     "fresh": 4,
+     "clear": 3,
+     "verdict": "수정 후 통과",
+     "comment": "保·重을 글자 단위로 풀고 平安夜까지 이어 준 게 세 안 중 가장 기억에 남아요. 다만 마지막 문장에 표현 오류가 하나 있어요.",
+     "fix": "一路平安은 길 떠나는 사람에게 하는 '잘 다녀와'라서 연말 인사로는 어색해요. '大家保重，平安喜乐。' 정도로 바꿔 주세요.",
+     "total": 20
+    },
+    "text": "중국어 '몸조심해'에는 '소중한 걸 지켜'라는 마음이 담겨 있어요.\n\n여러분, 안녕하세요.\n\n어느새 12월도 둘째 주가 되었습니다.\n\n오늘은 중국어로 마음을 전하는 말 두 가지를 준비했습니다.\n\n첫 번째는 保重(bǎozhòng)입니다. 保는 '지키다', 重은 '무겁다, 소중하다'라는 뜻입니다. 그래서 '몸 건강히 잘 지내'라는 말이 '소중한 것을 잘 지켜'라는 마음으로 전해집니다. 헤어질 때나 메시지 끝에 자주 씁니다.\n\n두 번째는 平安(píng'ān)입니다. '아무 일 없이 무사하다'는 뜻으로, 크리스마스이브를 중국어로 平安夜(píng'ānyè)라고 부르는 것도 이 단어에서 왔습니다.\n\n추운 날씨에 감기 걸리신 분은 없는지, 바쁜 연말에 지치신 분은 없는지 마음이 쓰입니다.\n\n멀리 있지만 이 짧은 인사가 닿기를 바랍니다.\n\n大家保重，平安喜乐。\n모두 부디 건강하고 평안한 연말 보내시길 바랍니다.\n\n추운 길을 천천히 걸어온 거북이가 보냅니다.",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "여러분, 안녕하세요.\n\n어느새 12월도 둘째 주가 되었습니다.\n\n연말이라 일도 약속도 많아지는 요즘, 오늘은…"
+     },
+     {
+      "who": "검수자",
+      "say": "[20점] 保·重을 글자 단위로 풀고 平安夜까지 이어 준 게 세 안 중 가장 기억에 남아요. 다만 마지막 문장에 표현 오류가 하나 있어요. → 一路平安은 길 떠나는 사람에게 하는 '잘 다녀와'라서 연말 인사로는 어색해요. '大家保重，平安喜乐。' 정도로 바꿔 주세요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "긴 편지라 첫 줄에서 이탈할 수 있어요. 인사 앞에 '중국어로 \"몸조심해\"는 \"소중한 걸 지켜\"라는 뜻이에요.' 같은 한 줄 훅을 넣고, 지인에게 보낼 수 있는 연말 인사 카드로 마무리해 주세요."
+     },
+     {
+      "who": "기획자 C",
+      "say": "편지 보내는 사람을 거북이로 정해 주세요. 예: '추운 길을 천천히 걸어온 거북이가 보냅니다.' 이렇게 서명 한 줄만 붙여도 담백한 톤은 그대로 두고 캐릭터가 살아납니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "검수 요청대로 一路平安을 '大家保重，平安喜乐。'로 고쳤고, B님의 한 줄 훅과 C님의 거북이 서명을 넣었으며, 500자 안에 맞추려고 '연말이라 일도 약속도 많아지는 요즘' 구절을 덜어냈습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 B",
+      "text": "여러분, 안녕하세요.\n\n저는 지금 스티디365에서 중국어 문장을 하루에 하나씩 쌓아가고 있습니다.\n\n성조 하나만 틀려도 뜻이 바뀌는 쉽지 않은 언어라 매일 고생도 하고 있지만, 함께 공부해 주시는 분들 덕분에 오늘도 한 문장 더 나아가고 있습니다.\n\n요즘 날씨가 부쩍 추워졌습니다. 여러분이 계신 곳은 괜찮은지, 감기로 고생하시는 분은 없는지 마음이 쓰입니다.\n\n중국어에는 이럴 때 건네는 말이 있습니다.\n\n天冷了，多穿点。(tiān lěng le, duō chuān diǎn)\n날이 추워졌으니 옷 따뜻하게 입어요.\n\n保重身体。(bǎozhòng shēntǐ)\n몸 잘 챙기세요.\n\n멀리 떨어져 있어도 이 두 문장이면 마음은 충분히 전할 수 있습니다. 모두 부디 건강하고 따뜻한 연말 보내시길 바랍니다.",
+      "shape": "정중한 인사 → 지금 하는 일과 중국어 고생담 → 독자 안부 걱정 → 따뜻한 기원으로 끝 (존댓말, 문단 편지형, 이모지 없음)",
+      "review": {
+       "id": 9,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 4,
+       "clear": 3,
+       "verdict": "통과",
+       "comment": "天冷了，多穿点은 바로 써먹을 수 있는 생활 문장이라 저장각이에요. 0번과 단어가 겹치지 않아서 같은 편지형인데도 차별점이 분명해요.",
+       "fix": "",
+       "total": 18
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "여러분, 大家好(dàjiā hǎo). 안녕하세요.\n\n저는 요즘 중국어 성조와 씨름하고 있는 초록 거북이입니다.\n\n3성은 내려갔다 올라오고, 4성은 단호하게 떨어져야 하는데 제 목소리는 자꾸 중간에서 멈춥니다. 그래도 옆에서 토끼가 '어제보다 낫다'고 말해 주는 덕분에 하루 한 문장씩 이어 가고 있습니다.\n\n12월이 되면서 날이 많이 추워졌습니다. 여러분이 계신 곳은 괜찮은지, 연말 일정에 지쳐 계신 분은 없는지 마음이 쓰입니다.\n\n그래서 오늘은 제가 가장 좋아하는 중국어 인사를 전하고 싶습니다.\n\n保重 (bǎozhòng) – 몸 잘 챙기세요\n平安 (píng'ān) – 무사하고 평안하게\n\n멀리 있는 사람에게 건네는 말이라 더 따뜻한 표현입니다.\n\n모두 부디 保重 하시고, 平安 한 한 주 보내시길 바랍니다.",
+      "shape": "정중한 인사 → 지금 어디서 무엇을 하는지 근황 → 받는 사람들의 안부 걱정 → 건강·평안을 비는 맺음. 존댓말 긴 문단, 이모지 없음",
+      "review": {
+       "id": 18,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 2,
+       "clear": 3,
+       "verdict": "탈락",
+       "comment": "성조와 씨름하는 거북이와 응원하는 토끼 설정은 좋아요. 그런데 핵심 표현이 0번과 똑같이 保重·平安이고, 설명은 0번보다 얕아요.",
+       "fix": "성조 고생담을 살리고 싶다면 3성·4성 예시 단어를 넣어서 다른 날 별도 글로 빼 주세요. '平安 한 한 주'처럼 띄어 쓴 혼용 표기도 정리가 필요해요.",
+       "total": 16
+      }
+     }
+    ]
+   },
+   "tier": "1만+"
+  },
+  {
+   "id": "Dgr2PiLmkvz",
+   "username": "miarei.jp",
+   "url": "https://www.threads.com/@miarei.jp/post/Dgr2PiLmkvz",
+   "text": "일본어 연구 교수님인 어머니 밑에서 자라 일본 유학 및 거주 6년, N1을 두 번 취득한 입장에서 일본어 독학하시는 분들께 드리는 현실 조언입니다.",
+   "when": "3:00 AM · Dec 8, 2026",
+   "images": [],
+   "likes": 1400,
+   "replies": 49,
+   "reposts": 375,
+   "group": "일본어",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "Dgr2PiLmkvz",
+    "slot": "일본어",
+    "shape": "자기 이력을 길게 붙인 한 문장 훅 → '~분들께 드리는 현실 조언입니다'로 끝",
+    "why": "신뢰도 높은 이력 한 문장이 '이 사람 조언은 들어봐야겠다'는 기대를 만들었다",
+    "borrowed": "모양: 이력을 앞세운 한 문장 훅과 '현실 조언입니다' 마무리 / 내용: 꾸준함 캐릭터 이력 + 문말 표현 팁으로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 1,
+     "edu": 4,
+     "fun": 3,
+     "fresh": 4,
+     "clear": 4,
+     "verdict": "수정 후 통과",
+     "comment": "'단어보다 문장 끝부터'는 독학러에게 진짜 쓸모 있는 관점이에요. 다만 よね·かな만 던지고 끝나서 체감이 약해요.",
+     "fix": "같은 문장으로 비교 예시를 한 줄 넣어 주세요. 예: おいしいよね(맛있지?) / おいしいかな(맛있으려나?)",
+     "total": 19
+    },
+    "text": "일본어 독학, 단어부터 외우면 돌아갑니다.\n\n하루에 표현 딱 하나씩 일본어를 쌓아온 초록 거북이의 현실 조언.\n\n첫 번째: 단어보다 문장 끝부터 외우세요. 같은 말도 ~よね(그렇지?) ~かな(그럴까?) 하나로 말투가 완전히 달라집니다.\n\nおいしいよね(맛있지?)\nおいしいかな(맛있으려나?)\n\n두 번째는 내일. 거북이는 하루에 하나씩만 알려줍니다.",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "하루에 표현 딱 하나씩, 빠지지 않고 일본어를 쌓아온 초록 거북이 입장에서 일본어 독학하시는 분들께 드리는 …"
+     },
+     {
+      "who": "검수자",
+      "say": "[19점] '단어보다 문장 끝부터'는 독학러에게 진짜 쓸모 있는 관점이에요. 다만 よね·かな만 던지고 끝나서 체감이 약해요. → 같은 문장으로 비교 예시를 한 줄 넣어 주세요. 예: おいしいよね(맛있지?) / おいしいかな(맛있으려나?)"
+     },
+     {
+      "who": "기획자 B",
+      "say": "자기소개가 긴 첫 문장을 3초 훅으로 바꿔 주세요. 예: '일본어 독학, 단어부터 외우면 돌아갑니다.' 그 아래에 おいしいよね/おいしいかな 비교를 카드 한 장으로 크게 보여 주면 저장하기 좋습니다."
+     },
+     {
+      "who": "기획자 C",
+      "say": "'첫 번째'로 시작했으니 끝에 '두 번째는 내일. 거북이는 하루에 하나씩만 알려줍니다.'를 한 줄 넣어 주세요. 시리즈로 기대하게 되고 캐릭터 설정과도 맞습니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "B님의 3초 훅을 첫 줄로 올리고, 검수 요청대로 おいしいよね/おいしいかな 비교를 따로 크게 넣었으며, C님 제안대로 '두 번째는 내일' 예고로 마무리했습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 B",
+      "text": "365일 하루도 빠짐없이 일본어 한 문장씩 올려 온 거북이가, 교과서 회화와 실제 일본 회화의 차이를 매일 부딪치며 정리한 입장에서 일본어 독학하시는 분들께 드리는 현실 조언 첫 번째입니다.\n\n「すみません」 하나로 사과·감사·부르기를 전부 해결하려고 하지 마세요. 진짜 고마울 때는 「ありがとうございます」를 따로 말해야 마음이 전해집니다.",
+      "shape": "자격·경험을 길게 쌓은 한 문장 훅 → '독학러에게 드리는 현실 조언' 예고 (존댓말, 이모지 없음, 짧음)",
+      "review": {
+       "id": 10,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 4,
+       "clear": 3,
+       "verdict": "수정 후 통과",
+       "comment": "すみません과 ありがとう의 쓰임 차이는 좋은 포인트예요. 다만 일본에서는 すみません을 감사 인사로도 자연스럽게 써서 '하지 마세요'는 너무 단정적이에요.",
+       "fix": "'すみません만으로 끝내지 말고, 진짜 고마울 땐 ありがとうございます를 한 번 더'로 톤을 낮춰 주세요. '365일 하루도 빠짐없이'는 계정 실제 이력과 맞는지 확인이 필요해요.",
+       "total": 18
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "히라가나만 세 번 외우다 세 번 포기했고, 결국 '하루 한 문장'으로 바꾼 뒤에야 일드 한 장면을 자막 없이 처음 알아들은 거북이 입장에서, 일본어 독학하시는 분들께 드리는 현실 조언입니다.\n\n첫 번째. 단어 백 개보다 すみません 하나를 상황 열 개로 써 보세요.",
+      "shape": "긴 자격·배경 한 문장 → '~분들께 드리는 현실 조언입니다'로 끝나는 짧은 훅 (스레드 첫 글)",
+      "review": {
+       "id": 19,
+       "edu": 3,
+       "fun": 4,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "탈락",
+       "comment": "히라가나를 세 번 포기한 고백 훅은 세 안 중 가장 공감이 가요. 그런데 조언 본문에 실제로 배울 문장이 없고, すみません 소재는 10번과 겹쳐요.",
+       "fix": "이 훅에 1번의 문장 끝 조언이나 구체 예시를 붙여서 다시 내 주세요.",
+       "total": 17
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DWyXi1rmPGS",
+   "username": "bullstory1",
+   "url": "https://www.threads.com/@bullstory1/post/DWyXi1rmPGS",
+   "text": "99%가 ETF 잘못 투자하고있다.\n\nS&P 500, 나스닥 하나 사놓는건\n투자가 아니라 방치다",
+   "when": "3:33 AM · Apr 6, 2026",
+   "images": [
+    "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/659569223_17928929055252992_7035596858101425945_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=2_ohvZNxeUoQ7kNvwFHQjgA&_nc_oc=AdrfPbKF_o44wKakKBdYIpC6M4AS8ZXmuFRJB2YZn54aWs39QBQ7Z7ZKxV0Cl0pxdUE&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TYKOE0oc3bReTRQs4xplow&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUfKL38vMfJxmNF66xGaxbQO1X55h6xGGno9dDcHrMy0g&oe=6B200D7C"
+   ],
+   "likes": 1200,
+   "replies": 100,
+   "reposts": 359,
+   "group": "뉴스",
+   "found": "2026-12-10",
+   "draft": {
+    "ref_id": "DWyXi1rmPGS",
+    "slot": "뉴스",
+    "shape": "단정적 도발 한 줄 → 짧은 두 줄 반전 정의",
+    "why": "'잘못 알고 있다'는 단정과 짧은 반전이 멈춰서 읽게 만들었다",
+    "borrowed": "모양: 도발적 단정 훅, 짧은 줄바꿈 반전 / 내용: ETF 대신 연준 매파 개념으로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 2,
+     "edu": 4,
+     "fun": 4,
+     "fresh": 4,
+     "clear": 5,
+     "verdict": "통과",
+     "comment": "'매파는 성격이 아니라 방향'이라는 한 줄로 오해를 깔끔하게 바로잡았어요. 위험한 수치도 없고 짧아서 좋아요.",
+     "fix": "",
+     "total": 21
+    },
+    "text": "연준 '매파'를 무섭다는 뜻으로 알면\n반만 안 거다.\n\n매파는 성격이 아니라 방향이다.\n물가 잡으려고 금리를 올리자는 쪽.\n\n비둘기파도 착한 게 아니다.\n금리를 내리자는 쪽.\n\n10일(현지시간) FOMC 결과 발표.\n거북이는 매가 어느 쪽으로 나는지 지켜봅니다.",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "연준 '매파'를 무섭다는 뜻으로 알면\n반만 안 거다.\n\n매파는 성격이 아니라 방향이다.\n물가 잡으려고 금리를…"
+     },
+     {
+      "who": "검수자",
+      "say": "[21점] '매파는 성격이 아니라 방향'이라는 한 줄로 오해를 깔끔하게 바로잡았어요. 위험한 수치도 없고 짧아서 좋아요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "끝 문장 아래에 비둘기파 짝 문장을 한 줄 더 붙여 주세요. 예: '비둘기파도 착한 게 아니다. 금리를 내리자는 쪽.' 짝으로 보여 주면 친구에게 보낼 만한 한 세트가 됩니다."
+     },
+     {
+      "who": "기획자 C",
+      "say": "마지막 줄을 날짜 공지로 끝내지 말고 캐릭터 한 줄로 닫아 주세요. 예: '10일, 거북이는 매가 어느 쪽으로 나는지 지켜봅니다.' 정보는 그대로 두고 여운을 남기는 방식입니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "B님 제안대로 비둘기파 짝 문장을 붙였고, C님 제안대로 발표일 정보는 그대로 둔 채 거북이 한 줄로 닫았습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 B",
+      "text": "금리 뉴스, 대부분 반만 읽고 있다.\n\n'연준 금리 인상' 헤드라인만 보고 넘기는 건\n공부가 아니라 구경이다\n\n시장은 12월 0.25%p 인상을 사실상 확정으로 본다.\n그러면 진짜 볼 건 '올리냐'가 아니라 '다음에도 올리냐'다.\n\n결과는 10일(현지시간) FOMC에서.\n\n오늘의 단어: hawkish(매파적) = 물가부터 잡으려고 금리를 올리자는 쪽",
+      "shape": "단정형 도발 첫 줄 → 'A는 B가 아니라 C다' 반전 2줄 (반말, 아주 짧음)",
+      "review": {
+       "id": 11,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "'공부가 아니라 구경'은 찰지고, 마지막에 hawkish를 붙인 것도 좋아요. 다만 시장 전망 문장은 틀리면 브랜드 신뢰에 바로 타격이 가요.",
+       "fix": "'시장은 12월 0.25%p 인상을 사실상 확정으로 본다'는 발행 시점 기준으로 인상인지 인하인지 반드시 확인하세요. 확인이 어렵다면 문장을 빼 주세요.",
+       "total": 18
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "이번 주 연준 뉴스, 대부분 반만 읽고 있다.\n\n'0.25%p 인상'만 보는 건\n뉴스가 아니라 예고편이다.\n\n본편은 10일(현지시간) FOMC 발표 뒤\n'내년에도 더 올릴까?'라는 신호다.",
+      "shape": "'대부분이 잘못하고 있다' 단정형 훅 → 'A는 B가 아니라 C다' 2줄 펀치",
+      "review": {
+       "id": 20,
+       "edu": 3,
+       "fun": 4,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "탈락",
+       "comment": "예고편·본편 비유는 재밌어요. 다만 남는 용어나 개념이 없고, 첫 줄이 11번과 거의 같아요.",
+       "fix": "'0.25%p 인상' 수치 확인이 필요해요. 비유를 살린다면 forward guidance 같은 용어를 하나 붙여 주세요.",
+       "total": 17
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DPeG4fBkmmF",
+   "username": "don.woong",
+   "url": "https://www.threads.com/@don.woong/post/DPeG4fBkmmF",
+   "text": "사회 초년생, 재테크 초보 필독\n아래 5가지는 그냥 외우자.\n\n1. 금\nGLD 말고, \n양도세 없는 'KRX 금현물' 사기\n\n2. 코인\n알트코인 말고, \n비전이 있는 비트코인 이더리움 사기\n\n3. ETF\nSPY, QQQ 말고, \n수수료 낮은 SPLG, QQQM 사기\n\n4. 부동산\n오피스텔, 빌라 말고, \n대단지 아파트 사기\n\n5. 돈웅\n팔로우 잊지 말고,\n재테크 정보 무료로 가져 가기.",
+   "when": "7:02 AM · Oct 6, 2025",
+   "images": [],
+   "likes": 1800,
+   "replies": 118,
+   "reposts": 178,
+   "group": "뉴스",
+   "found": "2026-12-09",
+   "draft": {
+    "ref_id": "DPeG4fBkmmF",
+    "slot": "뉴스",
+    "shape": "'초보 필독' 훅 → 'X 말고, Y' 번호 5개 → 마지막 번호는 팔로우 유도",
+    "why": "'A 말고 B' 비교 공식이 외우기 쉽고 마지막 항목 위트로 팔로우까지 이었다",
+    "borrowed": "모양: 필독 훅, 'X 말고, Y' 번호 5개, 마지막 셀프 팔로우 항목 / 내용: 재테크 상품 대신 FOMC 관련 경제 용어로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 3,
+     "edu": 5,
+     "fun": 4,
+     "fresh": 4,
+     "clear": 4,
+     "verdict": "수정 후 통과",
+     "comment": "'X 말고 Y' 구조로 흔한 오해를 하나씩 깨 주는 게 교육 글로 딱이에요. 마지막 팔로우 유도도 담백해요.",
+     "fix": "'슈퍼 목요일'이 무엇을 가리키는지 불분명하고 FOMC 날짜와도 어긋나 보여요. '10일 FOMC 전에'처럼 구체적으로 바꿔 주세요.",
+     "total": 22
+    },
+    "text": "경제 뉴스, 이 5개만 잘못 알아도 다 틀리게 읽힌다.\n10일 FOMC 전에 그냥 외우자.\n\n1. 매파\n'무서운 쪽' 말고,\n금리 올려서 물가 잡자는 쪽\n\n2. 비둘기파\n'착한 쪽' 말고,\n금리 내려서 경기 살리자는 쪽\n\n3. 0.25%p\n'0.25%' 말고,\n'퍼센트포인트'로 읽기\n\n4. 기준금리\n'내 대출금리' 말고,\n중앙은행이 정하는 기준값\n\n5. 스티디365\n팔로우 잊지 말고,\n매일 용어 하나씩 가져가기.",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "경제 뉴스 초보 필독\n슈퍼 목요일 전에 아래 5가지는 그냥 외우자.\n\n1. 매파\n'무서운 쪽' 말고,\n금리 …"
+     },
+     {
+      "who": "검수자",
+      "say": "[22점] 'X 말고 Y' 구조로 흔한 오해를 하나씩 깨 주는 게 교육 글로 딱이에요. 마지막 팔로우 유도도 담백해요. → '슈퍼 목요일'이 무엇을 가리키는지 불분명하고 FOMC 날짜와도 어긋나 보여요. '10일 FOMC 전에'처럼 구체적으로 바꿔 주세요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "'초보 필독' 대신 '경제 뉴스, 이 5개만 잘못 알고 있어도 다 틀리게 읽혀요'처럼 손해를 짚는 훅으로 바꿔 주세요. 저장하게 만드는 힘이 더 큽니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "검수 요청대로 불분명한 '슈퍼 목요일'을 '10일 FOMC 전에'로 바꿨고, B님 제안대로 '초보 필독'을 손해를 짚는 훅으로 교체했습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 C",
+      "text": "경제 뉴스 초보 필독\n이번 주 금리 기사 전에 5가지만 외우자.\n\n1. 매파\n비둘기 말고,\n금리 올리자는 쪽 = 매파(hawkish)\n\n2. 0.25%p\n'0.25% 올랐다' 말고,\n'25bp 올랐다'로 읽기\n\n3. 기준금리\n숫자 하나 말고,\n4.00~4.25%처럼 '범위'로 보기\n\n4. FOMC\n발표 날짜만 말고,\n'다음엔 어떻게?' 문장까지 읽기\n\n5. 스티디365\n혼자 끙끙 말고,\n거북이랑 매일 하나씩 가져 가기.",
+      "shape": "'초보 필독, 그냥 외우자' 훅 → 번호 5개, 각 항목 'A 말고, B' 2줄 → 마지막 항목은 계정 팔로우 유도",
+      "review": {
+       "id": 21,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "25bp로 읽기, 기준금리를 범위로 보기는 3번보다 한 단계 깊은 내용이라 차별점이 있어요. 다만 숫자 하나가 위험해요.",
+       "fix": "'4.00~4.25%'는 현재 기준금리 범위와 다를 수 있으니 '○.○○~○.○○%처럼 범위로' 같은 예시 표기로 바꾸거나 발행일 기준 수치를 확인해 주세요.",
+       "total": 18
+      }
+     },
+     {
+      "by": "기획자 B",
+      "text": "경제 뉴스 초보 필독\n이번 주 5가지는 그냥 외우자.\n\n1. 매파\n비둘기파 말고,\n금리 올려서 물가부터 잡자는 쪽\n\n2. %p\n'퍼센트' 말고,\n'퍼센트포인트'로 읽기\n(금리 0.25%p 인상 = 0.25만큼 오름)\n\n3. FOMC\n아무 날이나 말고,\n10일(현지시간) 결과 확인하기\n\n4. 기대수명\n평균수명 말고,\n올해 태어난 아이가 앞으로 살 것으로 기대되는 햇수\n(2025년 84.0년, 역대 최고)\n\n5. 스티디365\n팔로우 잊지 말고,\n매일 아침 뉴스 한 줄 가져가기.",
+      "shape": "'○○ 필독, 이건 그냥 외우자' 훅 → 번호 5개(항목명 / A 말고, / B) → 마지막 번호에 팔로우 유도 (반말, 이모지 없음)",
+      "review": {
+       "id": 12,
+       "edu": 3,
+       "fun": 2,
+       "fresh": 2,
+       "clear": 3,
+       "verdict": "탈락",
+       "comment": "'기대수명'이 금리 이야기 사이에 갑자기 끼어서 흐름이 깨져요. 매파·%p는 3번과 겹치는데 설명은 더 약해요.",
+       "fix": "기대수명 수치(84.0년, 역대 최고)는 출처 확인이 필요하니 빼 주세요. 금리 용어로만 다시 구성해 주세요.",
+       "total": 13
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DIFdn3Dy9W0",
+   "username": "ky._.u_n",
+   "url": "https://www.threads.com/@ky._.u_n/post/DIFdn3Dy9W0",
+   "text": "재테크 공부 어떻게 하나요?\n\n뉴스, 신문 보고 유튜브도 좋습니다. 그렇지만 가장 좋은 건 독서!📚\n1년에 70~100권 읽는 독서광이 경제책 마구마구 추천해봅니다. 작가별로 먼저 생각나는 책을 추천하지만 아래 작가님들의 책은 다 읽는 것을 추천합니다.\n\n1. 돈의 속성 - 김승호\n2. 다큐프라임 자본주의 - EBS\n3. 돈의 심리학 - 모건하우절\n4. 부의 삼각형 - 권은진\n5. 레버리지 - 롭 무어\n6. 돈, 뜨겁게 사랑하고 차갑게 다루어라 - 코스톨라니\n7. 나는 배당투자로 매일 스타벅스 커피를 공짜로 마신다 - 송민섭\n8. 거인의 포트폴리오 - 강환국\n9. 저스트 킵 바잉 - 닉 매기울리\n10. 환율의 대전환 - 오건영\n11. 부의 인문학 - 우석\n12. 올웨더 투자법 - 판교불패\n13. 돈 공부는 처음이라 - 김종봉\n14. 가난한 찰리의 연감 - 찰리 멍거\n\n그리고 아직 안읽어봤지만\n좋을 것 같은(읽고 싶은 책) 1권\n\n15. 단 3개의 미국 ETF로 은퇴하라 - 김지훈",
+   "when": "5:40 PM · Apr 5, 2025",
+   "images": [
+    "https://scontent-sea5-1.cdninstagram.com/v/t51.75761-15/489349768_17909018982100553_1225541546496376343_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=GiFXbwCiswMQ7kNvwFaP61N&_nc_oc=Adp_Df_IHklE986yVYbP9lZsArScZ5tMN12BDTHWTFBhBdHhDl9If04ECTcz7ZBgwuU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=AKAc-ucSC7x2cCUJuXKJWQ&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWP028rd25N3hzupj9uPtfXcdLb7xCsfwR_XJjEcKjFsA&oe=6B202B92"
+   ],
+   "likes": 1000,
+   "replies": 109,
+   "reposts": 142,
+   "group": "뉴스",
+   "found": "2026-12-09",
+   "checked": "2026-12-10",
+   "draft": {
+    "ref_id": "DIFdn3Dy9W0",
+    "slot": "뉴스",
+    "shape": "질문 훅 → 답변 문단(이모지 1개) → 번호 14개 → '아직 ~지만' 보너스 1개",
+    "why": "질문에 바로 답하고 저장하고 싶은 긴 추천 목록을 줬다",
+    "borrowed": "모양: 질문 훅, 이모지 1개 답변, 14개 목록+보너스 1개 / 내용: 경제책 대신 경제 기사 영어 단어로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 4,
+     "edu": 5,
+     "fun": 3,
+     "fresh": 4,
+     "clear": 4,
+     "verdict": "통과",
+     "comment": "FOMC 기사에 실제로 나오는 영어 단어만 모아서 저장 가치가 높아요. bp 설명도 정확하고, pivot 보너스도 자연스러워요.",
+     "fix": "",
+     "total": 21
+    },
+    "text": "Fed holds, signals hawkish dot plot.\n이거 바로 해석되세요?\n\n번역기도 좋지만 자주 나오는 단어부터!📚\nFOMC 시즌 기사 필수 단어, 이것만 알아도 헤드라인이 읽혀요.\n\n1. rate hike - 금리 인상\n2. rate cut - 금리 인하\n3. hawkish - 매파적인\n4. dovish - 비둘기파적인\n5. basis point - 0.01%p (25bp = 0.25%p)\n6. inflation - 물가 상승\n7. yield - 수익률\n8. bond - 채권\n9. dot plot - 점도표\n10. soft landing - 연착륙\n11. recession - 경기 침체\n12. tighten - 긴축하다\n13. ease - 완화하다\n14. priced in - 이미 가격에 반영된\n\n그리고 아직 이번 기사엔 덜 보이지만\n언젠가 꼭 보게 될 단어 1개\n\n15. pivot - 정책 방향 전환\n\n→ 연준 금리 동결, 매파적 점도표 시사",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "영어 경제 기사 어떻게 읽나요?\n\n번역기도 좋습니다. 그렇지만 가장 좋은 건 자주 나오는 단어부터!📚\nFOM…"
+     },
+     {
+      "who": "검수자",
+      "say": "[21점] FOMC 기사에 실제로 나오는 영어 단어만 모아서 저장 가치가 높아요. bp 설명도 정확하고, pivot 보너스도 자연스러워요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "첫 장에 실제 헤드라인 한 줄을 보여 주고 '이거 해석되세요?'로 시작해 주세요. 예: Fed holds, signals hawkish dot plot. 마지막 장에서 같은 문장을 해석해 주면 '저장해야지' 포인트가 생깁니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "B님 제안대로 첫 줄에 실제 헤드라인과 '해석되세요?'를 넣고 마지막에 해석을 붙였으며, 500자를 넘지 않도록 도입 문장은 짧게 줄였습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 C",
+      "text": "영어 리딩 어떻게 시작하나요?\n\n앱, 유튜브, 드라마 다 좋습니다. 그렇지만 가장 오래 남는 건 원서!📚\n하루 10쪽씩 읽는 거북이가 '끝까지 읽히는' 책만 골라봤습니다. 쉬운 것부터 순서대로예요.\n\n1. Charlotte's Web - E.B. White\n2. Matilda - Roald Dahl\n3. Frindle - Andrew Clements\n4. Diary of a Wimpy Kid - Jeff Kinney\n5. Holes - Louis Sachar\n6. Wonder - R.J. Palacio\n7. Number the Stars - Lois Lowry\n8. The Giver - Lois Lowry\n9. Who Moved My Cheese? - Spencer Johnson\n10. Tuesdays with Morrie - Mitch Albom\n11. The Old Man and the Sea - Ernest Hemingway\n\n그리고 토끼가 읽어보라고 계속 조르는(아직 못 읽은) 1권\n\n12. Project Hail Mary - Andy Weir",
+      "shape": "질문 훅 → 다른 방법도 좋지만 최고는 독서📚 + 추천 이유 문단 → 긴 번호 목록(책-저자) → '아직 안 읽었지만 읽고 싶은 1권' 보너스",
+      "review": {
+       "id": 22,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 4,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "원서를 쉬운 순서로 추천한 건 영어 학습자에게 실용적이고, 토끼가 조르는 1권도 귀여워요.",
+       "fix": "'쉬운 것부터'라고 했으니 번호 옆에 초급·중급·중상급처럼 레벨을 표시해 주세요. Who Moved My Cheese 같은 순서도 한번 점검해 주세요.",
+       "total": 19
+      }
+     },
+     {
+      "by": "기획자 B",
+      "text": "경제·AI 뉴스, 어떻게 해야 술술 읽히나요?\n\n매일 기사 보는 것도 좋습니다. 그렇지만 바탕을 깔아 주는 건 결국 책!📚\n거북이 책장에서 뉴스 이해에 바로 도움 된 책만 골라 봤어요.\n\n1. 넛지 - 리처드 탈러·캐스 선스타인\n2. 생각에 관한 생각 - 대니얼 카너먼\n3. 21세기 자본 - 토마 피케티\n4. 블랙 스완 - 나심 니콜라스 탈레브\n5. 금리의 역습 - 에드워드 챈슬러\n6. 칩 워 - 크리스 밀러\n7. 라이프 3.0 - 맥스 테그마크\n8. 슈퍼인텔리전스 - 닉 보스트롬\n\n금리 기사가 어렵다면 5번,\n반도체·AI 기사가 어렵다면 6번부터 추천해요.\n\n그리고 아직 안 읽어봤지만\n읽고 싶은 1권\n\n9. AI 2041 - 리카이푸·천치우판",
+      "shape": "질문형 첫 줄 → 답과 근거 짧게(📚 하나) → 번호 매긴 책 목록 → '아직 안 읽었지만 읽고 싶은 1권' 덤 (존댓말)",
+      "review": {
+       "id": 13,
+       "edu": 3,
+       "fun": 3,
+       "fresh": 3,
+       "clear": 3,
+       "verdict": "탈락",
+       "comment": "책 목록 자체는 탄탄하지만 이 글 안에서 바로 배우는 건 없어요. 스티디의 언어·뉴스 학습 포맷과도 거리가 있어요.",
+       "fix": "책 추천이 꼭 필요하다면 각 책에서 건질 경제 용어를 하나씩 붙이는 형태로 바꿔 주세요.",
+       "total": 15
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DMjweMSRBRD",
+   "username": "ssam_english",
+   "url": "https://www.threads.com/@ssam_english/post/DMjweMSRBRD",
+   "text": "유학생이 정리한 리얼 영어표현 10개 🇺🇸 DAY 95\n\n1.\t뭐래 진짜 – You wish.\n2.\t어림도 없지 – Not a chance.\n3.\t지쳤어 – I’m drained.\n4.\t됐고 – Drop it.\n5.\t짜증나 – I’m pissed.\n6.\t넌 빠져 – Stay out of it.\n7.\t노답이야 – Hopeless case.\n8.\t말 돌리지 마 – Don’t deflect.\n9.\t또 시작이네 – Here we go again.\n10.\t어쩌라고 – Good for you.",
+   "when": "10:08 PM · Jul 25, 2025",
+   "images": [],
+   "likes": 1100,
+   "replies": 25,
+   "reposts": 89,
+   "group": "영어",
+   "found": "2026-12-09",
+   "via": "앱 둘러보기",
+   "draft": {
+    "ref_id": "DMjweMSRBRD",
+    "slot": "영어",
+    "shape": "'리얼 영어표현 10개 + 국기 이모지 + DAY 번호' 제목 → '한국어 – 영어' 번호 10줄 (설명 없음)",
+    "why": "시리즈 번호(DAY)와 한국어 먼저 보여 주는 대응표가 한눈에 들어와서 저장하기 좋다",
+    "borrowed": "가져온 것: 숫자+이모지+DAY 시리즈 제목, '한국어 – 영어' 번호 10줄의 건조한 리듬 / 바꾼 것: 짜증·싸움 표현 대신 어벤져스: 둠스데이 개봉(16일)에 맞춘 영화 관람 표현, 마지막에 저장 유도 한 줄",
+    "by": "기획자 B",
+    "review": {
+     "id": 14,
+     "edu": 4,
+     "fun": 4,
+     "fresh": 4,
+     "clear": 4,
+     "verdict": "수정 후 통과",
+     "comment": "극장 상황 표현이 자연스럽고, I'm still processing it 같은 표현은 진짜 리얼 영어라 좋아요.",
+     "fix": "'16일 극장 가기 전에'는 어떤 영화인지 없고 개봉일 확인도 필요해요. '극장 가기 전에 저장해 두세요'로만 남겨 주세요.",
+     "total": 20
+    },
+    "text": "개봉 전에 챙기는 리얼 영어표현 10개 🍿 DAY 1\n\n1. 완전 기대돼 – I'm so hyped.\n2. 스포 금지 – No spoilers.\n3. 표 다 나갔어 – It's sold out.\n4. 소름 돋았어 – I got chills.\n5. 미쳤다(좋은 뜻) – That was insane.\n6. 본전 뽑았다 – Totally worth it.\n7. 쿠키 보고 가 – Stay for the post-credits scene.\n8. 할 말을 잃었어 – I'm speechless.\n9. 한 번 더 볼래 – I'd watch it again.\n10. 아직 여운이 남아 – I'm still processing it.\n\n극장 가기 전에 저장해 두세요.",
+    "log": [
+     {
+      "who": "기획자 B",
+      "say": "개봉 전에 챙기는 리얼 영어표현 10개 🍿 DAY 1\n\n1. 완전 기대돼 – I'm so hyped.\n2. …"
+     },
+     {
+      "who": "검수자",
+      "say": "[20점] 극장 상황 표현이 자연스럽고, I'm still processing it 같은 표현은 진짜 리얼 영어라 좋아요. → '16일 극장 가기 전에'는 어떤 영화인지 없고 개봉일 확인도 필요해요. '극장 가기 전에 저장해 두세요'로만 남겨 주세요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "검수 요청대로 확인되지 않은 '16일'을 빼고 '극장 가기 전에 저장해 두세요'로만 마무리했습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 A",
+      "text": "연애 예능 보다가 정리한 리얼 영어표현 10개 🇺🇸 DAY 1\n\n1. 설렌다 – I’ve got butterflies.\n2. 대놓고 좋아하네 – She’s so into him.\n3. 선착순이야? – First come, first served?\n4. 인기 폭발이네 – He’s in high demand.\n5. 직진이다 – She’s going all in.\n6. 썸 타는 중 – They have a thing.\n7. 분위기 묘하다 – You can feel the tension.\n8. 밀당하네 – She’s playing hard to get.\n9. 진도 빠르다 – They’re moving fast.\n10. 잠들었다고? – He dozed off?",
+      "shape": "'~가 정리한 리얼 영어표현 10개 🇺🇸 DAY N' 제목 → 한국어–영어 번호 10개, 설명 없음",
+      "review": {
+       "id": 5,
+       "edu": 3,
+       "fun": 4,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "butterflies, into him, playing hard to get은 좋아요. 다만 '선착순이야?', '잠들었다고?'는 맥락 없이 튀어서 리스트 신뢰도를 떨어뜨려요.",
+       "fix": "3번과 10번을 연애 상황 표현으로 교체해 주세요. 예: 'He's not that into her.', 'They're official now.'",
+       "total": 17
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "둠스데이 보기 전 외워둘 리얼 영어표현 10개 🎬\n(12/16 한국 세계 최초 개봉)\n\n1. 개봉 언제야 – When does it come out?\n2. 예매 성공 – I got tickets.\n3. 스포 금지 – No spoilers.\n4. 쿠키 있어? – Is there a post-credits scene?\n5. 끝까지 앉아 있어 – Stay till the end.\n6. 소름 돋았어 – I got chills.\n7. 미쳤다 진짜 – That was insane.\n8. 눈물 날 뻔 – I almost teared up.\n9. 기대 이상이야 – It exceeded my expectations.\n10. N차 각이다 – I'd totally watch it again.",
+      "shape": "'OO이 정리한 리얼 영어표현 10개 + 국기 이모지 1개' 제목 → 번호 10개 '한국어 – 영어' 한 줄씩, 설명 없음",
+      "review": {
+       "id": 23,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 2,
+       "clear": 4,
+       "verdict": "탈락",
+       "comment": "No spoilers, chills, insane, post-credits까지 14번과 거의 같은 리스트예요. '12/16 한국 세계 최초 개봉'은 사실 확인이 위험해요.",
+       "fix": "특정 영화 개봉 정보는 빼고, 14번과 겹치지 않는 표현으로 다시 구성해야 해요.",
+       "total": 17
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DEixpfBzyM1",
+   "username": "lawyer_victorialan88",
+   "url": "https://www.threads.com/@lawyer_victorialan88/post/DEixpfBzyM1",
+   "text": "미국 뉴욕 대형로펌에서 제일 많이 쓰는 영어\n\n-Will do. 한국의 전문직 친구들은 이걸 “넵”으로 대신하더라. 상사의, 고객의 요구에 언제나 “넵”으로 답해서 스스로 넵충이라고 그러던데, 미국의 우리는 우리를 “윌두쟁이”라고 한다.\n\n-Noted/understood. 잘 알겠습니다 정도의 느낌. 위에서 뭐라고 지적이 오거나 다른 지시가 왔을때, 알겠다고 얘기는 해야 하는데 더이상 따지거나 follow up 하기는 싫을 때 사용.\n\n-Thanks. 진짜 고마울때 땡스. 뭐라고 답변할지 애매할때도 땡스. 언제나 절반은 먹고가는 땡스. \n\n그래서 내 이메일 답장의 80% 는 “Will do. Thanks.” 혹은 “Noted. Thanks” 혹은 ”Noted. Will do. Thanks.”\n\n한국이나 미국이나 직원의 고충은 똑같다 😅",
+   "when": "3:48 PM · Jan 7, 2025",
+   "images": [],
+   "likes": 1100,
+   "replies": 102,
+   "reposts": 30,
+   "group": "영어",
+   "found": "2026-12-09",
+   "draft": {
+    "ref_id": "DEixpfBzyM1",
+    "slot": "영어",
+    "shape": "'○○에서 제일 많이 쓰는 영어' 제목 → 대시(-) 표현마다 한국 직장 문화와 비교한 수다형 설명 → 내 답장 패턴 자폭 → 😅로 공감 마무리 (반말)",
+    "why": "한국의 '넵'과 견주는 생활 밀착 비교와 자조 개그 덕분에 직장인들이 내 얘기라며 답글을 달았다",
+    "borrowed": "가져온 것: '어디서 제일 많이 쓰는 영어' 훅, 대시+한국 직장 비교 수다형 설명, 내 답장 패턴 자폭, 😅 공감 엔딩 / 바꾼 것: Will do·Noted·Thanks 대신 Circling back·Per my last email·Loop in, 로펌 대신 외국계 회사 연말 메일함",
+    "by": "기획자 B",
+    "review": {
+     "id": 15,
+     "edu": 5,
+     "fun": 5,
+     "fresh": 5,
+     "clear": 4,
+     "verdict": "통과",
+     "comment": "Per my last email의 숨은 화는 직장인이라면 바로 답글 달 소재예요. 'Looping in Kevin'으로 끝내는 자폭도 위트 있어요.",
+     "fix": "",
+     "total": 24
+    },
+    "text": "외국계 회사 메일함에서 제일 많이 보이는 영어\n\n-Circling back. 한국으로 치면 \"혹시 확인하셨을까요?\" 답장이 안 와서 조용히 재촉할 때 쓴다. 정중한데 은근히 압박이 있다.\n\n-Per my last email. \"지난 메일에 이미 말씀드렸는데요\"의 영어판. 공손한 단어로 쓰지만 받는 사람은 다 안다. 화났다는 걸.\n덜 날카롭게 쓰려면 As mentioned below.\n\n-Let me loop in OOO. \"OOO님 참조로 넣을게요.\" 내 선에서 해결이 안 될 때, 책임을 살짝 나누고 싶을 때.\n\n그래서 연말 내 메일의 절반은 \"Circling back on this.\" 그리고 그 답장은 \"Looping in Kevin.\"\n\n한국이나 해외나 연말 메일함은 똑같다 😅",
+    "log": [
+     {
+      "who": "기획자 B",
+      "say": "외국계 회사 메일함에서 제일 많이 보이는 영어\n\n-Circling back. 한국으로 치면 \"혹시 확인하셨을…"
+     },
+     {
+      "who": "검수자",
+      "say": "[24점] Per my last email의 숨은 화는 직장인이라면 바로 답글 달 소재예요. 'Looping in Kevin'으로 끝내는 자폭도 위트 있어요."
+     },
+     {
+      "who": "기획자 A",
+      "say": "Per my last email 뒤에 부드러운 대안을 한 줄 대비시켜 주세요. 예: '덜 날카롭게 쓰려면 As mentioned below.' 뉘앙스를 비교하면 실무에 바로 써먹을 수 있습니다."
+     },
+     {
+      "who": "기획자 C",
+      "say": "마지막 자폭을 거북이에게 맡겨 보세요. 예: '거북이는 3일째 circling back 중. 토끼는 이미 Kevin을 loop in했다.' 이렇게 두 캐릭터의 속도 차이를 장면으로 보여 주면 더 살아납니다."
+     },
+     {
+      "who": "기획자 B",
+      "say": "A님 제안대로 Per my last email 아래에 부드러운 대안 As mentioned below를 한 줄 붙였고, 검수에서 칭찬받은 1인칭 자폭 마무리는 살리려고 캐릭터 장면은 넣지 않았습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 A",
+      "text": "미국 직장 메신저에서 제일 많이 쓰는 영어\n\n-On it. 한국의 '넵 바로 하겠습니다'. 그냥 알겠다가 아니라 '이미 손대는 중'이라는 느낌이라 상사가 제일 좋아하는 말.\n\n-Circling back. 답 없는 메일을 다시 꺼낼 때. '다시 한번 확인차 연락드립니다'의 미국판. 원(circle)을 한 바퀴 돌아 제자리로 온다는 그림이라 이렇게 말한다.\n\n-Sounds good. 좋다는 건지 그냥 알겠다는 건지 애매할 때도 무난. 언제나 절반은 먹고 가는 말.\n\n그래서 메신저 답장의 대부분은 \"On it.\" 혹은 \"Sounds good.\" 혹은 \"Sounds good. On it.\"\n\n어느 나라나 '넵'의 무게는 똑같다 😅",
+      "shape": "'~에서 제일 많이 쓰는 영어' 훅 → 대시 항목 3개+반말 해설 → '그래서 내 답장의 대부분은…' → 공감 한 줄+이모지 1개",
+      "review": {
+       "id": 6,
+       "edu": 5,
+       "fun": 4,
+       "fresh": 4,
+       "clear": 4,
+       "verdict": "통과",
+       "comment": "circle 어원까지 짚어 줘서 기억에 남아요. '어느 나라나 넵의 무게는 똑같다'는 마무리도 공감 저장각이에요.",
+       "fix": "",
+       "total": 22
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "외국계 회사 슬랙에서 제일 많이 쓰는 영어\n\n-On it. 한국 회사 친구들의 \"확인했습니다, 바로 하겠습니다\"를 세 단어로 줄인 버전. 토끼는 이걸 보내 놓고 커피부터 내린다.\n\n-Circling back. \"아까 그 건 말인데요\" 느낌. 답이 안 와서 한 번 더 찔러야 할 때, 무례해 보이지 않게 쓰는 마법의 첫 줄.\n\n-Sounds good. 동의할 때도, 사실 별 의견 없을 때도. 대화를 깔끔하게 닫아 주는 만능 마침표.\n\n그래서 금요일 오후 토끼의 답장은 거의 \"Sounds good. On it.\" 아니면 \"Circling back. Sounds good?\"\n\n어느 나라든 금요일 오후의 마음은 똑같다 😅",
+      "shape": "'어디서 제일 많이 쓰는 영어' 훅 → '-표현' + 경험담 섞인 설명 3개 → '그래서 내 답장은 대부분…' 조합 결론 → 한국/미국 직장인 공감 한 줄 + 😅",
+      "review": {
+       "id": 24,
+       "edu": 4,
+       "fun": 4,
+       "fresh": 2,
+       "clear": 4,
+       "verdict": "탈락",
+       "comment": "토끼가 커피부터 내리는 장면은 귀엽지만, 표현 세 개가 6번과 완전히 같아요.",
+       "fix": "토끼 캐릭터를 살리고 싶다면 다른 슬랙 표현(EOD, OOO, TL;DR 등)으로 새로 짜 주세요.",
+       "total": 18
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DFVLYTShSB9",
+   "username": "sherrylimc",
+   "url": "https://www.threads.com/@sherrylimc/post/DFVLYTShSB9",
+   "text": "미국 Gen Z가 자주 쓰는 표현 5가지!✨ \n\n1. It's giving~ (~감성이다) \n • It’s giving luxury. (고급 감성이다) \n\n2. Sending me (웃겨 자빠진다) \n • That meme is sending me!* (저 밈 때문에 웃겨 주겠어) \n\n3. I’m in my ___ era. (무언가에 몰두하는 시기) \n • I’m in my it girl era. (나 갓생러 모드야) \n\n4. Main character energy (존재감 넘치는 사람) \n • He showed up with main character energy. (그는 존재감 드러내며 등장했다) \n\n5. Ate and left no crumbs (완벽하게 해내다/찢었다) \n • Omg, she ate and left no crumbs. (대박, 쟤 완전 찢었다) \n\n미국 MZ들이 쓰는 트렌디한 영어 배우고 싶으면 쓰팔❤️\n영어",
+   "when": "5:35 AM · Jan 27, 2025",
+   "images": [],
+   "likes": 1000,
+   "replies": 31,
+   "reposts": 60,
+   "group": "영어",
+   "found": "2026-12-09",
+   "draft": {
+    "ref_id": "DFVLYTShSB9",
+    "slot": "영어",
+    "shape": "'미국 Gen Z가 자주 쓰는 표현 5가지!✨' → 번호마다 표현(뜻) + 불릿 예문(해석) → 팔로우 유도 + ❤️",
+    "why": "트렌디한 신조어를 예문과 해석까지 붙여 바로 써먹을 수 있게 하고, 짧은 팔로우 유도로 마무리했다",
+    "borrowed": "가져온 것: 'Gen Z 표현 5가지✨' 제목, 표현(뜻)+불릿 예문(해석) 구조, 팔로우❤️ 엔딩 / 바꾼 것: 새 표현 5개, 예문에 산타 카리나·연애의 조건 역주행·영화 예매 트렌드를 녹임",
+    "by": "기획자 B",
+    "review": {
+     "id": 16,
+     "edu": 4,
+     "fun": 4,
+     "fresh": 4,
+     "clear": 4,
+     "verdict": "수정 후 통과",
+     "comment": "understood the assignment와 delulu는 신선해요. 다만 실존 아이돌 이름을 예문에 쓰면 초상권과 연예 소비 리스크가 있어요.",
+     "fix": "1번 예문의 '카리나'를 'Everyone at the party in red Santa dresses'처럼 일반 인물로 바꿔 주세요.",
+     "total": 20
+    },
+    "text": "미국 Gen Z 요즘 표현 5가지!✨\n\n1. Understood the assignment (컨셉 완벽 이해)\n • All in red Santa dresses? They understood the assignment. (컨셉 제대로)\n\n2. Rent free (월세 없이 머릿속에 눌러삶)\n • That song lives in my head rent free. (그 노래가 안 떠나)\n\n3. Lowkey (은근히, 살짝)\n • I'm lowkey obsessed with this playlist. (은근 빠짐)\n\n4. No cap (진짜임, 뻥 아님)\n • No cap, I booked tickets at midnight. (진짜 자정 예매)\n\n5. Delulu (delusional 줄임말, 망상)\n • I'm delulu enough to think I'll finish it by Friday. (금요일 완독 망상 중)\n\n토끼: 다 외우겠다는 나, 좀 delulu인가.",
+    "log": [
+     {
+      "who": "기획자 B",
+      "say": "미국 Gen Z가 요즘 자주 쓰는 표현 5가지!✨\n\n1. Understood the assignment (컨…"
+     },
+     {
+      "who": "검수자",
+      "say": "[20점] understood the assignment와 delulu는 신선해요. 다만 실존 아이돌 이름을 예문에 쓰면 초상권과 연예 소비 리스크가 있어요. → 1번 예문의 '카리나'를 'Everyone at the party in red Santa dresses'처럼 일반 인물로 바꿔 주세요."
+     },
+     {
+      "who": "기획자 A",
+      "say": "5개 모두 '왜 이렇게 말하는지'를 한 줄씩 붙여 주세요. 예: rent free는 '월세도 안 내고 내 머릿속에 눌러사는 중'이라는 이미지에서 나온 말이고, delulu는 delusional(망상의)을 줄인 말이라고 풀어 주면 오래 기억됩니다."
+     },
+     {
+      "who": "기획자 C",
+      "say": "이모지 많은 마무리 대신 토끼가 한마디로 닫게 해 주세요. 예: '토끼: 이거 다 외우겠다는 나, 좀 delulu인가.' 이렇게 5번 표현을 다시 쓰면 위트도 있고 복습도 됩니다."
+     },
+     {
+      "who": "기획자 B",
+      "say": "검수 요청대로 카리나를 일반 인물 예문으로 바꿨고, A님의 어원은 500자 안에 들어가도록 rent free·delulu 제목 괄호에 녹였으며, 마무리는 C님 제안대로 토끼의 delulu 한마디로 닫았습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 A",
+      "text": "미국 Gen Z가 연말에 자주 쓰는 표현 5가지!✨\n\n1. Serving (비주얼로 찢다)\n • She’s serving holiday looks. (연말 비주얼 찢었다)\n\n2. Living rent-free (머릿속에서 안 나감)\n • That 2013 song is living rent-free in my head. (그 2013년 노래가 머리에서 안 떠나)\n\n3. Highkey (대놓고, 완전)\n • I’m highkey hyped for the new Avengers. (새 어벤져스 완전 기대돼)\n\n4. No cap (진심, 뻥 아님)\n • No cap, best Santa outfit ever. (진심 역대급 산타룩)\n\n5. It’s a vibe (분위기 그 자체)\n • Red velvet dress in December? It’s a vibe. (12월에 빨간 벨벳? 분위기 미쳤다)\n\n연말 영어도 트렌디하게 하고 싶으면 쓰팔❤️",
+      "shape": "'Gen Z가 자주 쓰는 표현 5가지!✨' → 번호+뜻 → 예문 불릿 → '배우고 싶으면 쓰팔❤️'",
+      "review": {
+       "id": 7,
+       "edu": 4,
+       "fun": 4,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "통과",
+       "comment": "표현 다섯 개가 모두 정확하고, 연말 예문으로 시즌감도 잘 살렸어요. 특정인 언급도 없어서 안전해요.",
+       "fix": "",
+       "total": 19
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "요즘 K팝 팬들이 영어로 자주 쓰는 표현 5가지!✨\n\n1. Slay (찢었다)\n • She slayed in that red velvet Santa dress. (그 빨간 산타 드레스 완전 찢었다)\n\n2. It's a bop (노래 미쳤다)\n • REDRED is such a bop. (REDRED 진짜 좋은 노래야)\n\n3. On repeat (무한 반복 중)\n • Love is Blind has been on repeat all day. (하루 종일 Love is Blind만 돌려 들음)\n\n4. Live rent-free (머릿속에서 안 나가)\n • That chorus lives rent-free in my head. (그 후렴이 머릿속을 안 떠나)\n\n5. Throwback (추억 소환)\n • A 2013 song charting again? What a throwback. (2013년 곡이 역주행? 완전 추억 소환)\n\n연말 덕질도 영어로 하고 싶으면 팔로우❤️",
+      "shape": "'미국 Gen Z가 자주 쓰는 표현 5가지!✨' → 번호 표현(뜻) + • 예문(해석) → 팔로우 유도 + ❤️",
+      "review": {
+       "id": 25,
+       "edu": 3,
+       "fun": 3,
+       "fresh": 3,
+       "clear": 3,
+       "verdict": "탈락",
+       "comment": "K팝 팬 영어라는 각도는 좋지만, 곡명·예능명·역주행 같은 연예 정보가 많아 배울 거리가 묻혀요. 'Love is Blind를 돌려 들음'은 무엇인지도 헷갈려요.",
+       "fix": "고유명사를 빼고 bop·on repeat·throwback 위주로 7번·16번과 겹치지 않게 재구성해 주세요.",
+       "total": 15
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  },
+  {
+   "id": "DP_bQjAkilM",
+   "username": "junhyeob_kim",
+   "url": "https://www.threads.com/@junhyeob_kim/post/DP_bQjAkilM",
+   "text": "저는 대만 사람이에요.\n한국분들이 자기 권리를 위해 싸우고 있는 걸 알고 있어서 응원하고 있어요.\n근데 솔직히 대만이랑 중국은 말할 때 구분이 좀 어렵잖아요.\n그런데 제가 한국 여행할 때는, 사람들이 제가 대만 사람이라고 바로 알아보더라고요.\n혹시 어떻게 구분하는지 궁금해요 😳",
+   "when": "1:08 AM · Oct 19, 2025",
+   "images": [],
+   "likes": 1700,
+   "replies": 438,
+   "reposts": 24,
+   "group": "일반",
+   "found": "2026-12-10",
+   "draft": {
+    "ref_id": "DP_bQjAkilM",
+    "slot": "중국어",
+    "shape": "'저는 ~예요' 정체 소개 → 개인 경험 → 솔직한 궁금증 → 질문+😳로 끝, 존댓말 짧은 줄",
+    "why": "1인칭 고백과 열린 질문이 답글을 폭발적으로 끌어냈다",
+    "borrowed": "모양: 1인칭 정체 소개, 경험담, 궁금증 질문+😳 마무리, 짧은 존댓말 줄 / 내용: 정치 맥락 빼고 대만·대륙 중국어 단어 차이로 교체",
+    "by": "기획자 A",
+    "review": {
+     "id": 8,
+     "edu": 5,
+     "fun": 5,
+     "fresh": 5,
+     "clear": 4,
+     "verdict": "수정 후 통과",
+     "comment": "土豆가 대륙에선 감자, 대만에선 땅콩이라는 반전은 답글이 터질 소재예요. 세 안 중 최고예요.",
+     "fix": "대만에서는 번체를 쓰니 凤梨를 鳳梨(fènglí)로 표기해 주세요.",
+     "total": 24
+    },
+    "text": "저는 대만에서 중국어를 처음 배운 거북이예요.\n근데 베이징 친구랑 얘기하면, 제가 대만에서 배운 걸 바로 알아보더라고요.\n같은 중국어인데 뭐가 그렇게 다를까 했는데, 단어부터 달랐어요.\n파인애플은 대만에선 鳳梨(fènglí), 대륙에선 菠萝(bōluó).\n土豆(tǔdòu)는 대륙에선 감자인데, 대만에선 땅콩으로 알아듣는 사람이 많아요.\n감자 주문했다가 땅콩 나올 뻔했어요.\n여러분이 겪은 차이도 댓글로 알려 주세요 😳",
+    "log": [
+     {
+      "who": "기획자 A",
+      "say": "저는 대만에서 중국어를 처음 배운 거북이예요.\n근데 베이징 친구랑 얘기하면, 제가 대만에서 배운 걸 바로 알…"
+     },
+     {
+      "who": "검수자",
+      "say": "[24점] 土豆가 대륙에선 감자, 대만에선 땅콩이라는 반전은 답글이 터질 소재예요. 세 안 중 최고예요. → 대만에서는 번체를 쓰니 凤梨를 鳳梨(fènglí)로 표기해 주세요."
+     },
+     {
+      "who": "기획자 B",
+      "say": "첫 줄을 반전 문장으로 당겨 주세요. 예: '중국에서 土豆 시키면 감자, 대만에선 땅콩이 나올 수도 있어요.' 마지막 질문은 '여러분이 겪은 차이를 댓글로 알려 주세요'처럼 답글 달기 쉽게 바꿔 주세요."
+     },
+     {
+      "who": "기획자 C",
+      "say": "'땅콩 나올 뻔했어요' 장면에 토끼 리액션을 한 줄 넣어 주세요. 예: '옆에 있던 토끼가 감자튀김 대신 땅콩 한 접시를 받았어요.' 😳 대신 이 장면이 마무리를 맡게 하면 더 담백합니다."
+     },
+     {
+      "who": "기획자 A",
+      "say": "검수 요청대로 대만 표기를 번체 鳳梨로 고쳤고, B님 의견 중 답글 달기 쉬운 질문만 받아들였으며, 반전이 묻히지 않도록 훅을 앞으로 당기지는 않았고 토끼가 땅콩을 받는 장면도 실제로 일어난 일처럼 바뀌어 넣지 않았습니다."
+     }
+    ],
+    "alts": [
+     {
+      "by": "기획자 B",
+      "text": "저는 일본어 배운 지 얼마 안 된 거북이예요.\n일본어로 칭찬하는 법을 열심히 연습하고 있어요.\n근데 솔직히 「かわいい」랑 「きれい」는 둘 다 '예쁘다'라서 구분이 좀 어렵잖아요.\n사전에는 かわいい가 '귀엽다·사랑스럽다', きれい가 '아름답다·깨끗하다'라고 나와 있는데,\n일본 친구들은 사진 보자마자 바로 골라서 쓰더라고요.\n빨간 산타 드레스 입은 카리나 사진에는 둘 중 뭐가 맞을까요?\n혹시 어떻게 구분하는지 궁금해요 😳",
+      "shape": "'저는 ○○예요' 정체 밝히기 → 공감 한 줄 → '근데 솔직히 ~ 어렵잖아요' → '그런데 ~는 바로 알더라고요' → '어떻게 구분하는지 궁금해요 😳' 질문 (존댓말, 짧은 줄)",
+      "review": {
+       "id": 17,
+       "edu": 4,
+       "fun": 4,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "かわいい와 きれい의 구분은 초보가 진짜 궁금해하는 포인트라 질문형 마무리와 잘 맞아요. 다만 실존 아이돌 사진을 언급하는 건 빼야 해요.",
+       "fix": "'카리나 사진'을 '눈 내린 크리스마스 거리 사진'이나 '강아지 산타 옷 사진'처럼 일반 소재로 바꿔 주세요.",
+       "total": 19
+      }
+     },
+     {
+      "by": "기획자 C",
+      "text": "저는 거북이예요.\n매일 조금씩 중국어 공부하고 있어요.\n근데 솔직히 같은 글자인데 모양이 달라서 좀 헷갈리잖아요.\n교재에는 学(xué)이라고 쓰여 있는데, 대만 여행 영상 속 간판에는 學이라고 되어 있더라고요.\n토끼가 그러는데 学는 간체자, 學은 번체자고 뜻도 발음도 같대요.\n혹시 여러분은 어떤 글자로 시작했는지, 둘 다 어떻게 익히는지 궁금해요 😳",
+      "shape": "'저는 OO예요' 자기소개 첫 줄 → 상황 설명 2~3줄 → '솔직히 ~ 헷갈리잖아요' → 내 경험 → '혹시 어떻게 ~하는지 궁금해요 😳' 질문 끝",
+      "review": {
+       "id": 26,
+       "edu": 4,
+       "fun": 3,
+       "fresh": 3,
+       "clear": 4,
+       "verdict": "수정 후 통과",
+       "comment": "간체·번체를 学/學 하나로 보여 줘서 3초 만에 이해돼요. 다만 예시가 하나뿐이라 조금 심심해요.",
+       "fix": "说/說, 门/門처럼 대비가 큰 예시를 1~2개 더 붙여 주세요.",
+       "total": 18
+      }
+     }
+    ]
+   },
+   "tier": "1천+"
+  }
+ ]
+}
