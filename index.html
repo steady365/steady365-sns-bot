@@ -392,7 +392,7 @@ li .cpy{margin-left:6px}
 .prc.swapping{opacity:.45}
 .prbar button.gob{background:var(--o);color:#fff;border:0;border-radius:12px;padding:0 18px;font:inherit;font-size:16px;font-weight:800;min-height:46px;cursor:pointer}
 .prbar button.gob:disabled{opacity:.5;cursor:default}
-.prbar.float{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(760px,calc(100vw - 24px));z-index:60;box-shadow:0 10px 34px #0007;border:2px solid var(--o);animation:pop .25s ease-out}
+#gofloat[hidden]{display:none}#gofloat .gob{white-space:nowrap}.prbar.float{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(760px,calc(100vw - 24px));z-index:60;box-shadow:0 10px 34px #0007;border:2px solid var(--o);animation:pop .25s ease-out}
 .prbar.float button.gob{font-size:17px;padding:0 24px;animation:glow 1.6s ease-in-out infinite}
 @keyframes pop{from{transform:translate(-50%,30px);opacity:0}}@keyframes glow{50%{box-shadow:0 0 0 6px #ff6b1a55}}
 .prbar button.ghost{background:transparent;color:#fff;border:1px solid #555;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;min-height:46px;cursor:pointer}
@@ -593,16 +593,26 @@ function renderPick(){
     <details class="legend"><summary>추천 기준 보기</summary>평소 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
       S 평소의 20배↑ 또는 반응률 20%↑ · A 8배↑ 또는 5%↑ · B 2배↑ 또는 1.5%↑ · 그 아래는 기준 미달. ★추천은 기준 통과 중 점수 높은 순으로 분야 골고루 4개.<br>
       공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요.</details>
-    <div class="prbar ${sel.size ? "float" : ""}"><span id="prs">${sel.size ? `✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요` : "만들고 싶은 레퍼를 골라 주세요 (3~4개)"}</span>
+    <div class="prbar"><span id="prs">${sel.size ? `✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요` : "만들고 싶은 레퍼를 골라 주세요 (3~4개)"}</span>
       ${sel.size ? `<button class="ghost" id="prclr">선택 취소</button>` : `<button class="ghost" id="prrec">★추천 고르기</button>`}
       <button class="gob" id="prgo" ${sel.size?"":"disabled"}>🚀 ${sel.size ? sel.size + "개 " : ""}바로 만들기</button></div>`);
+  renderGo();
+}
+// 레퍼를 고르면 화면 맨 아래에 '바로 만들기'를 띄움 (왼쪽 칸 안에 숨지 않게 화면 전체 기준)
+function renderGo(){
+  let g = $("gofloat");
+  if (!g) { g = document.createElement("div"); g.id = "gofloat"; g.className = "prbar float"; document.body.appendChild(g);
+    g.addEventListener("click", e => { if (e.target.closest("[data-go]")) $("prgo").click(); else if (e.target.closest("[data-clr]")) { sel = new Set(); renderPick(); } }); }
+  const show = sel.size && localStorage.getItem("s365_page") === "insta";
+  g.hidden = !show;
+  if (show) g.innerHTML = `<span>✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요</span><button class="ghost" data-clr>선택 취소</button><button class="gob" data-go>🚀 ${sel.size}개 바로 만들기</button>`;
 }
 $("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
 $("pr").addEventListener("click", e => {
   if (e.target.closest("#prgo")) {
     const picks = [...sel].sort((a,b)=>a-b);
     run("make-drafts.yml", {date: cur.date, picks: picks.join(",")}, `레퍼 ${picks.join(", ")}번으로 시안 만들기`, {make: picks, date: cur.date});
-    sel = new Set(); return;
+    sel = new Set(); renderGo(); return;
   }
   if (e.target.closest("#prclr")) { sel = new Set(); renderPick(); return; }
   if (e.target.closest("#prrec")) {
@@ -1097,6 +1107,7 @@ function showPage(pg){
   document.querySelectorAll(".page").forEach(x => x.hidden = x.dataset.page !== pg);
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.page === pg ? "page" : "false"));
   if (pg === "tpl") renderTplPage();
+  if (typeof renderGo === "function") renderGo();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-page]"); if (b) { showPage(b.dataset.page); window.scrollTo(0, 0); } });
 showPage(localStorage.getItem("s365_page") || "insta");
