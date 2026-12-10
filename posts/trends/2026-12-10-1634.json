@@ -1733,7 +1733,27 @@
      }
     ],
     "fit": 5,
-    "caution": "확인된 브랜드 사례가 1곳뿐이고 게시물 링크가 없습니다. 과식 소재는 무해한 학습 소재(단어 등)로 바꿔 쓰는 게 좋습니다."
+    "caution": "확인된 브랜드 사례가 1곳뿐이고 게시물 링크가 없습니다. 과식 소재는 무해한 학습 소재(단어 등)로 바꿔 쓰는 게 좋습니다.",
+    "sources": [
+     {
+      "site": "인크로스",
+      "url": "https://incross.com/ko/insight/report.asp?mode=view&page=1&pageSize=12&serboardsort=&searchStr=&idx=31141",
+      "what": "바나나 54000개 AI 대화 캡처의 시작과 재확산 정리",
+      "img": null
+     },
+     {
+      "site": "캐릿",
+      "url": "https://www.careet.net/2057",
+      "what": "12월 뜨는 밈으로 소개",
+      "img": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png"
+     },
+     {
+      "site": "고구마팜",
+      "url": "https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/",
+      "what": "11월 밈 모음, 바퀴 달린 집4 가래떡 활용 사례",
+      "img": "https://gogumafarm.kr/wp-content/uploads/2026/11/261124.png"
+     }
+    ]
    },
    {
     "name": "엄마: 이거지 / 아빠: 이거지",
@@ -1744,7 +1764,15 @@
     "fresh": "밈뉴스 표시가 '뜨기 시작'에서 '절정'으로 올라가는 중입니다. 지금 하기 좋습니다.",
     "brands": [],
     "fit": 4,
-    "caution": "이 틀로 올린 브랜드 사례는 확인하지 못했습니다."
+    "caution": "이 틀로 올린 브랜드 사례는 확인하지 못했습니다.",
+    "sources": [
+     {
+      "site": "밈뉴스",
+      "url": "https://www.memenews.kr/memes/24",
+      "what": "밈 틀과 변형 방식 정리",
+      "img": "https://www.memenews.kr/memes/24/opengraph-image-1852as?2bb123f6a4083cc1"
+     }
+    ]
    },
    {
     "name": "○○? 난 여기서 이런 선택을 해버려",
@@ -1871,7 +1899,69 @@
      }
     ],
     "fit": 4,
-    "caution": "게시물 페이지는 직접 열어 보지 못했고 정리 사이트 기준입니다. 원본 예능 장면 캡처를 쓰면 저작권 문제가 생길 수 있으니 문구만 차용하세요."
+    "caution": "게시물 페이지는 직접 열어 보지 못했고 정리 사이트 기준입니다. 원본 예능 장면 캡처를 쓰면 저작권 문제가 생길 수 있으니 문구만 차용하세요.",
+    "sources": [
+     {
+      "site": "유튜브",
+      "url": "https://www.youtube.com/shorts/40NFn0IJj40",
+      "what": "관련 쇼츠 영상",
+      "img": "https://i.ytimg.com/vi/40NFn0IJj40/hqdefault.jpg",
+      "preview": {
+       "site": "유튜브",
+       "text": "난 여기서 이런 선택을 해버려 #스케치코미디",
+       "likes": null,
+       "replies": null,
+       "author": "D라인",
+       "yt": "40NFn0IJj40"
+      }
+     },
+     {
+      "site": "인스타그램",
+      "url": "https://www.instagram.com/p/DgZtxUdRWOI/",
+      "what": "제주SK FC 공식 계정 활용 사례",
+      "img": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/936312120_18602671438067090_8403679910928291851_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=J-UW-Ne6PpcQ7kNvwGfzJ5-&_nc_oc=Adrx3fJbVjO5i4sjKtp7dwV_0cpfMBrkFkOSrbttWNt1OndaDuhzOR-AcYhQBiLCfSg&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=GLAwc3FuuI9EsvoqwjC8KQ&_nc_ss=7970f&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWdQkVNXBhDpddVYqkYjdI3OIPvmhBBFfPCK9W-5fUERQ&oe=6B204855"
+     },
+     {
+      "site": "스레드",
+      "url": "https://www.threads.com/@okky_korea/post/DgWRr1okm1U",
+      "what": "OKKY 활용 사례",
+      "img": "https://scontent-sjc6-1.cdninstagram.com/v/t51.2885-19/467195605_1976548332825329_4543730085668167129_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=GNXW2BvxakIFqQUHANmdgW9wkg4-bkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=43db74&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzMifQ%3D%3D&_nc_ohc=jR16EfaOdZUQ7kNvwETRrfe&_nc_oc=Adod0eSAxiQhpLU173QJAcvzveqfOLEfwRCCFi0XHDjhfoqEDfWXsgCMHJ_h2lJ1KPU&_nc_zt=24&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_ss=7930f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVRu075gwzyZ-GIMJ01A52LNEgrPnXA3biNBur-S18ieQ&oe=6B202E68",
+      "preview": {
+       "site": "쓰레드",
+       "text": "난 AI시대에 이런 선택을 해버려\n\nAI로 프로토타입까지 만들었다면, 누구한테 먼저 보여줄까요?\n\nOKKY 〈개발자랑〉 1편에서 국민대 이민석 교수님과 이야기한 방법이 하나 있어요. AI에게 고객 역할을 맡겨 보는 거예요. 내가 만든 서비스를 쓸 사람이라면 어디가 불편할지 물어보는 거죠.",
+       "likes": 0,
+       "replies": 0,
+       "author": "@okky_korea",
+       "yt": null
+      }
+     },
+     {
+      "site": "X",
+      "url": "https://x.com/officialhyolyn_/status/2127326778536653256",
+      "what": "효린 공식 X 활용 사례",
+      "img": "https://pbs.twimg.com/media/HYV-re7bAAAMWRB.jpg",
+      "preview": {
+       "site": "X",
+       "text": "추운 겨울을 대비하는 법? \n난 이런 선택을 해버려\n\n🎧HYOLYN ‘𝑴𝒚 𝑺𝒂𝒏𝒕𝒂’ 듣기\n🔗 https://t.co/2IYYMhRsl0\n\n#효린 #HYOLYN\n#MySanta https://t.co/lt67U6qDw0",
+       "likes": 342,
+       "replies": 5,
+       "author": "@officialhyolyn_",
+       "yt": null
+      }
+     },
+     {
+      "site": "캐릿",
+      "url": "https://www.careet.net/2057",
+      "what": "예능의 기원 2화 출처와 급상승 밈 정리",
+      "img": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png"
+     },
+     {
+      "site": "밈뉴스",
+      "url": "https://www.memenews.kr/memes/23",
+      "what": "브랜드 활용 사례 모음",
+      "img": "https://www.memenews.kr/memes/23/opengraph-image-1852as?2bb123f6a4083cc1"
+     }
+    ]
    },
    {
     "name": "독살 챌린지 (잔 바꿔치기 무언 상황극)",
@@ -1896,7 +1986,21 @@
      }
     ],
     "fit": 3,
-    "caution": "교육 브랜드이니 '독' 대신 '벼락치기 물약'처럼 무해한 소재로 바꾸고, 쓰러지는 연출도 가볍게 하세요. 확인된 사례는 개인 계정뿐입니다."
+    "caution": "교육 브랜드이니 '독' 대신 '벼락치기 물약'처럼 무해한 소재로 바꾸고, 쓰러지는 연출도 가볍게 하세요. 확인된 사례는 개인 계정뿐입니다.",
+    "sources": [
+     {
+      "site": "밈뉴스",
+      "url": "https://www.memenews.kr/memes/127",
+      "what": "상황극 틀과 나영석 PD 참여 정리",
+      "img": "https://www.memenews.kr/memes/127/opengraph-image-1852as?2bb123f6a4083cc1"
+     },
+     {
+      "site": "고구마팜",
+      "url": "https://gogumafarm.kr/%ec%9c%a0%ed%96%89-%ec%9d%b4%ec%a0%9c-%ea%b3%b6%ea%b0%90-%ec%a7%80%eb%82%98%ea%b0%80%ea%b8%b0-%ec%a0%84%ec%97%90-%ed%83%91%ec%8a%b9%ed%95%b4%ec%95%bc-%ed%95%a0-%ec%9d%b8%ea%b8%b0-%eb%a6%b4%ec%8a%a4/",
+      "what": "인기 릴스 모음 속 독살 챌린지",
+      "img": "https://gogumafarm.kr/wp-content/uploads/2026/12/고구마팜인기-릴스-모음_261020.png"
+     }
+    ]
    },
    {
     "name": "라우럴 (Louder 그대로 읽기)",
@@ -1932,7 +2036,33 @@
      }
     ],
     "fit": 2,
-    "caution": "발음을 바로잡는 영어 교정 콘텐츠는 특정인 조롱으로 읽힐 수 있습니다. '라우럴! 더 크게 따라 읽기'처럼 응원 신호로만 쓰세요. 무대 영상을 쓰면 초상권·저작권 문제가 생길 수 있습니다."
+    "caution": "발음을 바로잡는 영어 교정 콘텐츠는 특정인 조롱으로 읽힐 수 있습니다. '라우럴! 더 크게 따라 읽기'처럼 응원 신호로만 쓰세요. 무대 영상을 쓰면 초상권·저작권 문제가 생길 수 있습니다.",
+    "sources": [
+     {
+      "site": "TV리포트",
+      "url": "https://tvreport.co.kr/entertainment/article/1090704/",
+      "what": "지수 라우럴 관련 기사",
+      "img": null
+     },
+     {
+      "site": "인사이트",
+      "url": "https://www.insight.co.kr/news/581551",
+      "what": "라우럴 화제 기사",
+      "img": "https://img.insight.co.kr/static/2026/11/11/1200/img_20261111110810_ey366w0z.jpg"
+     },
+     {
+      "site": "캐릿",
+      "url": "https://www.careet.net/2057",
+      "what": "밈 정리",
+      "img": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png"
+     },
+     {
+      "site": "스포츠월드",
+      "url": "https://www.sportsworldi.com/newsView/20261113510139",
+      "what": "넷플릭스 코리아 활용 사례 기사",
+      "img": "https://www.sportsworldi.com/content/image/2026/11/13/20261113510138.jpg"
+     }
+    ]
    },
    {
     "name": "[공식 입장] 〈어벤져스: 둠스데이〉 출연하지 않기로 결정",
@@ -1943,7 +2073,8 @@
     "fresh": "영화가 12/16 개봉이라 하려면 개봉 전인 이번 주가 가장 좋습니다. 개봉 후에는 급격히 식을 가능성이 큽니다.",
     "brands": [],
     "fit": 3,
-    "caution": "예시로 받은 고려사이버대 게시물을 포함해 원본과 따라 한 브랜드를 하나도 확인하지 못했습니다. 마블 로고·포스터·스틸컷 사용은 저작권 문제가 있으니 텍스트 양식만 쓰세요."
+    "caution": "예시로 받은 고려사이버대 게시물을 포함해 원본과 따라 한 브랜드를 하나도 확인하지 못했습니다. 마블 로고·포스터·스틸컷 사용은 저작권 문제가 있으니 텍스트 양식만 쓰세요.",
+    "sources": []
    },
    {
     "name": "곶감 챌린지",
@@ -1954,7 +2085,29 @@
     "fresh": "현재 진행 중입니다. 다만 브랜드 사례를 확인하지 못해 확산 정도는 불확실합니다.",
     "brands": [],
     "fit": 2,
-    "caution": "원곡 음원을 쓸 때는 사용 권한을 확인해야 합니다. 한국어 말장난 중심이라 외국어 배울 거리를 붙이기 어렵습니다."
+    "caution": "원곡 음원을 쓸 때는 사용 권한을 확인해야 합니다. 한국어 말장난 중심이라 외국어 배울 거리를 붙이기 어렵습니다.",
+    "sources": [
+     {
+      "site": "유튜브",
+      "url": "https://www.youtube.com/shorts/-3sZ5yXAP0Q",
+      "what": "곶감 챌린지 쇼츠 영상",
+      "img": "https://i.ytimg.com/vi/-3sZ5yXAP0Q/hqdefault.jpg",
+      "preview": {
+       "site": "유튜브",
+       "text": "타비도 미안 이제 곶감! #shorts #vtuber #타비",
+       "likes": null,
+       "replies": null,
+       "author": "아라하시 타비 ARAHASHI TABI",
+       "yt": "-3sZ5yXAP0Q"
+      }
+     },
+     {
+      "site": "캐치밈",
+      "url": "https://catchmeme.com/memes/rqjcm7af-%EA%B3%B6%EA%B0%90-%EC%B1%8C%EB%A6%B0%EC%A7%80",
+      "what": "곶감 챌린지 밈 정리",
+      "img": "https://catchmeme.com/memes/rqjcm7af-%EA%B3%B6%EA%B0%90-%EC%B1%8C%EB%A6%B0%EC%A7%80/opengraph-image-k2cx9c?v=272913694617910"
+     }
+    ]
    },
    {
     "name": "○○에 와졌어 (회사에 와졌어)",
@@ -1989,7 +2142,15 @@
      }
     ],
     "fit": 3,
-    "caution": "원본이 연인 상담 글이라 원문 캡처를 쓰면 사생활 문제가 생길 수 있습니다. 문구만 차용하세요."
+    "caution": "원본이 연인 상담 글이라 원문 캡처를 쓰면 사생활 문제가 생길 수 있습니다. 문구만 차용하세요.",
+    "sources": [
+     {
+      "site": "고구마팜",
+      "url": "https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/",
+      "what": "11월 밈 모음 속 회사에 와졌어 유래",
+      "img": "https://gogumafarm.kr/wp-content/uploads/2026/11/261124.png"
+     }
+    ]
    }
   ],
   "lessons": [
