@@ -31,10 +31,14 @@ def _final(client, **kw):
                 raise
 
 
+SOURCES = {"type": "array", "description": "이 밈 형식을 확인한 실제 페이지 링크 2~6개: 원본 영상·게시물(유튜브·인스타·쓰레드·X) 먼저, 그다음 밈 정리 글(캐릿·밈뉴스·고구마팜)·기사. 조사 메모·[출처 링크]에 있는 URL만 (지어내지 말 것)",
+           "items": {"type": "object", "additionalProperties": False, "required": ["site", "url", "what"],
+                     "properties": {"site": {"type": "string", "description": "사이트 이름 (예: 유튜브, 캐릿, 밈뉴스, 스포츠월드)"},
+                                    "url": {"type": "string"}, "what": {"type": "string", "description": "무엇을 볼 수 있나 한 줄 (예: 원본 예능 장면, 브랜드 사례 모음)"}}}}
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats", "lessons"], "properties": {
     "formats": {"type": "array", "description": "지금 브랜드·기관 계정들이 따라 하는 밈 형식 5~10개, 뜨거운 순",
                 "items": {"type": "object", "additionalProperties": False,
-                          "required": ["name", "origin", "how", "template", "heat", "fresh", "brands", "fit", "caution"],
+                          "required": ["name", "origin", "how", "template", "heat", "fresh", "brands", "sources", "fit", "caution"],
                           "properties": {
                               "name": {"type": "string", "description": "형식 이름 (예: '어벤져스 출연 고사 입장문')"},
                               "origin": {"type": "string", "description": "어디서 시작됐나 (원래 밈·사건)"},
@@ -48,6 +52,7 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                                                                   "url": {"type": "string", "description": "실제 게시물 링크(instagram.com/p/… 또는 /reel/…, threads.com, youtube.com/shorts, x.com) 우선, 없으면 기사 링크, 모르면 빈 문자열"},
                                                                   "ig_username": {"type": "string", "description": "그 브랜드의 인스타그램 아이디 (확실할 때만, 모르면 빈 문자열)"},
                                                                   "keywords": {"type": "array", "items": {"type": "string"}, "description": "그 게시물 캡션에 있을 법한 단어 2~4개 (예: 어벤져스, 둠스데이, 출연)"}}}},
+                              "sources": SOURCES,
                               "fit": {"type": "integer", "description": "교육 브랜드 스티디365에 맞는 정도 1~5"},
                               "caution": {"type": "string", "description": "조심할 점 (저작권·초상권·논란 등, 없으면 빈 문자열)"}}}},
     "lessons": {"type": "array", "description": "교육 브랜드가 재밌게 바이럴되는 원칙 4~6개 (오늘 본 사례 근거)", "items": {"type": "string"}},
@@ -79,6 +84,54 @@ DRAFT = {"type": "object", "additionalProperties": False,
                              "risk": {"type": "string", "description": "주의점 (저작권·초상권·사실 확인 등, 없으면 빈 문자열)"}}}
 
 
+def cited(msgs: list, resp) -> str:
+    """조사 중 인용·검색된 실제 링크 목록 (형식마다 '원본 보기' 링크로 씀)."""
+    seen, out = set(), []
+    blocks = [b for m in msgs if m["role"] == "assistant" for b in m["content"]] + list(resp.content)
+    for b in blocks:
+        for c in (getattr(b, "citations", None) or []):
+            u = getattr(c, "url", None)
+            if u and u not in seen:
+                seen.add(u); out.append(f"- {getattr(c, 'title', '') or ''} {u}")
+        if getattr(b, "type", "") == "web_search_tool_result" and isinstance(getattr(b, "content", None), list):
+            for r in b.content:
+                u = getattr(r, "url", None)
+                if u and u not in seen:
+                    seen.add(u); out.append(f"- {getattr(r, 'title', '') or ''} {u}")
+    return ("\n\n[출처 링크]\n" + "\n".join(out[:80])) if out else ""
+
+
+def add_sources(name: str):
+    """이미 만든 기록에 밈 형식별 '원본 보기' 링크만 채우기: python brand_memes.py sources 2026-12-10-1634.json"""
+    f = OUT / name
+    d = json.loads(f.read_text(encoding="utf-8"))
+    bm = d["brand_memes"]
+    schema = {"type": "object", "additionalProperties": False, "required": ["formats"], "properties": {"formats": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["name", "sources"], "properties": {"name": {"type": "string"}, "sources": SOURCES}}}}}
+    tr = "\n".join(f"- {i['title']}: " + " ".join(s["url"] if isinstance(s, dict) else s for s in i.get("sources", [])) for i in d["items"])
+    got = {x["name"]: x["sources"] for x in team.ask(schema, (
+        "아래 조사 메모와 트렌드 출처에서, 밈 형식마다 그 형식을 확인한 실제 링크(원본 영상·게시물 먼저, 그다음 정리 글·기사)를 골라 주세요. "
+        "메모·출처에 있는 URL만 쓰고(지어내지 말 것), 없으면 빈 목록. name은 아래 형식 이름 그대로.\n\n"
+        "[밈 형식]\n" + "\n".join(f"- {x['name']}: {x['origin']}" for x in bm["formats"])
+        + f"\n\n[조사 메모]\n{bm.get('notes', '')}\n\n[오늘 트렌드 출처]\n{tr}"), effort="low")["formats"]}
+    for x in bm["formats"]:
+        x["sources"] = got.get(x["name"], [])
+    link_previews(bm["formats"])
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{name}: 원본 링크 " + ", ".join(f"{x['name']} {len(x['sources'])}" for x in bm["formats"]))
+
+
+def link_previews(formats: list[dict]):
+    """원본 링크마다 미리보기 그림·제목 (유튜브·X·쓰레드는 내용까지, 그 밖엔 대표 이미지)."""
+    from trends import _og_image
+    for fm in formats:
+        for s in fm.get("sources", []):
+            v = preview(s["url"])
+            s["img"] = (v or {}).get("img") or _og_image(s["url"])
+            if v:
+                s["preview"] = {k: v.get(k) for k in ("site", "text", "likes", "replies", "author", "yt")}
+
+
 def run(day: date, trend_items: list[dict]) -> dict:
     client = anthropic.Anthropic()
     tr = "\n".join(f"- {i['title']} ({i['kind']}): {i['what']}" for i in trend_items[:22])
@@ -91,15 +144,15 @@ def run(day: date, trend_items: list[dict]) -> dict:
         "형식마다: 시작된 밈, 브랜드들이 하는 방식, 따라 할 틀, 이미 한 브랜드(실제로 확인한 것만, 링크), 지금 해도 늦지 않은지.\n"
         "이미 한 브랜드는 실제 게시물 링크(인스타 /p/·/reel/, 쓰레드, 쇼츠)를 최대한 찾고, 인스타 아이디도 적어 주세요. 형식마다 브랜드 2곳 이상이 목표.\n"
         f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}")}]
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30},
-             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
+    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 45},
+             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 15}]
     for _ in range(6):
         resp = _final(client, model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
                       output_config={"effort": "medium"}, tools=tools, messages=msgs)
         if resp.stop_reason != "pause_turn":
             break
         msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
-    notes = "\n".join(b.text for b in resp.content if b.type == "text")
+    notes = "\n".join(b.text for b in resp.content if b.type == "text") + cited(msgs, resp)
     out = team.ask(SCHEMA, ("아래 조사 메모를 정해진 모양으로 정리해 주세요. 브랜드 사례·링크는 메모에 있는 것만(지어내지 말 것). "
                             "우리와 맞음(fit)은 교육 브랜드 스티디365가 이 형식으로 배울 거리를 자연스럽게 전할 수 있는 정도.\n\n"
                             f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[조사 메모]\n{notes}"), max_tokens=32000)
@@ -278,6 +331,7 @@ def attach(data: dict, day: date) -> dict:
     try:
         bm = run(day, data["items"])
         find_posts(bm["formats"], day)
+        link_previews(bm["formats"])
         for f in bm["formats"]:
             for b in f["brands"]:
                 if b.get("post") and b["post"].get("img"):
@@ -310,6 +364,9 @@ def request(name: str, idx: int, note: str = ""):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "sources":
+        add_sources(sys.argv[2])
+        sys.exit()
     if sys.argv[1] == "request":
         request(sys.argv[2], int(sys.argv[3]), __import__("os").environ.get("NOTE", ""))
         sys.exit()

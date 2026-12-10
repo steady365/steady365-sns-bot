@@ -9,6 +9,7 @@ on:
       key: {description: "대시보드 작업 번호", required: false, default: ""}
       date: {description: "날짜 (비우면 오늘)", required: false, default: ""}
       media: {description: "이미 만든 기록에 영상·이미지만 붙이기 (파일 이름)", required: false, default: ""}
+      sources: {description: "이미 만든 기록에 밈 형식 원본 링크만 채우기 (파일 이름)", required: false, default: ""}
       brand: {description: "이미 만든 기록에 트렌드·밈 우리 기획안만 다시 만들기 (파일 이름)", required: false, default: ""}
 
 permissions:
@@ -37,7 +38,8 @@ jobs:
           D: ${{ inputs.date }}
           MF: ${{ inputs.media }}
           BF: ${{ inputs.brand }}
-        run: if [ -n "$BF" ]; then python brand_memes.py "$BF"; elif [ -n "$MF" ]; then python trends.py --media "$MF"; else python trends.py "$D"; fi
+          SF: ${{ inputs.sources }}
+        run: if [ -n "$SF" ]; then python brand_memes.py sources "$SF"; elif [ -n "$BF" ]; then python brand_memes.py "$BF"; elif [ -n "$MF" ]; then python trends.py --media "$MF"; else python trends.py "$D"; fi
       - name: 저장
         env:
           M: "trends: ${{ inputs.date }}"

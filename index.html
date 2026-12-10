@@ -392,6 +392,9 @@ li .cpy{margin-left:6px}
 .prc.swapping{opacity:.45}
 .prbar button.gob{background:var(--o);color:#fff;border:0;border-radius:12px;padding:0 18px;font:inherit;font-size:16px;font-weight:800;min-height:46px;cursor:pointer}
 .prbar button.gob:disabled{opacity:.5;cursor:default}
+.prbar.float{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(760px,calc(100vw - 24px));z-index:60;box-shadow:0 10px 34px #0007;border:2px solid var(--o);animation:pop .25s ease-out}
+.prbar.float button.gob{font-size:17px;padding:0 24px;animation:glow 1.6s ease-in-out infinite}
+@keyframes pop{from{transform:translate(-50%,30px);opacity:0}}@keyframes glow{50%{box-shadow:0 0 0 6px #ff6b1a55}}
 .prbar button.ghost{background:transparent;color:#fff;border:1px solid #555;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;min-height:46px;cursor:pointer}
 .edit{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
 .edit textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:76px;resize:vertical;background:var(--bg);color:var(--ink)}
@@ -585,14 +588,14 @@ function renderPick(){
         <p><a href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 보기 ↗</a></p>
       </details>
       <div class="ra">${done ? `<button class="pk seen" data-see="${r.n}">시안 보기 →</button>` : mk ? `<span class="pkd">만드는 중…</span>` :
-        `<button class="pk" data-pk="${r.n}" aria-pressed="${on}" ${sw?"disabled":""}>${on ? "✓ 선택됨" : "이걸로 만들기"}</button><button class="sw2" data-sw="${r.n}" ${sw?"disabled":""} title="마음에 안 들면 다른 레퍼로 바꾸기" aria-label="${r.n}번 다른 레퍼로 바꾸기">${sw ? "…" : "↻"}</button>`}</div>
+        `<button class="pk" data-pk="${r.n}" aria-pressed="${on}" ${sw?"disabled":""}>${on ? "✓ 선택됨 · 아래 🚀" : "이걸로 만들기"}</button><button class="sw2" data-sw="${r.n}" ${sw?"disabled":""} title="마음에 안 들면 다른 레퍼로 바꾸기" aria-label="${r.n}번 다른 레퍼로 바꾸기">${sw ? "…" : "↻"}</button>`}</div>
     </article>${(r.alts || []).length && !done && !mk ? altRow(r, sw) : ""}`; }).join("")}</div>
     <details class="legend"><summary>추천 기준 보기</summary>평소 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
       S 평소의 20배↑ 또는 반응률 20%↑ · A 8배↑ 또는 5%↑ · B 2배↑ 또는 1.5%↑ · 그 아래는 기준 미달. ★추천은 기준 통과 중 점수 높은 순으로 분야 골고루 4개.<br>
       공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요.</details>
-    <div class="prbar"><span id="prs">${sel.size ? `${[...sel].sort((a,b)=>a-b).join(", ")}번 선택됨` : "만들고 싶은 레퍼를 골라 주세요"}</span>
-      <button class="ghost" id="prrec">★추천 고르기</button>
-      <button class="gob" id="prgo" ${sel.size?"":"disabled"}>바로 만들기</button></div>`);
+    <div class="prbar ${sel.size ? "float" : ""}"><span id="prs">${sel.size ? `✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요` : "만들고 싶은 레퍼를 골라 주세요 (3~4개)"}</span>
+      ${sel.size ? `<button class="ghost" id="prclr">선택 취소</button>` : `<button class="ghost" id="prrec">★추천 고르기</button>`}
+      <button class="gob" id="prgo" ${sel.size?"":"disabled"}>🚀 ${sel.size ? sel.size + "개 " : ""}바로 만들기</button></div>`);
 }
 $("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
 $("pr").addEventListener("click", e => {
@@ -601,6 +604,7 @@ $("pr").addEventListener("click", e => {
     run("make-drafts.yml", {date: cur.date, picks: picks.join(",")}, `레퍼 ${picks.join(", ")}번으로 시안 만들기`, {make: picks, date: cur.date});
     sel = new Set(); return;
   }
+  if (e.target.closest("#prclr")) { sel = new Set(); renderPick(); return; }
   if (e.target.closest("#prrec")) {
     const pk = new Set(cur.refs.picked || []);
     sel = new Set(cur.refs.refs.filter(r => r.recommend && !pk.has(r.n) && !making.has(r.n)).map(r => r.n)); renderPick(); return;
@@ -970,17 +974,32 @@ function renderTrend(){
         <div class="opb"><div class="oph"><b>${esc(b.name)}</b><span>${esc(v.site)}</span></div>
         <p>${esc(v.text)}</p>
         <div class="opm"><span>${v.likes ? `❤️ ${num(v.likes)}` : ""}${v.replies ? ` 💬 ${num(v.replies)}` : ""}${v.at ? ` · ${esc(String(v.at).slice(0, 10))}` : ""}</span><u>원본 보기 ↗</u></div></div></a>`; };
+    // 밈 형식 → 검색어 (빈칸 ○○·[ ]·괄호 설명 빼기)
+    const qOf = n => String(n).replace(/\(.*?\)|\[.*?\]|〈|〉|○+|\?|·/g, " ").replace(/\s+/g, " ").trim();
+    const STOP = new Set(["오늘", "거야", "챌린지", "공식", "입장", "결정", "버전", "우리"]);
+    const relItem = f => { const tk = qOf(f.name).split(" ").filter(w => w.length >= 2 && !STOP.has(w));
+      let best = null, bs = 0; trend.items.forEach(i => { const sc = tk.filter(w => i.title.includes(w)).length; if (sc > bs) { bs = sc; best = i; } }); return best; };
+    const srcCard = x => { const v = x.preview || {};
+      return `<a class="op ${x.img ? "" : "noimg"}" href="${esc(x.url)}" target="_blank" rel="noopener">${x.img ? `<div class="opi ${v.yt ? "yt" : ""}" style="background-image:url('${esc(x.img)}')">${v.yt ? "<span>▶</span>" : ""}</div>` : ""}
+        <div class="opb"><div class="oph"><b>${esc(x.site)}</b>${v.author ? `<span>${esc(v.author)}</span>` : ""}</div><p>${esc(v.text || x.what)}</p>
+        <div class="opm"><span>${v.text ? esc(x.what) : ""}${v.likes ? ` ❤️ ${num(v.likes)}` : ""}</span><u>열어 보기 ↗</u></div></div></a>`; };
+    const srcHtml = f => { const it = relItem(f), L = [];
+      (f.sources || []).forEach(x => L.push(srcCard(x)));
+      if (it) { ((it.media || {}).videos || []).slice(0, 2).forEach(v => L.push(srcCard({url: `https://www.youtube.com/watch?v=${v.id}`, site: "유튜브", what: v.title, img: v.thumb, preview: {yt: v.id, author: v.channel, text: v.title}})));
+        (it.sources || []).slice(0, 2).forEach(u => typeof u === "object" && L.push(srcCard({url: u.url, site: u.site, what: `관련 트렌드 「${it.title}」 ${u.kind || ""}`}))); }
+      return L.length ? `<div class="ops"><b class="opt">📎 이 밈을 확인한 원본 ${L.length}개 — 누르면 새 창으로 열려요</b>${L.slice(0, 6).join("")}</div>` : `<div class="note">확인한 원본 링크가 없어요 (아래 검색으로 찾아보세요)</div>`; };
     const opsHtml = bs => { if (!bs.length) return `<div class="note">확인된 브랜드 게시물 없음</div>`;
       const r = [...bs].sort((a, b) => ((b.preview ? 1 : 0) - (a.preview ? 1 : 0)) || (((b.preview || {}).likes || 0) - ((a.preview || {}).likes || 0)));
-      return `<div class="ops"><b class="opt">이미 한 브랜드 ${bs.length}곳</b>${r.slice(0, 3).map(orig).join("")}${r.length > 3 ? `<details class="opmore"><summary>${r.length - 3}곳 더 보기</summary>${r.slice(3).map(orig).join("")}</details>` : ""}</div>`; };
+      return `<div class="ops"><b class="opt">🏢 이미 해 본 브랜드 ${bs.length}곳</b>${r.slice(0, 3).map(orig).join("")}${r.length > 3 ? `<details class="opmore"><summary>${r.length - 3}곳 더 보기</summary>${r.slice(3).map(orig).join("")}</details>` : ""}</div>`; };
     const bd = OD.filter(d => (d.based_on || "브랜드 밈") === "브랜드 밈"), td = OD.filter(d => d.based_on === "오늘 트렌드");
     const rows = [];
     if (bmode === "brand") {
       fmts.forEach(f => rows.push([`<div class="bmo"><div class="bmh"><span class="k">📣 요즘 유행하는 밈 형식</span><h4>${esc(f.name)}</h4><span class="ht">${"🔥".repeat(f.heat)}</span></div>
           <p class="tw">${esc(f.how)}</p>
           <div class="tpl-box"><b>틀</b> ${cpBtn(f.template)}<div>${esc(f.template)}</div></div>
+          ${srcHtml(f)}
           ${opsHtml(f.brands)}
-          <div class="olinks"><b>🔗 더 찾아보기</b><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.name)}" target="_blank" rel="noopener">▶ 유튜브에서</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(f.name)}" target="_blank" rel="noopener">📷 인스타에서</a><a href="https://www.google.com/search?q=${encodeURIComponent(f.name + " 밈")}" target="_blank" rel="noopener">🔎 구글에서</a></div>
+          ${(() => { const q = qOf(f.name); return `<div class="olinks"><b>🔎 직접 더 찾아보기</b><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">▶ 유튜브 「${esc(q)}」</a><a href="https://www.google.com/search?q=${encodeURIComponent(q + " 밈")}" target="_blank" rel="noopener">구글</a><a href="https://x.com/search?q=${encodeURIComponent(q)}&f=top" target="_blank" rel="noopener">X</a></div>`; })()}
           <details class="tmore"><summary>어디서 시작됐나 · 타이밍 · 조심할 점</summary><p>${esc(f.origin)}</p><p class="note">⏱ ${esc(f.fresh)}</p>${f.caution ? `<p class="cau">⚠️ ${esc(f.caution)}</p>` : ""}</details></div>`,
         bd.filter(d => mine(d, f.name))]));
       const used = new Set(rows.flatMap(r => r[1])), rest = bd.filter(d => !used.has(d));
