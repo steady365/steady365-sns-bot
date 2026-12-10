@@ -22,6 +22,8 @@ from pathlib import Path
 
 import anthropic
 
+from team import plan_hint
+
 from config import MODEL, SLOTS, TTS_VOICE
 from design import ASSETS, CJK, FIT_JS, font_css, shoot, uri
 
@@ -404,6 +406,24 @@ def parse_picks(s: str) -> list[tuple[int, str | None]]:
     return out
 
 
+WHAT = {"reel": "세로 릴스(15~30초)", "carousel": "캐러셀(여러 장)", "card": "이미지 1장"}
+
+
+def team_plan(r: dict, slot: str, fmt: str, recent: list[str]) -> dict:
+    """레퍼 하나 → 기획안 (기획자 3명 중 선정 + 대안 2개). 실패해도 시안은 만듦."""
+    from team import plan_for_ref
+    try:
+        fs = sorted((POSTS / "trends").glob("20*.json"))
+        tr = "\n".join(f"- {i['title']}: {i['what']}" for i in json.loads(fs[-1].read_text(encoding="utf-8"))["items"][:10]) if fs else ""
+        ref = (f"@{r['username']} · {r['group']} · {r['format']} · 좋아요 {r.get('like_count') or 0:,}\n화면: {r.get('layout')}\n"
+               f"구성: {r.get('structure')}\n잘된 이유: {r.get('why_it_works')}\n가져올 점: {r.get('borrow')}\n캡션 일부: {(r.get('caption') or '')[:400]}")
+        lang = "오늘의 경제·AI 뉴스" if slot == "news" else SLOTS[slot]["language"]
+        return plan_for_ref(ref, f"{lang} {WHAT[fmt]}", recent, tr)
+    except Exception as ex:  # noqa: BLE001
+        print(f"기획 회의 실패 (기본 방식으로 만듦): {ex}")
+        return {}
+
+
 def make(day: date, picks: str, history: list[dict]):
     from generate import generate_lang, generate_news
     folder_day = POSTS / day.isoformat()
@@ -425,10 +445,14 @@ def make(day: date, picks: str, history: list[dict]):
                 imgs = ref_images(r, Path(td))
                 recent = [h["expression"] for h in history if h.get("slot") == slot]
                 ref_opt = {**r, "group": r["group"]}
+                plan = team_plan(r, slot, fmt, recent)  # 기획자 3명 경쟁 → 검수 → 동료 의견 → 최종 기획안
+                hint = plan_hint(plan["pick"]) if plan else ""
                 if slot == "news":
-                    c = generate_news(day, recent, 1, "reel" if fmt == "reel" else "carousel", opts=[ref_opt])[0]
+                    c = generate_news(day, recent, 1, "reel" if fmt == "reel" else "carousel", opts=[ref_opt], hint=hint)[0]
                 else:
-                    c = generate_lang(day, lang, recent, 1, fmt, opts=[ref_opt])[0]
+                    c = generate_lang(day, lang, recent, 1, fmt, opts=[ref_opt], hint=hint)[0]
+                if plan:
+                    c["plan"] = plan
                 c["format"] = fmt
                 from tag_pick import apply as tag_apply
                 tag_apply(c, SLOT_GROUP[slot])
@@ -464,37 +488,63 @@ def make(day: date, picks: str, history: list[dict]):
 
 
 # ───────────────────────── 레퍼 바꾸기 (마음에 안 드는 레퍼 → 다른 계정의 다른 게시물) ─────────────────────────
+def _alt(r: dict) -> dict:
+    """후보로 보여 줄 때 필요한 것만."""
+    return {k: r.get(k) for k in ("id", "username", "group", "format", "like_count", "x_median", "permalink", "why_it_works",
+                                  "production", "people", "layout", "structure", "borrow", "automatable", "duration")} |         {"caption": (r.get("caption") or "")[:300]}
+
+
 def swap(day: date, which: str) -> list[int]:
-    """which: '3,5' 또는 'all'(아직 시안을 안 만든 레퍼 전부). 같은 분야에서, 오늘 목록에 없는 계정으로 바꾼다."""
+    """which: '3,5' 또는 'all'(아직 시안을 안 만든 레퍼 전부) 또는 '3=레퍼id'(보여 준 후보 중 하나로).
+    같은 분야에서 오늘 목록에 없는 계정으로 바꾸고, 그다음 후보 2개도 같이 남겨 담당자가 고를 수 있게 한다."""
     import time
     f = POSTS / day.isoformat() / "refs.json"
     data = json.loads(f.read_text(encoding="utf-8"))
     picked = set(data.get("picked", []))
-    ns = [r["n"] for r in data["refs"] if r["n"] not in picked] if which.strip() == "all" else \
-        [int(x) for x in which.replace(" ", "").split(",") if x]
+    toks = [t for t in which.replace(" ", "").split(",") if t]
+    if which.strip() == "all":
+        toks = [str(r["n"]) for r in data["refs"] if r["n"] not in picked]
     seen = set(data.get("seen", [])) | {r["id"] for r in data["refs"]}  # 오늘 한 번이라도 보여 준 건 다시 안 냄
     shown_users = set(data.get("seen_users", [])) | {r["username"] for r in data["refs"]}
     rnd = random.Random(time.time())
     pool = sorted(_pool(day, seen), key=_score(rnd), reverse=True)
     pool += sorted([r for r in _pool(day, seen, min_likes=0) if r not in pool], key=_score(rnd), reverse=True)
+    full = {r["id"]: r for r in json.loads(VISUAL_REFS.read_text(encoding="utf-8"))}
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {}
     done = []
-    for n in ns:
+    for tok in toks:
+        n, _, want = tok.partition("=")
+        n = int(n)
         i = next((k for k, r in enumerate(data["refs"]) if r["n"] == n), None)
         if i is None or n in picked:
             continue
         old = data["refs"][i]
-        users = {r["username"] for r in data["refs"]}
-        same = [r for r in pool if r["group"] == old["group"] and r["id"] not in seen]
-        new = next((r for r in same if r["username"] not in users | shown_users), None) \
-            or next((r for r in same if r["username"] not in users), None) or next(iter(same), None)
-        if not new:
-            print(f"{n}번: 같은 분야에 바꿀 레퍼가 더 없어요"); continue
-        seen.add(new["id"]); shown_users.add(new["username"])
-        data["refs"][i] = {"n": n, "slot": old["slot"], **{k: new.get(k) for k in REF_KEYS}}
+        if want:  # 담당자가 후보 중 하나를 고름 → 지금 것과 맞바꿈 (지금 것은 후보로 내려감)
+            alts = old.get("alts") or []
+            new = next((a for a in alts if a["id"] == want), None)
+            if not new:
+                print(f"{n}번: 고른 후보({want})를 찾지 못했어요"); continue
+            new = {**full.get(want, {}), **new}
+            rest = [a for a in alts if a["id"] != want] + [_alt(old)]
+        else:
+            users = {r["username"] for r in data["refs"]}
+            same = [r for r in pool if r["group"] == old["group"] and r["id"] not in seen]
+            order = [r for r in same if r["username"] not in users | shown_users] +                     [r for r in same if r["username"] in shown_users and r["username"] not in users] +                     [r for r in same if r["username"] in users]
+            got, us = [], set()
+            for r in order:  # 계정이 겹치지 않게 3개 (내가 고른 것 + 후보 2개)
+                if r["username"] not in us:
+                    got.append(r); us.add(r["username"])
+                if len(got) == 3:
+                    break
+            if not got:
+                print(f"{n}번: 같은 분야에 바꿀 레퍼가 더 없어요"); continue
+            new, rest = got[0], [_alt(r) for r in got[1:]]
+            for r in got:
+                seen.add(r["id"]); shown_users.add(r["username"])
+        data["refs"][i] = {"n": n, "slot": old["slot"], **{k: new.get(k) for k in REF_KEYS}, "alts": rest}
         hist[new["id"]] = day.isoformat()
         done.append(n)
-        print(f"{n}번: @{old['username']} → @{new['username']} ({new['format']})")
+        print(f"{n}번: @{old['username']} → @{new['username']} ({new['format']}) · 다른 후보 " + ", ".join(f"@{a['username']}" for a in rest))
     data["seen"], data["seen_users"] = sorted(seen), sorted(shown_users)
     from ref_stats import enrich
     enrich(data["refs"])
@@ -518,8 +568,18 @@ def _edit_schema(fmt: str) -> dict:
 
 
 def edit(day: date, slot: str, stem: str, request: str):
+    import re
     folder = POSTS / day.isoformat() / slot
     c = json.loads((folder / f"{stem}.json").read_text(encoding="utf-8"))
+    shown = request
+    m = re.match(r"\[기획안 교체:(\d)\]", request.strip())
+    if m and (c.get("plan") or {}).get("alts"):  # 대시보드 '이 기획으로 바꾸기' → 대안 기획안을 선정안과 맞바꿈
+        pl = c["plan"]
+        k = int(m.group(1))
+        pl["pick"], pl["alts"][k] = {**pl["alts"][k], "log": [], "chosen_by": "담당자"}, {kk: v for kk, v in pl["pick"].items() if kk != "log"}
+        shown = f"다른 기획안으로 바꾸기: {pl['pick']['by']} 「{pl['pick']['title']}」"
+        request = ("이 시안을 아래 기획안으로 통째로 바꿔 주세요. 표현·훅·장마다 글자·캡션·쓰레드 글·해시태그를 새 기획안에 맞게 모두 다시 쓰고, "
+                   "화면 디자인(레퍼를 닮은 배치·색)은 유지하되 장 수와 그림은 새 기획에 맞게 바꾸세요. 그림이 새로 필요하면 새 id로.\n\n" + plan_hint(pl["pick"]))
     spec = json.loads((folder / f"design_{stem}.json").read_text(encoding="utf-8"))
     fmt, lang = c["format"], SLOTS[slot]["language"]
     mine = sorted(folder.glob(f"{stem}-*.jpg")) or sorted(folder.glob(f"{stem}.jpg")) or sorted(folder.glob(f"{stem}_cover.jpg"))
@@ -557,7 +617,7 @@ def edit(day: date, slot: str, stem: str, request: str):
         for a in missing:
             print(f"  ART {slot}/{stem}_{a['id']} [{a['aspect']}{', 투명' if a['transparent'] else ''}] {a['prompt']}")
     from datetime import datetime, timezone, timedelta as td
-    c.setdefault("edits", []).append({"request": request, "summary": out["summary"],
+    c.setdefault("edits", []).append({"request": shown, "summary": out["summary"],
                                       "at": datetime.now(timezone(td(hours=9))).strftime("%m-%d %H:%M")})
     (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
     (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -6,7 +6,7 @@ on:
     inputs:
       key: {description: "대시보드 작업 번호 (비워 둬도 됨)", required: false, default: ""}
       date: {description: "날짜 (YYYY-MM-DD)", required: true}
-      which: {description: "바꿀 번호 (예: 3,5) 또는 all = 아직 안 만든 레퍼 전부", required: true}
+      which: {description: "바꿀 번호 (예: 3,5) · all = 아직 안 만든 레퍼 전부 · 3=레퍼id = 보여 준 후보로", required: true}
 
 permissions:
   contents: write

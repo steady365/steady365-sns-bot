@@ -9,7 +9,7 @@ on:
       key: {description: "대시보드 작업 번호", required: false, default: ""}
       date: {description: "날짜 (비우면 오늘)", required: false, default: ""}
       media: {description: "이미 만든 기록에 영상·이미지만 붙이기 (파일 이름)", required: false, default: ""}
-      brand: {description: "이미 만든 기록에 브랜드 밈·우리 초안만 붙이기 (파일 이름)", required: false, default: ""}
+      brand: {description: "이미 만든 기록에 트렌드·밈 우리 기획안만 다시 만들기 (파일 이름)", required: false, default: ""}
 
 permissions:
   contents: write

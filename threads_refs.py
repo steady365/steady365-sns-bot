@@ -180,32 +180,66 @@ def pick(pool: dict, day: date) -> list[dict]:
     return out
 
 
-DRAFT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["drafts"], "properties": {"drafts": {
-    "type": "array", "items": {"type": "object", "additionalProperties": False,
-                               "required": ["ref_id", "slot", "shape", "why", "text", "borrowed"],
-                               "properties": {
-                                   "ref_id": {"type": "string"},
-                                   "slot": {"type": "string", "enum": GROUPS, "description": "우리 초안 분야. 원본이 우리 분야면 같게, '일반'이면 가장 어울리는 분야"},
-                                   "shape": {"type": "string", "description": "원본 글 모양 한 줄 (예: '공감 첫 줄 → 번호 3개 → 질문으로 끝')"},
-                                   "why": {"type": "string", "description": "원본이 잘 터진 이유 한 줄"},
-                                   "text": {"type": "string", "description": "우리 쓰레드 글 (500자 이하, 원본과 같은 모양·길이·줄바꿈 리듬, 내용은 새로)"},
-                                   "borrowed": {"type": "string", "description": "원본에서 가져온 것 (모양) / 바꾼 것 (내용)"}}}}}}
+DRAFT_ITEM = {"type": "object", "additionalProperties": False,
+              "required": ["ref_id", "slot", "shape", "why", "text", "borrowed"],
+              "properties": {
+                  "ref_id": {"type": "string"},
+                  "slot": {"type": "string", "enum": GROUPS, "description": "우리 초안 분야. 원본이 우리 분야면 같게, '일반'이면 가장 어울리는 분야"},
+                  "shape": {"type": "string", "description": "원본 글 모양 한 줄 (예: '공감 첫 줄 → 번호 3개 → 질문으로 끝')"},
+                  "why": {"type": "string", "description": "원본이 잘 터진 이유 한 줄"},
+                  "text": {"type": "string", "description": "우리 쓰레드 글 (500자 이하, 원본과 같은 모양·길이·줄바꿈 리듬, 내용은 새로)"},
+                  "borrowed": {"type": "string", "description": "원본에서 가져온 것 (모양) / 바꾼 것 (내용)"}}}
+POLISH = {"type": "object", "additionalProperties": False, "required": ["drafts"], "properties": {"drafts": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["ref_id", "text", "reply"],
+    "properties": {"ref_id": {"type": "string"}, "text": {"type": "string", "description": "고친 최종 글 (500자 이하)"},
+                   "reply": {"type": "string", "description": "작성 기획자가 검수자·동료에게: 무엇을 받아들여 어떻게 고쳤는지 (1문장)"}}}}}}
 
 
 def drafts(refs: list[dict], trend: dict | None) -> dict:
-    client = anthropic.Anthropic()
+    """원본마다 기획자 3명이 초안을 하나씩 → 검수자가 원본별로 점수 → 동료 의견 → 1등 초안을 작성자가 다듬음. 2·3등은 대안으로."""
+    import team
     tr = "\n".join(f"- {i['title']}: {i['what']}" for i in (trend or {}).get("items", [])[:10])
     src = "\n\n".join(f"[ref_id {r['id']}] 분야 {r['group']} · @{r['username']} · 좋아요 {r['likes']:,} 답글 {r['replies']:,} 리포스트 {r['reposts']:,}\n{r['text']}" for r in refs)
-    r = _final(client, model=MODEL, max_tokens=24000, thinking={"type": "adaptive"},
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
-        messages=[{"role": "user", "content": (
-            "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
-            "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
-            "- 분야가 '일반'인 원본(다른 주제로 크게 터진 글)은 모양만 빌리고, 영어·일본어·중국어·뉴스 중 가장 잘 어울리는 분야를 골라 slot에 적고 그 분야로 쓰세요.\n"
-            "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
-            "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
-            f"- 500자 이하.\n\n{ABOUT}\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}")}],)
-    return {d["ref_id"]: d for d in json.loads(next(b.text for b in r.content if b.type == "text"))["drafts"]}
+    items = team.propose((
+        "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
+        "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
+        "- 분야가 '일반'인 원본(다른 주제로 크게 터진 글)은 모양만 빌리고, 영어·일본어·중국어·뉴스 중 가장 잘 어울리는 분야를 골라 slot에 적고 그 분야로 쓰세요.\n"
+        "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
+        "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
+        f"- 500자 이하.\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}"),
+        DRAFT_ITEM, f"원본마다 1개씩, 모두 {len(refs)}개 (ref_id로 구분)")
+    ids = {r["id"] for r in refs}
+    items = [x for x in items if x["ref_id"] in ids]
+    if not items:
+        return {}
+    team.review(items, ("ref_id", "slot", "shape", "text"), extra=(
+        "쓰레드 글 초안이에요. **같은 원본(ref_id)에 기획자 3명이 쓴 초안끼리 비교**해서 점수를 매겨 주세요. "
+        "'이해(clear)'는 첫 줄만 보고도 끝까지 읽고 싶은가, '재미'는 답글·저장이 나올 글인가로 보세요."))
+    win, alts = {}, {}
+    for rid in ids:
+        ranked = team.rank([x for x in items if x["ref_id"] == rid])
+        if ranked:
+            win[rid], alts[rid] = ranked[0], ranked[1:3]
+    notes = team.peers(list(win.values()), ("ref_id", "slot", "shape", "text"))
+    pol = {}
+    try:
+        pol = {x["ref_id"]: x for x in team.ask(POLISH, (
+            "쓰레드 초안 회의 마지막 단계예요. 초안마다 **그 글을 쓴 기획자**가 되어, 검수자 수정 요청과 동료 의견 중 좋은 것만 반영해 최종 글로 다듬으세요. "
+            "원본 모양(길이·줄바꿈 리듬)은 유지, 500자 이하, 사실은 바꾸지 말 것.\n\n" + json.dumps([
+                {"ref_id": d["ref_id"], "작성": d["by"], "text": d["text"], "검수": {k: d["review"][k] for k in ("comment", "fix")},
+                 "동료 의견": notes.get(d["id"], [])} for d in win.values()], ensure_ascii=False)), effort="medium")["drafts"]}
+    except Exception as ex:  # noqa: BLE001
+        print(f"다듬기 실패 (검수 1등 그대로): {ex}")
+    out = {}
+    for rid, d in win.items():
+        p = pol.get(rid) or {}
+        out[rid] = {**{k: d[k] for k in ("ref_id", "slot", "shape", "why", "borrowed", "by", "review")},
+                    "text": (p.get("text") or d["text"])[:500],
+                    "log": team.log_of({**d, "one_line": d["text"][:60] + ("…" if len(d["text"]) > 60 else "")}, notes.get(d["id"], []), p.get("reply", "")),
+                    "alts": [{k: a[k] for k in ("by", "text", "shape", "review")} for a in alts[rid]]}
+    print(f"쓰레드 초안: 원본 {len(out)}개 × 기획자 3명 → 검수 1등 선정 (" +
+          ", ".join(f"{k} {sum(v['by'] == k for v in out.values())}" for k in ("기획자 A", "기획자 B", "기획자 C")) + ")")
+    return out
 
 
 def main():
@@ -217,7 +251,7 @@ def main():
     ds = drafts(refs, trend) if refs else {}
     for r in refs:
         d = ds.get(r["id"]) or {}
-        r["draft"] = {**d, "text": (d.get("text") or "")[:500]}
+        r["draft"] = {**d, "text": (d.get("text") or "")[:500]}  # 기획자 3명 중 1등 + 대안 2개(draft.alts)
         r["tier"] = "1만+" if r["likes"] >= 10000 else "1천+" if r["likes"] >= 1000 else f"{MIN_LIKES:,}+"
     (DIR / "refs").mkdir(parents=True, exist_ok=True)
     out = {"date": day.isoformat(), "at": datetime.now(KST).strftime("%m-%d %H:%M"), "rule": {"top": TOP_LIKES, "min": MIN_LIKES},
@@ -244,35 +278,48 @@ def save_draft(day: str, rid: str, text: str):
     print(f"초안 저장: {day} {rid} ({len(dr['text'])}자)")
 
 
-def swap(day: str, rid: str):
-    """레퍼 하나를 창고의 다른 글로 바꾸고 새 초안."""
+def _alt(p: dict) -> dict:
+    return {k: p.get(k) for k in ("id", "url", "username", "group", "likes", "replies", "reposts", "when", "text", "images")}
+
+
+def swap(day: str, rid: str, to: str = ""):
+    """레퍼 하나를 창고의 다른 글로 바꾸고 새 초안. 다음 후보 2개도 같이 남겨 담당자가 고를 수 있게.
+    to = 보여 준 후보 중 고른 글 id (지금 글은 후보로 내려감)."""
     f = _refs_file(day)
     d = json.loads(f.read_text(encoding="utf-8"))
     i = next(k for k, x in enumerate(d["refs"]) if x["id"] == rid)
     old = d["refs"][i]
     pool = load_pool()
-    skip = {x["id"] for x in d["refs"]} | set(d.get("swapped", []))
-    for g in sorted((DIR / "refs").glob("20*.json"))[-14:]:
-        skip |= {x["id"] for x in json.loads(g.read_text(encoding="utf-8"))["refs"]}
-    cand = [p for p in pool.values() if p["id"] not in skip and p["likes"] >= MIN_LIKES]
-    cand.sort(key=lambda p: (p["group"] != old["group"], -p["likes"]))  # 같은 분야 먼저
-    if not cand:
-        print("바꿀 글이 없어요 (기준에 맞는 새 글이 모자람)"); return
-    new = dict(cand[0])
+    if to:
+        alts = old.get("alts") or []
+        new = dict(pool.get(to) or next((a for a in alts if a["id"] == to), {}))
+        if not new:
+            print(f"고른 후보({to})를 찾지 못했어요"); return
+        rest = [a for a in alts if a["id"] != to] + [_alt(old)]
+    else:
+        skip = {x["id"] for x in d["refs"]} | set(d.get("swapped", []))
+        for g in sorted((DIR / "refs").glob("20*.json"))[-14:]:
+            skip |= {x["id"] for x in json.loads(g.read_text(encoding="utf-8"))["refs"]}
+        cand = [p for p in pool.values() if p["id"] not in skip and p["likes"] >= MIN_LIKES]
+        cand.sort(key=lambda p: (p["group"] != old["group"], -p["likes"]))  # 같은 분야 먼저
+        if not cand:
+            print("바꿀 글이 없어요 (기준에 맞는 새 글이 모자람)"); return
+        new, rest = dict(cand[0]), [_alt(p) for p in cand[1:3]]
+        d.setdefault("swapped", []).extend([rid] + [p["id"] for p in cand[:3]])
     fs = sorted((ROOT / "posts" / "trends").glob("20*.json"))
     dr = drafts([new], json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None).get(new["id"]) or {}
     new["draft"] = {**dr, "text": (dr.get("text") or "")[:500]}
     new["tier"] = "1만+" if new["likes"] >= 10000 else "1천+"
+    new["alts"] = rest
     d["refs"][i] = new
-    d.setdefault("swapped", []).append(rid)
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"레퍼 바꿈: @{old['username']} → @{new['username']} ({new['likes']:,})")
+    print(f"레퍼 바꿈: @{old['username']} → @{new['username']} ({new['likes']:,}) · 다른 후보 " + ", ".join(f"@{a['username']}" for a in rest))
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "save":
         save_draft(sys.argv[2], sys.argv[3], os.environ.get("TEXT", ""))
     elif len(sys.argv) > 1 and sys.argv[1] == "swap":
-        swap(sys.argv[2], sys.argv[3])
+        swap(sys.argv[2], sys.argv[3], os.environ.get("TO", ""))
     else:
         main()

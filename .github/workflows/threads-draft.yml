@@ -9,6 +9,7 @@ on:
       date: {description: "레퍼 날짜 (YYYY-MM-DD)", required: true}
       ref: {description: "레퍼 글 id", required: true}
       text: {description: "저장할 초안 (save)", required: false, default: ""}
+      to: {description: "바꿀 때 고른 후보 글 id (swap, 비우면 자동으로 다음 글)", required: false, default: ""}
 
 permissions:
   contents: write
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,7 @@ jobs:
           D: ${{ inputs.date }}
           RID: ${{ inputs.ref }}
           TEXT: ${{ inputs.text }}
+          TO: ${{ inputs.to }}
         run: python threads_refs.py "$A" "$D" "$RID"
       - name: 저장
         env:

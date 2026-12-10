@@ -1,4 +1,4 @@
-"""브랜드 밈 모니터링: 브랜드·기관 계정들이 지금 따라 하는 밈 '형식'을 찾고, 스티디365 버전 초안을 여러 개.
+"""트렌드·밈으로 우리 기획: 요즘 브랜드들이 많이 쓰는 밈 형식 + 오늘의 트렌드로, 기획자 3명이 경쟁해 기획안을 만듦 (team.py).
 
 trends.py가 매일 부름 (기록 파일의 brand_memes / our_drafts).
   python brand_memes.py 2026-12-09-1805.json   # 이미 만든 기록에 덧붙이기
@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path
 
 import anthropic
+
+import team
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "posts" / "trends"
@@ -29,7 +31,7 @@ def _final(client, **kw):
                 raise
 
 
-SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats", "drafts", "lessons"], "properties": {
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats", "lessons"], "properties": {
     "formats": {"type": "array", "description": "지금 브랜드·기관 계정들이 따라 하는 밈 형식 5~10개, 뜨거운 순",
                 "items": {"type": "object", "additionalProperties": False,
                           "required": ["name", "origin", "how", "template", "heat", "fresh", "brands", "fit", "caution"],
@@ -48,13 +50,14 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                                                                   "keywords": {"type": "array", "items": {"type": "string"}, "description": "그 게시물 캡션에 있을 법한 단어 2~4개 (예: 어벤져스, 둠스데이, 출연)"}}}},
                               "fit": {"type": "integer", "description": "교육 브랜드 스티디365에 맞는 정도 1~5"},
                               "caution": {"type": "string", "description": "조심할 점 (저작권·초상권·논란 등, 없으면 빈 문자열)"}}}},
-    "drafts": {"type": "array", "description": "기획자 1차 후보 20~24개: 브랜드 밈 형식 따라 하기 9개 이상 + 오늘 트렌드로 직접 기획 11개 이상 (검수자가 걸러냄)",
-               "items": {"type": "object", "additionalProperties": False,
+    "lessons": {"type": "array", "description": "교육 브랜드가 재밌게 바이럴되는 원칙 4~6개 (오늘 본 사례 근거)", "items": {"type": "string"}},
+}}
+DRAFT = {"type": "object", "additionalProperties": False,
                          "required": ["title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "concept", "hook", "scenes", "cast", "lesson",
-                                      "why_viral", "caption_dir", "hashtags", "threads_dir", "risk", "score"],
+                                      "why_viral", "caption_dir", "hashtags", "threads_dir", "risk"],
                          "properties": {
                              "title": {"type": "string", "description": "기획안 이름 (짧게)"},
-                             "based_on": {"type": "string", "enum": ["브랜드 밈", "오늘 트렌드"]},
+                             "based_on": {"type": "string", "enum": ["브랜드 밈", "오늘 트렌드"], "description": "브랜드 밈 = 요즘 브랜드들이 많이 쓰는 밈 형식을 우리 식으로, 오늘 트렌드 = 오늘의 트렌드로 직접"},
                              "format": {"type": "string", "description": "브랜드 밈이면 위 formats의 name 그대로, 오늘 트렌드면 [오늘의 트렌드]의 제목 그대로"},
                              "slot": {"type": "string", "enum": ["영어", "일본어", "중국어", "뉴스", "공통"]},
                              "kind": {"type": "string", "enum": ["이미지 1장", "캐러셀", "릴스", "쓰레드 글"]},
@@ -73,10 +76,7 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["formats
                              "caption_dir": {"type": "string", "description": "캡션 방향 (첫 줄 + 흐름, 완성 글 아님)"},
                              "hashtags": {"type": "array", "items": {"type": "string"}},
                              "threads_dir": {"type": "string", "description": "쓰레드로 올릴 때 방향 한 줄"},
-                             "risk": {"type": "string", "description": "주의점 (저작권·초상권·사실 확인 등, 없으면 빈 문자열)"},
-                             "score": {"type": "integer", "description": "바이럴 가능성 자체 평가 1~5 (냉정하게)"}}}},
-    "lessons": {"type": "array", "description": "교육 브랜드가 재밌게 바이럴되는 원칙 4~6개 (오늘 본 사례 근거)", "items": {"type": "string"}},
-}}
+                             "risk": {"type": "string", "description": "주의점 (저작권·초상권·사실 확인 등, 없으면 빈 문자열)"}}}
 
 
 def run(day: date, trend_items: list[dict]) -> dict:
@@ -90,10 +90,6 @@ def run(day: date, trend_items: list[dict]) -> dict:
         "'출연하지 않기로 결정 패러디', '마케팅 밈 트렌드 12월'. 마케팅 뉴스레터(캐릿, 오픈애즈, 아이보스, 마케팅 기사)도 확인하세요. "
         "형식마다: 시작된 밈, 브랜드들이 하는 방식, 따라 할 틀, 이미 한 브랜드(실제로 확인한 것만, 링크), 지금 해도 늦지 않은지.\n"
         "이미 한 브랜드는 실제 게시물 링크(인스타 /p/·/reel/, 쓰레드, 쇼츠)를 최대한 찾고, 인스타 아이디도 적어 주세요. 형식마다 브랜드 2곳 이상이 목표.\n"
-        "그다음 교육 브랜드 스티디365 **기획안** 16~20개를 짜 주세요(완성 글이 아니라 기획안: 컨셉·첫 화면 문구·장면 구성·캐릭터 연출·이미지 프롬프트): (가) 브랜드 밈 형식을 우리 식으로 따라 한 것 7개 이상, (나) 브랜드들이 안 해도 [오늘의 트렌드] 중 하나로 우리가 직접 기획한 것 9개 이상. "
-        "톤 기준: 촌스러운 말장난·억지 드립·이모지 남발 금지. 토스·배민·29CM·무신사 같은 세련된 브랜드 계정처럼 담백하고 위트 있게, 밈은 원본의 맛을 살리고 우리 이야기는 한 끗만. "
-        "그림은 힉스필드로 그려요: 거북이·토끼 캐릭터가 나오는 따뜻한 웹툰풍 장면(사진 합성 아님). "
-        "웃기되 배울 거리(영어·일본어·중국어 표현, 경제 용어)를 하나씩 꼭 슬쩍 넣고, 브랜드를 억지로 홍보하지 마세요.\n\n"
         f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}")}]
     tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 30},
              {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 8}]
@@ -104,35 +100,29 @@ def run(day: date, trend_items: list[dict]) -> dict:
             break
         msgs = msgs[:1] + [{"role": "assistant", "content": resp.content}]
     notes = "\n".join(b.text for b in resp.content if b.type == "text")
-    r2 = _final(client, model=MODEL, max_tokens=64000, thinking={"type": "adaptive"},
-                output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
-                messages=[{"role": "user", "content": (
-                    "당신은 스티디365의 **기획자**입니다. 아래 조사 메모를 정해진 모양으로 정리하고, 기획안 1차 후보 20~24개(브랜드 밈 9+, 오늘 트렌드 11+)를 짜 주세요. "
-                    "선정 기준 1순위는 **우리 교육 콘텐츠로 하기 좋은가**: 밈·트렌드의 구조 자체가 표현·단어·경제 개념을 알려주기 좋은 것(예: 대사 반복 → 외국어 표현 비교, 입장문 → 정중한 거절 표현, 숫자 화제 → 경제 개념)을 고르고, "
-                    "배울 거리가 억지로 붙는 것·교육과 거리가 먼 연예 가십은 빼세요. 우리와 맞음(fit) 3 이하 형식은 쓰지 마세요. 촌스러운 말장난 금지, 담백하고 세련되게. "
-                    "브랜드 사례·링크는 메모에 있는 것만(지어내지 말 것).\n\n"
-                    f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[조사 메모]\n{notes}")}])
-    out = json.loads(next(b.text for b in r2.content if b.type == "text"))
-    out["drafts"] = meeting(client, out["drafts"], tr)
+    out = team.ask(SCHEMA, ("아래 조사 메모를 정해진 모양으로 정리해 주세요. 브랜드 사례·링크는 메모에 있는 것만(지어내지 말 것). "
+                            "우리와 맞음(fit)은 교육 브랜드 스티디365가 이 형식으로 배울 거리를 자연스럽게 전할 수 있는 정도.\n\n"
+                            f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[조사 메모]\n{notes}"), max_tokens=32000)
     for f in out["formats"]:
         f["heat"], f["fit"] = max(1, min(5, f["heat"])), max(1, min(5, f["fit"]))
     out["formats"].sort(key=lambda f: -f["heat"])
+    fm = "\n".join(f"- {f['name']} (우리와 맞음 {f['fit']}/5): {f['how']} / 틀: {f['template']}" for f in out["formats"] if f["fit"] >= 3)
+    drafts = team.propose((
+        "오늘의 밈·트렌드로 스티디365 **기획안 8개**를 내 주세요(완성 글이 아니라 기획안). "
+        "(가) 요즘 브랜드들이 많이 쓰는 밈 형식을 우리 식으로 창의적으로 비튼 것 3개 이상(based_on '브랜드 밈', format은 아래 형식 이름 그대로), "
+        "(나) [오늘의 트렌드] 중 하나로 우리가 직접 기획한 것 4개 이상(based_on '오늘 트렌드', format은 트렌드 제목 그대로). "
+        "선정 기준 1순위는 **우리 교육 콘텐츠로 하기 좋은가**: 밈·트렌드의 구조 자체가 표현·단어·경제 개념을 알려주기 좋은 것(예: 대사 반복 → 외국어 표현 비교, "
+        "입장문 → 정중한 거절 표현, 숫자 화제 → 경제 개념). 배울 거리가 억지로 붙는 것·교육과 먼 연예 가십은 빼세요. "
+        "그림은 힉스필드로 그려요: 거북이·토끼가 나오는 따뜻한 웹툰풍 장면(사진 합성 아님). 원본 밈의 맛을 살리고 우리 이야기는 한 끗만.\n\n"
+        f"[요즘 브랜드들이 쓰는 밈 형식]\n{fm}\n\n[오늘의 트렌드]\n{tr}"), DRAFT, "기획안 8개")
+    out["drafts"], out["reserve"] = meeting(drafts, tr)
     out["notes"] = notes
-    print(f"브랜드 밈 형식 {len(out['formats'])}개 · 우리 기획안 {len(out['drafts'])}개: " + ", ".join(f["name"] for f in out["formats"]))
+    print(f"밈 형식 {len(out['formats'])}개 · 우리 기획안 {len(out['drafts'])}개 (예비 {len(out['reserve'])}개)")
     return out
 
 
 PRICE = json.loads((ROOT / "assets" / "chars" / "higgsfield_price.json").read_text(encoding="utf-8"))
 CHARS = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
-
-REVIEW = {"type": "object", "additionalProperties": False, "required": ["reviews"], "properties": {"reviews": {"type": "array", "items": {
-    "type": "object", "additionalProperties": False, "required": ["id", "edu", "fun", "fresh", "clear", "verdict", "comment", "fix"],
-    "properties": {"id": {"type": "integer"}, "edu": {"type": "integer", "description": "교육 적합 1~5 (배울 거리가 자연스럽고 기억에 남나, 우리 슬롯과 맞나)"},
-                   "fun": {"type": "integer", "description": "재미·공유욕 1~5"}, "fresh": {"type": "integer", "description": "지금 올려도 신선한가 1~5"},
-                   "clear": {"type": "integer", "description": "3초 안에 이해되나 1~5"},
-                   "verdict": {"type": "string", "enum": ["통과", "수정 후 통과", "탈락"]},
-                   "comment": {"type": "string", "description": "검수자가 기획자에게 하는 말 (1~2문장, 동료에게 말하듯)"},
-                   "fix": {"type": "string", "description": "구체적인 수정 요청 (없으면 빈 문자열)"}}}}}}
 
 DESIGN = {"type": "object", "additionalProperties": False, "required": ["designs"], "properties": {"designs": {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["id", "style", "comment", "scenes", "images", "video_clips"],
@@ -155,55 +145,39 @@ FINAL = {"type": "object", "additionalProperties": False, "required": ["plans"],
                    "reply": {"type": "string", "description": "기획자가 검수자·디자이너에게 답하는 말 (무엇을 어떻게 고쳤는지 1~2문장)"}}}}}}
 
 
-def _json(client, schema, prompt, effort="medium"):
-    r = _final(client, model=MODEL, max_tokens=64000, thinking={"type": "adaptive"},
-               output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
-               messages=[{"role": "user", "content": prompt}])
-    return json.loads(next(b.text for b in r.content if b.type == "text"))
+BRIEF = ("title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "hook", "scenes", "lesson", "cast")
 
 
-def meeting(client, drafts: list[dict], tr: str, keep: int = 14) -> list[dict]:
-    """기획자 1차안 → 검수자 리뷰(걸러냄) → 디자이너(그림 방향·프롬프트·장 수) → 기획자 최종 수정. 회의록을 남김."""
-    for i, d in enumerate(drafts):
-        d["id"] = i
-    brief = lambda ds: json.dumps([{k: d[k] for k in ("id", "title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "hook", "scenes", "lesson", "cast")} for d in ds], ensure_ascii=False)
-    rv = {r["id"]: r for r in _json(client, REVIEW, (
-        "당신은 스티디365의 **검수자**(까다롭지만 동료를 존중하는 콘텐츠 리드)입니다. 기획자의 1차안을 하나씩 검수하세요. "
-        "가장 중요한 기준은 **교육 적합(edu)**: 배울 거리가 밈 구조에 자연스럽게 녹아 기억에 남는가, 영어·일본어·중국어·경제 뉴스 슬롯에 맞는가. "
-        "그다음 재미·신선함·3초 이해. 억지 말장난, 교육과 상관없는 연예 소비, 사실 확인이 위험한 숫자, 초상권·저작권 문제는 깎으세요. "
-        "edu 3 이하이거나 비슷한 기획이 겹치면 '탈락'. 통과는 꼭 고칠 점이 없을 때만.\n\n"
-        f"{ABOUT}\n\n[오늘의 트렌드]\n{tr}\n\n[기획자 1차안]\n{brief(drafts)}"))["reviews"]}
-    for d in drafts:
-        r = rv.get(d["id"]) or {"edu": 1, "fun": 1, "fresh": 1, "clear": 1, "verdict": "탈락", "comment": "", "fix": ""}
-        for k in ("edu", "fun", "fresh", "clear"):
-            r[k] = max(1, min(5, r[k]))
-        r["total"] = r["edu"] * 2 + r["fun"] + r["fresh"] + r["clear"]
-        d["review"] = r
-    alive = sorted([d for d in drafts if d["review"]["verdict"] != "탈락" and d["review"]["edu"] >= 4], key=lambda d: -d["review"]["total"])
+def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], list[dict]]:
+    """기획자 3명 안 → 검수자 점수(걸러냄) → 동료 기획자 보강 의견 → 디자이너(그림·프롬프트·장 수) → 작성 기획자 최종. 회의록을 남김."""
+    team.review(drafts, BRIEF, extra=f"[오늘의 트렌드]\n{tr}")
+    alive = [d for d in team.rank(drafts) if d["review"]["verdict"] != "탈락" and d["review"]["edu"] >= 4]
     bm = [d for d in alive if d["based_on"] == "브랜드 밈"][:keep // 2]
     td = [d for d in alive if d["based_on"] != "브랜드 밈"][:keep - len(bm)]
     picked = sorted(bm + td, key=lambda d: -d["review"]["total"])
-    print(f"검수: 후보 {len(drafts)}개 → 통과 {len(alive)}개 → 선정 {len(picked)}개")
-    withrv = json.dumps([{**json.loads(brief([d]))[0], "검수": {k: d["review"][k] for k in ("comment", "fix")}} for d in picked], ensure_ascii=False)
-    ds = {x["id"]: x for x in _json(client, DESIGN, (
+    reserve = [{k: d.get(k) for k in ("title", "based_on", "format", "slot", "kind", "one_line", "hook", "lesson", "by")} | {"review": d["review"]}
+               for d in alive if d not in picked][:8]
+    by = {}
+    for d in drafts:
+        by[d.get("by")] = by.get(d.get("by"), 0) + 1
+    print(f"검수: 후보 {len(drafts)}개 ({', '.join(f'{k} {v}' for k, v in by.items())}) → 통과 {len(alive)}개 → 선정 {len(picked)}개")
+    notes = team.peers(picked, BRIEF)
+    brief = lambda d: {**{k: d[k] for k in ("id", *BRIEF)}, "검수": {k: d["review"][k] for k in ("comment", "fix")}, "동료 의견": notes.get(d["id"], [])}
+    ds = {x["id"]: x for x in team.ask(DESIGN, (
         "당신은 스티디365의 **디자이너**입니다. 검수를 통과한 기획안마다 힉스필드로 그릴 그림을 설계하세요. "
         f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, 글자는 그림에 넣지 않고 나중에 얹음. "
         "장면은 기획안 장 구성을 따르되 그림이 필요 없는 장(글자·표만)은 그림 수에서 빼고, 같은 그림을 재활용할 수 있으면 줄여서 비용을 아끼세요. "
         "기획 의도를 그림으로 더 살릴 아이디어가 있으면 comment로 제안하세요.\n\n"
-        f"[기획안 + 검수 의견]\n{withrv}"))["designs"]}
-    withds = json.dumps([{**json.loads(brief([d]))[0], "검수": {k: d["review"][k] for k in ("comment", "fix")},
-                          "디자이너": {k: (ds.get(d["id"]) or {}).get(k, "") for k in ("style", "comment")}} for d in picked], ensure_ascii=False)
-    fin = {x["id"]: x for x in _json(client, FINAL, (
-        "당신은 스티디365의 **기획자**입니다. 검수자의 수정 요청과 디자이너 의견을 반영해 최종 기획안을 완성하세요. "
+        f"[기획안 + 검수 + 동료 의견]\n{json.dumps([brief(d) for d in picked], ensure_ascii=False)}"), max_tokens=64000)["designs"]}
+    withds = json.dumps([{**brief(d), "작성 기획자": d.get("by"), "디자이너": {k: (ds.get(d["id"]) or {}).get(k, "") for k in ("style", "comment")}} for d in picked], ensure_ascii=False)
+    fin = {x["id"]: x for x in team.ask(FINAL, (
+        "스티디365 기획 회의 마지막 단계입니다. 기획안마다 **그 안을 쓴 기획자**가 되어, 검수자의 수정 요청·동료 기획자 의견·디자이너 의견 중 좋은 것을 반영해 최종 기획안을 완성하세요. "
         "담당자가 처음 봐도 바로 이해되게 쉬운 말로: one_line은 '무엇을 알려주는 어떤 콘텐츠'인지 한 문장, 장마다 글자는 짧게. "
-        "reply에는 검수자·디자이너에게 무엇을 어떻게 고쳤는지 답하세요.\n\n"
-        f"{ABOUT}\n\n[기획안 + 검수 + 디자이너]\n{withds}"))["plans"]}
+        "reply에는 무엇을 받아들여 어떻게 고쳤는지(안 받은 건 이유) 답하세요.\n\n"
+        f"{ABOUT}\n\n[기획안 + 검수 + 동료 + 디자이너]\n{withds}"), max_tokens=64000)["plans"]}
     out = []
     for d in picked:
         f, g, r = fin.get(d["id"]) or {}, ds.get(d["id"]) or {}, d["review"]
-        log = [{"who": "기획자", "say": d["one_line"]},
-               {"who": "검수자", "say": (r["comment"] + (" → " + r["fix"] if r["fix"] else "")).strip()},
-               {"who": "디자이너", "say": g.get("comment", "")}, {"who": "기획자", "say": f.get("reply", "")}]
         texts = {c["no"]: c["text"] for c in f.get("scenes", [])}
         vis = {c["no"]: c for c in g.get("scenes", [])}
         nos = sorted(set(texts) | set(vis)) or [c["no"] for c in d["scenes"]]
@@ -211,13 +185,14 @@ def meeting(client, drafts: list[dict], tr: str, keep: int = 14) -> list[dict]:
         scenes = [{"no": n, "text": texts.get(n, (old.get(n) or {}).get("text", "")),
                    "visual": (vis.get(n) or old.get(n) or {}).get("visual", ""), "prompt": (vis.get(n) or old.get(n) or {}).get("prompt", "")} for n in nos]
         imgs, clips = max(0, g.get("images", len(scenes))), max(0, g.get("video_clips", 0))
-        p = {**d, **{k: v for k, v in f.items() if k not in ("id", "scenes", "reply")}, "scenes": scenes, "log": [x for x in log if x["say"]],
+        p = {**d, **{k: v for k, v in f.items() if k not in ("id", "scenes", "reply")}, "scenes": scenes,
+             "log": team.log_of(d, notes.get(d["id"], []), f.get("reply", ""), g.get("comment", "")),
              "design": {"style": g.get("style", ""), "images": imgs, "video_clips": clips},
              "cost": {"credits": round(imgs * PRICE["image"] + clips * PRICE["video_5s"], 2), "images": imgs, "video_clips": clips,
                       "image": PRICE["image"], "video_5s": PRICE["video_5s"]},
              "score": round(r["total"] / 5), "status": ""}
         out.append(p)
-    return out
+    return out, reserve
 
 
 def find_posts(formats: list[dict], day: date):
@@ -310,7 +285,7 @@ def attach(data: dict, day: date) -> dict:
                                     "replies": b["post"].get("comments"), "author": b["name"], "img": b["post"]["img"], "at": b["post"].get("at")}
                 elif b.get("url"):
                     b["preview"] = preview(b["url"])
-        data["brand_memes"] = {k: bm[k] for k in ("formats", "lessons", "notes")}
+        data["brand_memes"] = {k: bm[k] for k in ("formats", "lessons", "notes", "reserve")}
         data["our_drafts"] = bm["drafts"]
     except Exception as ex:  # noqa: BLE001 — 트렌드 본체는 살림
         print(f"브랜드 밈 실패: {ex}")

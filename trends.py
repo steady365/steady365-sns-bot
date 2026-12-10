@@ -275,13 +275,21 @@ def main():
     print(f"{name} 트렌드 {len(data['items'])}개 (확인됨 {ok}개): " + ", ".join(f"{i['title']}[{i['trust']}]" for i in data["items"]))
 
 
+KEEP_DAYS = 90  # 지난 트렌드·기획안은 3달 보관 (그보다 오래된 건 정리, git 기록에는 남음)
+
+
 def rebuild_index():
-    """기록 목록 (최신 먼저, 전부 남김)."""
+    """기록 목록 (최신 먼저). 3달 지난 기록은 정리."""
+    cut = (datetime.now(KST).date() - timedelta(days=KEEP_DAYS)).isoformat()
     out = []
     for p in sorted(OUT.glob("20*.json"), reverse=True):
+        if p.name[:10] < cut:
+            p.unlink()
+            print(f"3달 지난 기록 정리: {p.name}")
+            continue
         d = json.loads(p.read_text(encoding="utf-8"))
         out.append({"file": p.name, "date": d["date"], "at": d.get("at", ""), "count": len(d["items"]),
-                    "top": [i["title"] for i in d["items"][:3]]})
+                    "plans": len(d.get("our_drafts") or []), "top": [i["title"] for i in d["items"][:3]]})
     (OUT / "index.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
