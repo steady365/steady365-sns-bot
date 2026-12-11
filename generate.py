@@ -92,7 +92,7 @@ LANG_REEL = {
         "cover_text": {"type": "string", "description": "영상 내내 위 검은 띠에 고정되는 2줄 제목(=커버). '첫 줄\n둘째 줄', 각 12자 이내. 둘째 줄은 노란색 — 반전·결과를 둘째 줄에. 예: '일본어 못하는데\n쇼핑은 하고 싶을 때'"},
         **SCRIPT_FIELDS,
         "ig_caption": {"type": "string", "description": "릴스 캡션. 짧게 (한 줄 리액션 + 표현 + 저장 유도 + 부드러운 안내, 200자 이내). 해시태그 제외"},
-        "threads_text": {"type": "string", "description": "쓰레드 글. 대화하듯, 질문으로 끝. 300자 이하"},
+        "threads_text": {"type": "string", "description": "쓰레드 글. 대화하듯 자연스럽게 마무리 (억지 질문·댓글 유도 금지). 300자 이하"},
         "extra_hashtags": {"type": "array", "items": S},
         **REF_FIELDS,
     },
@@ -114,7 +114,7 @@ LANG_CAROUSEL = {
                                            "note": {"type": "string", "description": "뉘앙스·주의 한 줄 (30자 이내)"}}}},
         "closing": {"type": "string", "description": "마지막 장 한 줄 (저장·공유 유도, 30자 이내)"},
         "ig_caption": {"type": "string", "description": "캡션(첫 줄은 hook). 해시태그 제외. 200~450자"},
-        "threads_text": {"type": "string", "description": "쓰레드 글, 질문으로 끝. 350자 이하"},
+        "threads_text": {"type": "string", "description": "쓰레드 글, 자연스럽게 마무리 (억지 질문·댓글 유도 금지). 350자 이하"},
         "extra_hashtags": {"type": "array", "items": S},
         **REF_FIELDS,
     },
@@ -135,7 +135,7 @@ NEWS_REEL = {
         "cover_text": {"type": "string", "description": "영상 내내 위에 고정되는 2줄 제목(=커버). '첫 줄\n둘째 줄', 각 12자 이내, 둘째 줄이 노란 강조"},
         **SCRIPT_FIELDS,
         "ig_caption": {"type": "string", "description": "캡션 300~600자, 마지막 줄 출처. 해시태그 제외"},
-        "threads_text": {"type": "string", "description": "쓰레드 글, 질문으로 끝. 400자 이하"},
+        "threads_text": {"type": "string", "description": "쓰레드 글, 자연스럽게 마무리 (억지 질문·댓글 유도 금지). 400자 이하"},
         "extra_hashtags": {"type": "array", "items": S},
         **REF_FIELDS,
     },
@@ -205,7 +205,7 @@ def design_text(fmt: str) -> str:
 def _playbook_text(slot_label: str) -> str:
     if not PLAYBOOK.exists():
         return ("(경쟁사 분석 플레이북 준비 중) 기본 원칙: 첫 줄에서 '틀리기 쉬운 것·몰랐던 것'으로 궁금증을 만들고, "
-                "저장하고 싶게 정보 밀도를 높이고, 댓글로 답하고 싶은 질문으로 끝낸다. pattern_id는 'basic'.")
+                "저장하고 싶게 정보 밀도를 높이고, 자연스럽게 끝낸다 ('여러분이라면 ~?' 같은 억지 질문 금지). pattern_id는 'basic'.")
     pb = json.loads(PLAYBOOK.read_text(encoding="utf-8"))
     guide = pb["slot_guides"].get(slot_label, {})
     pats = [p for p in pb["patterns"] if slot_label in p["best_for"] or p["id"] in guide.get("pattern_ids", [])]
@@ -311,7 +311,7 @@ def generate_lang(today: date, lang: str, recent: list[str], n: int = 3, fmt: st
         f"{FORMAT_GUIDE[fmt]}\n\n{ref_text(opts)}\n{playbook_text(lang, fmt)}\n\n"
         "인스타 캡션: hook으로 시작 → 핵심 → 저장/공유를 부르는 한 줄 → "
         f"'매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 {BRAND['name']}를 만나보세요' 같은 부드러운 안내.\n"
-        "쓰레드 글: 더 가볍고 대화하듯, 질문으로 끝내서 댓글을 유도하세요."
+        "쓰레드 글: 더 가볍고 대화하듯. '여러분이라면 몇 번째?' 같은 억지 질문·댓글 유도로 끝내지 말고, 정보나 공감 한 줄로 자연스럽게 마무리하세요."
         + (f"\n\n[담당자 요청 — 가장 우선해서 따르세요]\n{hint}" if hint else "")
     )
     schema = {"card": LANG_ITEM, "reel": LANG_REEL, "carousel": LANG_CAROUSEL}[fmt]
