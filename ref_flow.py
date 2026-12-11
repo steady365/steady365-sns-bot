@@ -438,12 +438,14 @@ HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style
     "check": {"type": "string", "description": "담당자가 요청 전에 확인할 점 2~4개 (한국어, 짧게)"}}}
 
 
-def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "") -> dict:
+def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "", plan_only: bool = False) -> dict:
     """힉스필드 요청서 (장마다 완성 그림 지시문). prev+request가 있으면 요청한 부분만 고침 (안 바뀐 장은 그대로 → 다시 안 그림)."""
     from team import ask
     chars = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
     body = {k: v for k, v in c.items() if k in ("hook", "cover_title", "cover_sub", "items", "closing", "expression", "meaning", "script", "scenes", "slides", "language", "theme")}
     pl = (c.get("plan") or {}).get("pick") or {}
+    if plan_only and pl:  # 기획안을 통째로 바꾼 직후: 옛 시안 글(표지·카드)은 낡았으니 기획안 장 구성만 기준으로
+        body = {k: c.get(k) for k in ("expression", "meaning", "language", "theme")}
     task = ("스티디365 인스타 콘텐츠를 힉스필드 이미지 AI(gpt_image_2_6)로 **장마다 완성 그림(글자까지 그림 안에)**으로 만들어요. "
             "Claude가 이 요청서를 그대로 힉스필드에 넣어 바로 그리니까, 한 번에 제대로 나오는 정확한 요청서를 써 주세요.\n")
     if prev:
@@ -479,8 +481,9 @@ def guide_cli(day: str, slot: str, stem: str):
     import draw
     f = POSTS / day / slot / f"{stem}.json"
     c = json.loads(f.read_text(encoding="utf-8"))
-    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"))
-    draw.say(c, "Claude", "힉스필드 요청서를 만들었어요. " + draw.queue(c, "요청서 새로 만듦"))
+    po = __import__("os").environ.get("GUIDE") == "plan"  # data=plan → 기획안 장 구성만 기준으로 (옛 시안 글 무시)
+    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"), plan_only=po)
+    draw.say(c, "Claude", "힉스필드 요청서를 " + ("기획안 기준으로 " if po else "") + "새로 만들었어요. " + draw.queue(c, "요청서 새로 만듦"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{day}/{slot}/{stem}: 힉스필드 요청서 {len(c['hf_guide']['slides'])}장 · {c['draw']}")
 
@@ -729,7 +732,7 @@ def edit(day: date, slot: str, stem: str, request: str):
     line = out["summary"]
     try:  # 그림 요청서도 같이 고침 → 바뀐 장만 힉스필드로 다시 그림
         prev = None if m else c.get("hf_guide")
-        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown)
+        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown, plan_only=bool(m))
         line += " " + draw.queue(c, shown)
     except Exception as ex:  # noqa: BLE001
         print(f"요청서 고치기 실패: {ex}")
