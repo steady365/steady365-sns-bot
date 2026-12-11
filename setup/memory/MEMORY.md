@@ -1,0 +1,3 @@
+- [steady365 draw flow](steady365-draw-flow.md) — text-free Higgsfield scenes + HTML text; auto-draw weekdays 9–19 every 10 min (≤5 credits); per-slide edits; keep drawn art
+- [steady365 ref rule](steady365-ref-rule.md) — keep what made the reference work (topic/direction/tone/structure/poses), change only the rest; language reviewers
+- [no forced questions](steady365-no-forced-questions.md) — captions/Threads must not end with comment-bait questions; end naturally
