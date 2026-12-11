@@ -1,0 +1,41 @@
+name: 💬 고칠 점 → Claude에게 전달 (게시 안 함)
+run-name: Claude에게 전달 ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} ${{ inputs.key }}
+
+# 대시보드 '고칠 점 보내기'. 여기서는 요청을 채팅·대기열에 적기만 하고,
+# 실제 수정과 힉스필드 그림은 이 컴퓨터의 Claude(예약 작업 steady365-make-art)가 함.
+on:
+  workflow_dispatch:
+    inputs:
+      key: {description: "대시보드 작업 번호 (비워 둬도 됨)", required: false, default: ""}
+      date: {description: "날짜 (YYYY-MM-DD)", required: true}
+      slot: {description: "슬롯 (en/ja/zh/news)", required: true}
+      stem: {description: "시안 (c1, c2 …)", required: true}
+      request: {description: "고칠 점", required: true}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-ask
+  cancel-in-progress: false
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 요청 적기
+        env:
+          REQ: ${{ inputs.request }}
+          D: ${{ inputs.date }}
+          S: ${{ inputs.slot }}
+          C: ${{ inputs.stem }}
+        run: python inbox.py add "$D" "$S" "$C" "$REQ"
+      - name: 저장
+        env:
+          M: "ask: ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} 고칠 점"
+        run: bash save.sh "$M" posts

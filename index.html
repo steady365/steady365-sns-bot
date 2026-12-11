@@ -736,13 +736,14 @@ function capOf(c){
 }
 function chatBox(s, c, locked, ej, jl){
   const k = edKey(c.n, s.slot), L = c.chat || (c.edits || []).flatMap(x => [{who: "담당자", text: x.request, at: x.at}, {who: "Claude", text: x.summary, at: x.at}]);
-  return `<div class="chat"><h5>💬 고칠 점 말하기 <span class="note">글·그림 방향·캐릭터 뭐든 · 고치면 바뀐 장만 다시 그려요</span></h5>
+  return `<div class="chat"><h5>💬 고칠 점 말하기 <span class="note">Claude가 직접 읽고 고쳐요 · 고른 장만 바꾸고 그림은 힉스필드로</span></h5>
     <div class="chl">${L.slice(-12).map(x => `<div class="mt ${x.who === "담당자" ? "r" : "l"}"><b>${x.who === "담당자" ? "🙋 담당자" : "🤖 Claude"} <small>${esc(x.at || "")}</small></b><p>${esc(x.text)}</p></div>`).join("") || `<p class="note">예: 표지 글자 더 크게 / 3장 토끼 표정 더 놀라게 / 배경 노란색으로 / 2장 예문 다른 걸로</p>`}
-    ${jobs.filter(j => j.where === k && !j.end).map((j, i) => `<div class="mt r"><b>🙋 담당자</b><p>${esc(j.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>${i ? "앞 수정이 끝나면 이어서 고칠게요 (차례 기다리는 중)" : `고치는 중… ${mm(j.t)}분째 (다 되면 여기에 답이 나와요)`}</p></div>`).join("")}</div>
+    ${jobs.filter(j => j.where === k && !j.end).map((j, i) => `<div class="mt r"><b>🙋 담당자</b><p>${esc(j.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>${j.ask ? "받는 중… (잠깐이면 돼요)" : i ? "앞 수정이 끝나면 이어서 고칠게요 (차례 기다리는 중)" : `고치는 중… ${mm(j.t)}분째 (다 되면 여기에 답이 나와요)`}</p></div>`).join("")}</div>
+    ${(c.ask || []).some(a => a.status === "대기") ? `<div class="mt l"><b>🤖 Claude</b><p>⏳ 받았어요. 평일 9~19시엔 10분 안에 제가 직접 고치고(필요한 장만 힉스필드로 다시 그림) 여기 답할게요. 그 밖 시간엔 Claude 채팅에서 “고칠 점 확인해줘”라고 해 주세요.</p></div>` : ""}
     ${locked ? "" : `<div class="edit">${(c.cards || []).length > 1 ? `<div class="pgsel" role="group" aria-label="고칠 장 고르기"><span class="note">고칠 장:</span><button data-pg="0" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${!(pgSel[k] || []).length}">전체</button>${c.cards.map((_, i) => `<button data-pg="${i + 1}" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${(pgSel[k] || []).includes(i + 1)}">${i + 1}장</button>`).join("")}</div>` : ""}<textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
     ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
     <button class="send" data-edgo="${c.n}" data-slot="${s.slot}">💬 ${ej ? "추가로 보내기" : "고칠 점 보내기"} <small>(Ctrl+Enter)</small></button>
-    <div class="pubrow">${["그림 대기", "그리는 중"].includes(c.art_status) || ej ? `<span class="note">그림·수정이 끝나면 게시할 수 있어요</span>` : `<button class="go pub" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button>`}</div></div>`}</div>`;
+    <div class="pubrow">${["그림 대기", "그리는 중"].includes(c.art_status) || ej || (c.ask || []).some(a => a.status === "대기") ? `<span class="note">그림·수정이 끝나면 게시할 수 있어요</span>` : `<button class="go pub" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button>`}</div></div>`}</div>`;
 }
 // 🎨 힉스필드 요청서: 담당자가 읽고 고친 뒤 힉스필드에 요청 (그림은 Claude가 HTML로 만들지 않음)
 const hgEd = {};
@@ -917,7 +918,7 @@ $("cands").addEventListener("click", e => {
     const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"][data-slot="${slot.slot}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }
     const pg = (pgSel[edKey(n)] || []).join(","), full = pg ? `[${pg}장만] ${req}` : req;
-    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: full}, `${slot.label} 시안 ${n} 고치기${pg ? ` (${pg}장)` : ""}: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req: full});
+    run("claude-ask.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: full}, `${slot.label} 시안 ${n} → Claude${pg ? ` (${pg}장)` : ""}: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req: full, ask: 1});
     delete drafts[edKey(n)]; ta.value = "";
   }
 });
@@ -1065,7 +1066,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.hg ? "요청서 저장 — 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : j.cxl ? "뺐어요 (지우지 않고 보관)" : j.vmake ? "완료! 다른 언어 시안이 나타났어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)";
+        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.hg ? "요청서 저장 — 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : j.ask ? "Claude에게 전달했어요 — 평일 9~19시엔 10분 안에 고치고 채팅에 답해요" : j.cxl ? "뺐어요 (지우지 않고 보관)" : j.vmake ? "완료! 다른 언어 시안이 나타났어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
