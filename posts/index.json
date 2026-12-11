@@ -449,48 +449,70 @@
       "ref_copied": "표지는 검정 격자 배경 위 상단에 작은 흰 글씨, 그 아래 검은·흰 이중 테두리의 흰 큰 제목과 흰 테두리 빨간 초대형 제목을 가운데 정렬하고, 아래쪽은 인물 일러스트로 채우는 구성을 그대로 옮겼습니다. 본문은 #161616 검정 배경에 맨 위 가운데 빨간 번호 원, 화면 폭을 거의 채우는 흰·연분홍·흰 카드 3개(빨간 삼각 아이콘 + 굵은 큰 글씨, 들여쓴 회색 발음, 굵은 뜻)를 같은 위치·비율로 쌓았습니다. 맨 아래 가운데에는 빨간 원 로고와 계정명을 두고, 표지 → 번호별 카드 장을 반복하는 순서를 유지했습니다.",
       "art_status": "그림 대기",
       "hf_guide": {
-       "style": "모든 장은 4:5 세로 캐러셀이고, 밝은 선과 부드러운 셀 음영을 쓴 따뜻한 2D 웹툰 일러스트로 그려요. 사진, 실사, 3D 렌더, 클립아트 느낌은 넣지 않아요. 레퍼처럼 검정 배경(표지는 은은한 회색 격자)에 초록 포인트색을 쓰고, 본문은 왼쪽에 초록 번호 원과 흰색·연회색 카드 3장을 세로로 쌓은 뒤 맨 아래에 얇은 메모 칸을 둬요. 글자는 굵고 깔끔한 고딕체로 쓰고, 일본어는 크게, 한글 발음과 뜻은 그보다 작게 넣어요.",
-       "characters": "1장은 거북이와 토끼가 교복 차림 양아치로 나와요. 거북이는 쪼그려 앉아 정면을 째려보며 화면 절반을 차지하고, 토끼는 주머니에 손을 넣고 고개를 삐딱하게 들어요. 2장은 거북이가 눈을 가늘게 뜨고 턱을 치켜든 모습으로, 3장은 토끼가 벽에 기대 엄지로 뒤를 가리키는 '따라 나와' 포즈로 크게 나와요. 4장은 한 장에 캐릭터 2명 제한이 있어서 거북이가 쪼그려 앉아 화면 밖을 째려보고, 토끼는 맨 아래 카드 옆에서 도망가다 뒤돌아 주먹을 쥐는 '두고 보자' 표정 하나로 합쳤어요. 거북이는 모든 장에서 머리띠를 하지 않아요.",
+       "style": "모든 그림은 깔끔한 한국 웹툰·TV 애니 스틸 같은 평면 2D 카툰(굵고 단순한 형태, 부드러운 셀 음영, 따뜻하고 차분한 색)에 레퍼처럼 굵은 검정 외곽선을 더해, 검정 격자·검정 카드 배경 위에서도 또렷하게 떠 보이게 해요. 분위기는 레퍼의 '애니 속 양아치' 느낌을 가져오되 무섭지 않고 귀엽고 웃긴 패러디예요. 캐릭터는 모두 배경 없이 흰 바탕 단독 컷으로 뽑아 시안의 검정 배경·카드 옆에 얹고, 포인트 색은 초록(제목·번호 원)과 맞춰요.",
+       "characters": "1장·4장(a1): 거북이가 단추 푼 검정 가쿠란 교복을 어깨에 걸치고 레퍼 양아치처럼 크게 쪼그려 앉아 정면을 째려보고, 옆의 토끼는 헐렁한 교복 바지 주머니에 손을 넣고 고개를 삐딱하게 든 채 같이 째려봐요. 2장(a2): 거북이가 교복 차림으로 서서 턱을 치켜들고 눈을 가늘게 뜬 채 내려다봐요. 3장(a3): 토끼가 교복 차림으로 보이지 않는 벽에 기대 엄지로 뒤를 가리키는 '따라 나와' 포즈를 해요.",
        "slides": [
         {
          "no": 1,
          "role": "표지",
          "text_on_image": "애니에서 들어 본 그 말투\n일본 양아치 말투\n듣기만 하세요. 쓰진 말고요.",
-         "layout": "배경은 검정 바탕에 얇은 회색 격자예요. 상단 1/3에 작은 흰 글씨 '애니에서 들어 본 그 말투'를 두고, 그 아래에 흰 테두리를 두른 초록색 아주 굵은 큰 제목 '일본 양아치 말투'를 2단 정도 크기로 꽉 차게 넣어요. 하단 2/3에는 거북이가 껄렁한 검정 교복 재킷을 풀어 걸치고 쪼그려 앉아 정면(독자)을 째려봐요. 왼쪽부터 가운데까지 화면 절반을 차지할 만큼 크게 그려요. 오른쪽에는 토끼가 같은 교복 재킷 주머니에 손을 넣고 서서 고개를 삐딱하게 든 채 같이 째려봐요. 맨 아래 중앙에는 연분홍 작은 글씨로 '듣기만 하세요. 쓰진 말고요.'를 넣어요.",
-         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit); only add the loose school jacket described below on top. The turtle wears NO headband. Vertical 4:5 carousel cover, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black with a subtle thin gray grid pattern. Characters in the lower two-thirds: on the left-center, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, very large (about half the image), squatting low in a delinquent 'yankee squat', wearing an open loose black school uniform jacket, glaring straight at the viewer with a sulky, tough expression, simple paws resting on knees. On the right, the fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby body, standing, wearing the same loose black school jacket, both paws hidden in the jacket pockets, head tilted up at a cocky angle, glaring at the viewer. Simple poses, correct number of arms, no extra limbs. Text: top area, small white bold sans-serif Korean \"애니에서 들어 본 그 말투\"; directly below it, huge extra-bold green Korean title \"일본 양아치 말투\" with a thick white outline, spanning the full width; bottom center, small light pink bold Korean \"듣기만 하세요. 쓰진 말고요.\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
-         "aspect_ratio": "4:5",
-         "cast": "거북이"
+         "layout": "검정 격자 배경 전체. 위쪽 40%에 흰 테두리를 두른 초록 굵은 큰 제목 '일본 양아치 말투'와 그 위 작은 줄 '애니에서 들어 본 그 말투', 제목 아래 작은 흰 글씨 '듣기만 하세요. 쓰진 말고요.'. 아래 60%를 a1이 가로 꽉 차게 차지(거북이 왼쪽 앞 크게 쪼그려 앉음, 토끼 오른쪽에 서 있음), 발이 화면 아래 끝에 닿게.",
+         "art": "a1",
+         "cast": "거북이+토끼"
         },
         {
          "no": 2,
-         "role": "본문 1 (표현 ①~③)",
-         "text_on_image": "① なめんなよ [나멘나요] 얕보지 마라\n② ガンつけてんじゃねぇ [간츠케텐쟈네-] 째려보지 마\n③ 上等だ [죠-토-다] 좋아, 덤벼 봐\nじゃない가 거칠어지면 じゃねぇ가 돼요",
-         "layout": "배경은 단색 검정이에요. 왼쪽 약 62% 폭에 카드 3장을 세로로 쌓아요(위에서 흰색, 연회색, 흰색 순서). 각 카드 왼쪽 위에는 초록 번호 원 1·2·3을 두고, 일본어를 크고 굵은 검정 글씨로 쓴 뒤 그 아래에 [한글 발음]을 작은 회색 글씨로, 뜻을 중간 크기의 진한 초록 글씨로 넣어요. 오른쪽 약 38%에는 거북이가 상반신 위주로 크게 나와 눈을 가늘게 뜨고 턱을 치켜든 채 카드 쪽을 내려다봐요. 맨 아래에는 화면 폭 전체로 얇은 짙은 회색 메모 칸을 두고 흰 작은 글씨로 'じゃない가 거칠어지면 じゃねぇ가 돼요'를 넣어요.",
-         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). The turtle wears NO headband. Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (1, 2, 3). Character: on the right ~38%, large bright green glossy round turtle with tiny black dot eyes and orange-brown shell, shown from the chest up and big, eyes narrowed into a squint, chin raised arrogantly, looking down toward the cards, simple pose, no extra limbs. Text inside card 1: large bold black \"なめんなよ\", below it small gray \"[나멘나요]\", below that medium dark green bold \"얕보지 마라\". Card 2: large bold black \"ガンつけてんじゃねぇ\", small gray \"[간츠케텐쟈네-]\", medium dark green bold \"째려보지 마\". Card 3: large bold black \"上等だ\", small gray \"[죠-토-다]\", medium dark green bold \"좋아, 덤벼 봐\". Bottom: a thin full-width dark gray memo strip with small white text \"じゃない가 거칠어지면 じゃねぇ가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
-         "aspect_ratio": "4:5",
+         "role": "본문",
+         "text_on_image": "① なめんなよ\n[나멘나요]\n얕보지 마라\n\n② ガンつけてんじゃねぇ\n[간츠케텐쟈네-]\n째려보지 마\n\n③ 上等だ\n[죠-토-다]\n좋아, 덤벼 봐\n\nじゃない가 거칠어지면 じゃねぇ가 돼요",
+         "layout": "검정 배경. 왼쪽 약 62% 폭에 초록 번호 원 1·2·3과 흰색·연회색 카드 3장을 세로로 쌓고(카드 안: 일본어 크게, 한글 발음, 뜻), 맨 아래 가로 전체에 얇은 메모 칸. 오른쪽 약 38%에 a2 거북이를 카드 높이만큼 크게 세워 배치.",
+         "art": "a2",
          "cast": "거북이"
         },
         {
          "no": 3,
-         "role": "본문 2 (표현 ④~⑥)",
-         "text_on_image": "④ 文句あんのか [몬쿠 안노카] 불만 있냐?\n⑤ 調子乗ってんじゃねぇぞ [쵸-시 놋텐쟈네-조] 까불지 마라\n⑥ ツラ貸せ [츠라 카세] 얼굴 좀 빌리자(=따라 나와)\n~ている는 편하게 말하면 い가 빠져 ~てる가 돼요",
-         "layout": "2장과 같은 구성이에요. 검정 배경 왼쪽 약 62%에 초록 번호 원 4·5·6과 흰색·연회색·흰색 카드 3장을 세로로 쌓고, 카드마다 일본어(크게, 검정), [발음](작게, 회색), 뜻(중간, 진한 초록)을 넣어요. 오른쪽 약 38%에는 토끼가 거의 전신으로 크게 나와 어두운 회색 벽에 등을 기대고, 한쪽 팔을 어깨 위로 올려 엄지로 뒤쪽을 가리키는 '따라 나와' 포즈를 취해요. 다른 손은 주머니에 넣고 반쯤 감긴 눈으로 째려봐요. 맨 아래 메모 칸에는 '~ている는 편하게 말하면 い가 빠져 ~てる가 돼요'를 넣어요.",
-         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (4, 5, 6). Character: on the right ~38%, large fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby soft body, almost full body, leaning its back casually against a dark gray wall, one arm raised over its shoulder with the thumb pointing backward ('come with me' gesture), the other paw tucked at its side, half-lidded tough glare at the viewer. Simple pose, one thumb clearly shown, correct number of arms and fingers. Text inside card 4: large bold black \"文句あんのか\", below it small gray \"[몬쿠 안노카]\", below that medium dark green bold \"불만 있냐?\". Card 5: large bold black \"調子乗ってんじゃねぇぞ\", small gray \"[쵸-시 놋텐쟈네-조]\", medium dark green bold \"까불지 마라\". Card 6: large bold black \"ツラ貸せ\", small gray \"[츠라 카세]\", medium dark green bold \"얼굴 좀 빌리자(=따라 나와)\". Bottom: a thin full-width dark gray memo strip with small white text \"~ている는 편하게 말하면 い가 빠져 ~てる가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
-         "aspect_ratio": "4:5",
+         "role": "본문",
+         "text_on_image": "④ 文句あんのか\n[몬쿠 안노카]\n불만 있냐?\n\n⑤ 調子乗ってんじゃねぇぞ\n[쵸-시 놋텐쟈네-조]\n까불지 마라\n\n⑥ ツラ貸せ\n[츠라 카세]\n얼굴 좀 빌리자(=따라 나와)\n\n~ている는 편하게 말하면 い가 빠져 ~てる가 돼요",
+         "layout": "2장과 같은 구성: 왼쪽 약 62%에 초록 번호 원 4·5·6과 흰색·연회색 카드 3장 세로, 맨 아래 얇은 메모 칸. 오른쪽 약 38%에 a3 토끼를 크게, 엄지가 화면 바깥(오른쪽 뒤)을 향하게 배치.",
+         "art": "a3",
          "cast": "토끼"
         },
         {
          "no": 4,
-         "role": "본문 3 (표현 ⑦~⑨, 마무리)",
-         "text_on_image": "⑦ 何見てんだよ [나니 미텐다요] 뭘 봐\n⑧ いい度胸してんじゃねぇか [이- 도쿄- 시텐쟈네-카] 배짱 좋네?\n⑨ 覚えてろよ [오보에테로요] 두고 보자\n見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요",
-         "layout": "같은 구성이에요. 검정 배경 왼쪽 약 62%에 초록 번호 원 7·8·9와 흰색·연회색·흰색 카드 3장을 넣어요. 오른쪽 위(카드 7·8 옆)에는 거북이가 쪼그려 앉아 화면 밖 왼쪽 위를 째려보는데, 오른쪽 칸 폭을 꽉 채울 만큼 크게 그려요. 오른쪽 아래(카드 9 옆)에는 토끼가 도망치듯 달려가며 뒤돌아보고, 주먹을 쥐어 들고 이를 악문 '두고 보자' 표정을 크게 지어요. 캐릭터는 2명만 그려요. 맨 아래 메모 칸에는 '見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요'를 넣어요.",
-         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). The turtle wears NO headband. Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (7, 8, 9). Characters, only these two: upper right area beside cards 7 and 8, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, large, filling the right column width, squatting low in a delinquent squat, glaring sideways off-screen with a sulky tough face, paws resting on knees. Lower right area beside card 9, the fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby body, large, running away mid-stride but turning its head back toward the viewer, one paw raised in a small clenched fist, teeth gritted, frustrated 'you'll regret this' face. Simple poses, correct number of arms and limbs. Text inside card 7: large bold black \"何見てんだよ\", below it small gray \"[나니 미텐다요]\", below that medium dark green bold \"뭘 봐\". Card 8: large bold black \"いい度胸してんじゃねぇか\", small gray \"[이- 도쿄- 시텐쟈네-카]\", medium dark green bold \"배짱 좋네?\". Card 9: large bold black \"覚えてろよ\", small gray \"[오보에테로요]\", medium dark green bold \"두고 보자\". Bottom: a thin full-width dark gray memo strip with small white text \"見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
-         "aspect_ratio": "4:5",
+         "role": "본문(마무리)",
+         "text_on_image": "⑦ 何見てんだよ\n[나니 미텐다요]\n뭘 봐\n\n⑧ いい度胸してんじゃねぇか\n[이- 도쿄- 시텐쟈네-카]\n배짱 좋네?\n\n⑨ 覚えてろよ\n[오보에테로요]\n두고 보자\n\n見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요",
+         "layout": "같은 구성: 왼쪽 약 62%에 초록 번호 원 7·8·9와 흰색·연회색 카드 3장 세로, 맨 아래 얇은 메모 칸. 오른쪽 약 38%에 a1(거북이·토끼 나란히 쪼그려 앉아 째려봄)을 카드 1~2번 높이 옆에 크게 배치. 오른쪽 열이 좁으면 a1을 살짝 좌우로 붙여 잘라 써요.",
+         "art": "a1",
          "cast": "거북이+토끼"
         }
        ],
-       "check": "1) 1장 기획안에는 토끼도 나오는데 cast 선택지가 하나라서 '거북이'로 적었어요. 그래도 지시문에는 토끼가 들어 있으니, 요청할 때 거북이와 토끼 참고 그림을 둘 다 넣어 주세요. 2) 4장은 캐릭터 2명 제한 때문에 '나란히 쪼그려 앉은 거북이·토끼'와 '도망가는 토끼'를 거북이(쪼그림)와 토끼(도망) 하나씩으로 합쳤어요. 3) 일본어 철자(じゃねぇ의 작은 ぇ, 度胸, 調子乗って, 貸せ)와 장음 표기 '-'가 그대로 나왔는지 꼭 확인하세요. 4) 1·2장의 교복 재킷은 의상만 덧입힌 것이라, 캐릭터 색과 비율이 참고 그림과 같은지 봐 주세요.",
-       "made_at": "2026-12-11 06:31"
+       "art": [
+        {
+         "id": "a1",
+         "cast": "거북이+토끼",
+         "visual": "배경 없는 흰 바탕 정사각 컷. 왼쪽 앞에 거북이가 화면 절반 이상 크게, 단추 푼 검정 가쿠란 교복을 어깨에 걸치고 팔꿈치를 무릎에 올린 양아치 쪼그려 앉기 자세로 스마트폰을 한 손에 느슨히 든 채 눈을 가늘게 뜨고 입을 삐죽 내밀어 정면을 째려봐요. 오른쪽엔 토끼가 헐렁한 검정 교복 바지 주머니에 두 손을 넣고 서서 고개를 삐딱하게 기울이고 턱을 든 채 같은 눈빛으로 째려보며, 둘 다 전신이고 발이 아래 끝에 닿아요.",
+         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a near-black background. A funny-cute delinquent parody, not scary. On the left and slightly in front, large and taking up more than half of the square, the round bright green turtle with tiny black dot eyes and orange-brown shell wears an unbuttoned black Japanese gakuran school uniform jacket draped over its shoulders and squats low in a classic yankee squat, elbows resting on its knees, a smartphone dangling loosely from one hand, glaring straight at the viewer with narrowed eyes and a pouting frown. Beside it on the right, the fluffy white bunny with pink inner ears and big round dark eyes stands wearing baggy black school uniform pants and an open gakuran jacket, both paws shoved into its pockets, head tilted sideways with chin raised, glaring at the viewer with the same squint. Both characters full body, feet touching the bottom edge, together filling most of the frame, straight-on slightly low camera angle. Simple poses with hands hidden in pockets or relaxed, no weapons, no cigarettes, no blood. Isolated character only, plain white background, no scenery, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+         "aspect_ratio": "1:1",
+         "transparent": true
+        },
+        {
+         "id": "a2",
+         "cast": "거북이",
+         "visual": "배경 없는 흰 바탕 세로 컷에 거북이 전신이 화면 높이 가득. 깃을 연 검정 가쿠란 교복을 입고 턱을 높이 치켜든 채 눈을 아주 가늘게 뜨고 거만한 비웃음으로 보는 사람을 내려다봐요. 한 손엔 스마트폰을 옆으로 느슨히 들고 다른 손은 주머니에 넣었어요.",
+         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a black card background. A funny-cute delinquent parody, not scary. The round bright green turtle with tiny black dot eyes and orange-brown shell stands full body, filling the full height of the vertical frame, wearing an open-collar black Japanese gakuran school uniform jacket. Its chin is tilted high and it looks down at the viewer with heavily narrowed eyes and a smug sneer. One hand holds its smartphone loosely at its side, the other hand is tucked into its pocket. Simple clear pose, front view from slightly below. Isolated character only, plain white background, no scenery, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+         "aspect_ratio": "3:4",
+         "transparent": true
+        },
+        {
+         "id": "a3",
+         "cast": "토끼",
+         "visual": "배경 없는 흰 바탕 세로 컷에 토끼 전신이 화면 높이 가득. 헐렁한 검정 가쿠란 교복 차림으로 보이지 않는 벽에 기댄 듯 몸을 살짝 뒤로 젖히고 한 발을 꼬고 서서, 엄지로 어깨 너머 뒤쪽을 가리키는 '따라 나와' 제스처를 해요. 눈은 반쯤 감고 옆으로 능청스럽게 째려봐요(벽은 그리지 않음).",
+         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a black card background. A funny-cute delinquent parody, not scary. The fluffy white bunny with pink inner ears, big round glossy dark eyes and small pink nose stands full body, filling the full height of the vertical frame, wearing a loose black Japanese gakuran school uniform jacket. It leans back as if against an invisible wall, one foot crossed over the other, and jerks its thumb back over its shoulder in a cool come-outside-with-me gesture, the other paw in its pocket, with half-lidded eyes and a sly sideways glare. Simple clear paw shapes, front three-quarter view. Isolated character only, plain white background, no scenery, no wall drawn, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+         "aspect_ratio": "3:4",
+         "transparent": true
+        }
+       ],
+       "check": "① 4장 기획안의 '토끼가 도망가며 뒤돌아 주먹 쥐는' 컷은 그림 목록에 없어 a1(나란히 쪼그려 째려봄)을 재사용해요 — 필요하면 디자인에서 그림 자리를 추가해 주세요. ② 기획안은 표지 토끼를 '옆에 선' 자세로 정해 a1에서 토끼는 서 있고 거북이만 쪼그려 앉아요(4장 '나란히 쪼그려'와 약간 다름). ③ 흰 바탕으로 뽑으므로 배경 제거 후 검정 배경에서 외곽선 흰 테두리가 남지 않는지 확인. ④ 거북이 머리띠 없음·담배·무기 없음 확인.",
+       "made_at": "2026-12-11 06:41"
       },
       "edits": [
        {
@@ -509,20 +531,24 @@
         "who": "Claude",
         "text": "이전 '겉말·속뜻 사전' 시안을 새 기획안 '애니 속 일본 양아치 말투 9'로 통째로 바꿨습니다. 검정 격자 표지와 카드 3장 반복 배치는 그대로 두고, 포인트 색을 빨강에서 초록으로 바꿔 4장(표지와 표현 3개씩 3장)으로 다시 짰으며, 장마다 하단에 발음 메모 칸을 따로 두었습니다. 🎨 4장 힉스필드로 그리기 대기 중 (약 3.0크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
         "at": "12-11 15:31"
+       },
+       {
+        "who": "Claude",
+        "text": "힉스필드 요청서를 기획안 기준으로 새로 만들었어요. 🎨 그림 3장 힉스필드로 그리기 대기 중 (약 2.25크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
+        "at": "12-11 15:41"
        }
       ],
       "hf_images": [],
       "draw": {
        "status": "대기",
        "slides": [
-        1,
-        2,
-        3,
-        4
+        "a1",
+        "a2",
+        "a3"
        ],
-       "est": 3.0,
-       "at": "2026-12-11 15:31",
-       "reason": "레퍼대로 다시 기획: 기획자 A 「애니 속 일본 양아치 말투 9」"
+       "est": 2.25,
+       "at": "2026-12-11 15:41",
+       "reason": "요청서 새로 만듦"
       }
      },
      {
