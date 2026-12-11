@@ -215,6 +215,9 @@ def cmd_publish(d: str, slot: str, n: int):
     result = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
     if result.get("chosen") and result["chosen"] != n and (result.get("instagram") or result.get("threads")):
         sys.exit(f"{d} {slot}에는 이미 시안 {result['chosen']}번이 게시돼 있어요.")
+    dr = content.get("draw") or {}  # 수정 중·그림 대기 중인 시안은 게시 막기 (완성되지 않은 그림이 올라가지 않게)
+    if dr.get("status") in ("대기", "그리는 중") or content.get("art_status") in ("그림 대기", "그리는 중"):
+        sys.exit(f"{d} {slot} 시안 {n}번은 아직 그림이 완성되지 않았어요 (그림 대기 중). 그림을 다 그린 뒤 게시해 주세요.")
     result["chosen"] = n
 
     files = card_files(folder, n)

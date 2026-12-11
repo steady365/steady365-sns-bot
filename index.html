@@ -742,7 +742,7 @@ function chatBox(s, c, locked, ej, jl){
     ${locked ? "" : `<div class="edit">${(c.cards || []).length > 1 ? `<div class="pgsel" role="group" aria-label="고칠 장 고르기"><span class="note">고칠 장:</span><button data-pg="0" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${!(pgSel[k] || []).length}">전체</button>${c.cards.map((_, i) => `<button data-pg="${i + 1}" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${(pgSel[k] || []).includes(i + 1)}">${i + 1}장</button>`).join("")}</div>` : ""}<textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
     ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
     <button class="send" data-edgo="${c.n}" data-slot="${s.slot}">💬 ${ej ? "추가로 보내기" : "고칠 점 보내기"} <small>(Ctrl+Enter)</small></button>
-    <div class="pubrow"><button class="go pub" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
+    <div class="pubrow">${["그림 대기", "그리는 중"].includes(c.art_status) || ej ? `<span class="note">그림·수정이 끝나면 게시할 수 있어요</span>` : `<button class="go pub" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button>`}</div></div>`}</div>`;
 }
 // 🎨 힉스필드 요청서: 담당자가 읽고 고친 뒤 힉스필드에 요청 (그림은 Claude가 HTML로 만들지 않음)
 const hgEd = {};
