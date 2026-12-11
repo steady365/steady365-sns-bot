@@ -504,7 +504,7 @@ def draw_approve(day: str, slot: str, stem: str):
     if (c.get("draw") or {}).get("status") in ("승인 필요", "멈춤"):
         c["draw"].update(status="대기", approved_at=draw.now(), why="")
         draw.say(c, "담당자", f"진행 (약 {c['draw']['est']}크레딧)")
-        draw.say(c, "Claude", "승인 받았어요. 이 컴퓨터가 켜져 있으면 10~20분 안에 그림이 올라와요")
+        draw.say(c, "Claude", "승인 받았어요. Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요")
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{day}/{slot}/{stem}: {c.get('draw')}")
 
