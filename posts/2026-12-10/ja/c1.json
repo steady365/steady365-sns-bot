@@ -37,8 +37,8 @@
     }
   ],
   "closing": "속뜻은 말끝과 표정에! 저장해 두고 꺼내 봐요",
-  "ig_caption": "일본에서 '검토할게요' 들으면, 연락 올까요?\n\n아… 이거 알고 나면 일드 회의 장면이 다르게 들려요 😅\n일본어에는 本音(ほんね, 속마음)와 建前(たてまえ, 겉말)이 있어서, 직접 거절 대신 돌려 말하는 표현이 많아요. 다만 상황에 따라 진짜 수락일 수도 있으니 말끝과 표정을 같이 보세요.\n\n[어휘 정리]\n検討します(けんとうします) 검토하겠습니다\n行けたら行く(いけたらいく) 갈 수 있으면 갈게\n結構です(けっこうです) 충분해요 / 사양할게요\n+ 보너스: また今度(またこんど) 다음에 · 大丈夫です(だいじょうぶです) 괜찮아요(=필요 없어요)\n\n일본 회사 다니는 친구에게 보내 주고, 저장해 두고 꺼내 봐요 📌\n매일 이런 표현을 카톡으로 받아보고 싶다면 프로필 링크에서 스티디365를 만나보세요.\n\nJLPT N4~N3 수준 표현",
-  "threads_text": "일본어로 '検討します(검토할게요)'라는 답을 들었다면… 연락 올 확률 얼마나 될까요?\n\n일본어엔 本音(속마음)와 建前(겉말)이 있어서, '行けたら行く(갈 수 있으면 갈게)'나 'ちょっと…(좀…)'처럼 말끝을 흐리는 게 사실상 거절인 경우가 많아요. 結構です도 손 저으며 말하면 '됐어요'지만, 'それで結構です'는 '그걸로 좋아요'라는 OK예요.\n\n여러분은 일본어든 한국어든, 이런 돌려 말하기에 속아 본 적 있나요?",
+  "ig_caption": "애니에서 들어 본 그 말투, 무슨 뜻이었을까? 🔥\n(듣기만 하세요. 쓰진 말고요.)\n\n[양아치 말투 9]\n① なめんなよ(나멘나요) 얕보지 마라\n② ガンつけてんじゃねぇ(간츠케텐쟈네-) 째려보지 마\n③ 上等だ(じょうとうだ, 죠-토-다) 좋아, 덤벼 봐\n④ 文句あんのか(もんくあんのか, 몬쿠 안노카) 불만 있냐?\n⑤ 調子乗ってんじゃねぇぞ(ちょうしのってんじゃねぇぞ, 쵸-시 놋텐쟈네-조) 까불지 마라\n⑥ ツラ貸せ(つらかせ, 츠라 카세) 얼굴 좀 빌리자(=따라 나와)\n⑦ 何見てんだよ(なにみてんだよ, 나니 미텐다요) 뭘 봐\n⑧ いい度胸してんじゃねぇか(いいどきょうしてんじゃねぇか, 이- 도쿄- 시텐쟈네-카) 배짱 좋네?\n⑨ 覚えてろよ(おぼえてろよ, 오보에테로요) 두고 보자\n\n[원래 뜻에서 거칠어진 단어]\nなめる 핥다 → 얕보다\nガンをつける 눈을 들이대다 → 째려보다\n上等 원래 '훌륭함' → 싸움을 받아칠 땐 '좋아, 해보자'\nツラ 얼굴의 거친 말 → ツラ貸せ = 얼굴 좀 빌리자\n\n[귀가 트이는 구어 발음 3가지]\n~じゃない → ~じゃねぇ (ai가 ee로)\n~ている → ~てる (い가 빠짐)\n~てるんだ → ~てんだ (る가 ん으로)\n\n💬 애니에서 제일 많이 들어 본 건 몇 번이었나요? 댓글로 번호를 남겨 주세요.\n애니 좋아하는 친구를 태그하고, 저장해 두었다가 애니 볼 때 꺼내 보세요 📌\n매일 이런 표현을 카톡으로 받아 보고 싶다면 프로필 링크에서 스티디365를 만나 보세요.",
+  "threads_text": "애니 보다 보면 꼭 나오는 그 대사들, 'なめんなよ', '上等だ', '覚えてろよ'… 뜻 알고 들으셨나요?\n\nなめる는 원래 '핥다'인데 '얕보다'가 되고, 上等은 원래 '훌륭함'인데 싸움을 받아칠 땐 '좋아, 덤벼 봐'가 돼요.\n\n규칙 3개만 알면 더 잘 들려요.\nじゃない→じゃねぇ / ている→てる / てるんだ→てんだ\n\n여러분이 애니에서 제일 많이 들은 양아치 대사는 뭐였나요? (듣기만 하고 쓰진 마세요 😅)",
   "pattern_id": "compare-quiz",
   "reference_note": "표지 퀴즈(①②③)로 댓글을 유도하고 '겉말 vs 속뜻'을 나란히 비교하는 구조를 써서, 저장·공유형 사전 캐러셀로 만들었어요. 기획안 6개 표현 중 스키마(본문 4장)에 맞춰 4개를 카드로, また今度·大丈夫です는 캡션 보너스로 옮겼어요.",
   "ref_id": "18144949858432273",
@@ -63,211 +63,245 @@
   "format": "carousel",
   "hashtags": [
     "#일본어공부",
-    "#jlpt",
     "#일본어",
     "#일본어회화",
     "#일본어표현",
+    "#애니일본어",
+    "#일본애니",
+    "#애니",
     "#일본어단어",
-    "#일본어능력시험",
-    "#일본문화",
     "#일본어독학",
-    "#혼네와타테마에",
-    "#일드",
     "#스티디365"
   ],
-  "expression": "'検討します' 들으면\n연락 올 확률은?",
-  "meaning": "①높다 ②반반 ③기대 말기 · 겉말·속뜻 사전",
+  "expression": "애니에서 들어 본 그 말투, 일본 양아치 말투 9 (듣기만 하세요. 쓰진 말고요.)",
+  "meaning": "なめんなよ 얕보지 마라 · ガンつけてんじゃねぇ 째려보지 마 · 上等だ 좋아, 덤벼 봐 · 文句あんのか 불만 있냐? · 調子乗ってんじゃねぇぞ 까불지 마라 · ツラ貸せ 얼굴 좀 빌리자(=따라 나와) · 何見てんだよ 뭘 봐 · いい度胸してんじゃねぇか 배짱 좋네? · 覚えてろよ 두고 보자",
   "plan": {
     "pick": {
-      "title": "일본어 겉말·속뜻 사전",
-      "one_line": "돌려 말하는 일본어 표현 6개의 사전 뜻과 실제 속뜻을 원문·발음·속뜻 카드로 알려주는 일본어 캐러셀",
-      "why_edu": "교과서 뜻과 실제 쓰임의 차이를 짚어 줘서, 일본 드라마·회사·여행에서 바로 쓸 수 있는 '분위기 읽는 일본어'를 배울 수 있다.",
-      "topic": "本音と建前(혼네와 타테마에, 속마음과 겉말): 検討します·行けたら行く·ちょっと…·結構です·また今度·大丈夫です의 사전 뜻과 실제 쓰임",
-      "hook": "일본어로 '検討します(검토할게요)', 연락 올 확률은?",
+      "title": "애니 속 일본 양아치 말투 9",
+      "one_line": "애니에서 자주 들리는 일본 불량배 말투 9개를 원문·한글 발음·뜻 카드로 정리한 저장용 캐러셀",
+      "why_edu": "애니에서 귀로만 듣던 거친 대사를 원문·발음·뜻으로 확인하고, 'ない가 ねぇ로, ている가 てる로' 바뀌는 구어 발음 규칙까지 함께 익힐 수 있습니다.",
+      "topic": "なめんなよ(얕보지 마), ガンつけてんじゃねぇ(째려보지 마), 上等だ(좋아, 덤벼 봐), 文句あんのか(불만 있냐), 調子乗ってんじゃねぇぞ(까불지 마), ツラ貸せ(따라 나와), 何見てんだよ(뭘 봐), いい度胸してんじゃねぇか(배짱 좋네?), 覚えてろよ(두고 보자)",
+      "hook": "애니에서 들어 본 그 말투, 무슨 뜻이었을까? 일본 양아치 말투 (듣기만 하세요. 쓰진 말고요.)",
       "slides": [
         {
           "no": 1,
-          "text": "일본어로 '検討します(검토할게요)'라는 답을 들었다면, 연락 올 확률은? ① 높다 ② 반반 ③ 기대하지 않는 게 좋다 — 겉말·속뜻 사전 6",
-          "visual": "검정 격자 배경에 흰 테두리 큰 제목과 보기 3개, 아래에서 토끼가 서류를 들고 고개를 갸웃하고 거북이는 조용히 보기 ③을 손가락으로 가리킨다."
+          "text": "애니에서 들어 본 그 말투 / 일본 양아치 말투 / 듣기만 하세요. 쓰진 말고요.",
+          "visual": "검정 격자 배경에 흰 테두리를 두른 초록 굵은 큰 제목을 넣고, 거북이가 껄렁한 교복 차림으로 쪼그려 앉아 정면을 째려보며 화면 절반을 크게 차지하고, 옆에 선 토끼는 주머니에 손을 넣고 고개를 삐딱하게 든 채 같이 째려본다."
         },
         {
           "no": 2,
-          "text": "정답 ③ | ① 検討します / 켄토-시마스 / 겉: 검토할게요 → 속: 이번엔 어려워요 (진짜 검토 중일 때도 있어요)",
-          "visual": "검정 배경 위 번호 원 1과 흰 카드(원문)·흰 카드(발음)·연분홍 카드(속뜻) 3장이 세로로 놓이고, 맨 위에 '정답 ③' 작은 라벨, 구석에서 토끼가 기대에 찬 얼굴로 휴대폰을 본다."
+          "text": "① なめんなよ [나멘나요] 얕보지 마라 / ② ガンつけてんじゃねぇ [간츠케텐쟈네-] 째려보지 마 / ③ 上等だ [죠-토-다] 좋아, 덤벼 봐 / (하단 메모) じゃない가 거칠어지면 じゃねぇ가 돼요",
+          "visual": "검정 배경 위 초록 번호 원 1·2·3과 흰색·연회색 카드 3장을 세로로 쌓고 맨 아래 얇은 메모 칸을 따로 두며, 카드 오른쪽에 거북이가 눈을 가늘게 뜨고 턱을 치켜든 채 크게 등장한다."
         },
         {
           "no": 3,
-          "text": "② 行けたら行く / 이케타라 이쿠 / 겉: 갈 수 있으면 갈게 → 속: 못 갈 가능성이 커요",
-          "visual": "같은 카드 3장 구성에, 구석의 토끼가 약속 장소에서 혼자 시계를 본다."
+          "text": "④ 文句あんのか [몬쿠 안노카] 불만 있냐? / ⑤ 調子乗ってんじゃねぇぞ [쵸-시 놋텐쟈네-조] 까불지 마라 / ⑥ ツラ貸せ [츠라 카세] 얼굴 좀 빌리자(=따라 나와) / (하단 메모) ~ている는 편하게 말하면 い가 빠져 ~てる가 돼요",
+          "visual": "같은 검정 배경·카드 3장·하단 메모 칸 구성을 반복하고, 토끼가 벽에 기대 엄지로 뒤쪽을 가리키며 '따라 나와' 포즈를 크게 취한다."
         },
         {
           "no": 4,
-          "text": "③ ちょっと… / 촛토… / 겉: 좀… → 속: 어려워요 (말끝을 흐리면 거절 신호)",
-          "visual": "같은 카드 구성, 원문 카드의 말줄임표만 크게 강조되고 거북이가 손바닥을 살짝 들어 보인다."
-        },
-        {
-          "no": 5,
-          "text": "④ 結構です / 켁코-데스 / 겉: 충분해요·괜찮아요 → 속: 됐어요, 사양할게요 | 같은 말, 반대 뜻: 손 저으며 '結構です' = 사양 / 'それで結構です(소레데 켁코-데스)' = 그걸로 좋아요(OK)",
-          "visual": "같은 카드 구성 아래에 작은 카드 2장을 좌우로 나란히 놓고, 왼쪽은 토끼가 내민 간식을 거북이가 정중히 사양, 오른쪽은 거북이가 서류에 고개를 끄덕인다."
-        },
-        {
-          "no": 6,
-          "text": "⑤ また今度 / 마타 콘도 / 겉: 다음에 → 속: 날짜는 아직 미정",
-          "visual": "같은 카드 구성, 달력 앞에서 토끼가 '다음에'가 언제인지 찾으며 페이지를 넘긴다."
-        },
-        {
-          "no": 7,
-          "text": "⑥ 大丈夫です / 다이죠-부데스 / 겉: 괜찮아요 → 속: 필요 없어요 (봉투 드릴까요? 에 대한 답)",
-          "visual": "같은 카드 구성, 편의점 계산대에서 거북이가 비닐봉투를 손짓으로 거절한다."
-        },
-        {
-          "no": 8,
-          "text": "정리: 속뜻은 말보다 말끝과 표정에 있어요. 상황에 따라 진짜 수락일 수도 있고요. / 토끼: 그럼 내일도 같이 공부할 거지? / 거북이: 検討します. …농담. 매일 와.",
-          "visual": "검정 배경 맨 위에 한 줄 정리, 가운데 토끼가 눈을 가늘게 뜨고 거북이를 보고 거북이가 웃으며 책을 펼쳐 보인다. 하단에 '일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기' 문구."
+          "text": "⑦ 何見てんだよ [나니 미텐다요] 뭘 봐 / ⑧ いい度胸してんじゃねぇか [이- 도쿄- 시텐쟈네-카] 배짱 좋네? / ⑨ 覚えてろよ [오보에테로요] 두고 보자 / (하단 메모) 見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요",
+          "visual": "같은 검정 배경·카드 3장·하단 메모 칸 구성을 반복하고, 거북이와 토끼가 나란히 쪼그려 앉아 화면 밖을 째려보다가 마지막 카드 옆에서는 토끼가 도망가며 뒤돌아 주먹을 쥐고 '두고 보자' 표정을 크게 짓는다."
         }
       ],
-      "lesson": "일본어의 本音(혼네, 속마음)와 建前(타테마에, 겉말) 개념. 직접 거절을 피하는 완곡 표현 6개(検討します 켄토-시마스, 行けたら行く 이케타라 이쿠, ちょっと 촛토, 結構です 켁코-데스, また今度 마타 콘도, 大丈夫です 다이죠-부데스)의 사전 뜻과 실제 쓰임. 結構です는 원뜻이 '충분하다'라서 'それで結構です'는 OK, 단독으로 손 저으며 쓰면 사양이 된다는 점. 말끝을 흐리는 것 자체가 거절 신호지만, 상황에 따라 진짜 수락일 수도 있다는 점.",
+      "lesson": "なめる(핥다→얕보다), ガンをつける(눈을 들이대다→째려보다), 上等(원래 '훌륭함'이었는데 싸움을 받아칠 때는 '좋아, 해보자'), ツラ(얼굴의 거친 말)처럼 단어의 원래 뜻에서 거친 의미가 나온 흐름을 익힙니다. 구어 발음 규칙 세 가지: ~じゃない→~じゃねぇ(ai가 ee로), ~ている→~てる(い가 빠짐), ~てるんだ→~てんだ(る가 ん으로)를 알면 애니 속 불량스러운 말투가 귀에 들립니다.",
       "cast": "거북이+토끼",
-      "by": "기획자 C",
+      "by": "기획자 A",
       "review": {
-        "id": 2,
+        "id": 0,
         "edu": 5,
         "fun": 4,
         "fresh": 3,
         "clear": 5,
         "verdict": "수정 후 통과",
-        "comment": "겉말과 속뜻의 대비가 3초 만에 읽히고, 本音/建前 개념까지 남아서 세 안 중 교육 가치가 가장 높아요. 마지막 장의 거북이 농담도 담백하고 좋습니다. 다만 소재 자체는 일본어 계정에서 꽤 흔한 편이에요.",
-        "fix": "'일본인이 ~하면'은 일반화·고정관념으로 읽힐 수 있으니 '일본어로 \"검토할게요\"는'처럼 표현 중심으로 바꿔 주세요. 結構です는 겉뜻을 '좋아요'로만 쓰지 말고 '충분해요/괜찮아요'로 적어 주세요. 그리고 '상황에 따라 진짜 수락일 수도 있다'는 한 줄을 넣어 단정을 피해 주세요.",
+        "comment": "원본의 호기심 표지와 번호+카드 3장 반복을 그대로 살렸고, なめる→얕보다·上等처럼 원래 뜻에서 거친 뜻이 나오는 흐름까지 짚어서 셋 중 배울 거리가 가장 탄탄해요. 캐릭터도 표현마다 포즈로 연기해서 원본 일러스트 역할을 제대로 해요.",
+        "fix": "원본처럼 표지·본문 배경을 검정(또는 아주 짙은 차콜) 격자로 바꾸고 초록은 제목·번호 원 포인트 색으로만 써 주세요. 2장의 '한 줄 팁'은 카드 3장과 섞이지 않게 아래 메모 칸으로 분리하고, ~ている→~てる 규칙도 3·4장 하단에 한 줄씩 나눠 넣으면 반복 구조가 더 깔끔해요.",
         "total": 22
       },
       "log": [
         {
-          "who": "기획자 C",
-          "say": "일본인이 돌려 말할 때 진짜 뜻을 원문·발음·속뜻 카드로 알려주는 일본어 캐러셀"
+          "who": "기획자 A",
+          "say": "애니에서 자주 들리는 일본 불량배 말투 9개를 원문·한글 발음·뜻 카드로 정리한 저장용 캐러셀"
         },
         {
           "who": "검수자",
-          "say": "[22점] 겉말과 속뜻의 대비가 3초 만에 읽히고, 本音/建前 개념까지 남아서 세 안 중 교육 가치가 가장 높아요. 마지막 장의 거북이 농담도 담백하고 좋습니다. 다만 소재 자체는 일본어 계정에서 꽤 흔한 편이에요. → '일본인이 ~하면'은 일반화·고정관념으로 읽힐 수 있으니 '일본어로 \"검토할게요\"는'처럼 표현 중심으로 바꿔 주세요. 結構です는 겉뜻을 '좋아요'로만 쓰지 말고 '충분해요/괜찮아요'로 적어 주세요. 그리고 '상황에 따라 진짜 수락일 수도 있다'는 한 줄을 넣어 단정을 피해 주세요."
-        },
-        {
-          "who": "기획자 A",
-          "say": "結構です 장에 같은 말이 정반대가 되는 반전 예문 두 개를 나란히 넣어 주세요. '結構です(사양할게요)'와 'それで結構です(그걸로 충분해요=OK)'처럼 앞에 붙는 말에 따라 뜻이 바뀐다는 걸 보여 주면 '충분하다'가 원뜻이라 거절에도 쓰인다는 이유까지 한 번에 기억됩니다. 마지막 장 위에는 '본심은 말보다 말끝·표정에 있다, 상황 따라 진짜 수락일 수도'라는 한 줄 정리를 넣어 단정도 피해 주세요."
+          "say": "[22점] 원본의 호기심 표지와 번호+카드 3장 반복을 그대로 살렸고, なめる→얕보다·上等처럼 원래 뜻에서 거친 뜻이 나오는 흐름까지 짚어서 셋 중 배울 거리가 가장 탄탄해요. 캐릭터도 표현마다 포즈로 연기해서 원본 일러스트 역할을 제대로 해요. → 원본처럼 표지·본문 배경을 검정(또는 아주 짙은 차콜) 격자로 바꾸고 초록은 제목·번호 원 포인트 색으로만 써 주세요. 2장의 '한 줄 팁'은 카드 3장과 섞이지 않게 아래 메모 칸으로 분리하고, ~ている→~てる 규칙도 3·4장 하단에 한 줄씩 나눠 넣으면 반복 구조가 더 깔끔해요."
         },
         {
           "who": "기획자 B",
-          "say": "흔한 소재라는 약점은 1장 훅을 퀴즈형으로 바꿔 풀어 보세요. '일본어로 \"検討します\"(검토할게요), 연락 올 확률은? ① 높음 ② 반반 ③ 기다리지 마세요'처럼 정답을 2장에서 공개하면 넘겨 보게 됩니다. 8장에는 '일본 회사 다니는 친구에게 보내기' 문구를 넣어 공유 포인트를 만들어 주세요."
+          "say": "표지 훅을 '애니에서 100번 들은 그 대사, 뜻 알고 들으면 소름'처럼 바꾸고, 마지막 장에 '단톡방에서 쓰면 안 되는 일본어 1위는?' 투표 질문과 '애니 좋아하는 친구 태그' 문구를 넣어 저장·공유를 유도하세요. 각 표현 옆에 '어떤 장면에서 나오는지'(예: 上等だ=라이벌이 도발할 때 주인공이 받아치는 장면)를 짧게 붙이면 원본 애니의 맛이 살아납니다."
         },
         {
           "who": "기획자 C",
-          "say": "검수자 요청 3가지(표현 중심 훅, 結構です 겉뜻 '충분해요·괜찮아요', 단정 피하는 한 줄)와 A의 結構です 반전 예문·마지막 장 정리, B의 퀴즈형 훅·공유 문구를 모두 반영했습니다. 퀴즈 보기 ③은 '기다리지 마세요'가 단정처럼 읽혀 '기대하지 않는 게 좋다'로 다듬었고, 같은 이유로 行けたら行く·また今度의 속뜻도 '아마 못 가'·'어쩌면 영영' 대신 '못 갈 가능성이 커요'·'날짜는 아직 미정'으로 완화했습니다."
+          "say": "캐릭터가 계속 째려보기만 하면 단조로우니, 마지막 장에서 거북이가 '覚えてろよ'라고 해 놓고 다음 날 단어장을 펴고 앉아 있는 반전 컷에 '두고 보자. 내일도 공부하러 올게.' 같은 담백한 한 줄을 붙여 꾸준함 캐릭터로 마무리하세요. 표지 '(*실제 사용 주의)'도 '듣기만 하세요. 쓰진 말고요.'처럼 짧은 카피로 다듬으면 브랜드 톤에 더 맞습니다."
+        },
+        {
+          "who": "기획자 A",
+          "say": "검수자 요청대로 배경을 검정 격자로 바꾸고 초록은 제목·번호 원에만 썼으며, 발음 규칙은 2·3·4장 하단 메모 칸에 한 줄씩 나눴고, C의 표지 카피 '듣기만 하세요. 쓰진 말고요.'도 원래 주의 문구 자리에 넣었습니다. B의 '소름' 훅·투표·태그 문구와 표현별 장면 설명, C의 공부하는 반전 컷은 원본의 호기심 훅과 '카드 3장 반복' 구성·한 장의 양을 바꾸는 장치라 받지 않았습니다(투표·태그는 캡션에서 쓰는 걸 권해요)."
+        },
+        {
+          "who": "일본어 담당",
+          "say": "9개 표현의 원문·한글 발음·뜻을 모두 확인했고, ~てる 줄임을 '거친 말투'로 설명한 메모만 '편한 말투'로 고쳤습니다. (고침 1곳)"
+        },
+        {
+          "who": "한국어 담당",
+          "say": "제목, 슬라이드, 설명의 맞춤법·띄어쓰기, 한글 발음 표기, 뜻풀이를 확인했으며 이상 없음."
         }
       ]
     },
     "alts": [
       {
-        "title": "일본어 과장 접두사 4대장",
-        "one_line": "'바나나 54000개 먹을 거야'급 오버를 일본어로 하는 젊은 층 과장 접두사(爆·鬼·激·神)를 카드로 정리한 저장용 캐러셀",
-        "why_edu": "단어 하나에 접두사만 붙이면 표현이 배로 늘어나는 조어 원리를 배워서, 애니·예능 자막에서 들리던 말을 바로 알아듣게 된다.",
-        "topic": "爆(ばく)·鬼(おに)·激(げき)·神(かみ): 명사·형용사 앞에 붙어 '엄청/미친/극강/레전드'를 만드는 일본어 구어 접두사",
-        "hook": "\"오늘 밤 바나나 54000개 먹을 거야\" 일본어로 하면?",
+        "title": "애니 속 일본 양키 말투 12",
+        "one_line": "소년만화에서 들어 본 일본 양키(불량배) 말투 12개를 원문·한글 발음·뜻 카드로 정리한 저장용 일본어 캐러셀",
+        "why_edu": "애니에서 귀로만 듣던 대사를 글자·발음·뜻으로 맞춰 보게 하고, ~てんのか·~ねぇ 같은 회화 축약형까지 자연스럽게 익히게 합니다.",
+        "topic": "일본 양키 말투: なんだコラ(뭐야 임마), ガン飛ばしてんじゃねぇよ(째려보지 마), なめてんのか(나 무시하냐), 上等だ(좋다, 덤벼), 表出ろ(밖으로 나와), やんのかコラ(해보자는 거냐), 調子乗んなよ(까불지 마), 文句あんのか(불만 있냐), 誰に口きいてんだ(누구한테 말버릇이 그래), 覚えてろよ(두고 보자), 夜露死苦(잘 부탁한다·양키식 한자), ジャンプしてみろよ(점프해 봐)",
+        "hook": "애니에서 100번 들은 그 말투, 뜻은 아세요? (*현실에서 쓰면 진짜 싸움 남)",
         "slides": [
           {
             "no": 1,
-            "text": "오늘 밤 바나나 54000개 먹을 거야 → 일본어로 오버하는 법 (*친구끼리만)",
-            "visual": "검정 격자 배경에 흰 테두리 빨간 큰 제목, 바나나 산더미 앞에서 비장하게 포크를 든 하얀 토끼와 옆에서 놀라 말리는 초록 거북이."
+            "text": "애니에서 들어 본! 일본 양키 말투 12 (*실제 사용 주의)",
+            "visual": "짙은 차콜 격자 배경에 흰 테두리를 두른 초록 큰 제목, 그 아래 리젠트 머리를 한 거북이와 토끼가 양키 자세로 쪼그려 앉아 화면을 크게 째려보고 있어요."
           },
           {
             "no": 2,
-            "text": "① 爆(ばく) = 폭발할 만큼 | 爆食い 바쿠구이: 폭식 | 爆睡 바쿠스이: 기절잠 | 爆買い 바쿠가이: 싹쓸이 쇼핑",
-            "visual": "검정 배경 왼쪽 위 빨간 번호 원 ①, 흰·연분홍 카드 3개가 세로로 쌓여 원문·발음·뜻이 한 줄씩 적혀 있다."
+            "text": "① なんだコラ / 난다 코라 / 뭐야 임마 ② ガン飛ばしてんじゃねぇよ / 간 토바시텐 쟈네-요 / 째려보지 마라 ③ なめてんのか / 나메텐노카 / 나 무시하냐?",
+            "visual": "번호 원과 흰·연초록 카드 3장이 세로로 놓이고, 오른쪽 아래에 토끼가 쪼그려 앉아 고개를 비스듬히 들고 눈을 가늘게 뜬 채 크게 째려봐요."
           },
           {
             "no": 3,
-            "text": "② 鬼(おに) = 도깨비급으로 | 鬼うまい 오니우마이: 존맛 | 鬼混み 오니고미: 미친 인파 | 鬼電 오니덴: 전화 폭탄",
-            "visual": "같은 레이아웃에 번호 원 ②, 카드 모서리에 작은 도깨비 뿔 아이콘."
+            "text": "④ 上等だ / 죠-토-다 / 좋다, 덤벼 봐 ⑤ 表出ろ / 오모테 데로 / 밖으로 나와 ⑥ やんのかコラ / 얀노카 코라 / 해보자는 거냐?",
+            "visual": "같은 카드 3장 구성에, 거북이가 교복 재킷을 어깨에 걸치고 엄지로 문 쪽을 가리키며 '나와' 하는 표정으로 크게 서 있어요."
           },
           {
             "no": 4,
-            "text": "③ 激(げき) = 극강 | 激辛 게키카라: 극강 매운맛 | 激安 게키야스: 초특가 | 激ムズ 게키무즈: 극악 난이도",
-            "visual": "같은 레이아웃에 번호 원 ③, 카드 옆에 작은 불꽃 아이콘."
+            "text": "⑦ 調子乗んなよ / 쵸-시 논나요 / 까불지 마라 ⑧ 文句あんのか / 몬쿠 안노카 / 불만 있냐? ⑨ 誰に口きいてんだ / 다레니 쿠치 키이텐다 / 누구한테 말버릇이 그래",
+            "visual": "같은 카드 3장 구성에, 토끼와 거북이가 나란히 쪼그려 앉아 동시에 턱을 들고 아래에서 위로 째려보는 투샷이 크게 들어가요."
           },
           {
             "no": 5,
-            "text": "④ 神(かみ) = 신급·레전드 | 神対応 카미타이오-: 신급 대응 | 神曲 카미쿄쿠: 명곡 | 神回 카미카이: 레전드 회차",
-            "visual": "같은 레이아웃에 번호 원 ④, 카드 위에 작은 후광 아이콘."
-          },
-          {
-            "no": 6,
-            "text": "그래서 정답 | 今夜バナナ五万四千本、爆食いする | 콘야 바나나 고만욘센본, 바쿠구이스루 | 오늘 밤 바나나 54000개 폭식할 거야",
-            "visual": "카드 3개(원문·발음·뜻) 아래로 거북이가 '真剣にやめて(진지하게 하지 마)'라는 말풍선을 띄우며 토끼를 말린다."
-          },
-          {
-            "no": 7,
-            "text": "사용 주의: 다 반말·구어라 윗사람·면접에선 X | 爆食い 같이 할 친구에게 보내기",
-            "visual": "검정 배경에 접두사 4개를 한 장 요약표로 정리하고, 바나나 껍질 더미 옆에 배부른 토끼와 한숨 쉬는 거북이."
+            "text": "⑩ 覚えてろよ / 오보에테로요 / 두고 보자 ⑪ 夜露死苦 / 요로시쿠 / 잘 부탁한다(양키식 한자 표기) ⑫ ジャンプしてみろよ / 쟌푸 시테미로요 / 점프해 봐(주머니 동전 확인 클리셰) +한 줄: ~てんのか=~ているのか, ~ねぇ=~ない의 거친 축약",
+            "visual": "같은 카드 3장 구성에, 긴 특공복 코트를 입은 거북이가 팔짱 끼고 서 있고, 옆에서 토끼가 겁먹은 척 제자리에서 점프하는 모습이 크게 들어가요."
           }
         ],
-        "lesson": "爆·鬼·激·神 접두사의 뜻과 결합 원리, 12개 표현의 읽는 법(바쿠구이·오니우마이·게키카라·카미카이 등), 큰 숫자 읽기 五万四千(고만욘센)과 조수사 本(본), 모두 친구끼리 쓰는 구어라는 사용 범위.",
+        "lesson": "양키 말투 12개의 원문·한글 발음·뜻. 공통 포인트: ~ている→~てる→~てん(なめてんのか), ~ない→~ねぇ(じゃねぇよ), 끝에 붙는 コラ는 위협하는 추임새. 夜露死苦는 よろしく에 센 한자를 붙인 양키식 표기. 애니 이해용이고 실제 대화에선 쓰지 않기.",
         "cast": "거북이+토끼",
         "by": "기획자 B",
         "review": {
           "id": 1,
           "edu": 4,
-          "fun": 4,
+          "fun": 5,
           "fresh": 4,
           "clear": 4,
           "verdict": "수정 후 통과",
-          "comment": "접두사 하나로 단어가 늘어나는 조어 원리가 한눈에 보이고, 한 장에 접두사 하나씩이라 저장하기 좋아요. 바나나 훅과 정답 장면도 자연스럽게 이어집니다. 겹치는 A안보다 이 안이 더 깔끔해요.",
-          "fix": "鬼うまい 뜻 '존맛'은 비속어에서 온 말이라 교육 브랜드엔 거칠어요. '진짜 맛있음'으로 바꿔 주세요. 鬼電은 상대를 괴롭히는 뉘앙스가 있으니 鬼かわいい(오니카와이이: 극강 귀여움)로 바꾸는 걸 권해요. 그리고 정답 문장의 爆食いする가 '폭식하다'라는 동사형임을 작게 표기해 주세요.",
-          "total": 20
+          "comment": "夜露死苦나 コラ 추임새 같은 양키 문화 디테일이 재미있고 12개라 저장할 이유도 충분해요. 다만 '점프해 봐'는 돈 뜯는 장면 클리셰이고 토끼가 겁먹고 뛰는 그림이라, 교육 브랜드에서 괴롭힘을 웃음거리로 소비하는 것처럼 보일 수 있어요.",
+          "fix": "⑫ ジャンプしてみろよ와 토끼 점프 연출은 빼고 ふざけんな(장난하냐)나 かかってこいよ(덤벼 봐)로 바꿔 주세요. 夜露死苦는 '死苦' 한자가 세게 보이니 카드에 'よろしく를 센 한자로 쓴 폭주족식 표기' 설명을 꼭 붙이고, 특공복 코트도 교복 차림으로 바꿔 주세요. 5장 하단의 축약 규칙은 2장부터 한 줄씩 나눠 배치하면 마지막 장이 덜 붐벼요. 훅의 '진짜 싸움 남'은 원본처럼 '(*실제 사용 주의)'로만 두는 게 담백해요.",
+          "total": 21
         }
       },
       {
-        "title": "일본어로 '엄청' 과장하는 법 9",
-        "one_line": "'바나나 54000개 먹을 거야'처럼 일본어로 크게 과장하는 표현 9개를 원문·발음·뜻 카드로 알려주는 캐러셀",
-        "why_edu": "한국어 '죽도록·산더미·마구'와 같은 발상으로 만든 표현이 많아 비교하며 외우기 쉽고, 숫자와 조수사(本)까지 자연스럽게 배울 수 있다.",
-        "topic": "山ほど(야마호도, 산더미만큼)·腐るほど(쿠사루호도, 남아돌 만큼)·死ぬほど(시누호도, 죽도록) / めっちゃ(멧챠, 엄청)·超(쵸-, 완전)·鬼(오니, 극강) / 〜まくる(마쿠루, 마구 ~하다)·爆〜(바쿠, 폭~)·〜放題(호-다이, ~마음껏)",
-        "hook": "\"오늘 밤 바나나 54000개 먹을 거야\" 일본어로 하면?",
+        "title": "애니 속 불량배 말투 9",
+        "one_line": "소년만화에서 들리는 일본 불량배 말투 9개를 원문·발음·뜻 카드로 정리한 저장용 일본어 캐러셀",
+        "why_edu": "애니에서 귀로만 듣던 말투의 정확한 뜻과 축약 원리를 알게 돼 '들리는 일본어'가 늘고, 카드 반복 구조라 저장해 두고 다시 보기 좋다.",
+        "topic": "일본 양아치(ヤンキー) 말투: なめてんのか·上等だ·文句あんのか·ガン飛ばしてんじゃねえ·ツラ貸せ·調子乗ってんじゃねえぞ·ふざけんな·かかってこいよ·覚えてろよ",
+        "hook": "애니에서 들은 그 말투, 무슨 뜻이었을까 (*실제 사용 주의)",
         "slides": [
           {
             "no": 1,
-            "text": "오늘 밤 바나나 54000개 먹을 거야. 일본어로 과장하는 표현 9",
-            "visual": "짙은 초록 격자 배경 위에 큰 흰 테두리 노란 제목이 있고, 바나나 산 앞에서 토끼가 결심한 표정을 짓고 거북이가 놀라서 말리는 그림이다."
+            "text": "애니에서 들어 본 그 말투\n일본 불량배 일본어 9\n(*실제 사용 주의)",
+            "visual": "검정 격자 배경에 흰 테두리 진초록 큰 제목, 화면 절반을 차지하는 거북이가 리젠트 머리에 긴 교복 코트를 걸치고 쪼그려 앉아 카메라를 째려보고, 뒤에서 토끼가 마스크를 쓰고 팔짱 낀 채 같이 노려본다."
           },
           {
             "no": 2,
-            "text": "① 양이 많을 때. 山ほど(やまほど) 야마호도: 산만큼, 산더미처럼 / 腐るほど(くさるほど) 쿠사루호도: 썩을 만큼, 남아돌 만큼 / 死ぬほど(しぬほど) 시누호도: 죽을 만큼, 죽도록",
-            "visual": "번호 원 ①과 흰색·연두색 카드 3개가 세로로 놓여 있고, 카드마다 일본어 원문을 크게, 한글 발음과 뜻을 작게 적고 '한국어 죽도록과 같은 발상'이라는 작은 메모를 붙인다."
+            "text": "① なめてんのか 나메텐노카 — 날 얕보는 거냐\n② 上等だ 조-토-다 — 좋다, 덤벼 봐\n③ 文句あんのか 몽쿠 안노카 — 불만 있냐",
+            "visual": "검정 배경에 초록 번호 원과 흰·연두 카드 3장이 세로로 놓이고, 오른쪽 아래에 거북이가 고개를 삐딱하게 꺾고 턱을 치켜든 채 크게 서 있다."
           },
           {
             "no": 3,
-            "text": "② 정도가 셀 때(구어). めっちゃ 멧챠: 엄청 (간사이 사투리에서 전국으로 퍼짐) / 超(ちょう) 쵸-: 완전, 초~ / 鬼(おに) 오니: 도깨비급, 극강 (鬼かわいい 오니카와이이: 극강 귀여움)",
-            "visual": "번호 원 ②와 카드 3개가 있고, 鬼 카드 구석에 '친구끼리만, 윗사람에겐 X'라는 주의 스티커가 붙어 있다."
+            "text": "④ ガン飛ばしてんじゃねえ 간 토바시텐 쟈네- — 째려보지 마라\n⑤ ツラ貸せ 츠라 카세 — 얼굴 좀 빌리자(잠깐 따라와)\n⑥ 調子乗ってんじゃねえぞ 쵸-시 놋텐 쟈네-조 — 까불지 마라",
+            "visual": "같은 카드 3장 구성에, 왼쪽 아래 토끼가 주머니에 손을 넣고 쪼그려 앉아 눈을 가늘게 뜨고 위로 째려본다."
           },
           {
             "no": 4,
-            "text": "③ 행동을 과하게 할 때. 〜まくる 마쿠루: 마구 ~하다 (食べまくる 타베마쿠루: 마구 먹다) / 爆〜(ばく) 바쿠: 폭~ (爆食い 바쿠구이: 폭식, 爆睡 바쿠스이: 기절하듯 잠) / 〜放題(ほうだい) 호-다이: ~마음껏 (食べ放題 타베호-다이: 무한리필)",
-            "visual": "번호 원 ③과 카드 3개가 있고, 카드마다 앞에 붙는 동사 자리를 빈칸 블록으로 표시해 다른 동사도 끼울 수 있음을 보여준다."
+            "text": "⑦ ふざけんな 후자켄나 — 장난하냐\n⑧ かかってこいよ 카캇테 코이요 — 덤벼 봐\n⑨ 覚えてろよ 오보에테로요 — 두고 보자\n+ ~てんじゃねえ = ~ているんじゃない의 거친 축약",
+            "visual": "같은 카드 3장 아래 한 줄 메모 칸이 있고, 거북이와 토끼가 나란히 서서 거북이는 주먹을 들어 덤비는 포즈, 토끼는 뒤돌아 가며 손가락질하는 '두고 보자' 포즈를 크게 연기한다."
+          }
+        ],
+        "lesson": "불량배 말투 9개의 원문·발음·뜻 + 〜ている→〜てる, 〜んじゃない→〜んじゃねえ처럼 'ない→ねえ'로 거칠게 줄이는 소리 변화를 알면 애니 대사가 들린다.",
+        "cast": "거북이+토끼",
+        "by": "기획자 C",
+        "review": {
+          "id": 2,
+          "edu": 4,
+          "fun": 4,
+          "fresh": 2,
+          "clear": 5,
+          "verdict": "탈락",
+          "comment": "검정 격자 배경과 카드 반복은 원본에 가장 충실하지만, 표현 9개 중 7개(なめ·上等·文句·ガン·ツラ·調子·覚えてろ)와 장 구성·캐릭터 포즈까지 A안과 거의 같아요. 단어 유래 설명까지 있는 A안보다 배울 거리도 얇아요.",
+          "fix": "살린다면 검정 격자 배경은 A안에 넘기고, 이 안은 표현 구성을 완전히 다르게 짜 주세요. 예를 들어 '자매편: 일본어로 싸우기(받아치는 말)'처럼 원본 캡션이 말한 짝 주제로 가면 중복 없이 시리즈가 됩니다. 토끼 마스크 연출은 빼 주세요.",
+          "total": 19
+        }
+      },
+      {
+        "title": "일본어 겉말·속뜻 사전",
+        "one_line": "돌려 말하는 일본어 표현 6개의 사전 뜻과 실제 속뜻을 원문·발음·속뜻 카드로 알려주는 일본어 캐러셀",
+        "why_edu": "교과서 뜻과 실제 쓰임의 차이를 짚어 줘서, 일본 드라마·회사·여행에서 바로 쓸 수 있는 '분위기 읽는 일본어'를 배울 수 있다.",
+        "topic": "本音と建前(혼네와 타테마에, 속마음과 겉말): 検討します·行けたら行く·ちょっと…·結構です·また今度·大丈夫です의 사전 뜻과 실제 쓰임",
+        "hook": "일본어로 '検討します(검토할게요)', 연락 올 확률은?",
+        "slides": [
+          {
+            "no": 1,
+            "text": "일본어로 '検討します(검토할게요)'라는 답을 들었다면, 연락 올 확률은? ① 높다 ② 반반 ③ 기대하지 않는 게 좋다 — 겉말·속뜻 사전 6",
+            "visual": "검정 격자 배경에 흰 테두리 큰 제목과 보기 3개, 아래에서 토끼가 서류를 들고 고개를 갸웃하고 거북이는 조용히 보기 ③을 손가락으로 가리킨다."
+          },
+          {
+            "no": 2,
+            "text": "정답 ③ | ① 検討します / 켄토-시마스 / 겉: 검토할게요 → 속: 이번엔 어려워요 (진짜 검토 중일 때도 있어요)",
+            "visual": "검정 배경 위 번호 원 1과 흰 카드(원문)·흰 카드(발음)·연분홍 카드(속뜻) 3장이 세로로 놓이고, 맨 위에 '정답 ③' 작은 라벨, 구석에서 토끼가 기대에 찬 얼굴로 휴대폰을 본다."
+          },
+          {
+            "no": 3,
+            "text": "② 行けたら行く / 이케타라 이쿠 / 겉: 갈 수 있으면 갈게 → 속: 못 갈 가능성이 커요",
+            "visual": "같은 카드 3장 구성에, 구석의 토끼가 약속 장소에서 혼자 시계를 본다."
+          },
+          {
+            "no": 4,
+            "text": "③ ちょっと… / 촛토… / 겉: 좀… → 속: 어려워요 (말끝을 흐리면 거절 신호)",
+            "visual": "같은 카드 구성, 원문 카드의 말줄임표만 크게 강조되고 거북이가 손바닥을 살짝 들어 보인다."
           },
           {
             "no": 5,
-            "text": "완성 문장. 今夜バナナを54000本食べまくる。콘야 바나나오 고만욘센본 타베마쿠루. 바나나는 길쭉해서 本(혼)으로 세고, 千 뒤에선 ぼん(본)으로 읽어요.",
-            "visual": "토끼가 바나나 더미 위에서 문장 말풍선을 외치고, 옆의 거북이가 '하루에 한 개씩만'이라고 적힌 작은 팻말을 든 마무리 그림이다."
+            "text": "④ 結構です / 켁코-데스 / 겉: 충분해요·괜찮아요 → 속: 됐어요, 사양할게요 | 같은 말, 반대 뜻: 손 저으며 '結構です' = 사양 / 'それで結構です(소레데 켁코-데스)' = 그걸로 좋아요(OK)",
+            "visual": "같은 카드 구성 아래에 작은 카드 2장을 좌우로 나란히 놓고, 왼쪽은 토끼가 내민 간식을 거북이가 정중히 사양, 오른쪽은 거북이가 서류에 고개를 끄덕인다."
+          },
+          {
+            "no": 6,
+            "text": "⑤ また今度 / 마타 콘도 / 겉: 다음에 → 속: 날짜는 아직 미정",
+            "visual": "같은 카드 구성, 달력 앞에서 토끼가 '다음에'가 언제인지 찾으며 페이지를 넘긴다."
+          },
+          {
+            "no": 7,
+            "text": "⑥ 大丈夫です / 다이죠-부데스 / 겉: 괜찮아요 → 속: 필요 없어요 (봉투 드릴까요? 에 대한 답)",
+            "visual": "같은 카드 구성, 편의점 계산대에서 거북이가 비닐봉투를 손짓으로 거절한다."
+          },
+          {
+            "no": 8,
+            "text": "정리: 속뜻은 말보다 말끝과 표정에 있어요. 상황에 따라 진짜 수락일 수도 있고요. / 토끼: 그럼 내일도 같이 공부할 거지? / 거북이: 検討します. …농담. 매일 와.",
+            "visual": "검정 배경 맨 위에 한 줄 정리, 가운데 토끼가 눈을 가늘게 뜨고 거북이를 보고 거북이가 웃으며 책을 펼쳐 보인다. 하단에 '일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기' 문구."
           }
         ],
-        "lesson": "과장 표현을 세 갈래로 정리한다. 양은 山ほど·腐るほど·死ぬほど처럼 'ほど(~만큼)'를 붙여 키우고, 정도는 めっちゃ·超·鬼로 세게 하며, 행동은 〜まくる·爆〜·〜放題를 동사에 붙여 과하게 만든다. 腐るほど는 한국어 '돈이 썩어난다'와 같은 발상이다. 鬼·めっちゃ는 반말 구어라 친구 사이에서만 쓴다. 덤으로 길쭉한 물건을 세는 조수사 本이 千 뒤에서 ぼん으로 읽히는 규칙도 익힌다.",
+        "lesson": "일본어의 本音(혼네, 속마음)와 建前(타테마에, 겉말) 개념. 직접 거절을 피하는 완곡 표현 6개(検討します 켄토-시마스, 行けたら行く 이케타라 이쿠, ちょっと 촛토, 結構です 켁코-데스, また今度 마타 콘도, 大丈夫です 다이죠-부데스)의 사전 뜻과 실제 쓰임. 結構です는 원뜻이 '충분하다'라서 'それで結構です'는 OK, 단독으로 손 저으며 쓰면 사양이 된다는 점. 말끝을 흐리는 것 자체가 거절 신호지만, 상황에 따라 진짜 수락일 수도 있다는 점.",
         "cast": "거북이+토끼",
-        "by": "기획자 A",
+        "by": "기획자 C",
         "review": {
-          "id": 0,
-          "edu": 4,
-          "fun": 3,
+          "id": 2,
+          "edu": 5,
+          "fun": 4,
           "fresh": 3,
-          "clear": 3,
-          "verdict": "탈락",
-          "comment": "세 갈래 분류와 千 뒤 本→ぼん 연탁 설명은 좋아요. 다만 훅이 B안과 똑같고 爆·鬼도 겹쳐서 둘 중 하나만 가야 하는데, 장마다 표현 3개와 예문을 몰아 넣어 B안보다 정보가 빽빽하고 3초 안에 읽히지 않아요.",
-          "fix": "다시 내려면 B안과 겹치지 않게 'ほど 계열(山ほど·腐るほど·死ぬほど)'이나 '〜まくる·〜放題 같은 동사 꼬리' 하나로 좁혀 주세요. 그리고 死ぬほど는 양보다 정도 표현이니 '양이 많을 때'에서 빼 주세요.",
-          "total": 17
+          "clear": 5,
+          "verdict": "수정 후 통과",
+          "comment": "겉말과 속뜻의 대비가 3초 만에 읽히고, 本音/建前 개념까지 남아서 세 안 중 교육 가치가 가장 높아요. 마지막 장의 거북이 농담도 담백하고 좋습니다. 다만 소재 자체는 일본어 계정에서 꽤 흔한 편이에요.",
+          "fix": "'일본인이 ~하면'은 일반화·고정관념으로 읽힐 수 있으니 '일본어로 \"검토할게요\"는'처럼 표현 중심으로 바꿔 주세요. 結構です는 겉뜻을 '좋아요'로만 쓰지 말고 '충분해요/괜찮아요'로 적어 주세요. 그리고 '상황에 따라 진짜 수락일 수도 있다'는 한 줄을 넣어 단정을 피해 주세요.",
+          "total": 22
         }
       }
     ]
@@ -313,19 +347,6 @@
       "score": 73
     },
     {
-      "tag": "#jlpt",
-      "size": "큰 태그",
-      "why": "잘된 글 88개, 상위 글 좋아요 중앙값 2955로 가장 큼, 평균의 2.5배",
-      "data": {
-        "posts": 88,
-        "median_likes": 1661,
-        "median_x": 2.5,
-        "top_median_likes": 2955,
-        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
-      },
-      "score": 70
-    },
-    {
       "tag": "#일본어표현",
       "size": "중간 태그",
       "why": "잘된 글 16개, 평균의 10.9배, 좋아요 중앙값 6245로 게시물 주제와 딱 맞음",
@@ -352,19 +373,6 @@
       "score": 54
     },
     {
-      "tag": "#일본어능력시험",
-      "size": "중간 태그",
-      "why": "잘된 글 8개, 평균의 66배, 좋아요 중앙값 2019(N4~N3 수준 표현)",
-      "data": {
-        "posts": 8,
-        "median_likes": 2019,
-        "median_x": 66.0,
-        "top_median_likes": null,
-        "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
-      },
-      "score": 51
-    },
-    {
       "tag": "#일본어독학",
       "size": "작은 태그",
       "why": "잘된 글 10개, 평균의 8.7배, 좋아요 중앙값 960으로 상위에 들기 쉬움",
@@ -378,29 +386,29 @@
       "score": 48
     },
     {
-      "tag": "#일본문화",
-      "size": "중간 태그",
-      "why": "잘된 글 3개, 평균의 10.6배, 좋아요 중앙값 1401(혼네·타테마에 문화)",
+      "tag": "#애니",
+      "size": "요청 반영",
+      "why": "수정 요청으로 추가",
       "data": {
-        "posts": 3,
-        "median_likes": 1401,
-        "median_x": 10.6,
+        "posts": 5,
+        "median_likes": 7534,
+        "median_x": 5.0,
         "top_median_likes": null,
         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
       },
-      "score": 44
+      "score": 27
     },
     {
-      "tag": "#혼네와타테마에",
-      "size": "작은 태그",
-      "why": "주제 맞춤(게시물 핵심 개념인 本音·建前)",
+      "tag": "#애니일본어",
+      "size": "요청 반영",
+      "why": "수정 요청으로 추가",
       "data": null,
       "score": 0
     },
     {
-      "tag": "#일드",
-      "size": "작은 태그",
-      "why": "주제 맞춤(캡션의 일드 회의 장면 언급)",
+      "tag": "#일본애니",
+      "size": "요청 반영",
+      "why": "수정 요청으로 추가",
       "data": null,
       "score": 0
     },
@@ -417,83 +425,79 @@
   "ref_copied": "표지는 검정 격자 배경 위 상단에 작은 흰 글씨, 그 아래 검은·흰 이중 테두리의 흰 큰 제목과 흰 테두리 빨간 초대형 제목을 가운데 정렬하고, 아래쪽은 인물 일러스트로 채우는 구성을 그대로 옮겼습니다. 본문은 #161616 검정 배경에 맨 위 가운데 빨간 번호 원, 화면 폭을 거의 채우는 흰·연분홍·흰 카드 3개(빨간 삼각 아이콘 + 굵은 큰 글씨, 들여쓴 회색 발음, 굵은 뜻)를 같은 위치·비율로 쌓았습니다. 맨 아래 가운데에는 빨간 원 로고와 계정명을 두고, 표지 → 번호별 카드 장을 반복하는 순서를 유지했습니다.",
   "art_status": "그림 대기",
   "hf_guide": {
-    "style": "전체 톤: 따뜻한 웹툰풍 디지털 일러스트. 선은 깔끔한 갈색·진회색 외곽선, 부드러운 셀 채색과 은은한 그라데이션 하이라이트. 사진 합성, 실사 배경, 클립아트, 스톡 아이콘 느낌은 금지. 레퍼런스에서 가져온 배치: (1) 표지는 검정 바탕에 가는 진회색 격자무늬. 화면 위쪽 절반에 흰 두꺼운 테두리를 두른 빨간(#E53935) 굵은 한글 제목을 크게 넣고, 그 아래 보기 3개를 흰 글씨 알약 버튼으로 세로 정렬. 아래쪽 1/3에는 캐릭터. (2) 본문(2~7장)은 단색 검정(#111) 배경. 왼쪽 위에 빨간 원 안에 흰 번호(①~⑥ 순서). 가운데에 둥근 모서리 카드 3장을 세로로 쌓음: 흰 카드는 일본어 원문(가장 큰 글씨), 흰 카드는 히라가나 읽기와 한글 발음, 연분홍(#F8D7DA) 카드는 겉뜻→속뜻. 카드 아래에는 작은 회색·흰 글씨로 상황과 팁. 오른쪽 아래 구석에 캐릭터 작은 장면(화면의 약 1/4)을 배치하고 장마다 같은 위치로 통일. (3) 마무리는 검정 배경, 위에 정리 문구, 가운데 두 캐릭터 대화(말풍선), 아래에 저장·공유 유도 문구. 글자: 한글은 굵고 둥근 고딕(배민 주아·나눔스퀘어라운드 느낌), 일본어는 또렷한 고딕(Noto Sans JP 느낌). 카드 안 글자는 진한 검정. 화면 가장자리에서 여백 6% 이상. 레퍼런스의 문구·로고·양아치 캐릭터는 사용하지 않음. 모든 장 4:5 세로.",
-    "characters": "거북이: 밝은 초록 광택의 동글동글한 몸, 작은 검은 점 눈, 등에 주황갈색 등껍질. 머리띠는 없음. 차분하고 다 아는 듯한 '선배' 역할로 표정은 잔잔한 미소나 담담한 얼굴. 자주 스마트폰을 들고 있음. 1장에서는 보기 ③을 손가락으로 가리키고, 4장에서는 손바닥을 살짝 들어 '좀…' 하는 제스처, 5장에서는 정중한 사양과 끄덕임, 7장에서는 편의점 계산대에서 봉투를 손짓으로 거절, 8장에서는 웃으며 책을 펼침. 토끼: 하얗고 복슬복슬한 몸, 귀 안쪽은 분홍, 크고 동그란 광택 있는 검은 눈, 작은 분홍 코, 통통하고 말랑한 몸. 순진한 '학습자' 역할로 기대·당황·의심 표정을 크게 보여 줌. 1장에서는 서류를 들고 갸웃, 2장에서는 기대에 차서 휴대폰을 봄, 3장에서는 약속 장소에서 혼자 시계를 봄, 5장에서는 간식을 내밂, 6장에서는 달력을 넘김, 8장에서는 눈을 가늘게 뜨고 거북이를 쳐다봄. 두 캐릭터 모두 참고 그림의 생김새는 유지하되, 그림체는 웹툰풍 부드러운 채색으로 통일(토끼만 3D 렌더처럼 튀지 않게).",
+    "style": "모든 장은 4:5 세로 캐러셀이고, 밝은 선과 부드러운 셀 음영을 쓴 따뜻한 2D 웹툰 일러스트로 그려요. 사진, 실사, 3D 렌더, 클립아트 느낌은 넣지 않아요. 레퍼처럼 검정 배경(표지는 은은한 회색 격자)에 초록 포인트색을 쓰고, 본문은 왼쪽에 초록 번호 원과 흰색·연회색 카드 3장을 세로로 쌓은 뒤 맨 아래에 얇은 메모 칸을 둬요. 글자는 굵고 깔끔한 고딕체로 쓰고, 일본어는 크게, 한글 발음과 뜻은 그보다 작게 넣어요.",
+    "characters": "1장은 거북이와 토끼가 교복 차림 양아치로 나와요. 거북이는 쪼그려 앉아 정면을 째려보며 화면 절반을 차지하고, 토끼는 주머니에 손을 넣고 고개를 삐딱하게 들어요. 2장은 거북이가 눈을 가늘게 뜨고 턱을 치켜든 모습으로, 3장은 토끼가 벽에 기대 엄지로 뒤를 가리키는 '따라 나와' 포즈로 크게 나와요. 4장은 한 장에 캐릭터 2명 제한이 있어서 거북이가 쪼그려 앉아 화면 밖을 째려보고, 토끼는 맨 아래 카드 옆에서 도망가다 뒤돌아 주먹을 쥐는 '두고 보자' 표정 하나로 합쳤어요. 거북이는 모든 장에서 머리띠를 하지 않아요.",
     "slides": [
       {
         "no": 1,
         "role": "표지",
-        "text_on_image": "'検討します' 들으면\n연락 올 확률은?\n① 높다\n② 반반\n③ 기대 말기\n겉말·속뜻 사전",
-        "layout": "검정 격자 배경. 위쪽 40%에 흰 두꺼운 테두리의 빨간 큰 제목 2줄. 그 아래 흰 테두리 알약 버튼 3개를 세로로 놓고(① 높다 / ② 반반 / ③ 기대 말기), ③ 버튼만 살짝 노란 하이라이트. 제목 위 작은 흰 라벨 '겉말·속뜻 사전'. 아래 1/3에서 왼쪽 토끼가 서류를 들고 고개를 갸웃하고, 오른쪽 거북이가 조용히 ③ 버튼을 손가락으로 가리킴.",
-        "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean outlines, soft cel shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel cover. Background: solid black with a subtle thin dark-gray grid pattern. At the very top center, a small white rounded label with black Korean text \"겉말·속뜻 사전\". Below it, a huge bold rounded Korean headline in red (#E53935) with a thick white outline, two lines, centered: line 1 \"'検討します' 들으면\", line 2 \"연락 올 확률은?\" (the Japanese 検討します must be spelled exactly). Under the headline, three white-outlined pill-shaped buttons stacked vertically, white bold Korean text: \"① 높다\", \"② 반반\", \"③ 기대 말기\"; the third pill has a soft yellow glow highlight. Bottom third: on the left, the fluffy white bunny with pink inner ears holding a paper document, head tilted in confusion with a small question mark; on the right, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, calm knowing smile, quietly pointing a finger up at the \"③ 기대 말기\" pill. Keep generous margins, all text crisp and legible, no other text, no logos.",
+        "text_on_image": "애니에서 들어 본 그 말투\n일본 양아치 말투\n듣기만 하세요. 쓰진 말고요.",
+        "layout": "배경은 검정 바탕에 얇은 회색 격자예요. 상단 1/3에 작은 흰 글씨 '애니에서 들어 본 그 말투'를 두고, 그 아래에 흰 테두리를 두른 초록색 아주 굵은 큰 제목 '일본 양아치 말투'를 2단 정도 크기로 꽉 차게 넣어요. 하단 2/3에는 거북이가 껄렁한 검정 교복 재킷을 풀어 걸치고 쪼그려 앉아 정면(독자)을 째려봐요. 왼쪽부터 가운데까지 화면 절반을 차지할 만큼 크게 그려요. 오른쪽에는 토끼가 같은 교복 재킷 주머니에 손을 넣고 서서 고개를 삐딱하게 든 채 같이 째려봐요. 맨 아래 중앙에는 연분홍 작은 글씨로 '듣기만 하세요. 쓰진 말고요.'를 넣어요.",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit); only add the loose school jacket described below on top. The turtle wears NO headband. Vertical 4:5 carousel cover, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black with a subtle thin gray grid pattern. Characters in the lower two-thirds: on the left-center, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, very large (about half the image), squatting low in a delinquent 'yankee squat', wearing an open loose black school uniform jacket, glaring straight at the viewer with a sulky, tough expression, simple paws resting on knees. On the right, the fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby body, standing, wearing the same loose black school jacket, both paws hidden in the jacket pockets, head tilted up at a cocky angle, glaring at the viewer. Simple poses, correct number of arms, no extra limbs. Text: top area, small white bold sans-serif Korean \"애니에서 들어 본 그 말투\"; directly below it, huge extra-bold green Korean title \"일본 양아치 말투\" with a thick white outline, spanning the full width; bottom center, small light pink bold Korean \"듣기만 하세요. 쓰진 말고요.\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
         "aspect_ratio": "4:5",
-        "cast": "거북이+토끼"
+        "cast": "거북이"
       },
       {
         "no": 2,
-        "role": "본문 ①",
-        "text_on_image": "정답 ③\n①\n検討します\nけんとうします\n켄토-시마스\n겉: 검토할게요 → 속: 이번엔 어려워요\n제안하고 답을 기다릴 때\n정답 ③! 단, 진짜 검토 중일 때도 있어요",
-        "layout": "검정 배경. 맨 위 가운데에 작은 빨간 라벨 '정답 ③'. 왼쪽 위에 빨간 번호 원 ①. 그 옆에 회색 작은 글씨로 상황 '제안하고 답을 기다릴 때'. 가운데에 카드 3장을 세로로: 흰 카드(検討します 크게), 흰 카드(けんとうします / 켄토-시마스), 연분홍 카드(겉→속). 카드 아래에 흰 작은 글씨로 팁. 오른쪽 아래 구석에서 토끼가 기대에 찬 얼굴로 휴대폰을 봄.",
-        "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page. Background: solid black (#111). Top center: a small red rounded label with white bold Korean text \"정답 ③\". Top left: a red circle with a white number \"①\"; next to it small light-gray Korean text \"제안하고 답을 기다릴 때\". Center: three rounded-corner cards stacked vertically with small gaps, each about 80% of the width. Card 1 (white): very large bold black Japanese text \"検討します\". Card 2 (white): black Japanese hiragana \"けんとうします\" and below it bold Korean \"켄토-시마스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 검토할게요 → 속: 이번엔 어려워요\", with the part after the arrow slightly larger. Below the cards, small white Korean text: \"정답 ③! 단, 진짜 검토 중일 때도 있어요\". Bottom right corner (about a quarter of the frame): the fluffy white bunny with pink inner ears and big glossy dark eyes, staring hopefully at a smartphone with sparkly expectant eyes. Spell all Japanese exactly as given. No other text, no logos.",
+        "role": "본문 1 (표현 ①~③)",
+        "text_on_image": "① なめんなよ [나멘나요] 얕보지 마라\n② ガンつけてんじゃねぇ [간츠케텐쟈네-] 째려보지 마\n③ 上等だ [죠-토-다] 좋아, 덤벼 봐\nじゃない가 거칠어지면 じゃねぇ가 돼요",
+        "layout": "배경은 단색 검정이에요. 왼쪽 약 62% 폭에 카드 3장을 세로로 쌓아요(위에서 흰색, 연회색, 흰색 순서). 각 카드 왼쪽 위에는 초록 번호 원 1·2·3을 두고, 일본어를 크고 굵은 검정 글씨로 쓴 뒤 그 아래에 [한글 발음]을 작은 회색 글씨로, 뜻을 중간 크기의 진한 초록 글씨로 넣어요. 오른쪽 약 38%에는 거북이가 상반신 위주로 크게 나와 눈을 가늘게 뜨고 턱을 치켜든 채 카드 쪽을 내려다봐요. 맨 아래에는 화면 폭 전체로 얇은 짙은 회색 메모 칸을 두고 흰 작은 글씨로 'じゃない가 거칠어지면 じゃねぇ가 돼요'를 넣어요.",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). The turtle wears NO headband. Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (1, 2, 3). Character: on the right ~38%, large bright green glossy round turtle with tiny black dot eyes and orange-brown shell, shown from the chest up and big, eyes narrowed into a squint, chin raised arrogantly, looking down toward the cards, simple pose, no extra limbs. Text inside card 1: large bold black \"なめんなよ\", below it small gray \"[나멘나요]\", below that medium dark green bold \"얕보지 마라\". Card 2: large bold black \"ガンつけてんじゃねぇ\", small gray \"[간츠케텐쟈네-]\", medium dark green bold \"째려보지 마\". Card 3: large bold black \"上等だ\", small gray \"[죠-토-다]\", medium dark green bold \"좋아, 덤벼 봐\". Bottom: a thin full-width dark gray memo strip with small white text \"じゃない가 거칠어지면 じゃねぇ가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
         "aspect_ratio": "4:5",
-        "cast": "토끼"
+        "cast": "거북이"
       },
       {
         "no": 3,
-        "role": "본문 ②",
-        "text_on_image": "②\n行けたら行く\nいけたらいく\n이케타라 이쿠\n겉: 갈 수 있으면 갈게 → 속: 못 갈 듯\n모임에 초대했을 때\n일본에서도 '안 온다'는 농담으로 유명해요",
-        "layout": "2장과 같은 배치. 왼쪽 위에 빨간 번호 원 ②와 상황 '모임에 초대했을 때'. 카드 3장(원문/발음/속뜻), 아래에 팁. 오른쪽 아래 구석에서 토끼가 약속 장소(가로등·작은 시계탑)에서 혼자 손목시계를 봄.",
-        "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous page. Background: solid black (#111). Top left: a red circle with a white number \"②\"; next to it small light-gray Korean text \"모임에 초대했을 때\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"行けたら行く\". Card 2 (white): black hiragana \"いけたらいく\" and below it bold Korean \"이케타라 이쿠\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 갈 수 있으면 갈게 → 속: 못 갈 듯\". Below the cards, small white Korean text: \"일본에서도 '안 온다'는 농담으로 유명해요\". Bottom right corner (about a quarter of the frame): the fluffy white bunny standing alone at a meeting spot under a street lamp, checking a wristwatch with a slightly lonely, waiting face, a few falling leaves. Spell all Japanese exactly as given. No other text, no logos.",
+        "role": "본문 2 (표현 ④~⑥)",
+        "text_on_image": "④ 文句あんのか [몬쿠 안노카] 불만 있냐?\n⑤ 調子乗ってんじゃねぇぞ [쵸-시 놋텐쟈네-조] 까불지 마라\n⑥ ツラ貸せ [츠라 카세] 얼굴 좀 빌리자(=따라 나와)\n~ている는 편하게 말하면 い가 빠져 ~てる가 돼요",
+        "layout": "2장과 같은 구성이에요. 검정 배경 왼쪽 약 62%에 초록 번호 원 4·5·6과 흰색·연회색·흰색 카드 3장을 세로로 쌓고, 카드마다 일본어(크게, 검정), [발음](작게, 회색), 뜻(중간, 진한 초록)을 넣어요. 오른쪽 약 38%에는 토끼가 거의 전신으로 크게 나와 어두운 회색 벽에 등을 기대고, 한쪽 팔을 어깨 위로 올려 엄지로 뒤쪽을 가리키는 '따라 나와' 포즈를 취해요. 다른 손은 주머니에 넣고 반쯤 감긴 눈으로 째려봐요. 맨 아래 메모 칸에는 '~ている는 편하게 말하면 い가 빠져 ~てる가 돼요'를 넣어요.",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (4, 5, 6). Character: on the right ~38%, large fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby soft body, almost full body, leaning its back casually against a dark gray wall, one arm raised over its shoulder with the thumb pointing backward ('come with me' gesture), the other paw tucked at its side, half-lidded tough glare at the viewer. Simple pose, one thumb clearly shown, correct number of arms and fingers. Text inside card 4: large bold black \"文句あんのか\", below it small gray \"[몬쿠 안노카]\", below that medium dark green bold \"불만 있냐?\". Card 5: large bold black \"調子乗ってんじゃねぇぞ\", small gray \"[쵸-시 놋텐쟈네-조]\", medium dark green bold \"까불지 마라\". Card 6: large bold black \"ツラ貸せ\", small gray \"[츠라 카세]\", medium dark green bold \"얼굴 좀 빌리자(=따라 나와)\". Bottom: a thin full-width dark gray memo strip with small white text \"~ている는 편하게 말하면 い가 빠져 ~てる가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
         "aspect_ratio": "4:5",
         "cast": "토끼"
       },
       {
         "no": 4,
-        "role": "본문 ③",
-        "text_on_image": "③\nちょっと…\nちょっと\n촛토…\n겉: 좀… → 속: 어려워요\n부탁을 거절하기 곤란할 때\n말끝을 흐리는 것 자체가 거절 신호예요",
-        "layout": "같은 배치. 빨간 번호 원 ③과 상황 '부탁을 거절하기 곤란할 때'. 원문 카드의 'ちょっと…'에서 말줄임표 '…'만 빨간색으로 크게 강조. 아래 팁. 오른쪽 아래 구석에서 거북이가 곤란한 미소로 손바닥을 살짝 들어 보임.",
-        "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"③\"; next to it small light-gray Korean text \"부탁을 거절하기 곤란할 때\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"ちょっと…\" where the ellipsis \"…\" is drawn extra large in red (#E53935) for emphasis. Card 2 (white): black hiragana \"ちょっと\" and below it bold Korean \"촛토…\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 좀… → 속: 어려워요\". Below the cards, small white Korean text: \"말끝을 흐리는 것 자체가 거절 신호예요\". Bottom right corner (about a quarter of the frame): the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, awkward polite smile, gently raising one open palm in a soft 'well...' gesture, a small sweat drop. Spell all Japanese exactly as given. No other text, no logos.",
-        "aspect_ratio": "4:5",
-        "cast": "거북이"
-      },
-      {
-        "no": 5,
-        "role": "본문 ④",
-        "text_on_image": "④\n結構です\nけっこうです\n켁코-데스\n겉: 충분해요 → 속: 됐어요, 사양할게요\n무언가를 권유받았을 때\n같은 말, 반대 뜻\n結構です = 사양\nそれで結構です\n소레데 켁코-데스\n= 그걸로 좋아요(OK)",
-        "layout": "같은 배치를 조금 압축해 위쪽 60%에 번호 원 ④, 상황, 카드 3장. 그 아래 흰 작은 제목 '같은 말, 반대 뜻'. 맨 아래에 작은 카드 2장을 좌우로 나란히. 왼쪽 카드: 토끼가 내민 간식을 거북이가 손을 저으며 정중히 사양 + '結構です = 사양'. 오른쪽 카드: 거북이가 서류를 보며 고개를 끄덕임 + 'それで結構です / 소레데 켁코-데스 / = 그걸로 좋아요(OK)'. 이 장은 구석 캐릭터 대신 아래 카드 2장 안에 캐릭터를 넣음.",
-        "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page. Background: solid black (#111). Upper 60%: top left a red circle with a white number \"④\" and next to it small light-gray Korean text \"무언가를 권유받았을 때\"; then three slightly compact rounded cards stacked vertically. Card 1 (white): large bold black Japanese \"結構です\". Card 2 (white): black hiragana \"けっこうです\" and bold Korean \"켁코-데스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 충분해요 → 속: 됐어요, 사양할게요\". Below that, a small bold white Korean heading \"같은 말, 반대 뜻\". Bottom area: two small rounded cream cards side by side. Left card: a tiny scene of the fluffy white bunny offering a cookie and the bright green glossy turtle with orange-brown shell politely waving one hand to decline; caption in black \"結構です = 사양\". Right card: a tiny scene of the turtle looking at a document and nodding with a smile; caption in black on three short lines \"それで結構です\", \"소레데 켁코-데스\", \"= 그걸로 좋아요(OK)\". Spell all Japanese exactly as given. All text crisp and legible, no other text, no logos.",
-        "aspect_ratio": "4:5",
-        "cast": "거북이+토끼"
-      },
-      {
-        "no": 6,
-        "role": "본문 ⑤",
-        "text_on_image": "⑤\nまた今度\nまたこんど\n마타 콘도\n겉: 다음에 → 속: 날짜는 아직 미정",
-        "layout": "같은 배치. 빨간 번호 원 ⑤ (시안에 상황 문구가 없어 상황 줄은 비움). 카드 3장. 오른쪽 아래 구석에서 토끼가 벽 달력 앞에서 '다음에'가 언제인지 찾으며 페이지를 넘김(달력 칸은 비어 있고 물음표).",
-        "prompt": "Use the character reference images. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"⑤\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"また今度\". Card 2 (white): black hiragana \"またこんど\" and below it bold Korean \"마타 콘도\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 다음에 → 속: 날짜는 아직 미정\". Bottom right corner (about a quarter of the frame): the fluffy white bunny with pink inner ears flipping through pages of a wall calendar with blank date squares, puzzled face, a small question mark above its head. Do not write any numbers or words on the calendar. Spell all Japanese exactly as given. No other text, no logos.",
-        "aspect_ratio": "4:5",
-        "cast": "토끼"
-      },
-      {
-        "no": 7,
-        "role": "본문 ⑥",
-        "text_on_image": "⑥\n大丈夫です\nだいじょうぶです\n다이죠-부데스\n겉: 괜찮아요 → 속: 필요 없어요\n'봉투 드릴까요?'에 대한 답",
-        "layout": "같은 배치. 빨간 번호 원 ⑥. 카드 3장 아래에 흰 작은 글씨로 \"'봉투 드릴까요?'에 대한 답\". 오른쪽 아래 구석에서 거북이가 편의점 계산대 앞에서 비닐봉투를 손짓으로 거절, 다른 손엔 스마트폰.",
-        "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean flat design with soft shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel page, same layout as the previous pages. Background: solid black (#111). Top left: a red circle with a white number \"⑥\". Center: three rounded-corner cards stacked vertically. Card 1 (white): very large bold black Japanese text \"大丈夫です\". Card 2 (white): black hiragana \"だいじょうぶです\" and below it bold Korean \"다이죠-부데스\". Card 3 (light pink #F8D7DA): bold black Korean \"겉: 괜찮아요 → 속: 필요 없어요\". Below the cards, small white Korean text: \"'봉투 드릴까요?'에 대한 답\". Bottom right corner (about a quarter of the frame): the bright green glossy round turtle with tiny black dot eyes and orange-brown shell at a cozy convenience store counter, holding a smartphone in one hand and politely waving off a plastic bag with the other, relaxed smile. No store signs or text in the scene. Spell all Japanese exactly as given. No other text, no logos.",
-        "aspect_ratio": "4:5",
-        "cast": "거북이"
-      },
-      {
-        "no": 8,
-        "role": "마무리",
-        "text_on_image": "속뜻은 말끝과 표정에!\n상황에 따라 진짜 수락일 수도 있고요.\n토끼: 그럼 내일도 같이 공부할 거지?\n거북이: 検討します. …농담. 매일 와.\n일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기",
-        "layout": "검정 배경. 맨 위에 빨간 굵은 제목 '속뜻은 말끝과 표정에!'와 그 아래 흰 작은 글씨 한 줄. 가운데에 왼쪽 토끼(눈을 가늘게 뜨고 의심) 말풍선, 오른쪽 거북이(웃으며 책을 펼쳐 보임) 말풍선. 하단에 흰 테두리 띠 안에 공유·저장 문구.",
-        "prompt": "Use the character reference images. The turtle wears NO headband. Warm Korean webtoon-style digital illustration, clean outlines, soft cel shading, no photo collage, no clip art. Vertical 4:5 Instagram carousel closing page. Background: solid black with a subtle thin dark-gray grid pattern. Top center: bold rounded Korean headline in red (#E53935) with a white outline: \"속뜻은 말끝과 표정에!\"; below it one line of smaller white Korean text: \"상황에 따라 진짜 수락일 수도 있고요.\" Middle: on the left, the fluffy white bunny with pink inner ears squinting suspiciously at the turtle, with a white speech bubble containing black Korean text \"그럼 내일도 같이 공부할 거지?\". On the right, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, grinning warmly and holding an open book toward the bunny, with a white speech bubble containing two lines: \"検討します.\" then \"…농담. 매일 와.\" (Japanese spelled exactly). Bottom: a white-outlined rounded banner with white Korean text \"일본 회사 다니는 친구에게 보내기 · 저장해 두고 꺼내 보기\" and small bookmark and paper-plane icons drawn in the same webtoon style. Do not write the labels '토끼:' or '거북이:' in the image; the speech bubbles point to each character. No other text, no logos.",
+        "role": "본문 3 (표현 ⑦~⑨, 마무리)",
+        "text_on_image": "⑦ 何見てんだよ [나니 미텐다요] 뭘 봐\n⑧ いい度胸してんじゃねぇか [이- 도쿄- 시텐쟈네-카] 배짱 좋네?\n⑨ 覚えてろよ [오보에테로요] 두고 보자\n見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요",
+        "layout": "같은 구성이에요. 검정 배경 왼쪽 약 62%에 초록 번호 원 7·8·9와 흰색·연회색·흰색 카드 3장을 넣어요. 오른쪽 위(카드 7·8 옆)에는 거북이가 쪼그려 앉아 화면 밖 왼쪽 위를 째려보는데, 오른쪽 칸 폭을 꽉 채울 만큼 크게 그려요. 오른쪽 아래(카드 9 옆)에는 토끼가 도망치듯 달려가며 뒤돌아보고, 주먹을 쥐어 들고 이를 악문 '두고 보자' 표정을 크게 지어요. 캐릭터는 2명만 그려요. 맨 아래 메모 칸에는 '見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요'를 넣어요.",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions, outfit). The turtle wears NO headband. Vertical 4:5 carousel page, flat 2D warm webtoon illustration, clean bold outlines, soft cel shading, warm saturated colors, not a photo, not realistic, not 3D render, not clipart. Background: solid black. Layout: on the left ~62% width, three rounded rectangle cards stacked vertically with even spacing (top white, middle light gray, bottom white); each card has a green circle badge with a white number at its top-left corner (7, 8, 9). Characters, only these two: upper right area beside cards 7 and 8, the bright green glossy round turtle with tiny black dot eyes and orange-brown shell, large, filling the right column width, squatting low in a delinquent squat, glaring sideways off-screen with a sulky tough face, paws resting on knees. Lower right area beside card 9, the fluffy white bunny with pink inner ears, big round glossy dark eyes, small pink nose, chubby body, large, running away mid-stride but turning its head back toward the viewer, one paw raised in a small clenched fist, teeth gritted, frustrated 'you'll regret this' face. Simple poses, correct number of arms and limbs. Text inside card 7: large bold black \"何見てんだよ\", below it small gray \"[나니 미텐다요]\", below that medium dark green bold \"뭘 봐\". Card 8: large bold black \"いい度胸してんじゃねぇか\", small gray \"[이- 도쿄- 시텐쟈네-카]\", medium dark green bold \"배짱 좋네?\". Card 9: large bold black \"覚えてろよ\", small gray \"[오보에테로요]\", medium dark green bold \"두고 보자\". Bottom: a thin full-width dark gray memo strip with small white text \"見てるんだ처럼 る 뒤에 んだ가 오면 る가 ん으로 줄어 見てんだ가 돼요\". Render every quoted text exactly as written, with correct spelling and clean, legible typography. No other text, no watermark, no logo, no signature, no speech-bubble gibberish.",
         "aspect_ratio": "4:5",
         "cast": "거북이+토끼"
       }
     ],
-    "check": "① 시안 items에는 표현이 4개(①~④)뿐이고, ⑤また今度·⑥大丈夫です는 기획안에만 있습니다. 6~7장을 넣을지 확정해 주세요(6장은 시안에 상황·팁 문구가 없어 비워 둠). ② 표지 보기 ③은 시안 문구 '기대 말기'로 넣었습니다(기획안은 '기대하지 않는 게 좋다'). 마무리 제목도 시안 closing을 따랐으니 원하는 쪽으로 고르세요. ③ 생성 후 일본어 철자(検討します·行けたら行く·結構です·それで結構です·大丈夫です)와 히라가나·장음 표기(켄토-시마스 등)가 한 글자도 틀리지 않았는지 확대해서 확인해 주세요. ④ 거북이에 머리띠가 생기지 않았는지, 토끼만 3D처럼 튀지 않고 웹툰풍으로 통일됐는지, 계정명·로고를 넣을지 여부도 확인해 주세요.",
-    "made_at": "2026-12-10 08:38"
+    "check": "1) 1장 기획안에는 토끼도 나오는데 cast 선택지가 하나라서 '거북이'로 적었어요. 그래도 지시문에는 토끼가 들어 있으니, 요청할 때 거북이와 토끼 참고 그림을 둘 다 넣어 주세요. 2) 4장은 캐릭터 2명 제한 때문에 '나란히 쪼그려 앉은 거북이·토끼'와 '도망가는 토끼'를 거북이(쪼그림)와 토끼(도망) 하나씩으로 합쳤어요. 3) 일본어 철자(じゃねぇ의 작은 ぇ, 度胸, 調子乗って, 貸せ)와 장음 표기 '-'가 그대로 나왔는지 꼭 확인하세요. 4) 1·2장의 교복 재킷은 의상만 덧입힌 것이라, 캐릭터 색과 비율이 참고 그림과 같은지 봐 주세요.",
+    "made_at": "2026-12-11 06:31"
+  },
+  "edits": [
+    {
+      "request": "레퍼대로 다시 기획: 기획자 A 「애니 속 일본 양아치 말투 9」",
+      "summary": "이전 '겉말·속뜻 사전' 시안을 새 기획안 '애니 속 일본 양아치 말투 9'로 통째로 바꿨습니다. 검정 격자 표지와 카드 3장 반복 배치는 그대로 두고, 포인트 색을 빨강에서 초록으로 바꿔 4장(표지와 표현 3개씩 3장)으로 다시 짰으며, 장마다 하단에 발음 메모 칸을 따로 두었습니다.",
+      "at": "12-11 15:30"
+    }
+  ],
+  "chat": [
+    {
+      "who": "담당자",
+      "text": "레퍼대로 다시 기획: 기획자 A 「애니 속 일본 양아치 말투 9」",
+      "at": "12-11 15:30"
+    },
+    {
+      "who": "Claude",
+      "text": "이전 '겉말·속뜻 사전' 시안을 새 기획안 '애니 속 일본 양아치 말투 9'로 통째로 바꿨습니다. 검정 격자 표지와 카드 3장 반복 배치는 그대로 두고, 포인트 색을 빨강에서 초록으로 바꿔 4장(표지와 표현 3개씩 3장)으로 다시 짰으며, 장마다 하단에 발음 메모 칸을 따로 두었습니다. 🎨 4장 힉스필드로 그리기 대기 중 (약 3.0크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
+      "at": "12-11 15:31"
+    }
+  ],
+  "hf_images": [],
+  "draw": {
+    "status": "대기",
+    "slides": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "est": 3.0,
+    "at": "2026-12-11 15:31",
+    "reason": "레퍼대로 다시 기획: 기획자 A 「애니 속 일본 양아치 말투 9」"
   }
 }
