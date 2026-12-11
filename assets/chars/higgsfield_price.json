@@ -1,1 +1,1 @@
-{"checked": "2026-12-11", "image": 1.25, "image_model": "gpt_image_2_6 (auto, 4:5·1:1, 캐릭터 참조 1~2장)", "video_5s": 35, "video_model": "seedance_2_5 (auto, 9:16, 5초)", "note": "힉스필드 크레딧. 만들기 전 estimate로 다시 확인"}
+{"checked": "2026-12-11", "image": 1.25, "image_model": "gpt_image_2_6 (auto, 4:5·1:1, 캐릭터 참조 1~2장)", "video_5s": 35, "video_model": "seedance_2_5 (auto, 9:16, 5초)", "note": "힉스필드 크레딧. 캐릭터만 쓰는 그림(transparent)은 배경 빼기 1크레딧 추가. 만들기 전 estimate로 다시 확인", "bg_remove": 1.0}

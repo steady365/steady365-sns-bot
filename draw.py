@@ -61,7 +61,8 @@ def queue(c: dict, reason: str = "") -> str:
         c["draw"] = {**c.get("draw", {}), "status": "완료" if c["hf_images"] else "대기", "slides": [], "est": 0}
         return "그림은 바뀔 게 없어요"
     c["art_status"] = "그림 대기"
-    est = round(len(todo) * PRICE["image"], 2)
+    tr = sum(1 for a in arts if a["id"] in todo and a.get("transparent"))  # 캐릭터만 쓰는 그림은 배경 빼기 비용 추가
+    est = round(len(todo) * PRICE["image"] + tr * PRICE.get("bg_remove", 1.0), 2)
     ok = est <= AUTO_CAP
     c["draw"] = {"status": "대기" if ok else "승인 필요", "slides": todo, "est": est, "at": now(), "reason": reason}
     return (f"🎨 그림 {len(todo)}장 힉스필드로 그리기 대기 중 (약 {est}크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요" if ok
