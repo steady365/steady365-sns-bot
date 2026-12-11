@@ -69,6 +69,8 @@ button.go,button.cp{font:inherit;font-weight:700;border-radius:12px;min-height:4
 button.go{flex:1;background:var(--o);color:#fff;border:0}
 button.go:disabled{background:var(--line);color:var(--sub);cursor:default}
 button.cp{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+button.send{font:inherit;font-size:16px;font-weight:800;min-height:52px;border:0;border-radius:12px;background:#10b981;color:#fff;cursor:pointer}button.send:hover{filter:brightness(1.05)}button.send small{font-weight:500;opacity:.8;font-size:12px}
+.pubrow{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.pubrow button.go.pub{flex:0 0 auto;min-height:36px;font-size:13px;padding:0 14px}
 button:focus-visible,.day:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 h3{font-size:22px;margin:0 0 12px;letter-spacing:-.02em}
 .scroll{overflow-x:auto}
@@ -712,6 +714,10 @@ function hfMedia(c){
   return I.length === 1 ? `<img src="${esc(u(I[0]))}" alt="힉스필드 그림 ${I[0].no}장" loading="lazy">`
     : `<div class="car" tabindex="0" aria-label="힉스필드 그림 ${I.length}장, 옆으로 넘겨 보기">${I.map(x => `<img src="${esc(u(x))}" alt="힉스필드 그림 ${x.no}장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${I.length}장 모두 보기 →</div>`;
 }
+document.addEventListener("keydown", e => {  // 고칠 점 칸에서 Ctrl+Enter = 보내기
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+  const ta = e.target.closest && e.target.closest("textarea[data-ed]"); if (!ta) return;
+  const b = ta.closest(".edit")?.querySelector("button[data-edgo]"); if (b) { e.preventDefault(); b.click(); } });
 const pgSel = {};  // 시안별로 고칠 장 번호들 (비면 전체)
 // 🌐 같은 레퍼(또는 우리 양식)로 다른 언어 버전 만들기 · 이 시안 빼기
 function varRow(s, c){
@@ -735,7 +741,8 @@ function chatBox(s, c, locked, ej, jl){
     ${jobs.filter(j => j.where === k && !j.end).map((j, i) => `<div class="mt r"><b>🙋 담당자</b><p>${esc(j.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>${i ? "앞 수정이 끝나면 이어서 고칠게요 (차례 기다리는 중)" : `고치는 중… ${mm(j.t)}분째 (다 되면 여기에 답이 나와요)`}</p></div>`).join("")}</div>
     ${locked ? "" : `<div class="edit">${(c.cards || []).length > 1 ? `<div class="pgsel" role="group" aria-label="고칠 장 고르기"><span class="note">고칠 장:</span><button data-pg="0" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${!(pgSel[k] || []).length}">전체</button>${c.cards.map((_, i) => `<button data-pg="${i + 1}" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${(pgSel[k] || []).includes(i + 1)}">${i + 1}장</button>`).join("")}</div>` : ""}<textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
     ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
-    <div class="row"><button class="cp" data-edgo="${c.n}" data-slot="${s.slot}">${ej ? "추가로 보내기" : "보내기"}</button><button class="go" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
+    <button class="send" data-edgo="${c.n}" data-slot="${s.slot}">💬 ${ej ? "추가로 보내기" : "고칠 점 보내기"} <small>(Ctrl+Enter)</small></button>
+    <div class="pubrow"><button class="go pub" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
 }
 // 🎨 힉스필드 요청서: 담당자가 읽고 고친 뒤 힉스필드에 요청 (그림은 Claude가 HTML로 만들지 않음)
 const hgEd = {};
