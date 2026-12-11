@@ -425,8 +425,8 @@ def team_plan(r: dict, slot: str, fmt: str, recent: list[str]) -> dict:
 
 
 HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style", "characters", "slides", "check"], "properties": {
-    "style": {"type": "string", "description": "모든 장 공통 그림 스타일 가이드 (한국어, 담당자가 읽고 고칠 수 있게 구체적으로: 화풍·색·배경·글자 느낌·레퍼에서 가져온 배치)"},
-    "characters": {"type": "string", "description": "캐릭터 지시 (한국어): 누가 어떤 옷·표정·포즈로 나오는지"},
+    "style": {"type": "string", "description": "모든 장 공통 그림 방향 (한국어 3~4문장, 담당자가 크레딧 쓰기 전에 읽고 확인: 화풍·색·배경·글자 느낌·레퍼에서 가져온 배치)"},
+    "characters": {"type": "string", "description": "캐릭터 연출 (한국어 2~4문장): 누가 어느 장에서 어떤 표정·포즈·소품으로 나오는지"},
     "slides": {"type": "array", "items": {"type": "object", "additionalProperties": False,
         "required": ["no", "role", "text_on_image", "layout", "prompt", "aspect_ratio", "cast"], "properties": {
         "no": {"type": "integer"}, "role": {"type": "string", "description": "표지 / 본문 / 마무리 / 릴스 장면 등"},
@@ -438,20 +438,25 @@ HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style
     "check": {"type": "string", "description": "담당자가 요청 전에 확인할 점 2~4개 (한국어, 짧게)"}}}
 
 
-def hf_guide(c: dict, r: dict, fmt: str) -> dict:
-    """담당자가 읽고 고친 뒤 힉스필드에 요청할 '힉스필드 요청서' (장마다 완성 그림 지시문)."""
+def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "") -> dict:
+    """힉스필드 요청서 (장마다 완성 그림 지시문). prev+request가 있으면 요청한 부분만 고침 (안 바뀐 장은 그대로 → 다시 안 그림)."""
     from team import ask
     chars = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
     body = {k: v for k, v in c.items() if k in ("hook", "cover_title", "cover_sub", "items", "closing", "expression", "meaning", "script", "scenes", "slides", "language", "theme")}
     pl = (c.get("plan") or {}).get("pick") or {}
-    g = ask(HF_GUIDE, (
-        "스티디365 인스타 콘텐츠를 힉스필드 이미지 AI(gpt_image_2_6)로 **장마다 완성 그림(글자까지 그림 안에)**으로 만들려고 해요. "
-        "담당자가 읽고 고친 뒤 그대로 요청할 수 있는 완벽한 요청서를 써 주세요.\n"
+    task = ("스티디365 인스타 콘텐츠를 힉스필드 이미지 AI(gpt_image_2_6)로 **장마다 완성 그림(글자까지 그림 안에)**으로 만들어요. "
+            "Claude가 이 요청서를 그대로 힉스필드에 넣어 바로 그리니까, 한 번에 제대로 나오는 정확한 요청서를 써 주세요.\n")
+    if prev:
+        task += ("\n[지금 요청서]\n" + json.dumps({k: prev.get(k) for k in ("style", "characters", "slides", "check")}, ensure_ascii=False) +
+                 f"\n\n담당자 수정 요청: 「{request}」\n→ 요청(과 바뀐 시안 내용)에 해당하는 장·항목만 고치세요. **상관없는 장은 prompt를 글자 하나 바꾸지 말고 그대로** 돌려주세요 (그대로면 다시 안 그려서 크레딧을 아껴요). "
+                 "장을 더하거나 빼 달라는 요청이면 장 번호를 다시 매기세요.\n\n")
+    g = ask(HF_GUIDE, task + (
         "- 그림 느낌: 따뜻한 웹툰풍 일러스트, 깔끔하고 읽기 쉬운 글자. 사진 합성·싸구려 클립아트 느낌 X.\n"
         "- 레퍼런스의 화면 배치(색·카드·글자 위치·장 순서)는 따라가되 레퍼의 문구·로고·캐릭터는 쓰지 말 것.\n"
         f"- 우리 캐릭터: 거북이 = {chars['turtle_desc']} (머리띠 없음) / 토끼 = {chars['bunny_desc']}. 힉스필드에 캐릭터 참고 그림을 같이 넣어요.\n"
         "- 시안의 모든 장을 빠짐없이 (캐러셀이면 표지·본문 장마다·마무리, 릴스면 장면마다). 글자는 시안 내용 그대로, 외국어 철자·발음 정확히.\n"
-        f"- 형식: {fmt} → 캐러셀·이미지는 4:5, 릴스는 9:16.\n\n"
+        f"- 형식: {fmt} → 캐러셀·이미지는 4:5, 릴스는 9:16.\n- layout(한국어)은 담당자가 그림 방향을 미리 확인하는 글: 배경·구도·캐릭터 표정/포즈·글자 위치를 구체적으로.\n\n"
+        f"{__import__('draw').HF_RULES}\n"
         f"[레퍼런스] @{r.get('username')} · {r.get('format')}\n화면: {r.get('layout')}\n구성: {r.get('structure')}\n캡션 일부: {(r.get('caption') or '')[:300]}\n\n"
         f"[기획안 장 구성]\n" + "\n".join(f"{x['no']}장: {x['text']} (그림: {x['visual']})" for x in pl.get("slides", []))
         + f"\n\n[시안 내용]\n{json.dumps(body, ensure_ascii=False)[:9000]}"), effort="medium", max_tokens=32000)
@@ -459,25 +464,49 @@ def hf_guide(c: dict, r: dict, fmt: str) -> dict:
     return g
 
 
+def _ref_of(day: str, c: dict) -> dict:
+    try:
+        refs = {x["id"]: x for x in json.loads((POSTS / day / "refs.json").read_text(encoding="utf-8"))["refs"]}
+    except FileNotFoundError:
+        refs = {}
+    return refs.get((c.get("ref") or {}).get("id")) or c.get("ref") or {}
+
+
 def guide_cli(day: str, slot: str, stem: str):
     """이미 만든 시안에 힉스필드 요청서만 만들기: python ref_flow.py guide 2026-12-10 ja c1"""
+    import draw
     f = POSTS / day / slot / f"{stem}.json"
     c = json.loads(f.read_text(encoding="utf-8"))
-    refs = {x["id"]: x for x in json.loads((POSTS / day / "refs.json").read_text(encoding="utf-8"))["refs"]}
-    r = refs.get((c.get("ref") or {}).get("id")) or c.get("ref") or {}
-    c["hf_guide"] = hf_guide(c, r, c.get("format", "carousel"))
+    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"))
+    draw.say(c, "Claude", "힉스필드 요청서를 만들었어요. " + draw.queue(c, "요청서 새로 만듦"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{day}/{slot}/{stem}: 힉스필드 요청서 {len(c['hf_guide']['slides'])}장")
+    print(f"{day}/{slot}/{stem}: 힉스필드 요청서 {len(c['hf_guide']['slides'])}장 · {c['draw']}")
 
 
 def guide_save(day: str, slot: str, stem: str, data: str):
-    """대시보드에서 담당자가 고친 요청서 저장."""
+    """대시보드에서 담당자가 고친 요청서 저장 → 바뀐 장만 다시 그리기."""
+    import draw
     f = POSTS / day / slot / f"{stem}.json"
     c = json.loads(f.read_text(encoding="utf-8"))
     g = json.loads(base64.b64decode(data).decode("utf-8"))
     c["hf_guide"] = {**c.get("hf_guide", {}), **g, "edited_at": __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M")}
+    draw.say(c, "담당자", "요청서를 직접 고쳤어요")
+    draw.say(c, "Claude", draw.queue(c, "담당자가 요청서 고침"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{day}/{slot}/{stem}: 요청서 수정 저장")
+    print(f"{day}/{slot}/{stem}: 요청서 수정 저장 · {c['draw']}")
+
+
+def draw_approve(day: str, slot: str, stem: str):
+    """10크레딧 넘는 그리기를 담당자가 '진행'으로 승인."""
+    import draw
+    f = POSTS / day / slot / f"{stem}.json"
+    c = json.loads(f.read_text(encoding="utf-8"))
+    if (c.get("draw") or {}).get("status") in ("승인 필요", "멈춤"):
+        c["draw"].update(status="대기", approved_at=draw.now(), why="")
+        draw.say(c, "담당자", f"진행 (약 {c['draw']['est']}크레딧)")
+        draw.say(c, "Claude", "승인 받았어요. 이 컴퓨터가 켜져 있으면 10~20분 안에 그림이 올라와요")
+    f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{day}/{slot}/{stem}: {c.get('draw')}")
 
 
 def make(day: date, picks: str, history: list[dict]):
@@ -520,7 +549,9 @@ def make(day: date, picks: str, history: list[dict]):
                 c["ref_copied"] = spec["copied"]
                 c["art_status"] = "그림 대기" if spec.get("art") else "완료"
                 try:
+                    import draw
                     c["hf_guide"] = hf_guide(c, r, fmt)
+                    draw.say(c, "Claude", "기획안과 힉스필드 요청서를 만들었어요. " + draw.queue(c, "새 시안"))
                 except Exception as ex:  # noqa: BLE001
                     print(f"힉스필드 요청서 실패: {ex}")
                 (folder / f"design_{stem}.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
@@ -679,6 +710,17 @@ def edit(day: date, slot: str, stem: str, request: str):
     from datetime import datetime, timezone, timedelta as td
     c.setdefault("edits", []).append({"request": shown, "summary": out["summary"],
                                       "at": datetime.now(timezone(td(hours=9))).strftime("%m-%d %H:%M")})
+    import draw
+    draw.say(c, "담당자", shown)
+    line = out["summary"]
+    try:  # 그림 요청서도 같이 고침 → 바뀐 장만 힉스필드로 다시 그림
+        prev = None if m else c.get("hf_guide")
+        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown)
+        line += " " + draw.queue(c, shown)
+    except Exception as ex:  # noqa: BLE001
+        print(f"요청서 고치기 실패: {ex}")
+        line += " (그림 요청서는 못 고쳤어요 — 다시 말씀해 주세요)"
+    draw.say(c, "Claude", line)
     (folder / f"design_{stem}.json").write_text(json.dumps(spec2, ensure_ascii=False), encoding="utf-8")
     (folder / f"{stem}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{slot}/{stem} 수정: {out['summary']}")
@@ -697,8 +739,16 @@ def restat(day: date):
               f"조회 {st.get('views')} 팔로워 {st.get('followers')} 평균의 {st.get('x_median')}배 반응률 {st.get('er')}% {'★추천' if r['recommend'] else ''}")
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("guide", "guide-save"):
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("guide", "guide-save", "approve", "trend-design", "trend-edit"):
     if sys.argv[1] == "guide":
         guide_cli(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif sys.argv[1] == "approve":
+        draw_approve(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif sys.argv[1] == "trend-design":  # 트렌드 기획안 그림 방향 다시 쓰기: trend-design 파일 - 번호(비우면 전부)
+        import brand_memes
+        brand_memes.redesign(sys.argv[2], sys.argv[4])
+    elif sys.argv[1] == "trend-edit":  # 트렌드 기획안 수정 채팅: trend-edit 파일 - 번호 (요청은 GUIDE)
+        import brand_memes
+        brand_memes.chat_edit(sys.argv[2], int(sys.argv[4]), __import__("os").environ["GUIDE"])
     else:
         guide_save(sys.argv[2], sys.argv[3], sys.argv[4], __import__("os").environ["GUIDE"])

@@ -1,14 +1,14 @@
-name: 힉스필드 요청서 (만들기·고친 것 저장, 그림은 안 그림)
+name: 힉스필드 요청서·그림 방향 (만들기·고친 것 저장·그리기 승인 — 그림은 이 컴퓨터의 Claude가 그림)
 run-name: 힉스필드 요청서 ${{ inputs.mode }} ${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }} ${{ inputs.key }}
 on:
   workflow_dispatch:
     inputs:
       key: {description: "대시보드 작업 번호", required: false, default: ""}
-      mode: {description: "guide = 새로 만들기 / guide-save = 고친 것 저장", required: true, default: "guide"}
-      date: {description: "날짜", required: true}
+      mode: {description: "guide 새로 만들기 / guide-save 고친 것 저장 / approve 그리기 진행 / trend-design·trend-edit 트렌드 기획안", required: true, default: "guide"}
+      date: {description: "날짜 (트렌드는 파일 이름)", required: true}
       slot: {description: "슬롯", required: true}
       stem: {description: "시안 (c1 …)", required: true}
-      data: {description: "고친 요청서 (base64 JSON, 저장할 때만)", required: false, default: ""}
+      data: {description: "고친 요청서 (base64 JSON) 또는 트렌드 수정 요청 글", required: false, default: ""}
 permissions: {contents: write}
 concurrency: {group: "edit-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.stem }}", cancel-in-progress: false}
 jobs:

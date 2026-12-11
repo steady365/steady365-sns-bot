@@ -176,14 +176,18 @@ def run(day: date, trend_items: list[dict]) -> dict:
 
 PRICE = json.loads((ROOT / "assets" / "chars" / "higgsfield_price.json").read_text(encoding="utf-8"))
 CHARS = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
+from draw import HF_RULES as DRAW_RULES  # noqa: E402
 
 DESIGN = {"type": "object", "additionalProperties": False, "required": ["designs"], "properties": {"designs": {"type": "array", "items": {
-    "type": "object", "additionalProperties": False, "required": ["id", "style", "comment", "scenes", "images", "video_clips"],
-    "properties": {"id": {"type": "integer"}, "style": {"type": "string", "description": "그림 방향 한 줄 (색감·분위기·구도)"},
+    "type": "object", "additionalProperties": False, "required": ["id", "style", "characters", "comment", "scenes", "images", "video_clips"],
+    "properties": {"id": {"type": "integer"}, "style": {"type": "string", "description": "모든 장 공통 그림 방향 (한국어 2~3문장: 화풍·색감·배경·글자 느낌)"},
+                   "characters": {"type": "string", "description": "캐릭터 연출 (한국어): 누가 나오고 어떤 표정·포즈·소품인지 장 흐름대로"},
                    "comment": {"type": "string", "description": "디자이너가 기획자에게 하는 말 (1~2문장: 그림으로 살릴 포인트, 바꾸자는 것)"},
-                   "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["no", "visual", "prompt"],
-                              "properties": {"no": {"type": "integer"}, "visual": {"type": "string", "description": "그림 설명 (쉬운 한국어 한 문장)"},
-                                             "prompt": {"type": "string", "description": "힉스필드 영어 프롬프트 (캐릭터 참조 이미지 함께 넣음, 'the green turtle mascot'/'the white fluffy bunny mascot', warm webtoon illustration, 4:5, 글자 없음, 'The turtle wears NO headband')"}}}},
+                   "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["no", "visual", "text_on_image", "prompt"],
+                              "properties": {"no": {"type": "integer"},
+                                             "visual": {"type": "string", "description": "담당자가 크레딧 쓰기 전에 확인하는 그림 방향 (한국어 2~3문장, 구체적으로: 배경·구도·캐릭터가 어디서 어떤 표정/포즈·소품·글자 위치)"},
+                                             "text_on_image": {"type": "string", "description": "그림 안에 들어갈 글자 그대로 (짧게, 없으면 빈 문자열)"},
+                                             "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 영어 지시문 — 그림 안 글자를 따옴표로 원문 그대로 포함, 규칙대로"}}}},
                    "images": {"type": "integer", "description": "힉스필드로 그릴 이미지 장 수 (글자만 있는 장은 빼고, 같은 그림 재사용하면 줄이기)"},
                    "video_clips": {"type": "integer", "description": "릴스면 5초 영상 클립 수, 아니면 0"}}}}}}
 
@@ -218,7 +222,9 @@ def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], li
     brief = lambda d: {**{k: d[k] for k in ("id", *BRIEF)}, "검수": {k: d["review"][k] for k in ("comment", "fix")}, "동료 의견": notes.get(d["id"], [])}
     ds = {x["id"]: x for x in team.ask(DESIGN, (
         "당신은 스티디365의 **디자이너**입니다. 검수를 통과한 기획안마다 힉스필드로 그릴 그림을 설계하세요. "
-        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, 글자는 그림에 넣지 않고 나중에 얹음. "
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **글자까지 그림 안에 완성**(나중에 얹지 않음). "
+        "담당자가 크레딧을 쓰기 전에 style·characters·장마다 visual만 읽고 어떤 그림이 나올지 정확히 알 수 있게 쓰세요. "
+        f"\n{DRAW_RULES}\n"
         "장면은 기획안 장 구성을 따르되 그림이 필요 없는 장(글자·표만)은 그림 수에서 빼고, 같은 그림을 재활용할 수 있으면 줄여서 비용을 아끼세요. "
         "기획 의도를 그림으로 더 살릴 아이디어가 있으면 comment로 제안하세요.\n\n"
         f"[기획안 + 검수 + 동료 의견]\n{json.dumps([brief(d) for d in picked], ensure_ascii=False)}"), max_tokens=64000)["designs"]}
@@ -236,11 +242,11 @@ def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], li
         nos = sorted(set(texts) | set(vis)) or [c["no"] for c in d["scenes"]]
         old = {c["no"]: c for c in d["scenes"]}
         scenes = [{"no": n, "text": texts.get(n, (old.get(n) or {}).get("text", "")),
-                   "visual": (vis.get(n) or old.get(n) or {}).get("visual", ""), "prompt": (vis.get(n) or old.get(n) or {}).get("prompt", "")} for n in nos]
+                   **{k: (vis.get(n) or old.get(n) or {}).get(k, "") for k in ("visual", "text_on_image", "prompt")}} for n in nos]
         imgs, clips = max(0, g.get("images", len(scenes))), max(0, g.get("video_clips", 0))
         p = {**d, **{k: v for k, v in f.items() if k not in ("id", "scenes", "reply")}, "scenes": scenes,
              "log": team.log_of(d, notes.get(d["id"], []), f.get("reply", ""), g.get("comment", "")),
-             "design": {"style": g.get("style", ""), "images": imgs, "video_clips": clips},
+             "design": {"style": g.get("style", ""), "characters": g.get("characters", ""), "images": imgs, "video_clips": clips},
              "cost": {"credits": round(imgs * PRICE["image"] + clips * PRICE["video_5s"], 2), "images": imgs, "video_clips": clips,
                       "image": PRICE["image"], "video_5s": PRICE["video_5s"]},
              "score": round(r["total"] / 5), "status": ""}
@@ -366,6 +372,77 @@ def request(name: str, idx: int, note: str = ""):
                "approved": go, "credits": credits, "images": n})
     q.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"만들기 {'진행 승인' if go else '요청'}: {pl['title']} · 그림 {n}장 · {credits}크레딧")
+
+
+def _cost(pl: dict):
+    n = len([c for c in pl.get("scenes", []) if (c.get("prompt") or "").strip() and not c["prompt"].strip().upper().startswith("N/A")])
+    clips = (pl.get("cost") or {}).get("video_clips", 0)
+    pl["design"] = {**pl.get("design", {}), "images": n}
+    pl["cost"] = {"credits": round(n * PRICE["image"] + clips * PRICE["video_5s"], 2), "images": n, "video_clips": clips,
+                  "image": PRICE["image"], "video_5s": PRICE["video_5s"]}
+
+
+def redesign(name: str, which: str = ""):
+    """이미 만든 기획안의 그림 방향(공통 스타일·캐릭터·장마다 그림 설명·그림 안 글자·지시문)을 새 기준으로 다시 씀. which = 번호 또는 빈칸(전부)."""
+    f = OUT / name
+    d = json.loads(f.read_text(encoding="utf-8"))
+    idx = [int(which)] if str(which).strip().isdigit() else list(range(len(d.get("our_drafts", []))))
+    brief = [{"id": i, **{k: d["our_drafts"][i].get(k) for k in BRIEF}} for i in idx]
+    ds = {x["id"]: x for x in team.ask(DESIGN, (
+        "당신은 스티디365의 **디자이너**입니다. 아래 기획안마다 힉스필드로 그릴 그림을 설계하세요 (장 구성·장마다 글자는 기획안 그대로). "
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **글자까지 그림 안에 완성**. "
+        "담당자가 크레딧을 쓰기 전에 style·characters·장마다 visual만 읽고 어떤 그림이 나올지 정확히 알 수 있게 쓰세요. "
+        f"comment는 빈 문자열로.\n{DRAW_RULES}\n[기획안]\n{json.dumps(brief, ensure_ascii=False)}"), max_tokens=64000)["designs"]}
+    for i in idx:
+        g, pl = ds.get(i), d["our_drafts"][i]
+        if not g:
+            continue
+        vis = {c["no"]: c for c in g["scenes"]}
+        pl["scenes"] = [{**c, **{k: (vis.get(c["no"]) or {}).get(k, c.get(k, "")) for k in ("visual", "text_on_image", "prompt")}} for c in pl["scenes"]]
+        pl["design"] = {**pl.get("design", {}), "style": g["style"], "characters": g["characters"]}
+        _cost(pl)
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"그림 방향 다시 씀: {len(ds)}개")
+
+
+CHAT = {"type": "object", "additionalProperties": False,
+        "required": ["summary", "title", "one_line", "hook", "lesson", "caption_dir", "threads_dir", "style", "characters", "scenes"],
+        "properties": {"summary": {"type": "string", "description": "무엇을 어떻게 고쳤는지 담당자에게 쉬운 말로 1~2문장"},
+                       "title": {"type": "string"}, "one_line": {"type": "string"}, "hook": {"type": "string"}, "lesson": {"type": "string"},
+                       "caption_dir": {"type": "string"}, "threads_dir": {"type": "string"},
+                       "style": {"type": "string"}, "characters": {"type": "string"},
+                       "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                  "required": ["no", "text", "visual", "text_on_image", "prompt"],
+                                  "properties": {"no": {"type": "integer"}, "text": {"type": "string"}, "visual": {"type": "string"},
+                                                 "text_on_image": {"type": "string"}, "prompt": {"type": "string"}}}}}}
+
+
+def chat_edit(name: str, idx: int, request: str):
+    """대시보드 기획안 채팅: 담당자 요청대로 기획안·그림 방향을 고침 (그림은 담당자가 '이대로 그리기'를 눌러야 그림)."""
+    from draw import now
+    f = OUT / name
+    d = json.loads(f.read_text(encoding="utf-8"))
+    pl = d["our_drafts"][idx]
+    cur = {k: pl.get(k) for k in ("title", "one_line", "hook", "lesson", "caption_dir", "threads_dir", "kind", "cast", "slot", "format")}
+    cur |= {"style": (pl.get("design") or {}).get("style", ""), "characters": (pl.get("design") or {}).get("characters", ""),
+            "scenes": [{k: c.get(k, "") for k in ("no", "text", "visual", "text_on_image", "prompt")} for c in pl.get("scenes", [])]}
+    out = team.ask(CHAT, (
+        f"스티디365 트렌드·밈 기획안을 담당자가 이렇게 고쳐 달라고 했어요: 「{request}」\n"
+        "요청한 부분만 고치고 나머지는 그대로 두세요 (상관없는 장의 prompt는 글자 하나 바꾸지 말 것 — 그대로면 다시 안 그려요). "
+        "그림 방향을 고치면 visual(한국어 설명)과 prompt(영어 지시문)를 같이 맞추세요. visual만 읽어도 어떤 그림이 나올지 알 수 있게.\n"
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}).\n{DRAW_RULES}\n{ABOUT}\n\n[지금 기획안]\n{json.dumps(cur, ensure_ascii=False)}"),
+        effort="medium", max_tokens=32000)
+    for k in ("title", "one_line", "hook", "lesson", "caption_dir", "threads_dir"):
+        pl[k] = out[k]
+    pl["scenes"] = out["scenes"]
+    pl["design"] = {**pl.get("design", {}), "style": out["style"], "characters": out["characters"]}
+    _cost(pl)
+    t = now()[5:]
+    pl.setdefault("chat", []).extend([{"who": "담당자", "text": request, "at": t}, {"who": "Claude", "text": out["summary"], "at": t}])
+    if pl.get("status") in ("완성", "멈춤"):
+        pl["status"] = "고침 · 다시 그리려면 '이대로 그리기'"
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{pl['title']}: {out['summary']}")
 
 
 if __name__ == "__main__":

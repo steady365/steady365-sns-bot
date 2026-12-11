@@ -6,6 +6,12 @@
   python make_art.py hold FILE IDX "이유"          # 못 그림 (견적 초과 등) → 대시보드에 이유 표시
   python make_art.py bal CREDITS                  # 남은 크레딧 기록 (대시보드 견적 화면에 표시)
 
+인스타 시안 (요청서 c["hf_guide"] → 그림 대기열 c["draw"], draw.py):
+  python make_art.py igtodo                       # 그릴 시안 목록 (JSON): draw.status == 대기
+  python make_art.py igsave FILE NO URL           # 그린 장 저장 (FILE = posts/날짜/슬롯/cN.json)
+  python make_art.py igdone FILE CREDITS          # 다 그림
+  python make_art.py ighold FILE "이유"            # 못 그림
+
 그림은 힉스필드 플러그인(채팅 연결, 요금제 크레딧)으로만 그림. SNS에 게시하지 않음.
 """
 import json
@@ -43,6 +49,25 @@ def _set_queue(name, idx, **kw):
     Q.write_text(json.dumps(ql, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _tp(p):
+    p = p.rstrip()
+    return p + (" The turtle wears NO headband." if "turtle" in p.lower() and "NO headband" not in p else "")
+
+
+def _jpg(url, dest: Path) -> int:
+    """힉스필드 결과를 내려받아 JPG(긴 변 1600px)로 저장 — 저장소가 너무 커지지 않게."""
+    import io
+    import requests
+    from PIL import Image
+    r = requests.get(url, timeout=180)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    im.thumbnail((1600, 1600))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, "JPEG", quality=90, optimize=True)
+    return dest.stat().st_size
+
+
 def todo():
     jobs = []
     for x in _queue():
@@ -51,31 +76,29 @@ def todo():
         _, d = _load(x["file"])
         pl = d["our_drafts"][x["idx"]]
         refs = REFS.get(pl.get("cast"), [CHARS["bunny"], CHARS["turtle"]])
-        scenes = [{"no": s["no"], "prompt": s["prompt"].rstrip() + (" The turtle wears NO headband." if "turtle" in s["prompt"].lower() else ""),
+        drawn = {i["no"]: i.get("prompt") for i in pl.get("images", [])}
+        scenes = [{"no": s["no"], "prompt": _tp(s["prompt"]),
                    "aspect_ratio": "9:16" if pl.get("kind") == "릴스" else "4:5",
                    "medias": [{"value": r, "role": "image_references"} for r in refs]}
-                  for s in pl.get("scenes", []) if (s.get("prompt") or "").strip() and not s["prompt"].strip().upper().startswith("N/A")]
+                  for s in pl.get("scenes", []) if (s.get("prompt") or "").strip() and not s["prompt"].strip().upper().startswith("N/A")
+                  and drawn.get(s["no"]) != _tp(s["prompt"])]  # 같은 지시문으로 이미 그린 장은 다시 안 그림
         jobs.append({"file": x["file"], "idx": x["idx"], "title": pl["title"], "approved_credits": x.get("credits") or (pl.get("cost") or {}).get("credits"),
                      "video_clips": (pl.get("cost") or {}).get("video_clips", 0), "scenes": scenes})
     print(json.dumps(jobs, ensure_ascii=False, indent=1))
 
 
 def save(name, idx, no, url):
-    import requests
-    ART.mkdir(parents=True, exist_ok=True)
-    r = requests.get(url, timeout=120)
-    r.raise_for_status()
-    ext = ".png" if "png" in r.headers.get("content-type", "") else ".jpg"
-    p = ART / f"{Path(name).stem}_{idx}_{no}{ext}"
-    p.write_bytes(r.content)
+    p = ART / f"{Path(name).stem}_{idx}_{no}.jpg"
+    size = _jpg(url, p)
     f, d = _load(name)
     pl = d["our_drafts"][idx]
-    imgs = [i for i in pl.get("images", []) if i["no"] != no] + [{"no": no, "path": f"posts/trends/art/{p.name}"}]
+    sc = next((s for s in pl.get("scenes", []) if s["no"] == no), {})
+    imgs = [i for i in pl.get("images", []) if i["no"] != no] + [{"no": no, "path": f"posts/trends/art/{p.name}", "prompt": _tp(sc.get("prompt", ""))}]
     pl["images"] = sorted(imgs, key=lambda i: i["no"])
     pl["status"] = "그리는 중"
     _set_queue(name, idx, drawing=True)
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"저장: {p.name} ({len(r.content) // 1024}KB)")
+    print(f"저장: {p.name} ({size // 1024}KB)")
 
 
 def done(name, idx, credits):
@@ -103,6 +126,61 @@ def bal(credits):
     print(f"남은 크레딧 {credits}")
 
 
+# ───── 인스타 시안 ─────
+def _ig(path):
+    f = ROOT / path
+    return f, json.loads(f.read_text(encoding="utf-8"))
+
+
+def igtodo():
+    import draw
+    jobs = []
+    for f in sorted((ROOT / "posts").glob("20*/*/c*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        dr = c.get("draw") or {}
+        if dr.get("status") != "대기" or not dr.get("slides"):
+            continue
+        sl = {s["no"]: s for s in (c.get("hf_guide") or {}).get("slides", [])}
+        jobs.append({"file": f.relative_to(ROOT).as_posix(), "title": c.get("expression"), "approved_credits": dr.get("est", 0),
+                     "slides": [{"no": n, "prompt": draw.full_prompt(sl[n]), "aspect_ratio": sl[n].get("aspect_ratio", "4:5"),
+                                 "medias": [{"value": r, "role": "image_references"} for r in REFS.get(sl[n].get("cast"), [])]}
+                                for n in dr["slides"] if n in sl]})
+    print(json.dumps(jobs, ensure_ascii=False, indent=1))
+
+
+def igsave(path, no, url):
+    import draw
+    f, c = _ig(path)
+    p = f.parent / f"hf_{f.stem}_{no}.jpg"
+    size = _jpg(url, p)
+    s = next(s for s in c["hf_guide"]["slides"] if s["no"] == no)
+    c["hf_images"] = sorted([i for i in c.get("hf_images", []) if i["no"] != no] +
+                            [{"no": no, "path": p.relative_to(ROOT).as_posix(), "prompt": draw.full_prompt(s), "at": draw.now()}], key=lambda i: i["no"])
+    c["draw"]["status_note"] = "그리는 중"
+    f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"저장: {p.name} ({size // 1024}KB)")
+
+
+def igdone(path, credits):
+    import draw
+    f, c = _ig(path)
+    left = [n for n in c["draw"].get("slides", []) if n not in {i["no"] for i in c.get("hf_images", [])}]
+    c["draw"].update(status="완료" if not left else "멈춤", done_at=draw.now(), spent=float(credits), slides=left,
+                     why="" if not left else f"{', '.join(map(str, left))}장을 못 그렸어요")
+    draw.say(c, "Claude", f"🎨 힉스필드 그림 완성 ({float(credits):g}크레딧 씀)" + ("" if not left else f" — {', '.join(map(str, left))}장은 못 그렸어요"))
+    f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"완성: {path} · {credits}크레딧")
+
+
+def ighold(path, why):
+    import draw
+    f, c = _ig(path)
+    c["draw"].update(status="멈춤", why=why)
+    draw.say(c, "Claude", f"그림을 멈췄어요: {why}")
+    f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"멈춤: {path} — {why}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "todo":
@@ -115,3 +193,11 @@ if __name__ == "__main__":
         bal(a[1])
     elif a[0] == "hold":
         hold(a[1], int(a[2]), a[3])
+    elif a[0] == "igtodo":
+        igtodo()
+    elif a[0] == "igsave":
+        igsave(a[1], int(a[2]), a[3])
+    elif a[0] == "igdone":
+        igdone(a[1], a[2])
+    elif a[0] == "ighold":
+        ighold(a[1], a[2])
