@@ -141,6 +141,9 @@ def igtodo():
         dr = c.get("draw") or {}
         if dr.get("status") != "대기" or not dr.get("slides"):
             continue
+        res = f.parent / "result.json"  # 이미 게시된 날·언어는 그리지 않음 (크레딧 낭비 방지)
+        if res.exists() and json.loads(res.read_text(encoding="utf-8")).get("chosen"):
+            continue
         arts = {a["id"]: a for a in (c.get("hf_guide") or {}).get("art", [])}
         jobs.append({"file": f.relative_to(ROOT).as_posix(), "title": c.get("expression"), "approved_credits": dr.get("est", 0),
                      "art": [{"id": i, "prompt": draw.full_prompt(arts[i]), "aspect_ratio": arts[i].get("aspect_ratio", "4:5"),
