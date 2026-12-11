@@ -9,17 +9,19 @@ on:
       slot: {description: "슬롯", required: true}
       stem: {description: "시안 (c1 …)", required: true}
       data: {description: "고친 요청서 (base64 JSON) 또는 트렌드 수정 요청 글", required: false, default: ""}
-permissions: {contents: write}
-concurrency: {group: "edit-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.stem }}", cancel-in-progress: false}
+permissions: {contents: write, actions: read}
+# 같은 시안·기획안 작업은 wait_turn.sh가 보낸 순서대로 (진행 중에도 추가 요청 가능)
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -q -r requirements.txt
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash wait_turn.sh "${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }}"
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GUIDE: ${{ inputs.data }}

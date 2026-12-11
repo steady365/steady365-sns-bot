@@ -12,10 +12,9 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
-concurrency:
-  group: edit-${{ inputs.date }}-${{ inputs.slot }}-${{ inputs.stem }}
-  cancel-in-progress: false
+# 같은 시안 수정은 wait_turn.sh가 보낸 순서대로 하나씩 (고치는 중에도 추가 수정을 보낼 수 있게, 대기열 제한 없음)
 
 jobs:
   edit:
@@ -38,6 +37,9 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
+      - name: 앞에 보낸 수정 기다리기
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash wait_turn.sh "${{ inputs.date }} ${{ inputs.slot }}/${{ inputs.stem }}"
       - name: 수정사항 반영
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

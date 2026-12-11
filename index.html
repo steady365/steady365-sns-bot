@@ -729,10 +729,10 @@ function chatBox(s, c, locked, ej, jl){
   const k = edKey(c.n, s.slot), L = c.chat || (c.edits || []).flatMap(x => [{who: "담당자", text: x.request, at: x.at}, {who: "Claude", text: x.summary, at: x.at}]);
   return `<div class="chat"><h5>💬 고칠 점 말하기 <span class="note">글·그림 방향·캐릭터 뭐든 · 고치면 바뀐 장만 다시 그려요</span></h5>
     <div class="chl">${L.slice(-12).map(x => `<div class="mt ${x.who === "담당자" ? "r" : "l"}"><b>${x.who === "담당자" ? "🙋 담당자" : "🤖 Claude"} <small>${esc(x.at || "")}</small></b><p>${esc(x.text)}</p></div>`).join("") || `<p class="note">예: 표지 글자 더 크게 / 3장 토끼 표정 더 놀라게 / 배경 노란색으로 / 2장 예문 다른 걸로</p>`}
-    ${ej ? `<div class="mt r"><b>🙋 담당자</b><p>${esc(ej.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>고치는 중… ${mm(ej.t)}분째 (다 되면 여기에 답이 나와요)</p></div>` : ""}</div>
-    ${locked ? "" : `<div class="edit"><textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="고치고 싶은 점을 적어 주세요">${esc(drafts[k] || "")}</textarea>
+    ${jobs.filter(j => j.where === k && !j.end).map((j, i) => `<div class="mt r"><b>🙋 담당자</b><p>${esc(j.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>${i ? "앞 수정이 끝나면 이어서 고칠게요 (차례 기다리는 중)" : `고치는 중… ${mm(j.t)}분째 (다 되면 여기에 답이 나와요)`}</p></div>`).join("")}</div>
+    ${locked ? "" : `<div class="edit"><textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
     ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
-    <div class="row"><button class="cp" data-edgo="${c.n}" data-slot="${s.slot}" ${ej ? "disabled" : ""}>${ej ? `고치는 중… ${mm(ej.t)}분째` : "보내기"}</button><button class="go" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
+    <div class="row"><button class="cp" data-edgo="${c.n}" data-slot="${s.slot}">${ej ? "추가로 보내기" : "보내기"}</button><button class="go" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
 }
 // 🎨 힉스필드 요청서: 담당자가 읽고 고친 뒤 힉스필드에 요청 (그림은 Claude가 HTML로 만들지 않음)
 const hgEd = {};
@@ -1131,7 +1131,7 @@ function renderTrend(){
         ${L.length || ej ? `<div class="chl">${L.slice(-10).map(x => `<div class="mt ${x.who === "담당자" ? "r" : "l"}"><b>${x.who === "담당자" ? "🙋 담당자" : "🤖 Claude"} <small>${esc(x.at || "")}</small></b><p>${esc(x.text)}</p></div>`).join("")}
         ${ej ? `<div class="mt r"><b>🙋 담당자</b><p>${esc(ej.req)}</p></div><div class="mt l"><b>🤖 Claude</b><p>고치는 중… ${mm(ej.t)}분째</p></div>` : ""}</div>` : ""}
         <div class="edit"><textarea data-tced="${i}" rows="2" placeholder="예: 2장 토끼가 더 당황한 표정 / 배경을 교실로 / 마지막 장 글자 줄이기">${esc(tcd[tfile + ":" + i] || "")}</textarea>
-        <div class="row"><button class="cp" data-tcgo="${i}" ${ej ? "disabled" : ""}>${ej ? `고치는 중… ${mm(ej.t)}분째` : "보내기"}</button></div></div></div>`; };
+        <div class="row"><button class="cp" data-tcgo="${i}">${ej ? `추가로 보내기 <small>(고치는 중 ${mm(ej.t)}분째 · 차례대로 반영)</small>` : "보내기"}</button></div></div></div>`; };
     // 🎨 만들기: 견적 → 진행 → (Claude에게 "그림 그려줘" → 힉스필드로 그림) → 완성 그림이 카드에 붙음
     const makeBox = (d, i, st, allP) => {
       const sc = (d.scenes || []).filter(c => (c.prompt || "").trim() && !/^N\/A/i.test(c.prompt.trim()));
