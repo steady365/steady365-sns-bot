@@ -23,6 +23,18 @@ PLANNERS = [
 ]
 WHO = {p["name"]: p for p in PLANNERS}
 
+# 레퍼(원본)를 고르는 이유: 잘됐으니까. 잘된 이유는 그대로 두고 나머지만 우리 식으로 (2026-12-11 담당자 결정).
+# 트렌드·밈 기획 / 인스타 시안 / 쓰레드 초안 모두 같은 규칙.
+REF_RULE = ("**레퍼(원본) 따라가기 규칙 — 담당자가 이 원본을 고른 건 잘됐기 때문이에요. 잘된 이유는 그대로 두고 나머지만 우리 식으로 바꿔요.**\n"
+            "- 그대로 둘 것(잘된 이유): 주제·소재, 기획 방향(무엇을 어떤 재미로 보여 주는지), 톤·분위기, 훅의 종류, 장 구성·순서·한 장에 담는 양, "
+            "원본 속 인물·일러스트가 하는 역할·포즈·표정(예: 원본에 양아치 일러스트가 쪼그려 앉아 째려보면 → 우리 거북이·토끼가 그 양아치 역을 그 포즈로 크게 연기).\n"
+            "- 바꿀 것: 원본과 겹치지 않는 우리 표현·예시 고르기, 정확한 뜻·발음·쓰임, 우리 캐릭터(거북이·토끼)와 우리 색, 원본 문장·로고·그림은 베끼지 않기.\n"
+            "- 하면 안 되는 것: 원본에 없던 장치로 방향 틀기(예: 표현 모음을 '규칙 설명'·'쓰지 말라는 경고'·'정정 콩트'로 바꾸기), 캐릭터를 구석에 작게 장식처럼 두기, "
+            "다른 주제로 바꾸기. 배울 거리를 더하고 싶으면 원본 방향 안에서 한 줄 정도만.")
+REF_REVIEW = ("**원본 따라가기 검수**: 각 안이 원본의 '잘된 이유'(주제·기획 방향·톤·장 구성·인물 역할과 포즈)를 지켰는지 보세요. "
+              "주제를 바꿨거나, 원본에 없던 장치로 방향을 틀었거나(규칙 설명·경고·정정 콩트 등), 캐릭터가 원본 인물 역할을 안 하고 장식처럼 작게만 나오면 '탈락' 또는 edu·fun을 크게 깎고, "
+              "fix에 원본처럼 되돌릴 점을 적으세요.")
+
 
 def _final(client, **kw):
     for n in range(3):
@@ -84,8 +96,8 @@ REVIEW = {"type": "object", "additionalProperties": False, "required": ["reviews
                    "fix": {"type": "string", "description": "구체적인 수정 요청 (없으면 빈 문자열)"}}}}}}
 
 
-def review(items: list[dict], brief_keys: tuple, extra: str = "") -> list[dict]:
-    """검수자: 모든 안에 점수. total = 교육×2 + 재미 + 신선 + 이해 (25점 만점)."""
+def review(items: list[dict], brief_keys: tuple, extra: str = "", ref: bool = False) -> list[dict]:
+    """검수자: 모든 안에 점수 (ref=True면 원본 따라가기도 검수). total = 교육×2 + 재미 + 신선 + 이해 (25점 만점)."""
     for i, d in enumerate(items):
         d["id"] = i
     brief = json.dumps([{"id": d["id"], "기획자": d.get("by", ""), **{k: d.get(k) for k in brief_keys}} for d in items], ensure_ascii=False)
@@ -94,6 +106,7 @@ def review(items: list[dict], brief_keys: tuple, extra: str = "") -> list[dict]:
         "가장 중요한 기준은 **교육 적합(edu)**: 배울 거리가 자연스럽게 녹아 기억에 남는가, 영어·일본어·중국어·경제 뉴스 분야에 맞는가. "
         "그다음 재미·신선함·3초 이해. 억지 말장난, 교육과 상관없는 연예 소비, 사실 확인이 위험한 숫자, 초상권·저작권 문제는 깎으세요. "
         "edu 3 이하이거나 다른 안과 거의 같으면 '탈락'. 통과는 고칠 점이 없을 때만. 누가 썼는지는 보지 말고 안만 보세요.\n\n"
+        + (REF_REVIEW + "\n" if ref else "") +
         f"{extra}\n\n{ABOUT}\n\n[기획안들]\n{brief}"))["reviews"]}
     for d in items:
         r = rv.get(d["id"]) or {"edu": 1, "fun": 1, "fresh": 1, "clear": 1, "verdict": "탈락", "comment": "", "fix": ""}
@@ -151,6 +164,63 @@ def log_of(d: dict, peer_notes: list[dict], reply: str = "", designer: str = "")
     return [x for x in log if x["say"]]
 
 
+# ───────────── 언어 담당 검수: 그 언어 원어민 담당자가 오타·철자·발음·뜻 확인 ─────────────
+LANGS = {"일본어": "일본어 원어민 담당자 (히라가나·가타카나·한자 오타, 후리가나·읽기, 한글 발음 표기, 뜻·뉘앙스, 실제로 그렇게 말하는지)",
+         "영어": "영어 원어민 담당자 (철자·문법·관사·대소문자, 실제로 쓰는 표현인지, 뜻·뉘앙스, 한글 발음 표기)",
+         "중국어": "중국어 원어민 담당자 (간체자 오타, 병음·성조, 한글 발음 표기, 뜻·뉘앙스, 실제로 쓰는 표현인지)",
+         "한국어": "한국어 교정 담당자 (맞춤법·띄어쓰기·오타, 어색한 문장, 뜻풀이가 정확한지)"}
+LANG_FIX = {"type": "object", "additionalProperties": False, "required": ["fixes", "say"], "properties": {
+    "fixes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["wrong", "right", "why"], "properties": {
+        "wrong": {"type": "string", "description": "틀린 부분 — 받은 글에 있는 그대로 정확히 복사 (짧게, 고칠 단어·구절만)"},
+        "right": {"type": "string", "description": "고친 글"}, "why": {"type": "string", "description": "왜 틀렸는지 (한국어 한 문장)"}}}},
+    "say": {"type": "string", "description": "회의록에 남길 한마디 (한국어 1문장: 무엇을 봤고 무엇을 고쳤는지, 없으면 '이상 없음')"}}}
+
+
+def langs_in(text: str) -> list[str]:
+    """글에 나오는 언어 → 담당자 목록 (한국어 교정은 항상)."""
+    import re
+    out = []
+    if re.search(r"[\u3040-\u30ff]", text):
+        out.append("일본어")
+    elif re.search(r"[\u4e00-\u9fff]", text) or "중국어" in text:
+        out.append("중국어")
+    if re.search(r"[A-Za-z]{3,}.*[A-Za-z]{3,}", text) and ("영어" in text or not out):
+        out.append("영어")
+    return out + ["한국어"]
+
+
+def lang_check(obj, where: str = "", langs: list[str] | None = None):
+    """언어 담당자들이 따로 오타·철자·발음·뜻을 보고 고친 것을 obj에 바로 반영. (고친 obj, 회의록 줄들) 반환."""
+    text = json.dumps(obj, ensure_ascii=False)
+    langs = langs or langs_in(text)
+
+    def one(lg):
+        try:
+            return lg, ask(LANG_FIX, (
+                f"당신은 스티디365의 **{LANGS[lg]}**입니다. 아래 {where or '기획안'}에서 {lg} 부분만 꼼꼼히 확인하세요. "
+                "틀린 게 있을 때만 fixes에 넣고(취향·문체 바꾸기 X), wrong은 받은 글에 있는 글자 그대로 복사하세요. 맞으면 fixes는 빈 목록.\n\n" + text),
+                effort="medium", max_tokens=16000)
+        except Exception as ex:  # noqa: BLE001
+            print(f"{lg} 검수 실패: {ex}")
+            return lg, None
+    log = []
+    for lg, out in par([lambda lg=lg: one(lg) for lg in langs]):
+        if not out:
+            continue
+        done = 0
+        for f in out["fixes"]:
+            w, r = json.dumps(f["wrong"], ensure_ascii=False)[1:-1], json.dumps(f["right"], ensure_ascii=False)[1:-1]
+            if w and w != r and w in text:
+                text = text.replace(w, r)
+                done += 1
+        print(f"{lg} 담당 검수: 고침 {done}개")
+        log.append({"who": f"{lg} 담당", "say": out["say"] + (f" (고침 {done}곳)" if done else "")})
+    try:
+        return json.loads(text), log
+    except ValueError:
+        return obj, log
+
+
 # ───────────── 인스타 시안: 레퍼 1개 → 기획안 3개 경쟁 ─────────────
 PLAN = {"type": "object", "additionalProperties": False,
         "required": ["title", "one_line", "why_edu", "topic", "hook", "slides", "lesson", "cast"],
@@ -163,7 +233,7 @@ PLAN = {"type": "object", "additionalProperties": False,
             "slides": {"type": "array", "description": "장(장면) 구성. 레퍼의 장 수·순서를 따름",
                        "items": {"type": "object", "additionalProperties": False, "required": ["no", "text", "visual"],
                                  "properties": {"no": {"type": "integer"}, "text": {"type": "string", "description": "그 장 글자 (짧게)"},
-                                                "visual": {"type": "string", "description": "그 장 그림·화면 (쉬운 한국어 한 문장)"}}}},
+                                                "visual": {"type": "string", "description": "그 장 그림·화면 (쉬운 한국어 한 문장: 레퍼 인물이 하던 역할·포즈를 우리 캐릭터가 어떻게 하는지 포함)"}}}},
             "lesson": {"type": "string", "description": "배울 거리 (표현·뜻·읽는 법 / 경제 개념)"},
             "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]}}}
 FINAL_ONE = {"type": "object", "additionalProperties": False, "required": ["plan", "reply"],
@@ -175,17 +245,15 @@ def plan_for_ref(ref_text: str, what: str, recent: list[str], trend: str = "") -
     """레퍼 하나로 만들 인스타 기획안: 기획자 3명이 1개씩 → 검수 → 동료 의견 → 작성자 최종. 나머지 2개는 대안으로."""
     task = (f"아래 레퍼런스(잘된 실제 게시물)로 스티디365 {what} 기획안을 **1개** 내 주세요. "
             "완성 디자인이 아니라 기획안입니다(무엇을, 어떤 훅으로, 장마다 무슨 글자·그림).\n"
-            "**가장 중요: 담당자는 이 레퍼의 '주제'가 좋아서 골랐어요. 레퍼가 다루는 주제·소재(캡션과 표지 제목에 나온 것, 예: '일본 양아치 말투'면 양아치 말투 표현)를 그대로 이어받아 "
-            "우리 버전으로 만드세요. 다른 주제로 바꾸면 탈락이에요.** 화면 구성·장 순서도 레퍼를 따르고, 바꾸는 건 ① 레퍼와 겹치지 않는 우리 표현 고르기 "
-            "② 정확한 뜻·발음·쓰임 주의 ③ 우리 캐릭터(거북이·토끼)뿐. 레퍼의 문구·로고·캐릭터를 그대로 베끼지는 말 것.\n"
+            f"{REF_RULE}\n"
             f"- 최근에 이미 쓴 표현(겹치지 않게): {', '.join(recent[-40:]) or '(없음)'}\n"
             + (f"- 오늘의 트렌드(자연스러우면 활용, 억지로 넣지 말 것):\n{trend}\n" if trend else "")
             + f"\n[레퍼런스]\n{ref_text}")
     items = propose(task, PLAN, "기획안 1개")
     if not items:
         return {}
-    review(items, PLAN_KEYS, extra=(f"이번 과제: 레퍼런스의 주제를 그대로 이어받아 만드는 {what}. 레퍼 주제에서 벗어난 안은 '탈락'으로 주세요. "
-                                    f"셋 중 무엇이 가장 좋은지 점수로 가려 주세요.\n[레퍼런스]\n{ref_text}"))
+    review(items, PLAN_KEYS, ref=True, extra=(f"이번 과제: 레퍼런스의 잘된 이유를 그대로 이어받아 만드는 {what}. "
+                                              f"셋 중 무엇이 가장 좋은지 점수로 가려 주세요.\n[레퍼런스]\n{ref_text}"))
     ranked = rank(items)
     best = ranked[0]
     notes = peers([best], PLAN_KEYS).get(best["id"], [])
@@ -193,7 +261,8 @@ def plan_for_ref(ref_text: str, what: str, recent: list[str], trend: str = "") -
     try:
         fin = ask(FINAL_ONE, (
             f"{persona(author)}\n\n당신의 기획안이 선정됐어요. 검수자의 수정 요청과 동료 기획자 의견을 반영해 최종 기획안을 완성하세요. "
-            "좋은 의견만 받아들이고, 안 받는 건 이유를 답에 짧게. 담당자가 처음 봐도 바로 이해되게 쉬운 말로.\n\n"
+            "좋은 의견만 받아들이고, 안 받는 건 이유를 답에 짧게. 담당자가 처음 봐도 바로 이해되게 쉬운 말로. "
+            "의견을 받아도 레퍼의 잘된 이유(주제·방향·톤·구성·인물 역할)에서 벗어나면 안 돼요.\n" + REF_RULE + "\n\n"
             f"{ABOUT}\n\n[레퍼런스]\n{ref_text}\n\n[내 기획안]\n{json.dumps({k: best[k] for k in PLAN_KEYS}, ensure_ascii=False)}\n\n"
             f"[검수자] {best['review']['comment']} / 수정 요청: {best['review']['fix'] or '없음'}\n"
             f"[동료 의견]\n" + "\n".join(f"- {n['who']}: {n['say']}" for n in notes)))
@@ -201,7 +270,8 @@ def plan_for_ref(ref_text: str, what: str, recent: list[str], trend: str = "") -
     except Exception as ex:  # noqa: BLE001
         print(f"최종 수정 실패: {ex}")
         final, reply = {k: best[k] for k in PLAN_KEYS}, ""
-    pick = {**final, "by": best.get("by"), "review": best["review"], "log": log_of(best, notes, reply)}
+    final, lg = lang_check(final, f"{what} 기획안")  # 언어 담당자가 오타·철자·발음·뜻 확인
+    pick = {**final, "by": best.get("by"), "review": best["review"], "log": log_of(best, notes, reply) + lg}
     alts = [{**{k: d[k] for k in PLAN_KEYS}, "by": d.get("by"), "review": d["review"]} for d in ranked[1:3]]
     print(f"기획안 선정: {pick['by']} 「{pick['title']}」 {best['review']['total']}점 · 대안 " +
           ", ".join(f"{a['by']} {a['review']['total']}점" for a in alts))

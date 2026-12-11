@@ -657,7 +657,7 @@ setInterval(() => document.querySelectorAll(".mm").forEach(x => x.textContent = 
 function refThumb(r){
   return `<div class="rm"><iframe src="${esc(embedUrl(r.permalink))}" loading="lazy" scrolling="no" title="레퍼 @${esc(r.username)}"></iframe></div>`;
 }
-const PWHO = {"기획자 A": "🎓", "기획자 B": "🔥", "기획자 C": "✍️", "검수자": "🔍", "디자이너": "🎨"};
+const PWHO = {"기획자 A": "🎓", "기획자 B": "🔥", "기획자 C": "✍️", "검수자": "🔍", "디자이너": "🎨", "일본어 담당": "🇯🇵", "영어 담당": "🇺🇸", "중국어 담당": "🇨🇳", "한국어 담당": "📝"};
 function planBox(s, c, locked, ej){
   const P = c.plan.pick, A = c.plan.alts || [], rv = x => x.review ? `<span class="rvs">${x.review.total}점</span>` : "";
   const body = x => `<p><b>${esc(x.title)}</b> ${rv(x)} <span class="thby">${PWHO[x.by] || ""} ${esc(x.by || "")}</span></p><p>${esc(x.one_line)}</p>
@@ -669,6 +669,7 @@ function planBox(s, c, locked, ej){
   return `<div class="plan open"><h5>📝 지금 기획안 <span class="note">${P.chosen_by ? "담당자가 고른 안" : `기획자 3명 중 ${esc(P.by)} 안`}</span></h5>
     <p><b>${esc(P.title)}</b> ${rv(P)}</p><p>${esc(P.one_line)}</p>${P.why_edu ? `<p class="note">🎓 ${esc(P.why_edu)}</p>` : ""}<p class="note">📚 ${esc(P.lesson)}</p>
     ${dir || `<ol>${(P.slides || []).map(l => `<li>${esc(l.text)} <span class="note">— ${esc(l.visual)}</span></li>`).join("")}</ol>`}
+    ${locked ? "" : `<p><button data-preplan="${c.n}" data-slot="${s.slot}" ${ej ? "disabled" : ""}>🔄 레퍼대로 다시 기획 (기획 회의부터 새로)</button> <span class="note">레퍼의 잘된 점(주제·방향·톤·구성·인물 포즈)은 그대로, 우리 표현·캐릭터로</span></p>`}
     ${A.length ? `<details class="palts" open><summary>🗂 예비 기획안 ${A.length}개 — 이걸로 바꾸고 싶으면 버튼</summary>` : "<details hidden>"}
     ${A.map((x, k) => `<div class="alt"><span class="note">예비 ${k + 1}</span><p><b>${esc(x.title)}</b> ${rv(x)} <span class="thby">${PWHO[x.by] || ""} ${esc(x.by || "")}</span></p><p>${esc(x.one_line)}</p><p class="note">첫 화면: ${esc(x.hook)}</p>
       <details><summary class="note">장 구성·배울 거리 보기</summary><ol>${(x.slides || []).map(l => `<li>${esc(l.text)} <span class="note">— ${esc(l.visual)}</span></li>`).join("")}</ol><p>📚 ${esc(x.lesson)}</p></details>${x.review && x.review.comment ? `<p class="note">🔍 검수자: ${esc(x.review.comment)}</p>` : ""}
@@ -823,6 +824,12 @@ $("slots").addEventListener("click", e => {
 $("cands").addEventListener("click", e => {
   const sl = e.target.closest("[data-slot]"); if (sl && cur) slot = cur.slots.find(x => x.slot === sl.dataset.slot) || slot;
   const b = e.target.closest("button.go"); if(b && !b.disabled) return openDlg(+b.dataset.n);
+  const rp = e.target.closest("button[data-preplan]");
+  if (rp && !rp.disabled) {  // 같은 레퍼로 기획 회의부터 다시 (레퍼의 잘된 점은 그대로)
+    const n = +rp.dataset.preplan;
+    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: "[다시 기획]"}, `${slot.label} 시안 ${n}: 레퍼대로 다시 기획`, {date: cur.date, where: edKey(n), req: "레퍼대로 다시 기획하는 중"});
+    return;
+  }
   const pa = e.target.closest("button[data-palt]");
   if (pa && !pa.disabled) {  // 다른 기획자 안으로 시안 다시 만들기 (그림은 새로 필요하면 다시 견적)
     const n = +pa.dataset.n, k = +pa.dataset.palt, c = slot.candidates.find(x => x.n === n), alt = c.plan.alts[k];

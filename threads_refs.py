@@ -202,9 +202,10 @@ def drafts(refs: list[dict], trend: dict | None) -> dict:
     src = "\n\n".join(f"[ref_id {r['id']}] 분야 {r['group']} · @{r['username']} · 좋아요 {r['likes']:,} 답글 {r['replies']:,} 리포스트 {r['reposts']:,}\n{r['text']}" for r in refs)
     items = team.propose((
         "아래는 한국 쓰레드에서 잘 터진 실제 글들이에요. 글마다 우리 계정 초안을 하나씩 써 주세요.\n"
-        "- 원본의 '모양'만 따라 하세요: 첫 줄 훅 종류, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말).\n"
+        f"{team.REF_RULE}\n"
+        "- 쓰레드에서 잘된 이유 = 첫 줄 훅 종류, 다루는 주제·각도, 길이, 줄바꿈 리듬, 목록·번호 여부, 이모지 쓰는 정도, 끝맺음(질문·저장 유도 등), 말투(반말/존댓말). 이건 그대로.\n"
         "- 분야가 '일반'인 원본(다른 주제로 크게 터진 글)은 모양만 빌리고, 영어·일본어·중국어·뉴스 중 가장 잘 어울리는 분야를 골라 slot에 적고 그 분야로 쓰세요.\n"
-        "- 내용은 완전히 새로: 같은 분야(영어면 영어 표현, 일본어면 일본어…, 뉴스면 오늘 경제·AI 소식)로 우리 것을 쓰세요. 원본 문장을 베끼지 마세요.\n"
+        "- 원본이 우리 분야면 같은 주제·각도로, 예시·표현만 원본과 겹치지 않는 우리 것으로 바꾸세요(뉴스면 오늘 경제·AI 소식). 원본 문장을 베끼지 마세요.\n"
         "- 오늘 트렌드를 자연스럽게 쓸 수 있으면 활용하세요. 뉴스는 확실한 사실만, 숫자는 지어내지 마세요(모르면 숫자 빼기).\n"
         f"- 500자 이하.\n\n[오늘 트렌드]\n{tr or '(없음)'}\n\n[잘 터진 원본]\n{src}"),
         DRAFT_ITEM, f"원본마다 1개씩, 모두 {len(refs)}개 (ref_id로 구분)")
@@ -212,7 +213,7 @@ def drafts(refs: list[dict], trend: dict | None) -> dict:
     items = [x for x in items if x["ref_id"] in ids]
     if not items:
         return {}
-    team.review(items, ("ref_id", "slot", "shape", "text"), extra=(
+    team.review(items, ("ref_id", "slot", "shape", "text"), ref=True, extra=(
         "쓰레드 글 초안이에요. **같은 원본(ref_id)에 기획자 3명이 쓴 초안끼리 비교**해서 점수를 매겨 주세요. "
         "'이해(clear)'는 첫 줄만 보고도 끝까지 읽고 싶은가, '재미'는 답글·저장이 나올 글인가로 보세요."))
     win, alts = {}, {}
@@ -230,12 +231,20 @@ def drafts(refs: list[dict], trend: dict | None) -> dict:
                  "동료 의견": notes.get(d["id"], [])} for d in win.values()], ensure_ascii=False)), effort="medium")["drafts"]}
     except Exception as ex:  # noqa: BLE001
         print(f"다듬기 실패 (검수 1등 그대로): {ex}")
+    try:  # 언어 담당자들이 오타·철자·발음·뜻 확인
+        texts = {rid: (pol.get(rid) or {}).get("text") or d["text"] for rid, d in win.items()}
+        fixed, lang_log = team.lang_check(texts, "쓰레드 초안들")
+        for rid in texts:
+            pol.setdefault(rid, {})["text"] = fixed.get(rid, texts[rid])
+    except Exception as ex:  # noqa: BLE001
+        print(f"언어 검수 실패: {ex}")
+        lang_log = []
     out = {}
     for rid, d in win.items():
         p = pol.get(rid) or {}
         out[rid] = {**{k: d[k] for k in ("ref_id", "slot", "shape", "why", "borrowed", "by", "review")},
                     "text": (p.get("text") or d["text"])[:500],
-                    "log": team.log_of({**d, "one_line": d["text"][:60] + ("…" if len(d["text"]) > 60 else "")}, notes.get(d["id"], []), p.get("reply", "")),
+                    "log": team.log_of({**d, "one_line": d["text"][:60] + ("…" if len(d["text"]) > 60 else "")}, notes.get(d["id"], []), p.get("reply", "")) + lang_log,
                     "alts": [{k: a[k] for k in ("by", "text", "shape", "review")} for a in alts[rid]]}
     print(f"쓰레드 초안: 원본 {len(out)}개 × 기획자 3명 → 검수 1등 선정 (" +
           ", ".join(f"{k} {sum(v['by'] == k for v in out.values())}" for k in ("기획자 A", "기획자 B", "기획자 C")) + ")")

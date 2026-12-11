@@ -166,7 +166,8 @@ def run(day: date, trend_items: list[dict]) -> dict:
         "(나) [오늘의 트렌드] 중 하나로 우리가 직접 기획한 것 4개 이상(based_on '오늘 트렌드', format은 트렌드 제목 그대로). "
         "선정 기준 1순위는 **우리 교육 콘텐츠로 하기 좋은가**: 밈·트렌드의 구조 자체가 표현·단어·경제 개념을 알려주기 좋은 것(예: 대사 반복 → 외국어 표현 비교, "
         "입장문 → 정중한 거절 표현, 숫자 화제 → 경제 개념). 배울 거리가 억지로 붙는 것·교육과 먼 연예 가십은 빼세요. "
-        "그림은 힉스필드로 그려요: 거북이·토끼가 나오는 따뜻한 웹툰풍 장면(사진 합성 아님). 원본 밈의 맛을 살리고 우리 이야기는 한 끗만.\n\n"
+        "그림은 힉스필드로 그려요: 거북이·토끼가 나오는 따뜻한 웹툰풍 장면(사진 합성 아님). 원본 밈의 맛을 살리고 우리 이야기는 한 끗만.\n"
+        f"{team.REF_RULE} (여기서 원본 = 그 밈·트렌드의 원래 영상·게시글. 원본 속 인물의 대사·포즈·상황을 거북이·토끼가 그대로 연기)\n\n"
         f"[요즘 브랜드들이 쓰는 밈 형식]\n{fm}\n\n[오늘의 트렌드]\n{tr}"), DRAFT, "기획안 8개")
     out["drafts"], out["reserve"] = meeting(drafts, tr)
     out["notes"] = notes
@@ -207,7 +208,7 @@ BRIEF = ("title", "based_on", "format", "slot", "kind", "one_line", "why_edu", "
 
 def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], list[dict]]:
     """기획자 3명 안 → 검수자 점수(걸러냄) → 동료 기획자 보강 의견 → 디자이너(그림·프롬프트·장 수) → 작성 기획자 최종. 회의록을 남김."""
-    team.review(drafts, BRIEF, extra=f"[오늘의 트렌드]\n{tr}")
+    team.review(drafts, BRIEF, ref=True, extra=f"여기서 원본 = 각 안이 바탕으로 한 밈 형식·트렌드.\n[오늘의 트렌드]\n{tr}")
     alive = [d for d in team.rank(drafts) if d["review"]["verdict"] != "탈락" and d["review"]["edu"] >= 4]
     bm = [d for d in alive if d["based_on"] == "브랜드 밈"][:keep // 2]
     td = [d for d in alive if d["based_on"] != "브랜드 밈"][:keep - len(bm)]
@@ -226,12 +227,14 @@ def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], li
         "담당자가 크레딧을 쓰기 전에 style·characters·장마다 visual만 읽고 어떤 그림이 나올지 정확히 알 수 있게 쓰세요. "
         f"\n{DRAW_RULES}\n"
         "장면은 기획안 장 구성을 따르되 그림이 필요 없는 장(글자·표만)은 그림 수에서 빼고, 같은 그림을 재활용할 수 있으면 줄여서 비용을 아끼세요. "
+        "원본 밈·트렌드 속 인물이 하던 역할·포즈·표정·구도를 거북이·토끼가 그대로 크게 연기하게 그리세요(구석에 작은 장식 X). "
         "기획 의도를 그림으로 더 살릴 아이디어가 있으면 comment로 제안하세요.\n\n"
         f"[기획안 + 검수 + 동료 의견]\n{json.dumps([brief(d) for d in picked], ensure_ascii=False)}"), max_tokens=64000)["designs"]}
     withds = json.dumps([{**brief(d), "작성 기획자": d.get("by"), "디자이너": {k: (ds.get(d["id"]) or {}).get(k, "") for k in ("style", "comment")}} for d in picked], ensure_ascii=False)
     fin = {x["id"]: x for x in team.ask(FINAL, (
         "스티디365 기획 회의 마지막 단계입니다. 기획안마다 **그 안을 쓴 기획자**가 되어, 검수자의 수정 요청·동료 기획자 의견·디자이너 의견 중 좋은 것을 반영해 최종 기획안을 완성하세요. "
         "담당자가 처음 봐도 바로 이해되게 쉬운 말로: one_line은 '무엇을 알려주는 어떤 콘텐츠'인지 한 문장, 장마다 글자는 짧게. "
+        "의견을 받아도 원본 밈·트렌드의 잘된 이유(주제·방향·톤·구성·인물 역할)에서 벗어나면 안 돼요. "
         "reply에는 무엇을 받아들여 어떻게 고쳤는지(안 받은 건 이유) 답하세요.\n\n"
         f"{ABOUT}\n\n[기획안 + 검수 + 동료 + 디자이너]\n{withds}"), max_tokens=64000)["plans"]}
     out = []
@@ -251,6 +254,14 @@ def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], li
                       "image": PRICE["image"], "video_5s": PRICE["video_5s"]},
              "score": round(r["total"] / 5), "status": ""}
         out.append(p)
+    try:  # 언어 담당자들이 오타·철자·발음·뜻 확인 (기획안 전체 한 번에)
+        keys = ("title", "one_line", "hook", "lesson", "scenes", "caption_dir", "threads_dir")
+        fixed, lg = team.lang_check([{k: p.get(k) for k in keys} for p in out], "트렌드·밈 기획안들")
+        for p, f in zip(out, fixed):
+            p.update(f)
+            p["log"] = p["log"] + lg
+    except Exception as ex:  # noqa: BLE001
+        print(f"언어 검수 실패: {ex}")
     return out, reserve
 
 

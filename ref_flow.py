@@ -452,7 +452,9 @@ def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str 
                  "장을 더하거나 빼 달라는 요청이면 장 번호를 다시 매기세요.\n\n")
     g = ask(HF_GUIDE, task + (
         "- 그림 느낌: 따뜻한 웹툰풍 일러스트, 깔끔하고 읽기 쉬운 글자. 사진 합성·싸구려 클립아트 느낌 X.\n"
-        "- 레퍼런스의 화면 배치(색·카드·글자 위치·장 순서)는 따라가되 레퍼의 문구·로고·캐릭터는 쓰지 말 것.\n"
+        "- 레퍼런스의 화면 배치(색·카드·글자 위치·장 순서)와 분위기는 따라가되 레퍼의 문구·로고·그림 자체는 베끼지 말 것.\n"
+        "- **레퍼에 인물·일러스트가 있으면 그 역할·포즈·표정·크기를 거북이·토끼가 그대로 연기**해요 (예: 레퍼 표지에 양아치가 쪼그려 앉아 째려보면 → "
+        "거북이·토끼가 양아치처럼 쪼그려 앉아 째려보는 포즈로, 레퍼 인물만큼 크게). 구석에 작은 장식처럼 두지 말 것. 기획안에 없는 정정·훈계 연출을 새로 넣지 말 것.\n"
         f"- 우리 캐릭터: 거북이 = {chars['turtle_desc']} (머리띠 없음) / 토끼 = {chars['bunny_desc']}. 힉스필드에 캐릭터 참고 그림을 같이 넣어요.\n"
         "- 시안의 모든 장을 빠짐없이 (캐러셀이면 표지·본문 장마다·마무리, 릴스면 장면마다). 글자는 시안 내용 그대로, 외국어 철자·발음 정확히.\n"
         f"- 형식: {fmt} → 캐러셀·이미지는 4:5, 릴스는 9:16.\n- layout(한국어)은 담당자가 그림 방향을 미리 확인하는 글: 배경·구도·캐릭터 표정/포즈·글자 위치를 구체적으로.\n\n"
@@ -671,6 +673,18 @@ def edit(day: date, slot: str, stem: str, request: str):
         shown = f"다른 기획안으로 바꾸기: {pl['pick']['by']} 「{pl['pick']['title']}」"
         request = ("이 시안을 아래 기획안으로 통째로 바꿔 주세요. 표현·훅·장마다 글자·캡션·쓰레드 글·해시태그를 새 기획안에 맞게 모두 다시 쓰고, "
                    "화면 디자인(레퍼를 닮은 배치·색)은 유지하되 장 수와 그림은 새 기획에 맞게 바꾸세요. 그림이 새로 필요하면 새 id로.\n\n" + plan_hint(pl["pick"]))
+    if request.strip().startswith("[다시 기획]") and not m:  # 대시보드 '레퍼대로 다시 기획' → 같은 레퍼로 기획 회의부터 다시
+        r = _ref_of(day.isoformat(), c)
+        plan = team_plan(r, slot, c.get("format", "carousel"), [])
+        if plan:
+            old = (c.get("plan") or {}).get("pick")
+            c["plan"] = plan
+            if old:
+                c["plan"]["alts"] = (plan.get("alts") or [])[:2] + [{k: v for k, v in old.items() if k != "log"}]
+            m = True  # 요청서도 처음부터 새로
+            shown = f"레퍼대로 다시 기획: {plan['pick']['by']} 「{plan['pick']['title']}」" + (f" — {request.strip()[7:].strip()}" if request.strip()[7:].strip() else "")
+            request = ("이 시안을 아래 새 기획안으로 통째로 바꿔 주세요. 표현·훅·장마다 글자·캡션·쓰레드 글·해시태그를 새 기획안에 맞게 모두 다시 쓰고, "
+                       "화면 디자인(레퍼를 닮은 배치·색)은 유지하되 장 수와 그림은 새 기획에 맞게 바꾸세요.\n\n" + plan_hint(plan["pick"]))
     spec = json.loads((folder / f"design_{stem}.json").read_text(encoding="utf-8"))
     fmt, lang = c["format"], SLOTS[slot]["language"]
     mine = sorted(folder.glob(f"{stem}-*.jpg")) or sorted(folder.glob(f"{stem}.jpg")) or sorted(folder.glob(f"{stem}_cover.jpg"))
