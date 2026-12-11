@@ -4,5 +4,11 @@
     "language": "영어",
     "expression": "Fair enough.",
     "slot": "en"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "ja",
+    "language": "일본어",
+    "expression": "송년회 다음날 지각할 때\n원어민이 쓰는 일본어 회화"
   }
 ]
