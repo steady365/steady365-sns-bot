@@ -536,19 +536,42 @@
         "who": "Claude",
         "text": "힉스필드 요청서를 기획안 기준으로 새로 만들었어요. 🎨 그림 3장 힉스필드로 그리기 대기 중 (약 2.25크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
         "at": "12-11 15:41"
+       },
+       {
+        "who": "Claude",
+        "text": "🎨 힉스필드 그림 완성 (6.75크레딧 씀) — 글자 얹어서 시안 화면 마무리 중",
+        "at": "12-11 15:50"
        }
       ],
-      "hf_images": [],
+      "hf_images": [
+       {
+        "id": "a1",
+        "path": "posts/2026-12-10/ja/art/c1_a1.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a near-black background. A funny-cute delinquent parody, not scary. On the left and slightly in front, large and taking up more than half of the square, the round bright green turtle with tiny black dot eyes and orange-brown shell wears an unbuttoned black Japanese gakuran school uniform jacket draped over its shoulders and squats low in a classic yankee squat, elbows resting on its knees, a smartphone dangling loosely from one hand, glaring straight at the viewer with narrowed eyes and a pouting frown. Beside it on the right, the fluffy white bunny with pink inner ears and big round dark eyes stands wearing baggy black school uniform pants and an open gakuran jacket, both paws shoved into its pockets, head tilted sideways with chin raised, glaring at the viewer with the same squint. Both characters full body, feet touching the bottom edge, together filling most of the frame, straight-on slightly low camera angle. Simple poses with hands hidden in pockets or relaxed, no weapons, no cigarettes, no blood. Isolated character only, plain white background, no scenery, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:49"
+       },
+       {
+        "id": "a2",
+        "path": "posts/2026-12-10/ja/art/c1_a2.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a black card background. A funny-cute delinquent parody, not scary. The round bright green turtle with tiny black dot eyes and orange-brown shell stands full body, filling the full height of the vertical frame, wearing an open-collar black Japanese gakuran school uniform jacket. Its chin is tilted high and it looks down at the viewer with heavily narrowed eyes and a smug sneer. One hand holds its smartphone loosely at its side, the other hand is tucked into its pocket. Simple clear pose, front view from slightly below. Isolated character only, plain white background, no scenery, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:49"
+       },
+       {
+        "id": "a3",
+        "path": "posts/2026-12-10/ja/art/c1_a3.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still, drawn with thick bold black outlines so it pops on a black card background. A funny-cute delinquent parody, not scary. The fluffy white bunny with pink inner ears, big round glossy dark eyes and small pink nose stands full body, filling the full height of the vertical frame, wearing a loose black Japanese gakuran school uniform jacket. It leans back as if against an invisible wall, one foot crossed over the other, and jerks its thumb back over its shoulder in a cool come-outside-with-me gesture, the other paw in its pocket, with half-lidded eyes and a sly sideways glare. Simple clear paw shapes, front three-quarter view. Isolated character only, plain white background, no scenery, no wall drawn, no floor, no shadow. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:49"
+       }
+      ],
       "draw": {
-       "status": "대기",
-       "slides": [
-        "a1",
-        "a2",
-        "a3"
-       ],
-       "est": 2.25,
+       "status": "완료",
+       "slides": [],
+       "est": 3.75,
        "at": "2026-12-11 15:41",
-       "reason": "요청서 새로 만듦"
+       "reason": "요청서 새로 만듦",
+       "done_at": "2026-12-11 15:50",
+       "spent": 6.75,
+       "why": ""
       }
      },
      {
@@ -1075,17 +1098,35 @@
        "check": "1) 5장 기획은 '둘이 뒤돌아 걸어가며 고개만 돌려 째려보기'인데, 그림 목록상 a5·a6을 재사용해 정면 포즈로 나옵니다. 퇴장 포즈가 꼭 필요하면 그림 자리를 추가해야 합니다. 2) a5 한 장에 2장의 '고개 꺾고 째려보기'와 4장의 '재킷 걸치고 엄지로 뒤 가리키기'를 합쳤으니, 2장 오른쪽 아래 작은 공간에서도 어색하지 않은지 확인해 주세요. 3) 표지 제목 색은 기획대로 초록에 흰 테두리입니다(레퍼는 빨강). 4) 거북이가 리젠트 머리를 해도 머리띠처럼 보이지 않는지, 엄지·검지 손가락이 깨지지 않았는지 확인해 주세요.",
        "made_at": "2026-12-11 06:41"
       },
-      "hf_images": [],
+      "hf_images": [
+       {
+        "id": "a4",
+        "path": "posts/2026-12-10/ja/art/c2_a4.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A Japanese delinquent (yankee) anime poster scene: the whole background is a flat near-black charcoal wall with thin, evenly spaced gray square grid lines, dramatic and high-contrast. In the lower 55% of the frame, the two characters are large and together fill about half of the image, seen from a straight-on, slightly low camera. On the left, the bright green glossy round turtle with an orange-brown shell on its back and an exaggerated glossy black pompadour (regent) hairstyle squats in a classic yankee squat, elbows resting on its knees, glaring straight at the camera with narrowed eyes and a menacing scowl. On the right, the fluffy white bunny with pink inner ears wears a black Japanese school gakuran jacket and a white face mask over its mouth; it stands slouched and tilted to one side, both paws shoved in its jacket pockets, giving a cold sideways stare. Both characters have a thin white outline so they pop from the dark background, with a soft shadow on the floor beneath them. Simple poses with paws hidden or resting so hands look natural. Tough but cute comedic mood. Keep the upper 45% completely empty plain dark grid as space for a large title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:49"
+       },
+       {
+        "id": "a5",
+        "path": "posts/2026-12-10/ja/art/c2_a5.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Isolated character only, plain white background, no scenery. The bright green glossy round turtle, shown from the waist up and facing the camera, has a glossy black pompadour (regent) hairstyle and a black Japanese school gakuran jacket draped over one shoulder like a cape. Its head is tilted sharply to one side, and it glares hard with narrowed tiny eyes and a tough scowl, like a delinquent in a school anime. With one hand it jerks a thumb back over its shoulder in a simple 'come outside with me' gesture, showing a clear thumb and a closed fist. Its orange-brown shell peeks out from behind its back. Thick clean dark outlines with a thin white outer outline, compact shape that fits a square frame with a little margin. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:49"
+       },
+       {
+        "id": "a6",
+        "path": "posts/2026-12-10/ja/art/c2_a6.png",
+        "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Isolated character only, plain white background, no scenery. The fluffy white chubby bunny with pink inner ears, big round glossy dark eyes and a small pink nose is shown full body, standing, wearing a black Japanese school gakuran jacket, with a white face mask pulled down to its chin. Its chin is raised high and it looks down at the viewer with half-closed smug eyes, like a cocky delinquent in a school anime. It points one paw finger straight at the viewer in a provoking pose, with a simple and clear single pointing finger, while its other paw is tucked in its jacket pocket. Thick clean dark outlines with a thin white outer outline, compact shape that fits a square frame with a little margin. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+        "at": "2026-12-11 15:50"
+       }
+      ],
       "draw": {
-       "status": "대기",
-       "slides": [
-        "a4",
-        "a5",
-        "a6"
-       ],
-       "est": 2.25,
+       "status": "완료",
+       "slides": [],
+       "est": 3.75,
        "at": "2026-12-11 15:41",
-       "reason": "요청서 새로 만듦"
+       "reason": "요청서 새로 만듦",
+       "done_at": "2026-12-11 15:50",
+       "spent": 5.75,
+       "why": ""
       },
       "chat": [
        {
@@ -1117,6 +1158,11 @@
         "who": "Claude",
         "text": "힉스필드 요청서를 기획안 기준으로 새로 만들었어요. 🎨 그림 3장 힉스필드로 그리기 대기 중 (약 2.25크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
         "at": "12-11 15:41"
+       },
+       {
+        "who": "Claude",
+        "text": "🎨 힉스필드 그림 완성 (5.75크레딧 씀) — 글자 얹어서 시안 화면 마무리 중",
+        "at": "12-11 15:50"
        }
       ],
       "edits": [
