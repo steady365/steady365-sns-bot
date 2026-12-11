@@ -241,6 +241,11 @@
    "who": "Claude",
    "text": "2~7장 고쳤어요. 2~5장 아래 거북이는 송년회 다음날 완전히 찌든 모습(다크서클·구겨진 파티 모자·어지러움)으로 힉스필드로 새로 그렸고, 6장 배경은 초록 대신 따뜻한 크림색으로 바꿨어요. 7장은 '2027 새해 다짐 — 작심삼일 말고, 이번엔 지켜지는 다짐' 체크리스트로 새로 기획했어요(매일 운동 3일 컷 / 다이어트 송년회에서 끝 / ✅ 일본어 하루 한 문장 카톡이 알아서 와요). 배경은 남색 새해 하늘이라 초록 거북이가 잘 보여요. 1장은 그대로 뒀어요. (힉스필드 약 4.5크레딧)",
    "at": "12-11 18:05"
+  },
+  {
+   "who": "Claude",
+   "text": "7장만 고쳤어요. 위 제목을 크게 키웠고, 거북이·토끼를 12/10 양아치 시안 그림체(통통하고 귀여운 요즘 스타일)로 힉스필드에서 새로 그렸어요. 스티디365 로고는 캐릭터를 가리지 않게 오른쪽 아래 작은 배지로 옮겼어요. (약 2.25크레딧)",
+   "at": "12-11 18:21"
   }
  ],
  "hf_guide": {
@@ -336,7 +341,7 @@
    "id": "a5",
    "path": "posts/2026-12-09/ja/art/c1_a5.png",
    "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Two characters side by side, shown from the waist up and cut off at the bottom edge. On the left, the bright green glossy round turtle with tiny black dot eyes and an orange-brown shell, now fresh and cheerful on New Year's morning, wearing a small red-and-white Japanese New Year knit scarf, proudly holding up a smartphone toward the viewer with a small blank round notification pop bursting from the screen, a confident happy smile. On the right, the fluffy white bunny with pink inner ears, big round glossy dark eyes and a small pink nose cheers with both arms raised, holding a tiny blank red-and-gold New Year lucky envelope. A few small gold confetti pieces float around them. Each character has exactly two arms with simple mitten-like hands. Front-facing, eye-level framing. Isolated characters only, plain white background, no scenery. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
-   "at": "2026-12-11 18:03"
+   "at": "2026-12-11 18:20"
   }
  ],
  "draw": {
