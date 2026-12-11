@@ -424,46 +424,81 @@ def team_plan(r: dict, slot: str, fmt: str, recent: list[str]) -> dict:
         return {}
 
 
-HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style", "characters", "slides", "check"], "properties": {
-    "style": {"type": "string", "description": "모든 장 공통 그림 방향 (한국어 3~4문장, 담당자가 크레딧 쓰기 전에 읽고 확인: 화풍·색·배경·글자 느낌·레퍼에서 가져온 배치)"},
-    "characters": {"type": "string", "description": "캐릭터 연출 (한국어 2~4문장): 누가 어느 장에서 어떤 표정·포즈·소품으로 나오는지"},
-    "slides": {"type": "array", "items": {"type": "object", "additionalProperties": False,
-        "required": ["no", "role", "text_on_image", "layout", "prompt", "aspect_ratio", "cast"], "properties": {
+HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style", "characters", "slides", "art", "check"], "properties": {
+    "style": {"type": "string", "description": "모든 그림 공통 그림 방향 (한국어 3~4문장, 담당자가 크레딧 쓰기 전에 읽고 확인: 화풍·색·빛·분위기, 레퍼에서 가져온 느낌)"},
+    "characters": {"type": "string", "description": "캐릭터 연출 (한국어 2~4문장): 어느 그림에서 누가 어떤 표정·포즈·옷·소품으로 나오는지 (레퍼 인물 역할 그대로)"},
+    "slides": {"type": "array", "description": "장마다 화면 (담당자 확인용)", "items": {"type": "object", "additionalProperties": False,
+        "required": ["no", "role", "text_on_image", "layout", "art", "cast"], "properties": {
         "no": {"type": "integer"}, "role": {"type": "string", "description": "표지 / 본문 / 마무리 / 릴스 장면 등"},
-        "text_on_image": {"type": "string", "description": "그림 안에 들어갈 글자 전부 그대로 (줄 바꿈 유지, 외국어 원문·발음·뜻 포함). 글자 없는 장면이면 빈 문자열"},
-        "layout": {"type": "string", "description": "이 장 화면 배치 설명 (한국어): 어디에 무슨 글자·캐릭터·카드"},
-        "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 최종 지시문 (영어). 그림 안 글자는 따옴표로 원문 그대로 넣고 위치·크기·색까지. 캐릭터가 나오면 'Use the character reference images.'로 시작하고 거북이가 나오면 'The turtle wears NO headband.' 포함"},
-        "aspect_ratio": {"type": "string", "enum": ["4:5", "9:16", "1:1"]},
+        "text_on_image": {"type": "string", "description": "그림 위에 얹을 글자 그대로 (시안 화면의 글자, 줄 바꿈 유지)"},
+        "layout": {"type": "string", "description": "이 장 화면 (한국어): 어느 그림이 어디에 얼마나 크게, 글자는 어디에"},
+        "art": {"type": "string", "description": "이 장에 들어가는 그림 id (a1 등, 여러 개면 쉼표, 없으면 빈 문자열)"},
         "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]}}}},
-    "check": {"type": "string", "description": "담당자가 요청 전에 확인할 점 2~4개 (한국어, 짧게)"}}}
+    "art": {"type": "array", "description": "힉스필드로 그릴 그림 — [그릴 그림 목록]의 id 그대로, 빠짐없이, 새 id 추가 X", "items": {"type": "object", "additionalProperties": False,
+        "required": ["id", "cast", "visual", "prompt", "aspect_ratio", "transparent"], "properties": {
+        "id": {"type": "string"}, "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]},
+        "visual": {"type": "string", "description": "담당자가 크레딧 쓰기 전에 읽는 그림 설명 (한국어 2~3문장, 구체적으로: 장소·빛·캐릭터 위치/크기/표정/포즈/옷/소품·비워 둘 자리)"},
+        "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 영어 지시문 — 글자 없는 장면 그림, 규칙대로"},
+        "aspect_ratio": {"type": "string", "enum": ["4:5", "1:1", "9:16", "16:9", "3:4"]},
+        "transparent": {"type": "boolean", "description": "본문 장에 캐릭터만 올리는 그림이면 true"}}}},
+    "check": {"type": "string", "description": "담당자가 그리기 전에 확인할 점 2~4개 (한국어, 짧게)"}}}
 
 
-def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "", plan_only: bool = False) -> dict:
-    """힉스필드 요청서 (장마다 완성 그림 지시문). prev+request가 있으면 요청한 부분만 고침 (안 바뀐 장은 그대로 → 다시 안 그림)."""
+def _art_of(spec: dict) -> list[dict]:
+    """디자인(HTML)에 들어가는 그림 목록 + 어느 장에 쓰이는지."""
+    import re
+    pages = spec.get("slides") or spec.get("scenes") or []
+    use = {}
+    for i, p in enumerate(pages):
+        for a in re.findall(r"\{\{ART:(\w+)\}\}", p.get("html", "")):
+            use.setdefault(a, []).append(i + 1)
+    return [{**a, "used_in": use.get(a["id"], [])} for a in spec.get("art", [])]
+
+
+def apply_art(spec: dict, g: dict):
+    """요청서의 그림 지시문을 디자인 그림 목록에 그대로 반영 (그린 그림이 HTML 자리에 들어감)."""
+    by = {a["id"]: a for a in g.get("art", [])}
+    for a in spec.get("art", []):
+        if a["id"] in by:
+            a["prompt"], a["aspect"], a["transparent"] = by[a["id"]]["prompt"], by[a["id"]]["aspect_ratio"], by[a["id"]]["transparent"]
+    known = {a["id"] for a in spec.get("art", [])}
+    g["art"] = [a for a in g.get("art", []) if a["id"] in known]
+
+
+def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "", plan_only: bool = False, spec: dict | None = None) -> dict:
+    """힉스필드 요청서: 글자 없는 장면 그림 지시문 (글자는 HTML로 레퍼 배치대로 얹음).
+    prev+request가 있으면 요청한 부분만 고침 (안 바뀐 그림은 그대로 → 다시 안 그림)."""
     from team import ask
     chars = json.loads((ROOT / "assets" / "chars" / "higgsfield_refs.json").read_text(encoding="utf-8"))
     body = {k: v for k, v in c.items() if k in ("hook", "cover_title", "cover_sub", "items", "closing", "expression", "meaning", "script", "scenes", "slides", "language", "theme")}
     pl = (c.get("plan") or {}).get("pick") or {}
     if plan_only and pl:  # 기획안을 통째로 바꾼 직후: 옛 시안 글(표지·카드)은 낡았으니 기획안 장 구성만 기준으로
         body = {k: c.get(k) for k in ("expression", "meaning", "language", "theme")}
-    task = ("스티디365 인스타 콘텐츠를 힉스필드 이미지 AI(gpt_image_2_6)로 **장마다 완성 그림(글자까지 그림 안에)**으로 만들어요. "
-            "Claude가 이 요청서를 그대로 힉스필드에 넣어 바로 그리니까, 한 번에 제대로 나오는 정확한 요청서를 써 주세요.\n")
+    arts = _art_of(spec or {})
+    task = ("스티디365 인스타 콘텐츠 그림을 힉스필드 이미지 AI(gpt_image_2_6)로 그려요. **힉스필드는 글자 없는 장면 그림만** 그리고, "
+            "제목·카드·외국어 글자는 시안 화면(HTML)이 레퍼 배치대로 그림 위에 얹어요. Claude가 이 요청서를 그대로 힉스필드에 넣어 바로 그리니까, "
+            "한 번에 멋지게 나오는 정확한 요청서를 써 주세요. 좋은 예(실제로 잘 나온 지시문): "
+            "'Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and muted warm colors, "
+            "like a TV cartoon still. Our round green character ... stands in the foreground on a morning street in front of a beige Japanese house with a street lamp, "
+            "looking hungover and sleepy with half-closed droopy eyelids, a crumpled paper party hat from last night still on its head, nervously typing an apology on its phone. "
+            "A small analog clock in the background shows it is late. Close, slightly low camera framing ... keep the lower third simpler and darker as empty space for a title overlay. "
+            "Soft daylight, pale blue sky. No text, no letters.'\n")
     if prev:
-        task += ("\n[지금 요청서]\n" + json.dumps({k: prev.get(k) for k in ("style", "characters", "slides", "check")}, ensure_ascii=False) +
-                 f"\n\n담당자 수정 요청: 「{request}」\n→ 요청(과 바뀐 시안 내용)에 해당하는 장·항목만 고치세요. **상관없는 장은 prompt를 글자 하나 바꾸지 말고 그대로** 돌려주세요 (그대로면 다시 안 그려서 크레딧을 아껴요). "
-                 "장을 더하거나 빼 달라는 요청이면 장 번호를 다시 매기세요.\n\n")
+        task += ("\n[지금 요청서]\n" + json.dumps({k: prev.get(k) for k in ("style", "characters", "slides", "art", "check")}, ensure_ascii=False) +
+                 f"\n\n담당자 수정 요청: 「{request}」\n→ 요청(과 바뀐 시안 내용)에 해당하는 그림·항목만 고치세요. **상관없는 그림은 prompt를 글자 하나 바꾸지 말고 그대로** 돌려주세요 "
+                 "(그대로면 다시 안 그려서 크레딧을 아껴요).\n\n")
     g = ask(HF_GUIDE, task + (
-        "- 그림 느낌: 따뜻한 웹툰풍 일러스트, 깔끔하고 읽기 쉬운 글자. 사진 합성·싸구려 클립아트 느낌 X.\n"
-        "- 레퍼런스의 화면 배치(색·카드·글자 위치·장 순서)와 분위기는 따라가되 레퍼의 문구·로고·그림 자체는 베끼지 말 것.\n"
-        "- **레퍼에 인물·일러스트가 있으면 그 역할·포즈·표정·크기를 거북이·토끼가 그대로 연기**해요 (예: 레퍼 표지에 양아치가 쪼그려 앉아 째려보면 → "
-        "거북이·토끼가 양아치처럼 쪼그려 앉아 째려보는 포즈로, 레퍼 인물만큼 크게). 구석에 작은 장식처럼 두지 말 것. 기획안에 없는 정정·훈계 연출을 새로 넣지 말 것.\n"
         f"- 우리 캐릭터: 거북이 = {chars['turtle_desc']} (머리띠 없음) / 토끼 = {chars['bunny_desc']}. 힉스필드에 캐릭터 참고 그림을 같이 넣어요.\n"
-        "- 시안의 모든 장을 빠짐없이 (캐러셀이면 표지·본문 장마다·마무리, 릴스면 장면마다). 글자는 시안 내용 그대로, 외국어 철자·발음 정확히.\n"
-        f"- 형식: {fmt} → 캐러셀·이미지는 4:5, 릴스는 9:16.\n- layout(한국어)은 담당자가 그림 방향을 미리 확인하는 글: 배경·구도·캐릭터 표정/포즈·글자 위치를 구체적으로.\n\n"
+        "- **레퍼에 인물·일러스트가 있으면 그 역할·포즈·표정·크기를 거북이·토끼가 그대로 연기** (예: 레퍼 표지에 양아치가 쪼그려 앉아 째려보면 → "
+        "거북이·토끼가 교복 차림 양아치처럼 쪼그려 앉아 째려보는 장면, 레퍼 인물만큼 크게). 구석 장식 X. 기획안에 없는 연출을 새로 넣지 말 것.\n"
+        "- art는 아래 [그릴 그림 목록]의 id마다 하나씩 (id·개수 그대로). 각 그림이 들어가는 장의 글자 자리를 비우게 쓰세요. slides는 시안의 장마다 하나씩.\n\n"
         f"{__import__('draw').HF_RULES}\n"
         f"[레퍼런스] @{r.get('username')} · {r.get('format')}\n화면: {r.get('layout')}\n구성: {r.get('structure')}\n캡션 일부: {(r.get('caption') or '')[:300]}\n\n"
         f"[기획안 장 구성]\n" + "\n".join(f"{x['no']}장: {x['text']} (그림: {x['visual']})" for x in pl.get("slides", []))
+        + f"\n\n[그릴 그림 목록 (디자인이 정한 그림 자리)]\n" + json.dumps([{k: a.get(k) for k in ("id", "aspect", "transparent", "used_in", "prompt")} for a in arts], ensure_ascii=False)
         + f"\n\n[시안 내용]\n{json.dumps(body, ensure_ascii=False)[:9000]}"), effort="medium", max_tokens=32000)
+    if spec is not None:
+        apply_art(spec, g)
     g["made_at"] = __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M")
     return g
 
@@ -482,7 +517,10 @@ def guide_cli(day: str, slot: str, stem: str):
     f = POSTS / day / slot / f"{stem}.json"
     c = json.loads(f.read_text(encoding="utf-8"))
     po = __import__("os").environ.get("GUIDE") == "plan"  # data=plan → 기획안 장 구성만 기준으로 (옛 시안 글 무시)
-    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"), plan_only=po)
+    sf = f.parent / f"design_{stem}.json"
+    spec = json.loads(sf.read_text(encoding="utf-8"))
+    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"), plan_only=po, spec=spec)
+    sf.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     draw.say(c, "Claude", "힉스필드 요청서를 " + ("기획안 기준으로 " if po else "") + "새로 만들었어요. " + draw.queue(c, "요청서 새로 만듦"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{day}/{slot}/{stem}: 힉스필드 요청서 {len(c['hf_guide']['slides'])}장 · {c['draw']}")
@@ -495,6 +533,10 @@ def guide_save(day: str, slot: str, stem: str, data: str):
     c = json.loads(f.read_text(encoding="utf-8"))
     g = json.loads(base64.b64decode(data).decode("utf-8"))
     c["hf_guide"] = {**c.get("hf_guide", {}), **g, "edited_at": __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M")}
+    sf = f.parent / f"design_{stem}.json"
+    spec = json.loads(sf.read_text(encoding="utf-8"))
+    apply_art(spec, c["hf_guide"])
+    sf.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     draw.say(c, "담당자", "요청서를 직접 고쳤어요")
     draw.say(c, "Claude", draw.queue(c, "담당자가 요청서 고침"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -555,7 +597,7 @@ def make(day: date, picks: str, history: list[dict]):
                 c["art_status"] = "그림 대기" if spec.get("art") else "완료"
                 try:
                     import draw
-                    c["hf_guide"] = hf_guide(c, r, fmt)
+                    c["hf_guide"] = hf_guide(c, r, fmt, spec=spec)
                     draw.say(c, "Claude", "기획안과 힉스필드 요청서를 만들었어요. " + draw.queue(c, "새 시안"))
                 except Exception as ex:  # noqa: BLE001
                     print(f"힉스필드 요청서 실패: {ex}")
@@ -732,7 +774,7 @@ def edit(day: date, slot: str, stem: str, request: str):
     line = out["summary"]
     try:  # 그림 요청서도 같이 고침 → 바뀐 장만 힉스필드로 다시 그림
         prev = None if m else c.get("hf_guide")
-        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown, plan_only=bool(m))
+        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown, plan_only=bool(m), spec=spec2)
         line += " " + draw.queue(c, shown)
     except Exception as ex:  # noqa: BLE001
         print(f"요청서 고치기 실패: {ex}")

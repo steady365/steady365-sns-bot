@@ -187,8 +187,8 @@ DESIGN = {"type": "object", "additionalProperties": False, "required": ["designs
                    "scenes": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["no", "visual", "text_on_image", "prompt"],
                               "properties": {"no": {"type": "integer"},
                                              "visual": {"type": "string", "description": "담당자가 크레딧 쓰기 전에 확인하는 그림 방향 (한국어 2~3문장, 구체적으로: 배경·구도·캐릭터가 어디서 어떤 표정/포즈·소품·글자 위치)"},
-                                             "text_on_image": {"type": "string", "description": "그림 안에 들어갈 글자 그대로 (짧게, 없으면 빈 문자열)"},
-                                             "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 영어 지시문 — 그림 안 글자를 따옴표로 원문 그대로 포함, 규칙대로"}}}},
+                                             "text_on_image": {"type": "string", "description": "그림 위에 얹을 글자 그대로 (짧게, 없으면 빈 문자열) — 그림 자체엔 글자 없음"},
+                                             "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 영어 지시문 — 글자 없는 장면 그림, 얹을 글자 자리는 비우게, 규칙대로"}}}},
                    "images": {"type": "integer", "description": "힉스필드로 그릴 이미지 장 수 (글자만 있는 장은 빼고, 같은 그림 재사용하면 줄이기)"},
                    "video_clips": {"type": "integer", "description": "릴스면 5초 영상 클립 수, 아니면 0"}}}}}}
 
@@ -223,7 +223,7 @@ def meeting(drafts: list[dict], tr: str, keep: int = 14) -> tuple[list[dict], li
     brief = lambda d: {**{k: d[k] for k in ("id", *BRIEF)}, "검수": {k: d["review"][k] for k in ("comment", "fix")}, "동료 의견": notes.get(d["id"], [])}
     ds = {x["id"]: x for x in team.ask(DESIGN, (
         "당신은 스티디365의 **디자이너**입니다. 검수를 통과한 기획안마다 힉스필드로 그릴 그림을 설계하세요. "
-        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **글자까지 그림 안에 완성**(나중에 얹지 않음). "
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **힉스필드는 글자 없는 장면 그림만**(글자는 편집할 때 위에 얹어요 — 외국어가 정확하게). 장면은 영화 한 컷처럼 장소·빛·소품·표정·구도까지 자세히. "
         "담당자가 크레딧을 쓰기 전에 style·characters·장마다 visual만 읽고 어떤 그림이 나올지 정확히 알 수 있게 쓰세요. "
         f"\n{DRAW_RULES}\n"
         "장면은 기획안 장 구성을 따르되 그림이 필요 없는 장(글자·표만)은 그림 수에서 빼고, 같은 그림을 재활용할 수 있으면 줄여서 비용을 아끼세요. "
@@ -394,14 +394,14 @@ def _cost(pl: dict):
 
 
 def redesign(name: str, which: str = ""):
-    """이미 만든 기획안의 그림 방향(공통 스타일·캐릭터·장마다 그림 설명·그림 안 글자·지시문)을 새 기준으로 다시 씀. which = 번호 또는 빈칸(전부)."""
+    """이미 만든 기획안의 그림 방향(공통 스타일·캐릭터·장마다 그림 설명·얹을 글자·지시문)을 새 기준으로 다시 씀. which = 번호 또는 빈칸(전부)."""
     f = OUT / name
     d = json.loads(f.read_text(encoding="utf-8"))
     idx = [int(which)] if str(which).strip().isdigit() else list(range(len(d.get("our_drafts", []))))
     brief = [{"id": i, **{k: d["our_drafts"][i].get(k) for k in BRIEF}} for i in idx]
     ds = {x["id"]: x for x in team.ask(DESIGN, (
         "당신은 스티디365의 **디자이너**입니다. 아래 기획안마다 힉스필드로 그릴 그림을 설계하세요 (장 구성·장마다 글자는 기획안 그대로). "
-        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **글자까지 그림 안에 완성**. "
+        f"캐릭터: 거북이({CHARS['turtle_desc']}), 토끼({CHARS['bunny_desc']}). 따뜻한 웹툰풍 일러스트, 사진 합성 금지, **힉스필드는 글자 없는 장면 그림만**(글자는 위에 얹어요). 장면은 장소·빛·소품·표정·구도까지 자세히. "
         "담당자가 크레딧을 쓰기 전에 style·characters·장마다 visual만 읽고 어떤 그림이 나올지 정확히 알 수 있게 쓰세요. "
         f"comment는 빈 문자열로.\n{DRAW_RULES}\n[기획안]\n{json.dumps(brief, ensure_ascii=False)}"), max_tokens=64000)["designs"]}
     for i in idx:

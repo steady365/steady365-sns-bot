@@ -665,7 +665,8 @@ function planBox(s, c, locked, ej){
     <ol>${(x.slides || []).map(l => `<li>${esc(l.text)} <span class="note">— ${esc(l.visual)}</span></li>`).join("")}</ol><p>📚 ${esc(x.lesson)}</p>`;
   const G = c.hf_guide;
   const dir = G ? `<div class="pdir"><div><b>🖼 그림 방향</b><p>${esc(G.style)}</p></div><div><b>🐢🐰 캐릭터</b><p>${esc(G.characters)}</p></div></div>
-    <ol class="pslides">${G.slides.map(x => `<li><b>${x.no}장</b> <span class="note">${esc(x.role)}</span>${x.text_on_image ? `<div class="pq">${esc(x.text_on_image)}</div>` : ""}<div class="note">🖼 ${esc(x.layout)}${x.cast !== "캐릭터 없음" ? ` · ${esc(x.cast)}` : ""}</div></li>`).join("")}</ol>` : "";
+    ${(G.art || []).length ? `<div class="pdir"><div><b>🎨 힉스필드로 그릴 그림 ${G.art.length}장 <span class="note">글자 없는 장면 그림 · 글자는 위에 얹어요</span></b><ol>${G.art.map(a => `<li><b>${esc(a.id)}</b> ${esc(a.visual)} <span class="note">(${esc(a.cast)} · ${esc(a.aspect_ratio)}${a.transparent ? " · 캐릭터만" : ""})</span></li>`).join("")}</ol></div></div>` : ""}
+    <ol class="pslides">${G.slides.map(x => `<li><b>${x.no}장</b> <span class="note">${esc(x.role)}${x.art ? ` · 그림 ${esc(x.art)}` : ""}</span>${x.text_on_image ? `<div class="pq">${esc(x.text_on_image)}</div>` : ""}<div class="note">🖼 ${esc(x.layout)}${x.cast !== "캐릭터 없음" ? ` · ${esc(x.cast)}` : ""}</div></li>`).join("")}</ol>` : "";
   return `<div class="plan open"><h5>📝 지금 기획안 <span class="note">${P.chosen_by ? "담당자가 고른 안" : `기획자 3명 중 ${esc(P.by)} 안`}</span></h5>
     <p><b>${esc(P.title)}</b> ${rv(P)}</p><p>${esc(P.one_line)}</p>${P.why_edu ? `<p class="note">🎓 ${esc(P.why_edu)}</p>` : ""}<p class="note">📚 ${esc(P.lesson)}</p>
     ${dir || `<ol>${(P.slides || []).map(l => `<li>${esc(l.text)} <span class="note">— ${esc(l.visual)}</span></li>`).join("")}</ol>`}
@@ -679,18 +680,26 @@ function planBox(s, c, locked, ej){
 // 🎨 맨 위: 힉스필드 그림 (Claude가 요청서대로 바로 그림 · 한 번에 5크레딧 넘으면 '진행'을 기다림)
 function drawTop(s, c){
   const D = c.draw || {}, I = c.hf_images || [], k = edKey(c.n, s.slot), aj = jobs.find(j => j.hgok === k && !j.end);
-  const st = D.status === "대기" ? `<span class="dws">⏳ 힉스필드로 ${D.slides.length}장 그리기 대기 중 · 약 ${D.est}크레딧 · Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요</span>`
-    : D.status === "승인 필요" ? `<span class="dws warn">🎨 ${D.slides.length}장 · 약 ${D.est}크레딧이라 5크레딧을 넘어요</span><button class="gob" data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "승인 중…" : "진행"}</button>`
+  const st = D.status === "대기" ? `<span class="dws">⏳ 힉스필드로 그림 ${D.slides.length}장 그리기 대기 중 · 약 ${D.est}크레딧 · Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요</span>`
+    : D.status === "승인 필요" ? `<span class="dws warn">🎨 그림 ${D.slides.length}장 · 약 ${D.est}크레딧이라 5크레딧을 넘어요</span><button class="gob" data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "승인 중…" : "진행"}</button>`
     : D.status === "멈춤" ? `<span class="dws warn">⚠️ 그림 멈춤: ${esc(D.why || "")}</span><button data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "요청 중…" : "다시 그리기"}</button>`
     : D.status === "완료" ? `<span class="dws ok">✅ 힉스필드 그림 ${I.length}장${D.spent != null ? ` · ${D.spent}크레딧 씀` : ""}${D.done_at ? ` · ${esc(D.done_at.slice(5))}` : ""}</span>` : "";
   return st ? `<div class="dwbar">${st}</div>` : "";
 }
 function hfMedia(c){
+  if ((c.hf_guide || {}).art) return "";  // 새 방식: 그림은 글자와 합쳐 아래 미리보기(완성본)로 보여 줌
   const I = c.hf_images || [];
   if (!I.length) return "";
   const u = x => BASE + x.path + (BASE ? "" : "?t=" + encodeURIComponent(x.at || ""));
   return I.length === 1 ? `<img src="${esc(u(I[0]))}" alt="힉스필드 그림 ${I[0].no}장" loading="lazy">`
     : `<div class="car" tabindex="0" aria-label="힉스필드 그림 ${I.length}장, 옆으로 넘겨 보기">${I.map(x => `<img src="${esc(u(x))}" alt="힉스필드 그림 ${x.no}장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${I.length}장 모두 보기 →</div>`;
+}
+function capOf(c){
+  const D = c.draw || {}, I = (c.hf_images || []).filter(x => x.id);
+  if (!(c.hf_guide || {}).art) return (c.hf_images || []).length ? "🎨 힉스필드 그림" : "글 배치 미리보기 <small>(힉스필드 그림 오기 전 참고용)</small>";
+  if (D.status === "완료" && c.art_status === "완료") return "🎨 완성본 <small>(힉스필드 그림 + 글자)</small>";
+  if (D.status === "완료") return "🎨 힉스필드 그림 완성 <small>(글자 얹는 중 — 잠시 뒤 완성본으로 바뀌어요)</small>";
+  return "글 배치 미리보기 <small>(힉스필드 그림 오기 전 참고용)</small>";
 }
 function chatBox(s, c, locked, ej, jl){
   const k = edKey(c.n, s.slot), L = c.chat || (c.edits || []).flatMap(x => [{who: "담당자", text: x.request, at: x.at}, {who: "Claude", text: x.summary, at: x.at}]);
@@ -705,6 +714,8 @@ function chatBox(s, c, locked, ej, jl){
 const hgEd = {};
 const hgVal = (k, f, v) => (k + "|" + f) in hgEd ? hgEd[k + "|" + f] : (v || "");
 function hgText(s, c){ const k = edKey(c.n, s.slot), G = c.hf_guide;
+  if (G.art) return `[공통 스타일]\n${hgVal(k, "style", G.style)}\n\n[캐릭터]\n${hgVal(k, "characters", G.characters)}\n\n` + G.art.map((x, i) =>
+    `── 그림 ${x.id} · ${x.aspect_ratio} · 참고 캐릭터: ${x.cast}${x.transparent ? " · 캐릭터만" : ""} ──\n[그림 설명]\n${hgVal(k, "v" + i, x.visual)}\n[힉스필드 지시문]\n${hgVal(k, "p" + i, x.prompt)}`).join("\n\n");
   return `[공통 스타일]\n${hgVal(k, "style", G.style)}\n\n[캐릭터]\n${hgVal(k, "characters", G.characters)}\n\n` + G.slides.map((x, i) =>
     `── ${x.no}장 · ${x.role} · ${x.aspect_ratio} · 참고 캐릭터: ${x.cast} ──\n[그림 안 글자]\n${hgVal(k, "t" + i, x.text_on_image)}\n[배치]\n${hgVal(k, "l" + i, x.layout)}\n[힉스필드 지시문]\n${hgVal(k, "p" + i, x.prompt)}`).join("\n\n"); }
 function guideBox(s, c){
@@ -712,6 +723,13 @@ function guideBox(s, c){
   if (!G) return `<div class="hg empty"><b>🎨 힉스필드 그림</b><p class="note">이 시안은 아직 힉스필드 요청서가 없어요. 누르면 요청서를 쓰고 바로 힉스필드로 그려요 (5크레딧 이하).</p>
     <button class="go" data-hgmk="${c.n}" data-slot="${s.slot}" ${gj ? "disabled" : ""}>${gj ? `쓰는 중… ${mm(gj.t)}분째` : "🎨 요청서 쓰고 힉스필드로 그리기"}</button></div>`;
   const ta = (f, v, r = 3) => `<textarea data-hg="${f}" data-n="${c.n}" data-slot="${s.slot}" rows="${r}">${esc(hgVal(k, f, v))}</textarea>`;
+  if (G.art) return `<details class="hg"><summary>🔧 힉스필드 요청서 — 그림 ${G.art.length}장 (글자 없는 장면) · Claude가 이대로 그려요 (직접 고쳐도 돼요)${G.edited_at ? ` <span class="note">(${esc(G.edited_at.slice(5))} 담당자 수정본)</span>` : ""}</summary>
+    ${G.check ? `<p class="hgck">✅ 요청 전에 확인: ${esc(G.check)}</p>` : ""}
+    <label>공통 스타일</label>${ta("style", G.style, 4)}<label>캐릭터</label>${ta("characters", G.characters, 3)}
+    ${G.art.map((x, i) => `<div class="hgs"><div class="hgh"><b>그림 ${esc(x.id)}</b><span>${esc(x.aspect_ratio)}</span><span>참고 캐릭터: ${esc(x.cast)}</span>${x.transparent ? "<span>캐릭터만</span>" : ""}<button class="cpy" data-hgone="${i}" data-n="${c.n}" data-slot="${s.slot}">이 그림 지시문 복사</button></div>
+      <label>그림 설명</label>${ta("v" + i, x.visual, 2)}<label>힉스필드 지시문 (영어 · 그대로 넣는 문장)</label>${ta("p" + i, x.prompt, 5)}</div>`).join("")}
+    <div class="row"><button class="cpy" data-hgall="${c.n}" data-slot="${s.slot}">전체 복사</button><button class="go" data-hgsave="${c.n}" data-slot="${s.slot}" ${gj ? "disabled" : ""}>${gj ? `저장 중… ${mm(gj.t)}분째` : "💾 저장하고 바뀐 그림 다시 그리기"}</button></div>
+    <p class="note">보통은 위 ‘고칠 점 말하기’로 말씀하시면 제가 요청서까지 고쳐요. 여기서 직접 고쳐 저장하면 바뀐 그림만 다시 그려요.</p></details>`;
   return `<details class="hg"><summary>🔧 힉스필드 요청서 — ${G.slides.length}장 · Claude가 이대로 그려요 (직접 고쳐도 돼요)${G.edited_at ? ` <span class="note">(${esc(G.edited_at.slice(5))} 담당자 수정본)</span>` : ""}</summary>
     ${G.check ? `<p class="hgck">✅ 요청 전에 확인: ${esc(G.check)}</p>` : ""}
     <label>공통 스타일</label>${ta("style", G.style, 4)}<label>캐릭터</label>${ta("characters", G.characters, 3)}
@@ -728,7 +746,7 @@ function draftCard(s, c){
     <div class="dh"><b>${esc(s.label)}</b><span>${esc(s.format_label || "")}${c.template ? ` · <span class="tpl-tag">⭐ 우리 양식 「${esc(c.template.name)}」</span>` : c.ref_pick ? ` · 레퍼 ${c.ref_pick}번 따라 만듦` : ""}</span>${ej ? `<span class="dst ed">✏️ 수정 중이에요</span>` : (c.draw || {}).status === "대기" ? `<span class="dst">🎨 힉스필드 그리기 대기</span>` : (c.draw || {}).status === "완료" ? `<span class="dst ok">🎨 그림 완성</span>` : !c.draw && c.art_status === "그림 대기" ? `<span class="dst">🎨 그림 기다리는 중</span>` : s.chosen===c.n ? `<span class="dst ok">게시됨</span>` : ""}</div>
     <div class="dv ${c.ref ? "" : "solo"}">
       ${c.ref ? `<figure><figcaption>레퍼 @${esc(c.ref.username)}</figcaption>${refThumb(c.ref)}</figure>` : ""}
-      <figure class="mine"><figcaption>${(c.hf_images || []).length ? "🎨 힉스필드 그림" : "글 배치 미리보기 <small>(힉스필드 그림 오기 전 참고용)</small>"}</figcaption>${hfMedia(c) || media(c)}${ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><span>“${esc(ej.req || "")}”</span><small>${mm(ej.t)}분째 · 다 되면 자동으로 바뀌어요</small></div>` : ""}</figure>
+      <figure class="mine"><figcaption>${capOf(c)}</figcaption>${hfMedia(c) || media(c)}${ej ? `<div class="edov"><b>✏️ 수정 중이에요</b><span>“${esc(ej.req || "")}”</span><small>${mm(ej.t)}분째 · 다 되면 자동으로 바뀌어요</small></div>` : ""}</figure>
     </div>
     ${drawTop(s, c)}
     <div class="db">
@@ -859,9 +877,10 @@ $("cands").addEventListener("click", async e => {
   if (b.dataset.hgok) { run("hf-guide.yml", {mode: "approve", date: cur.date, slot: sl.slot, stem: "c" + n}, `${sl.label} 시안 ${n}: 힉스필드 그리기 진행`, {date: cur.date, hgok: k}); renderDay(); return; }
   if (b.dataset.hgmk) { run("hf-guide.yml", {mode: "guide", date: cur.date, slot: sl.slot, stem: "c" + n}, `${sl.label} 시안 ${n}: 힉스필드 요청서 만들기`, {date: cur.date, hg: k}); renderDay(); return; }
   if (b.dataset.hgall) return copy(hgText(sl, c));
-  if (b.dataset.hgone) { const i = +b.dataset.hgone; return copy(hgVal(k, "p" + i, c.hf_guide.slides[i].prompt)); }
+  if (b.dataset.hgone) { const i = +b.dataset.hgone; return copy(hgVal(k, "p" + i, (c.hf_guide.art || c.hf_guide.slides)[i].prompt)); }
   if (b.dataset.hgsave) { const G = c.hf_guide, g = {style: hgVal(k, "style", G.style), characters: hgVal(k, "characters", G.characters),
-      slides: G.slides.map((x, i) => ({...x, text_on_image: hgVal(k, "t" + i, x.text_on_image), layout: hgVal(k, "l" + i, x.layout), prompt: hgVal(k, "p" + i, x.prompt)}))};
+      slides: G.art ? G.slides : G.slides.map((x, i) => ({...x, text_on_image: hgVal(k, "t" + i, x.text_on_image), layout: hgVal(k, "l" + i, x.layout), prompt: hgVal(k, "p" + i, x.prompt)}))};
+    if (G.art) g.art = G.art.map((x, i) => ({...x, visual: hgVal(k, "v" + i, x.visual), prompt: hgVal(k, "p" + i, x.prompt)}));
     run("hf-guide.yml", {mode: "guide-save", date: cur.date, slot: sl.slot, stem: "c" + n, data: btoa(unescape(encodeURIComponent(JSON.stringify(g))))}, `${sl.label} 시안 ${n}: 힉스필드 요청서 수정 저장`, {date: cur.date, hg: k}); renderDay(); }
 });
 $("dclose").addEventListener("click", () => $("dlg").close());
@@ -1057,7 +1076,7 @@ function renderTrend(){
         ${(d.images || []).length ? `<div class="mkgal">${d.images.map(m => `<a href="${esc(BASE + m.path)}" target="_blank" rel="noopener"><img src="${esc(BASE + m.path)}" alt="${m.no}장" loading="lazy"><b>${m.no}장</b></a>`).join("")}</div>` : ""}
         <div class="scd"><b class="sch">🎨 그림 방향 — 크레딧 쓰기 전에 확인하세요</b>
           ${d.design && d.design.style ? `<div class="pdir"><div><b>🖼 공통 스타일</b><p>${esc(d.design.style)}</p></div><div><b>🐢🐰 캐릭터</b><p>${esc(d.design.characters || d.cast)}</p></div></div>` : ""}
-          <ol class="scn">${(d.scenes || []).map(c => `<li><b>${c.no}</b><div>${c.text ? `<em>${esc(c.text)}</em>` : ""}${c.text_on_image && c.text_on_image !== c.text ? `<span class="pq">그림 안 글자: ${esc(c.text_on_image)}</span>` : ""}<span>🖼 ${esc(c.visual)}</span></div></li>`).join("")}</ol>
+          <ol class="scn">${(d.scenes || []).map(c => `<li><b>${c.no}</b><div>${c.text ? `<em>${esc(c.text)}</em>` : ""}${c.text_on_image && c.text_on_image !== c.text ? `<span class="pq">얹을 글자: ${esc(c.text_on_image)}</span>` : ""}<span>🖼 ${esc(c.visual)}</span></div></li>`).join("")}</ol>
           ${d.design && !d.design.characters ? `<p class="note">이 기획안은 예전 방식이라 그림 설명이 짧아요 → <button class="lnk" data-tdes="${i}">그림 방향 자세히 다시 쓰기</button></p>` : ""}</div>
         <dl class="pli"><dt>📚 배울 거리</dt><dd>${esc(d.lesson)}</dd><dt>🚀 왜 퍼질까</dt><dd>${esc(d.why_viral)}</dd>${d.risk ? `<dt>⚠️ 주의</dt><dd>${esc(d.risk)}</dd>` : ""}</dl>
         ${(d.log || []).length ? `<details class="mtg"><summary>💬 기획 회의록 (기획자 3명 · 검수자 · 디자이너)</summary>${d.log.map(x => `<div class="mt ${x.who === (d.by || "기획자") ? "l" : "r"}"><b>${who[x.who] || ""} ${esc(x.who)}</b><p>${esc(x.say)}</p></div>`).join("")}</details>` : ""}
@@ -1204,7 +1223,7 @@ $("tbody").addEventListener("click", e => {
   const pg = e.target.closest("a[data-plgo]"); if (pg) { e.preventDefault(); const el = $("pl" + pg.dataset.plgo); if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
   const ta = e.target.closest("[data-tgall],[data-tgone]"); if (ta) { const [i, no] = (ta.dataset.tgall || ta.dataset.tgone).split("|"), d = trend.our_drafts[+i];
     const v = (f, x) => tgEd[i + "|" + f] ?? x, sc = (d.scenes || []).filter(c => (c.prompt || "").trim() && !/^N\/A/i.test(c.prompt.trim()));
-    const t = no ? v("p" + no, sc.find(c => c.no == no).prompt) : `[공통 스타일]\n${v("style", (d.design || {}).style || "")}\n\n` + sc.map(c => `── ${c.no}장 ──\n[그림 안 글자]\n${v("t" + c.no, c.text || "")}\n[힉스필드 지시문]\n${v("p" + c.no, c.prompt)}`).join("\n\n");
+    const t = no ? v("p" + no, sc.find(c => c.no == no).prompt) : `[공통 스타일]\n${v("style", (d.design || {}).style || "")}\n\n` + sc.map(c => `── ${c.no}장 ──\n[얹을 글자]\n${v("t" + c.no, c.text || "")}\n[힉스필드 지시문]\n${v("p" + c.no, c.prompt)}`).join("\n\n");
     const l0 = ta.textContent; navigator.clipboard.writeText(t).then(() => ta.textContent = "복사됨", () => ta.textContent = "직접 복사"); setTimeout(() => ta.textContent = l0, 1500); return; }
   const tg = e.target.closest("button[data-tcgo]"); if (tg && !tg.disabled) { const i = +tg.dataset.tcgo, ta = $("tbody").querySelector(`textarea[data-tced="${i}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }

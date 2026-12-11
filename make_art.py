@@ -133,6 +133,7 @@ def _ig(path):
 
 
 def igtodo():
+    """대기 중인 인스타 그림 (글자 없는 장면 그림). transparent=true면 그린 뒤 remove_background로 배경을 빼고 저장."""
     import draw
     jobs = []
     for f in sorted((ROOT / "posts").glob("20*/*/c*.json")):
@@ -140,36 +141,46 @@ def igtodo():
         dr = c.get("draw") or {}
         if dr.get("status") != "대기" or not dr.get("slides"):
             continue
-        sl = {s["no"]: s for s in (c.get("hf_guide") or {}).get("slides", [])}
+        arts = {a["id"]: a for a in (c.get("hf_guide") or {}).get("art", [])}
         jobs.append({"file": f.relative_to(ROOT).as_posix(), "title": c.get("expression"), "approved_credits": dr.get("est", 0),
-                     "slides": [{"no": n, "prompt": draw.full_prompt(sl[n]), "aspect_ratio": sl[n].get("aspect_ratio", "4:5"),
-                                 "medias": [{"value": r, "role": "image_references"} for r in REFS.get(sl[n].get("cast"), [])]}
-                                for n in dr["slides"] if n in sl]})
+                     "art": [{"id": i, "prompt": draw.full_prompt(arts[i]), "aspect_ratio": arts[i].get("aspect_ratio", "4:5"),
+                              "transparent": arts[i].get("transparent", False),
+                              "medias": [{"value": r, "role": "image_references"} for r in REFS.get(arts[i].get("cast"), [])]}
+                             for i in dr["slides"] if i in arts]})
     print(json.dumps(jobs, ensure_ascii=False, indent=1))
 
 
-def igsave(path, no, url):
+def igsave(path, aid, url):
+    """그린 그림을 시안 그림 자리(art/cN_id.png)에 저장 — 글자는 finish가 HTML로 얹음."""
     import draw
+    from PIL import Image
+    import io
+    import requests
     f, c = _ig(path)
-    p = f.parent / f"hf_{f.stem}_{no}.jpg"
-    size = _jpg(url, p)
-    s = next(s for s in c["hf_guide"]["slides"] if s["no"] == no)
-    c["hf_images"] = sorted([i for i in c.get("hf_images", []) if i["no"] != no] +
-                            [{"no": no, "path": p.relative_to(ROOT).as_posix(), "prompt": draw.full_prompt(s), "at": draw.now()}], key=lambda i: i["no"])
-    c["draw"]["status_note"] = "그리는 중"
+    p = f.parent / "art" / f"{f.stem}_{aid}.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(io.BytesIO(requests.get(url, timeout=120).content))
+    im.thumbnail((1600, 1600))
+    im.save(p, optimize=True)
+    a = next(a for a in c["hf_guide"]["art"] if a["id"] == aid)
+    c["hf_images"] = sorted([i for i in c.get("hf_images", []) if i.get("id") != aid] +
+                            [{"id": aid, "path": p.relative_to(ROOT).as_posix(), "prompt": draw.full_prompt(a), "at": draw.now()}], key=lambda i: i["id"])
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"저장: {p.name} ({size // 1024}KB)")
+    print(f"저장: {p.name} ({p.stat().st_size // 1024}KB)")
 
 
 def igdone(path, credits):
+    """다 그렸으면 '글자 얹기 대기' → 이어서 gh workflow run finish-drafts.yml -f date=날짜 로 마무리(그림+글자 찍기)."""
     import draw
     f, c = _ig(path)
-    left = [n for n in c["draw"].get("slides", []) if n not in {i["no"] for i in c.get("hf_images", [])}]
+    left = [i for i in c["draw"].get("slides", []) if i not in {x.get("id") for x in c.get("hf_images", [])}]
     c["draw"].update(status="완료" if not left else "멈춤", done_at=draw.now(), spent=float(credits), slides=left,
-                     why="" if not left else f"{', '.join(map(str, left))}장을 못 그렸어요")
-    draw.say(c, "Claude", f"🎨 힉스필드 그림 완성 ({float(credits):g}크레딧 씀)" + ("" if not left else f" — {', '.join(map(str, left))}장은 못 그렸어요"))
+                     why="" if not left else f"{', '.join(left)} 그림을 못 그렸어요")
+    if not left:
+        c["art_status"] = "그림 대기"  # finish가 그림 넣고 글자 얹어 찍음
+    draw.say(c, "Claude", f"🎨 힉스필드 그림 완성 ({float(credits):g}크레딧 씀) — 글자 얹어서 시안 화면 마무리 중" + ("" if not left else f" · {', '.join(left)}는 못 그렸어요"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"완성: {path} · {credits}크레딧")
+    print(f"완성: {path} · {credits}크레딧 → 저장(push) 후: gh workflow run finish-drafts.yml -f date={f.parent.parent.name}")
 
 
 def ighold(path, why):
@@ -196,7 +207,7 @@ if __name__ == "__main__":
     elif a[0] == "igtodo":
         igtodo()
     elif a[0] == "igsave":
-        igsave(a[1], int(a[2]), a[3])
+        igsave(a[1], a[2], a[3])
     elif a[0] == "igdone":
         igdone(a[1], a[2])
     elif a[0] == "ighold":
