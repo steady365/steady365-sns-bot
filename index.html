@@ -146,6 +146,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .ra{display:flex;gap:8px;padding:12px;margin-top:auto}
 .pk{flex:1;font:inherit;font-weight:800;font-size:15px;border:1.5px solid #17171a;background:var(--bg);color:var(--ink);border-radius:12px;min-height:46px;cursor:pointer}
 .pk[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.rlang{display:flex;align-items:center;gap:6px;margin:6px 12px 0;font-size:13px;color:var(--sub)}.rlang select{flex:1;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pk.unp{flex:0 0 auto;white-space:nowrap;padding-left:12px;padding-right:12px;color:var(--sub)}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:13px}.vrow button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}.vrow .drop{margin-left:auto;color:var(--sub)}
 .sw2{width:46px;font:inherit;font-size:20px;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:12px;cursor:pointer}
 .pkd{flex:1;text-align:center;font-weight:700;color:var(--sub);padding:12px 0}
 details.legend summary{font-weight:700;min-height:28px}
@@ -527,6 +530,9 @@ const MAKE = `https://github.com/${REPO}/actions/workflows/make-drafts.yml`;
 const SLOTNAME = {en:"영어", ja:"일본어", zh:"중국어", news:"오늘의 뉴스"};
 const FMTNAME = {reel:"릴스", carousel:"캐러셀", image:"이미지 1장"};
 let sel = new Set();
+const selLang = {};  // 레퍼 번호 → 만들 언어(슬롯). 비우면 레퍼 원래 분야
+const pickStr = n => { const r = cur.refs.refs.find(x => x.n === n), l = selLang[n]; return l && r && l !== r.slot ? `${n}:${l}` : String(n); };
+const pickName = n => { const r = cur.refs.refs.find(x => x.n === n), l = selLang[n] || (r && r.slot); return `${n}번${l ? "(" + SLOTNAME[l] + ")" : ""}`; };
 const drafts = {};  // 적다 만 수정사항 (다시 그려도 유지)
 const edKey = (n, sl = slot && slot.slot) => `${cur.date}-${sl}-${n}`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -603,13 +609,14 @@ function renderPick(){
         ${r.borrow ? `<p><b>가져올 점</b> ${esc(r.borrow)}</p>` : ""}
         <p><a href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 보기 ↗</a></p>
       </details>
-      <div class="ra">${done ? (unpicking.has(r.n) ? `<span class="pkd">선택 취소하는 중…</span>` : `<button class="pk seen" data-see="${r.n}">시안 보기 →</button><button class="sw2" data-unpick="${r.n}" title="이 레퍼 선택 취소 (만든 시안은 목록에서 빠져요)">선택 취소</button>`) : mk ? `<span class="pkd">만드는 중…</span>` :
+      ${done || mk ? "" : `<label class="rlang">만들 언어 <select data-lang="${r.n}" ${sw ? "disabled" : ""}>${Object.entries(SLOTNAME).map(([k, v]) => `<option value="${k}" ${(selLang[r.n] || r.slot) === k ? "selected" : ""}>${v}${k === r.slot ? " (레퍼 분야)" : ""}</option>`).join("")}</select></label>`}
+      <div class="ra">${done ? (unpicking.has(r.n) ? `<span class="pkd">선택 취소하는 중…</span>` : `<button class="pk seen" data-see="${r.n}">시안 보기 →</button><button class="pk unp" data-unpick="${r.n}" title="이 레퍼 선택 취소 (만든 시안은 목록에서 빠져요)">선택 취소</button>`) : mk ? `<span class="pkd">만드는 중…</span>` :
         `<button class="pk" data-pk="${r.n}" aria-pressed="${on}" ${sw?"disabled":""}>${on ? "✓ 선택됨 · 아래 🚀" : "이걸로 만들기"}</button><button class="sw2" data-sw="${r.n}" ${sw?"disabled":""} title="마음에 안 들면 다른 레퍼로 바꾸기" aria-label="${r.n}번 다른 레퍼로 바꾸기">${sw ? "…" : "↻"}</button>`}</div>
     </article>${(r.alts || []).length && !done && !mk ? altRow(r, sw) : ""}`; }).join("")}</div>
     <details class="legend"><summary>추천 기준 보기</summary>평소 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
       S 평소의 20배↑ 또는 반응률 20%↑ · A 8배↑ 또는 5%↑ · B 2배↑ 또는 1.5%↑ · 그 아래는 기준 미달. ★추천은 기준 통과 중 점수 높은 순으로 분야 골고루 4개.<br>
       공유·저장 수는 인스타그램이 다른 계정 것은 공개하지 않아요.</details>
-    <div class="prbar"><span id="prs">${sel.size ? `✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요` : "만들고 싶은 레퍼를 골라 주세요 (3~4개)"}</span>
+    <div class="prbar"><span id="prs">${sel.size ? `✓ <b>${[...sel].sort((a,b)=>a-b).map(pickName).join(", ")}</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요` : "만들고 싶은 레퍼를 골라 주세요 (3~4개)"}</span>
       ${sel.size ? `<button class="ghost" id="prclr">선택 취소</button>` : `<button class="ghost" id="prrec">★추천 고르기</button>`}
       <button class="gob" id="prgo" ${sel.size?"":"disabled"}>🚀 ${sel.size ? sel.size + "개 " : ""}바로 만들기</button></div>`);
   renderGo();
@@ -621,13 +628,13 @@ function renderGo(){
     g.addEventListener("click", e => { if (e.target.closest("[data-go]")) $("prgo").click(); else if (e.target.closest("[data-clr]")) { sel = new Set(); renderPick(); } }); }
   const show = sel.size && localStorage.getItem("s365_page") === "insta";
   g.hidden = !show;
-  if (show) g.innerHTML = `<span>✓ <b>${[...sel].sort((a,b)=>a-b).join(", ")}번</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요</span><button class="ghost" data-clr>선택 취소</button><button class="gob" data-go>🚀 ${sel.size}개 바로 만들기</button>`;
+  if (show) g.innerHTML = `<span>✓ <b>${[...sel].sort((a,b)=>a-b).map(pickName).join(", ")}</b> 선택됨 — 다 골랐으면 오른쪽 버튼을 눌러 주세요</span><button class="ghost" data-clr>선택 취소</button><button class="gob" data-go>🚀 ${sel.size}개 바로 만들기</button>`;
 }
-$("pr").addEventListener("change", e => { const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
+$("pr").addEventListener("change", e => { const lg = e.target.closest("select[data-lang]"); if (lg) { const n = +lg.dataset.lang; selLang[n] = lg.value; sel.add(n); renderPick(); return; } const c = e.target.closest("input[data-n]"); if(!c) return; const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); renderPick(); });
 $("pr").addEventListener("click", e => {
   if (e.target.closest("#prgo")) {
     const picks = [...sel].sort((a,b)=>a-b);
-    run("make-drafts.yml", {date: cur.date, picks: picks.join(",")}, `레퍼 ${picks.join(", ")}번으로 시안 만들기`, {make: picks, date: cur.date});
+    run("make-drafts.yml", {date: cur.date, picks: picks.map(pickStr).join(",")}, `레퍼 ${picks.map(pickName).join(", ")}로 시안 만들기`, {make: picks, date: cur.date});
     sel = new Set(); renderGo(); return;
   }
   if (e.target.closest("#prclr")) { sel = new Set(); renderPick(); return; }
@@ -703,6 +710,14 @@ function hfMedia(c){
   return I.length === 1 ? `<img src="${esc(u(I[0]))}" alt="힉스필드 그림 ${I[0].no}장" loading="lazy">`
     : `<div class="car" tabindex="0" aria-label="힉스필드 그림 ${I.length}장, 옆으로 넘겨 보기">${I.map(x => `<img src="${esc(u(x))}" alt="힉스필드 그림 ${x.no}장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${I.length}장 모두 보기 →</div>`;
 }
+// 🌐 같은 레퍼(또는 우리 양식)로 다른 언어 버전 만들기 · 이 시안 빼기
+function varRow(s, c){
+  const busy = jobs.filter(j => j.vmake && !j.end && j.date === cur.date), cx = jobs.find(j => j.cxl === edKey(c.n, s.slot) && !j.end);
+  const can = c.ref_pick || c.template;
+  return `<div class="vrow">${can ? `🌐 다른 언어로도 만들기: ${Object.entries(SLOTNAME).filter(([k]) => k !== s.slot).map(([k, v]) => { const b = busy.find(j => j.vmake === (c.template ? c.template.id : c.ref_pick) + ":" + k);
+      return `<button data-vmake="${c.n}" data-slot="${s.slot}" data-to="${k}" ${b ? "disabled" : ""}>${b ? "만드는 중…" : v}</button>`; }).join("")}` : ""}
+    <button class="drop" data-cxl="${c.n}" data-slot="${s.slot}" ${cx ? "disabled" : ""}>${cx ? "빼는 중…" : "🗑 이 시안 빼기"}</button></div>`;
+}
 function capOf(c){
   const D = c.draw || {}, I = (c.hf_images || []).filter(x => x.id);
   if (!(c.hf_guide || {}).art) return (c.hf_images || []).length ? "🎨 힉스필드 그림" : "글 배치 미리보기 <small>(힉스필드 그림 오기 전 참고용)</small>";
@@ -763,6 +778,7 @@ function draftCard(s, c){
       <div class="mean">${c.pron_ko ? esc(c.pron_ko) + " · " : ""}${esc(c.meaning)}</div>
       ${c.plan && c.plan.pick ? planBox(s, c, locked, ej) : ""}
       ${chatBox(s, c, locked, ej, jl)}
+      ${locked ? "" : varRow(s, c)}
       ${guideBox(s, c)}
       ${locked ? `<div class="row"><button class="go" disabled>${s.chosen===c.n ? "게시됨" : "선택 안 됨"}</button></div>` : ""}
       ${c.art_status === "그림 대기" ? "" : (() => { const tj = jobs.find(j => j.tsave === k && !j.end); return `<details${tj ? " open" : ""}><summary>⭐ 우리 양식으로 저장</summary><p class="note">이 화면 구성(디자인·그림)을 저장해 두고, 다른 언어·분야로 같은 양식의 시안을 만들 수 있어요.</p>${tj ? `<div class="inl">저장 중… ${mm(tj.t)}분째</div>` : `<div class="tsv"><input data-tname="${c.n}" data-slot="${s.slot}" placeholder="양식 이름 (예: 표 정리형 / 대화 캐러셀)" value="${esc(c.expression || "")}"><button data-tsave="${c.n}" data-slot="${s.slot}">저장</button></div>`}</details>`; })()}
@@ -851,6 +867,20 @@ $("slots").addEventListener("click", e => {
 $("cands").addEventListener("click", e => {
   const sl = e.target.closest("[data-slot]"); if (sl && cur) slot = cur.slots.find(x => x.slot === sl.dataset.slot) || slot;
   const b = e.target.closest("button.go"); if(b && !b.disabled) return openDlg(+b.dataset.n);
+  const vm = e.target.closest("button[data-vmake]");
+  if (vm && !vm.disabled) {  // 같은 레퍼·양식으로 다른 언어 버전
+    const n = +vm.dataset.vmake, to = vm.dataset.to, c = slot.candidates.find(x => x.n === n);
+    if (c.template) run("template.yml", {action: "make", date: cur.date, slot: to, tpl: c.template.id}, `우리 양식 「${c.template.name}」으로 ${SLOTNAME[to]} 시안 만들기`, {tmake: c.template.id + ":" + to, vmake: c.template.id + ":" + to, tname: c.template.name, tlabel: SLOTNAME[to], date: cur.date});
+    else run("make-drafts.yml", {date: cur.date, picks: `${c.ref_pick}:${to}`}, `레퍼 ${c.ref_pick}번으로 ${SLOTNAME[to]} 시안 만들기`, {vmake: c.ref_pick + ":" + to, date: cur.date});
+    renderDay(); return;
+  }
+  const cxb = e.target.closest("button[data-cxl]");
+  if (cxb && !cxb.disabled) {  // 시안 하나 빼기 (지우지 않고 보관)
+    const n = +cxb.dataset.cxl;
+    if (!confirm(`${slot.label} 시안 ${n}을 목록에서 뺄까요?\n지우지 않고 보관해요. 이 레퍼로 만든 시안이 더 없으면 레퍼도 다시 고를 수 있게 돼요.`)) return;
+    run("hf-guide.yml", {mode: "cancel", date: cur.date, slot: slot.slot, stem: "c" + n}, `${slot.label} 시안 ${n} 빼기`, {cxl: edKey(n), date: cur.date});
+    renderDay(); return;
+  }
   const rp = e.target.closest("button[data-preplan]");
   if (rp && !rp.disabled) {  // 같은 레퍼로 기획 회의부터 다시 (레퍼의 잘된 점은 그대로)
     const n = +rp.dataset.preplan;
