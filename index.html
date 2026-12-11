@@ -536,6 +536,7 @@ const chip = s => `<span class="chip ${s==="게시완료"?"s-done":s==="삭제"?
 let days = [], cur = null, slot = null;
 const $ = id => document.getElementById(id);
 $("csvf").textContent = `=IMPORTDATA("https://raw.githubusercontent.com/${REPO}/main/posts/index.csv")`;
+const unpicking = new Set();  // 선택 취소 중인 레퍼 번호
 const waiting = d => d.slots.filter(s => s.status === "검수대기").length + (d.refs && !(d.refs.picked||[]).length ? 1 : 0);
 
 function renderDays(){
@@ -602,7 +603,7 @@ function renderPick(){
         ${r.borrow ? `<p><b>가져올 점</b> ${esc(r.borrow)}</p>` : ""}
         <p><a href="${esc(r.permalink)}" target="_blank" rel="noopener">인스타에서 보기 ↗</a></p>
       </details>
-      <div class="ra">${done ? `<button class="pk seen" data-see="${r.n}">시안 보기 →</button>` : mk ? `<span class="pkd">만드는 중…</span>` :
+      <div class="ra">${done ? (unpicking.has(r.n) ? `<span class="pkd">선택 취소하는 중…</span>` : `<button class="pk seen" data-see="${r.n}">시안 보기 →</button><button class="sw2" data-unpick="${r.n}" title="이 레퍼 선택 취소 (만든 시안은 목록에서 빠져요)">선택 취소</button>`) : mk ? `<span class="pkd">만드는 중…</span>` :
         `<button class="pk" data-pk="${r.n}" aria-pressed="${on}" ${sw?"disabled":""}>${on ? "✓ 선택됨 · 아래 🚀" : "이걸로 만들기"}</button><button class="sw2" data-sw="${r.n}" ${sw?"disabled":""} title="마음에 안 들면 다른 레퍼로 바꾸기" aria-label="${r.n}번 다른 레퍼로 바꾸기">${sw ? "…" : "↻"}</button>`}</div>
     </article>${(r.alts || []).length && !done && !mk ? altRow(r, sw) : ""}`; }).join("")}</div>
     <details class="legend"><summary>추천 기준 보기</summary>평소 대비 = 그 계정이 평소 받는 좋아요(최근 50개 중앙값)의 몇 배 · 팔로워 반응률 = (좋아요+댓글)÷팔로워<br>
@@ -642,6 +643,14 @@ $("pr").addEventListener("click", e => {
   }
   const see = e.target.closest("button[data-see]");
   if (see) { const n = +see.dataset.see; for (const s of cur.slots) { const c = s.candidates.find(c => c.ref_pick === n); if (c) { const el = $(`dc-${s.slot}-${c.n}`); if (el) { el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } break; } } return; }
+  const up = e.target.closest("button[data-unpick]");
+  if (up) {  // 이미 시안을 만든 레퍼 선택 취소 → 시안은 목록에서 빠지고(보관) 다시 고를 수 있게
+    const n = +up.dataset.unpick;
+    if (!confirm(`${n}번 레퍼 선택을 취소할까요?\n이 레퍼로 만든 시안이 목록에서 빠져요 (지우지 않고 보관해요).`)) return;
+    unpicking.add(n); renderPick();
+    run("hf-guide.yml", {mode: "unpick", date: cur.date, slot: "-", stem: String(n)}, `레퍼 ${n}번 선택 취소`, {date: cur.date});
+    return;
+  }
   const pk = e.target.closest("button[data-pk]");
   if (pk) { const n = +pk.dataset.pk; sel.has(n) ? sel.delete(n) : sel.add(n); renderPick(); return; }
   const sw = e.target.closest("button[data-sw]");

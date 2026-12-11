@@ -798,6 +798,37 @@ def restat(day: date):
               f"조회 {st.get('views')} 팔로워 {st.get('followers')} 평균의 {st.get('x_median')}배 반응률 {st.get('er')}% {'★추천' if r['recommend'] else ''}")
 
 
+def unpick(day: str, n: int):
+    """레퍼 선택 취소: 그 레퍼로 만든 시안을 목록에서 빼고(지우지 않고 _cancelled 폴더로 옮김) 다시 고를 수 있게."""
+    import shutil
+    from datetime import datetime
+    folder_day = POSTS / day
+    f = folder_day / "refs.json"
+    data = json.loads(f.read_text(encoding="utf-8"))
+    data["picked"] = [x for x in data.get("picked", []) if x != n]
+    f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    stamp = datetime.now().strftime("%m%d%H%M")
+    moved = []
+    for cj in sorted(folder_day.glob("*/c*.json")):
+        c = json.loads(cj.read_text(encoding="utf-8"))
+        if c.get("ref_pick") != n:
+            continue
+        folder, stem = cj.parent, cj.stem
+        if (c.get("status") or "") == "게시됨":
+            print(f"{folder.name}/{stem}: 이미 게시돼서 그대로 둠"); continue
+        dest = folder / "_cancelled"
+        dest.mkdir(exist_ok=True)
+        files = [cj, folder / f"design_{stem}.json", *folder.glob(f"{stem}-*.jpg"), *folder.glob(f"{stem}.jpg"), *folder.glob(f"{stem}.mp4"),
+                 *folder.glob(f"{stem}_*.jpg"), *folder.glob(f"hf_{stem}_*"), *(folder / "art").glob(f"{stem}_*")]
+        for x in files:
+            if x.exists():
+                shutil.move(str(x), str(dest / f"{stamp}_{x.name}"))
+        moved.append(f"{folder.name}/{stem}")
+    print(f"{day} 레퍼 {n}번 선택 취소 · 뺀 시안: {', '.join(moved) or '없음'} (posts/{day}/슬롯/_cancelled 에 보관)")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "unpick":  # unpick 날짜 - 레퍼번호
+    unpick(sys.argv[2], int(sys.argv[4]))
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("guide", "guide-save", "approve", "trend-design", "trend-edit"):
     if sys.argv[1] == "guide":
         guide_cli(sys.argv[2], sys.argv[3], sys.argv[4])
