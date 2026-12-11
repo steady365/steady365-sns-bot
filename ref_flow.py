@@ -435,12 +435,13 @@ HF_GUIDE = {"type": "object", "additionalProperties": False, "required": ["style
         "art": {"type": "string", "description": "이 장에 들어가는 그림 id (a1 등, 여러 개면 쉼표, 없으면 빈 문자열)"},
         "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]}}}},
     "art": {"type": "array", "description": "힉스필드로 그릴 그림 — [그릴 그림 목록]의 id 그대로, 빠짐없이, 새 id 추가 X", "items": {"type": "object", "additionalProperties": False,
-        "required": ["id", "cast", "visual", "prompt", "aspect_ratio", "transparent"], "properties": {
+        "required": ["id", "cast", "visual", "prompt", "aspect_ratio", "transparent", "redraw"], "properties": {
         "id": {"type": "string"}, "cast": {"type": "string", "enum": ["거북이", "토끼", "거북이+토끼", "캐릭터 없음"]},
         "visual": {"type": "string", "description": "담당자가 크레딧 쓰기 전에 읽는 그림 설명 (한국어 2~3문장, 구체적으로: 장소·빛·캐릭터 위치/크기/표정/포즈/옷/소품·비워 둘 자리)"},
         "prompt": {"type": "string", "description": "힉스필드(gpt_image_2_6)에 그대로 넣을 영어 지시문 — 글자 없는 장면 그림, 규칙대로"},
         "aspect_ratio": {"type": "string", "enum": ["4:5", "1:1", "9:16", "16:9", "3:4"]},
-        "transparent": {"type": "boolean", "description": "본문 장에 캐릭터만 올리는 그림이면 true"}}}},
+        "transparent": {"type": "boolean", "description": "본문 장에 캐릭터만 올리는 그림이면 true"},
+        "redraw": {"type": "boolean", "description": "[이미 그린 그림]에 있는 id인데 이번 요청 때문에 꼭 다시 그려야 하면 true. 아니면 false (그 그림은 그대로 씀)"}}}},
     "check": {"type": "string", "description": "담당자가 그리기 전에 확인할 점 2~4개 (한국어, 짧게)"}}}
 
 
@@ -455,6 +456,17 @@ def _art_of(spec: dict) -> list[dict]:
     return [{**a, "used_in": use.get(a["id"], [])} for a in spec.get("art", [])]
 
 
+def keep_art(old: dict, new: dict):
+    """수정 결과에서 HTML은 아직 쓰는데 그림 목록에서 빠진 기존 그림을 되살림 (안 그러면 기본 캐릭터로 바뀜)."""
+    import re
+    used = {a for p in (new.get("slides") or new.get("scenes") or []) for a in re.findall(r"\{\{ART:(\w+)\}\}", p.get("html", ""))}
+    have = {a["id"] for a in new.get("art", [])}
+    back = [a for a in old.get("art", []) if a["id"] in used and a["id"] not in have]
+    if back:
+        new.setdefault("art", []).extend(back)
+        print("빠진 그림 되살림:", [a["id"] for a in back])
+
+
 def apply_art(spec: dict, g: dict):
     """요청서의 그림 지시문을 디자인 그림 목록에 그대로 반영 (그린 그림이 HTML 자리에 들어감)."""
     by = {a["id"]: a for a in g.get("art", [])}
@@ -465,7 +477,8 @@ def apply_art(spec: dict, g: dict):
     g["art"] = [a for a in g.get("art", []) if a["id"] in known]
 
 
-def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "", plan_only: bool = False, spec: dict | None = None) -> dict:
+def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str = "", plan_only: bool = False, spec: dict | None = None,
+             folder: Path | None = None, stem: str = "") -> dict:
     """힉스필드 요청서: 글자 없는 장면 그림 지시문 (글자는 HTML로 레퍼 배치대로 얹음).
     prev+request가 있으면 요청한 부분만 고침 (안 바뀐 그림은 그대로 → 다시 안 그림)."""
     from team import ask
@@ -475,6 +488,7 @@ def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str 
     if plan_only and pl:  # 기획안을 통째로 바꾼 직후: 옛 시안 글(표지·카드)은 낡았으니 기획안 장 구성만 기준으로
         body = {k: c.get(k) for k in ("expression", "meaning", "language", "theme")}
     arts = _art_of(spec or {})
+    drawn = {a["id"]: a for a in arts if folder and (folder / "art" / f"{stem}_{a['id']}.png").exists()}  # 이미 그린 그림
     task = ("스티디365 인스타 콘텐츠 그림을 힉스필드 이미지 AI(gpt_image_2_6)로 그려요. **힉스필드는 글자 없는 장면 그림만** 그리고, "
             "제목·카드·외국어 글자는 시안 화면(HTML)이 레퍼 배치대로 그림 위에 얹어요. Claude가 이 요청서를 그대로 힉스필드에 넣어 바로 그리니까, "
             "한 번에 멋지게 나오는 정확한 요청서를 써 주세요. 좋은 예(실제로 잘 나온 지시문): "
@@ -496,7 +510,17 @@ def hf_guide(c: dict, r: dict, fmt: str, prev: dict | None = None, request: str 
         f"[레퍼런스] @{r.get('username')} · {r.get('format')}\n화면: {r.get('layout')}\n구성: {r.get('structure')}\n캡션 일부: {(r.get('caption') or '')[:300]}\n\n"
         f"[기획안 장 구성]\n" + "\n".join(f"{x['no']}장: {x['text']} (그림: {x['visual']})" for x in pl.get("slides", []))
         + f"\n\n[그릴 그림 목록 (디자인이 정한 그림 자리)]\n" + json.dumps([{k: a.get(k) for k in ("id", "aspect", "transparent", "used_in", "prompt")} for a in arts], ensure_ascii=False)
+        + (f"\n\n[이미 그린 그림 — 담당자 요청이 이 그림을 바꾸라는 게 아니면 redraw=false로 두세요 (그 그림을 그대로 써요, 크레딧 아낌)]\n"
+           + json.dumps([{"id": i, "지금 지시문": a.get("prompt"), "쓰이는 장": a.get("used_in")} for i, a in drawn.items()], ensure_ascii=False) if drawn else "")
+        + (f"\n\n담당자 요청: 「{request}」" if request and not prev else "")
         + f"\n\n[시안 내용]\n{json.dumps(body, ensure_ascii=False)[:9000]}"), effort="medium", max_tokens=32000)
+    for a in g.get("art", []):  # 다시 그릴 필요 없는 그림: 지시문을 그린 그대로 두고 '그려 둠'으로 기록 → 대기열에 안 오름
+        d = drawn.get(a["id"])
+        if d and not a.get("redraw"):
+            a["prompt"], a["visual"] = d["prompt"], a.get("visual", "") + " (이미 그려 둔 그림 그대로)"
+            img = {"id": a["id"], "path": (folder / "art" / f"{stem}_{a['id']}.png").relative_to(ROOT).as_posix(),
+                   "prompt": __import__("draw").full_prompt(a), "at": __import__("draw").now()}
+            c["hf_images"] = [i for i in c.get("hf_images", []) if i.get("id") != a["id"]] + [img]
     if spec is not None:
         apply_art(spec, g)
     g["made_at"] = __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -519,7 +543,7 @@ def guide_cli(day: str, slot: str, stem: str):
     po = __import__("os").environ.get("GUIDE") == "plan"  # data=plan → 기획안 장 구성만 기준으로 (옛 시안 글 무시)
     sf = f.parent / f"design_{stem}.json"
     spec = json.loads(sf.read_text(encoding="utf-8"))
-    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"), plan_only=po, spec=spec)
+    c["hf_guide"] = hf_guide(c, _ref_of(day, c), c.get("format", "carousel"), plan_only=po, spec=spec, folder=f.parent, stem=stem)
     sf.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     draw.say(c, "Claude", "힉스필드 요청서를 " + ("기획안 기준으로 " if po else "") + "새로 만들었어요. " + draw.queue(c, "요청서 새로 만듦"))
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -757,6 +781,7 @@ def edit(day: date, slot: str, stem: str, request: str):
         from tag_pick import apply as tag_apply
         tag_apply(c, SLOT_GROUP[slot])
     spec2 = out["design"]
+    keep_art(spec, spec2)
     have = art_files(folder, stem, spec2)
     missing = [a for a in spec2.get("art", []) if a["id"] not in have]
     _render(spec2, folder, stem, fmt, lang)
@@ -774,7 +799,7 @@ def edit(day: date, slot: str, stem: str, request: str):
     line = out["summary"]
     try:  # 그림 요청서도 같이 고침 → 바뀐 장만 힉스필드로 다시 그림
         prev = None if m else c.get("hf_guide")
-        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown, plan_only=bool(m), spec=spec2)
+        c["hf_guide"] = hf_guide(c, _ref_of(day.isoformat(), c), fmt, prev=prev, request=shown, plan_only=bool(m), spec=spec2, folder=folder, stem=stem)
         line += " " + draw.queue(c, shown)
     except Exception as ex:  # noqa: BLE001
         print(f"요청서 고치기 실패: {ex}")
