@@ -148,6 +148,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .pk[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
 .rlang{display:flex;align-items:center;gap:6px;margin:6px 12px 0;font-size:13px;color:var(--sub)}.rlang select{flex:1;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .pk.unp{flex:0 0 auto;white-space:nowrap;padding-left:12px;padding-right:12px;color:var(--sub)}
+.pgsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.pgsel button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}.pgsel button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:13px}.vrow button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}.vrow .drop{margin-left:auto;color:var(--sub)}
 .sw2{width:46px;font:inherit;font-size:20px;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:12px;cursor:pointer}
 .pkd{flex:1;text-align:center;font-weight:700;color:var(--sub);padding:12px 0}
@@ -400,6 +401,7 @@ li .cpy{margin-left:6px}
 @media(max-width:1000px){.split{grid-template-columns:1fr}.gut{display:none}.pane{position:static;height:auto;overflow:visible;border:0;padding:0}.pl .prbar{margin:12px 0 0;border-radius:14px;bottom:10px}}
 @media(max-width:600px){.dv{grid-template-columns:1fr 1fr}}
 .jobs{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.jx{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.6}.jx:hover{opacity:1;background:rgba(0,0,0,.08)}
 .job{display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px 14px;font-size:15px;background:light-dark(#fff8d6,#2a2610);color:var(--ink)}
 .job.ok{background:#d7f5e1;color:#0f6b35}.job.bad{background:#ffe1dc;color:#8a1c0b}
 .job b{white-space:nowrap}.job span{flex:1}.job small{color:var(--sub);white-space:nowrap}
@@ -710,6 +712,7 @@ function hfMedia(c){
   return I.length === 1 ? `<img src="${esc(u(I[0]))}" alt="힉스필드 그림 ${I[0].no}장" loading="lazy">`
     : `<div class="car" tabindex="0" aria-label="힉스필드 그림 ${I.length}장, 옆으로 넘겨 보기">${I.map(x => `<img src="${esc(u(x))}" alt="힉스필드 그림 ${x.no}장" loading="lazy">`).join("")}</div><div class="carn">← 옆으로 넘겨 ${I.length}장 모두 보기 →</div>`;
 }
+const pgSel = {};  // 시안별로 고칠 장 번호들 (비면 전체)
 // 🌐 같은 레퍼(또는 우리 양식)로 다른 언어 버전 만들기 · 이 시안 빼기
 function varRow(s, c){
   const busy = jobs.filter(j => j.vmake && !j.end && j.date === cur.date), cx = jobs.find(j => j.cxl === edKey(c.n, s.slot) && !j.end);
@@ -730,7 +733,7 @@ function chatBox(s, c, locked, ej, jl){
   return `<div class="chat"><h5>💬 고칠 점 말하기 <span class="note">글·그림 방향·캐릭터 뭐든 · 고치면 바뀐 장만 다시 그려요</span></h5>
     <div class="chl">${L.slice(-12).map(x => `<div class="mt ${x.who === "담당자" ? "r" : "l"}"><b>${x.who === "담당자" ? "🙋 담당자" : "🤖 Claude"} <small>${esc(x.at || "")}</small></b><p>${esc(x.text)}</p></div>`).join("") || `<p class="note">예: 표지 글자 더 크게 / 3장 토끼 표정 더 놀라게 / 배경 노란색으로 / 2장 예문 다른 걸로</p>`}
     ${jobs.filter(j => j.where === k && !j.end).map((j, i) => `<div class="mt r"><b>🙋 담당자</b><p>${esc(j.req || "")}</p></div><div class="mt l"><b>🤖 Claude</b><p>${i ? "앞 수정이 끝나면 이어서 고칠게요 (차례 기다리는 중)" : `고치는 중… ${mm(j.t)}분째 (다 되면 여기에 답이 나와요)`}</p></div>`).join("")}</div>
-    ${locked ? "" : `<div class="edit"><textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
+    ${locked ? "" : `<div class="edit">${(c.cards || []).length > 1 ? `<div class="pgsel" role="group" aria-label="고칠 장 고르기"><span class="note">고칠 장:</span><button data-pg="0" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${!(pgSel[k] || []).length}">전체</button>${c.cards.map((_, i) => `<button data-pg="${i + 1}" data-n="${c.n}" data-slot="${s.slot}" aria-pressed="${(pgSel[k] || []).includes(i + 1)}">${i + 1}장</button>`).join("")}</div>` : ""}<textarea data-ed="${c.n}" data-slot="${s.slot}" rows="2" placeholder="${ej ? "고치는 중에도 더 적어서 보내면 차례대로 반영해요" : "고치고 싶은 점을 적어 주세요"}">${esc(drafts[k] || "")}</textarea>
     ${jl ? `<div class="inl ${jl.end}">${esc(jl.state)}</div>` : ""}
     <div class="row"><button class="cp" data-edgo="${c.n}" data-slot="${s.slot}">${ej ? "추가로 보내기" : "보내기"}</button><button class="go" data-n="${c.n}" data-slot="${s.slot}">이 시안으로 게시</button></div></div>`}</div>`;
 }
@@ -899,11 +902,15 @@ $("cands").addEventListener("click", e => {
     run("template.yml", {action: "save", date: cur.date, slot: slot.slot, stem: "c" + n, name}, `우리 양식 저장: 「${name || slot.label + " 시안 " + n}」`, {tsave: edKey(n), date: cur.date});
     return;
   }
+  const pgb = e.target.closest("button[data-pg]");
+  if (pgb) { const kk = edKey(+pgb.dataset.n), v = +pgb.dataset.pg, a = pgSel[kk] || [];  // 여러 장 같이 고르기
+    pgSel[kk] = !v ? [] : a.includes(v) ? a.filter(x => x !== v) : [...a, v].sort((x, y) => x - y); renderDay(); return; }
   const g = e.target.closest("button[data-edgo]");
   if (g) {
     const n = +g.dataset.edgo, ta = $("cands").querySelector(`textarea[data-ed="${n}"][data-slot="${slot.slot}"]`), req = ta.value.trim();
     if (!req) { ta.focus(); ta.placeholder = "고칠 점을 먼저 적어 주세요"; return; }
-    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: req}, `${slot.label} 시안 ${n} 고치기: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req});
+    const pg = (pgSel[edKey(n)] || []).join(","), full = pg ? `[${pg}장만] ${req}` : req;
+    run("edit-draft.yml", {date: cur.date, slot: slot.slot, stem: "c" + n, request: full}, `${slot.label} 시안 ${n} 고치기${pg ? ` (${pg}장)` : ""}: “${req.slice(0,40)}${req.length>40?"…":""}”`, {date: cur.date, where: edKey(n), req: full});
     delete drafts[edKey(n)]; ta.value = "";
   }
 });
@@ -1017,8 +1024,12 @@ function queueSwap(ns){
   swapTimer = setTimeout(() => { const q = swapQ.sort((a,b)=>a-b); swapQ = []; run("refs-swap.yml", {date: cur.date, which: q.join(",")}, `레퍼 ${q.join(", ")}번을 다른 걸로 바꾸기`, {swap: q, date: cur.date}); }, 2500);
 }
 const mins = t => Math.max(0, Math.round((Date.now() - t) / 60000));
+$("jobs").addEventListener("click", e => { const x = e.target.closest("button[data-jx]"); if (!x) return;
+  const j = jobs.find(j => j.key === x.dataset.jx); if (!j) return;
+  if (j.end) jobs = jobs.filter(k => k !== j); else j.hide = true;  // 진행 중인 건 알림만 숨기고 작업은 계속
+  saveJobs(); renderJobs(); });
 function renderJobs(){
-  $("jobs").innerHTML = jobs.filter(j => !j.end || Date.now() - j.endT < 10*60e3).map(j => `<div class="job ${j.end === "ok" ? "ok" : j.end === "bad" ? "bad" : ""}">${j.end ? "" : `<i class="spin" aria-hidden="true"></i>`}<b>${esc(j.label)}</b><span>${esc(j.state)}</span><small>${j.end ? "" : mins(j.t) + "분째"}</small></div>`).join("");
+  $("jobs").innerHTML = jobs.filter(j => !j.hide && (!j.end || Date.now() - j.endT < 10*60e3)).map(j => `<div class="job ${j.end === "ok" ? "ok" : j.end === "bad" ? "bad" : ""}">${j.end ? "" : `<i class="spin" aria-hidden="true"></i>`}<b>${esc(j.label)}</b><span>${esc(j.state)}</span><small>${j.end ? "" : mins(j.t) + "분째"}</small><button class="jx" data-jx="${esc(j.key)}" aria-label="이 알림 닫기" title="닫기">×</button></div>`).join("");
 }
 let polling = null;
 async function poll(){
@@ -1047,7 +1058,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요" : j.hg ? "요청서 저장 — 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 Claude에게 “그림 그려줘”라고 하시면 힉스필드 그림이 위에 올라와요" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요";
+        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요" : j.hg ? "요청서 저장 — 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 Claude에게 “그림 그려줘”라고 하시면 힉스필드 그림이 위에 올라와요" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : j.cxl ? "뺐어요 (지우지 않고 보관)" : j.vmake ? "완료! 다른 언어 시안이 나타났어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";

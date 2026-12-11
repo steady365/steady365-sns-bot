@@ -754,6 +754,12 @@ def edit(day: date, slot: str, stem: str, request: str):
             shown = f"레퍼대로 다시 기획: {plan['pick']['by']} 「{plan['pick']['title']}」" + (f" — {request.strip()[7:].strip()}" if request.strip()[7:].strip() else "")
             request = ("이 시안을 아래 새 기획안으로 통째로 바꿔 주세요. 표현·훅·장마다 글자·캡션·쓰레드 글·해시태그를 새 기획안에 맞게 모두 다시 쓰고, "
                        "화면 디자인(레퍼를 닮은 배치·색)은 유지하되 장 수와 그림은 새 기획에 맞게 바꾸세요.\n\n" + plan_hint(plan["pick"]))
+    only = None
+    mp = re.match(r"\[([\d,\s]+)장만\]\s*", request.strip())
+    if mp and not m:  # 대시보드에서 장을 골라 보낸 수정: 그 장만 고침
+        only = {int(x) for x in re.findall(r"\d+", mp.group(1))}
+        request = (f"{', '.join(map(str, sorted(only)))}장만 고쳐 주세요. 다른 장은 HTML·글자·그림을 글자 하나도 바꾸지 마세요. "
+                   "그 장에서 바꿀 필요 없는 그림은 그대로 두세요(그림 id 유지).\n요청: " + request.strip()[mp.end():])
     spec = json.loads((folder / f"design_{stem}.json").read_text(encoding="utf-8"))
     fmt, lang = c["format"], SLOTS[slot]["language"]
     mine = sorted(folder.glob(f"{stem}-*.jpg")) or sorted(folder.glob(f"{stem}.jpg")) or sorted(folder.glob(f"{stem}_cover.jpg"))
@@ -781,6 +787,11 @@ def edit(day: date, slot: str, stem: str, request: str):
         from tag_pick import apply as tag_apply
         tag_apply(c, SLOT_GROUP[slot])
     spec2 = out["design"]
+    if only:  # 고르지 않은 장은 원래 HTML 그대로 (장 수가 같을 때)
+        key = "slides" if spec.get("slides") else "scenes"
+        a, b = spec.get(key) or [], spec2.get(key) or []
+        if len(a) == len(b):
+            spec2[key] = [b[i] if (i + 1) in only else a[i] for i in range(len(a))]
     keep_art(spec, spec2)
     have = art_files(folder, stem, spec2)
     missing = [a for a in spec2.get("art", []) if a["id"] not in have]
