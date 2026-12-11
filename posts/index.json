@@ -2032,14 +2032,15 @@
     "candidates": [
      {
       "n": 1,
-      "v": 752591,
+      "v": 621742,
       "cards": [
        "posts/2026-12-09/ja/c1-1.jpg",
        "posts/2026-12-09/ja/c1-2.jpg",
        "posts/2026-12-09/ja/c1-3.jpg",
        "posts/2026-12-09/ja/c1-4.jpg",
        "posts/2026-12-09/ja/c1-5.jpg",
-       "posts/2026-12-09/ja/c1-6.jpg"
+       "posts/2026-12-09/ja/c1-6.jpg",
+       "posts/2026-12-09/ja/c1-7.jpg"
       ],
       "cover": null,
       "hook": "송년회 다음 날, 지각 핑계도 JPT 단어로 대요",
@@ -2120,110 +2121,116 @@
       "meaning": "〜まして 하나로 끝내는 사과 연락 4문장",
       "ref_pick": 4,
       "ref_copied": "표지는 장면 그림이 화면을 꽉 채우고, 왼쪽 아래 3분의 1 지점에 그림자를 넣은 흰색 굵은 2줄 제목을 얹었습니다. 본문 4장은 주름진 회색 노이즈 천 배경 위쪽 3분의 1 지점에 작은 회색 후리가나, 글자 전체를 덮는 연노랑 형광펜을 칠한 큰 굵은 일본어, 회색 발음, 크고 굵은 검은 한국어 뜻을 가운데 정렬로 쌓았습니다. 하단 중앙에는 같은 캐릭터 포즈를 크게 고정했고, 마지막 장은 초록 배경 위 검은 테두리 폰 도형, 그 위에 겹친 검은 둥근 배너, 양옆의 흐린 카드로 마무리했습니다.",
-      "art_status": "완료",
+      "art_status": "그림 대기",
       "hashtag_notes": [
+       {
+        "tag": "#일본어회화",
+        "size": "중간 태그",
+        "why": "잘된 글 23개, 평균의 34.2배, 상위 글 좋아요 792. 게시물 주제와 딱 맞음",
+        "data": {
+         "posts": 26,
+         "median_likes": 1668,
+         "median_x": 15.4,
+         "top_median_likes": 792,
+         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
+        },
+        "score": 95
+       },
        {
         "tag": "#일본어공부",
         "size": "큰 태그",
         "why": "잘된 글 54개, 평균의 30.4배, 상위 글 좋아요 1628",
         "data": {
-         "posts": 54,
-         "median_likes": 1668,
-         "median_x": 30.4,
+         "posts": 87,
+         "median_likes": 1125,
+         "median_x": 3.5,
          "top_median_likes": 1628,
          "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
         },
-        "score": 100
+        "score": 74
        },
        {
         "tag": "#일본어",
         "size": "큰 태그",
         "why": "잘된 글 58개, 평균의 21.7배, 좋아요 중앙값 2242",
         "data": {
-         "posts": 58,
-         "median_likes": 2242,
-         "median_x": 21.7,
+         "posts": 97,
+         "median_likes": 980,
+         "median_x": 3.2,
          "top_median_likes": 984,
          "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
         },
-        "score": 100
-       },
-       {
-        "tag": "#일본어회화",
-        "size": "중간 태그",
-        "why": "잘된 글 23개, 평균의 34.2배, 상위 글 좋아요 792. 게시물 주제와 딱 맞음",
-        "data": {
-         "posts": 23,
-         "median_likes": 2242,
-         "median_x": 34.2,
-         "top_median_likes": 792,
-         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음 · 해시태그 상위"
-        },
-        "score": 91
-       },
-       {
-        "tag": "#일본어단어",
-        "size": "중간 태그",
-        "why": "잘된 글 18개, 평균의 17.4배, 좋아요 중앙값 3515. 어휘 정리 포함",
-        "data": {
-         "posts": 18,
-         "median_likes": 3515,
-         "median_x": 17.4,
-         "top_median_likes": null,
-         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
-        },
-        "score": 64
-       },
-       {
-        "tag": "#일본",
-        "size": "큰 태그",
-        "why": "잘된 글 10개, 평균의 34.0배, 좋아요 중앙값 2985",
-        "data": {
-         "posts": 10,
-         "median_likes": 2985,
-         "median_x": 34.0,
-         "top_median_likes": null,
-         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
-        },
-        "score": 53
-       },
-       {
-        "tag": "#일본어독학",
-        "size": "중간 태그",
-        "why": "잘된 글 9개, 평균의 15.8배, 좋아요 중앙값 1125",
-        "data": {
-         "posts": 9,
-         "median_likes": 1125,
-         "median_x": 15.8,
-         "top_median_likes": null,
-         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
-        },
-        "score": 52
+        "score": 73
        },
        {
         "tag": "#일본어표현",
         "size": "중간 태그",
         "why": "잘된 글 7개, 평균의 38.1배, 좋아요 중앙값 3515",
         "data": {
-         "posts": 7,
+         "posts": 16,
+         "median_likes": 6245,
+         "median_x": 10.9,
+         "top_median_likes": null,
+         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+        },
+        "score": 61
+       },
+       {
+        "tag": "#일본어단어",
+        "size": "중간 태그",
+        "why": "잘된 글 18개, 평균의 17.4배, 좋아요 중앙값 3515. 어휘 정리 포함",
+        "data": {
+         "posts": 23,
          "median_likes": 3515,
-         "median_x": 38.1,
+         "median_x": 5.9,
+         "top_median_likes": null,
+         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+        },
+        "score": 54
+       },
+       {
+        "tag": "#일본",
+        "size": "큰 태그",
+        "why": "잘된 글 10개, 평균의 34.0배, 좋아요 중앙값 2985",
+        "data": {
+         "posts": 25,
+         "median_likes": 948,
+         "median_x": 4.0,
          "top_median_likes": null,
          "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
         },
         "score": 49
        },
        {
-        "tag": "#비즈니스일본어",
-        "size": "작은 태그",
-        "why": "주제 맞춤(일본 직장 지각 연락 표현)",
-        "data": null,
-        "score": 0
+        "tag": "#일본어독학",
+        "size": "중간 태그",
+        "why": "잘된 글 9개, 평균의 15.8배, 좋아요 중앙값 1125",
+        "data": {
+         "posts": 10,
+         "median_likes": 960,
+         "median_x": 8.7,
+         "top_median_likes": null,
+         "source": "경쟁 계정 잘된 글 · 상위 게시물에 같이 붙음"
+        },
+        "score": 48
        },
        {
         "tag": "#일본취업",
         "size": "작은 태그",
         "why": "주제 맞춤(일본 직장에서 실제로 쓰는 말투)",
+        "data": {
+         "posts": 3,
+         "median_likes": 0,
+         "median_x": 0.8,
+         "top_median_likes": null,
+         "source": "경쟁 계정 잘된 글"
+        },
+        "score": 7
+       },
+       {
+        "tag": "#비즈니스일본어",
+        "size": "작은 태그",
+        "why": "주제 맞춤(일본 직장 지각 연락 표현)",
         "data": null,
         "score": 0
        },
@@ -2241,8 +2248,118 @@
         "request": "JPT 단어로 핑계대기 말고 일본어 원어민 회화로 그냥 하면 좋을 거같아",
         "summary": "'JPT 단어로 핑계 대기'라는 시험 공부 콘셉트를 '원어민이 실제로 쓰는 일본어 회화' 콘셉트로 바꿨어요. 그래서 표지 제목, 본문 메모 2곳, 마지막 장 배너와 아이콘, 캡션, 쓰레드 글에서 JPT 문구를 고쳤고, 일본어 문장·디자인·그림은 그대로 뒀어요.",
         "at": "12-08 20:30"
+       },
+       {
+        "request": "거북이 팔이 3개야 2개로 고쳐줘. \n마지막에 카톡으로 이런거 알림 받을 수 있다는 걸 보여주고 싶어 우리 회사 명 \n\n스티디365\nsteady365랑",
+        "summary": "본문 4장에 반복해서 쓰던 거북이 그림(a2)을 팔이 정확히 2개인 새 그림(a4)으로 바꿨어요. 맨 끝에는 스티디365(steady365)에서 이런 일본어 회화를 매일 카톡 알림으로 받을 수 있다는 장을 하나 더 넣었고, 나머지 장의 디자인과 문장은 그대로 뒀어요.",
+        "at": "12-11 16:55"
        }
-      ]
+      ],
+      "chat": [
+       {
+        "who": "담당자",
+        "text": "거북이 팔이 3개야 2개로 고쳐줘. \n마지막에 카톡으로 이런거 알림 받을 수 있다는 걸 보여주고 싶어 우리 회사 명 \n\n스티디365\nsteady365랑",
+        "at": "12-11 16:55"
+       },
+       {
+        "who": "Claude",
+        "text": "본문 4장에 반복해서 쓰던 거북이 그림(a2)을 팔이 정확히 2개인 새 그림(a4)으로 바꿨어요. 맨 끝에는 스티디365(steady365)에서 이런 일본어 회화를 매일 카톡 알림으로 받을 수 있다는 장을 하나 더 넣었고, 나머지 장의 디자인과 문장은 그대로 뒀어요. 🎨 그림 2장 힉스필드로 그리기 대기 중 (약 4.5크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요",
+        "at": "12-11 16:56"
+       }
+      ],
+      "hf_guide": {
+       "style": "레퍼(@iroiro.jlpt)처럼 회색 노이즈 천 질감 배경 위에 노란 하이라이트 일본어, 발음, 검은 한국어 뜻을 올리고, 하단에는 캐릭터를 고정하는 카드형 구성입니다. 캐릭터 그림은 굵고 단순한 형태, 부드러운 셀 셰이딩, 따뜻하고 차분한 색의 플랫 2D 웹툰 화풍으로 통일합니다(실사·3D 금지). 분위기는 송년회 다음 날 아침의 숙취와 다급한 사과 전화를 담아 살짝 웃기고 민망한 느낌입니다. 그림에는 글자를 넣지 않고, 모든 텍스트는 시안 HTML에서 얹습니다.",
+       "characters": "본문 2~5장 하단에는 거북이 한 컷(a4)을 고정합니다. 거북이는 허리 위까지 나오고, 반쯤 감긴 졸린 눈으로 구겨진 줄무늬 파티 모자를 쓴 채 폰을 귀에 대고 살짝 고개 숙여 사과하며, 식은땀 한 방울을 흘립니다. 이는 레퍼 하단 고정 캐릭터 역할을 그대로 맡은 것입니다. 마지막 7장(a5)에서는 토끼가 알림이 뜬 폰을 들고 눈을 반짝이며 놀라고, 거북이는 옆에서 폰을 가리키며 뿌듯하게 웃습니다. 거북이는 머리띠를 하지 않습니다.",
+       "slides": [
+        {
+         "no": 1,
+         "role": "표지",
+         "text_on_image": "송년회 다음날 지각할 때\nJPT 단어로 핑계 대기\n〜まして 하나로 끝내는 사과 연락 4문장",
+         "layout": "회색 노이즈 천 배경 중앙에 흰색 또는 검은색 굵은 제목 두 줄을 크게 두고, 그 아래에 노란 하이라이트 부제를 둡니다. 배정된 그림이 없어 텍스트만으로 구성합니다.",
+         "art": "",
+         "cast": "캐릭터 없음"
+        },
+        {
+         "no": 2,
+         "role": "본문 문장1",
+         "text_on_image": "전철 탓을 하고 싶을 때\n電車が遅延しておりまして\n덴샤가 치엔시테 오리마시테\n전철이 지연되고 있어서요\n遅延은 안내방송·뉴스 단골 JPT 빈출어예요",
+         "layout": "상단 60%에는 상황 문구, 노란 하이라이트 일본어, 발음, 검은 한국어 뜻, 작은 팁을 둡니다. 하단 약 40%에는 a4 거북이를 화면 하단 가장자리에 잘리게 가운데 배치합니다.",
+         "art": "a4",
+         "cast": "거북이"
+        },
+        {
+         "no": 3,
+         "role": "본문 문장2",
+         "text_on_image": "도로가 막혔다고 할 때\n道が渋滞しておりまして\n미치가 쥬-타이시테 오리마시테\n길이 막혀서요\n渋滞=교통 체증, 混む보다 격식 있는 말이에요",
+         "layout": "2장과 같은 배치로, 상단에 텍스트를 두고 하단에 a4 거북이를 고정합니다.",
+         "art": "a4",
+         "cast": "거북이"
+        },
+        {
+         "no": 4,
+         "role": "본문 문장3",
+         "text_on_image": "컨디션 핑계를 댈 때\n体調を崩してしまいまして\n타이쵸-오 쿠즈시테 시마이마시테\n몸 상태가 안 좋아져서요\n体調を崩す는 덩어리째 외우면 시험에 강해요",
+         "layout": "2장과 같은 배치로, 상단에 텍스트를 두고 하단에 a4 거북이를 고정합니다.",
+         "art": "a4",
+         "cast": "거북이"
+        },
+        {
+         "no": 5,
+         "role": "본문 문장4(실토)",
+         "text_on_image": "결국 솔직히 실토할 때\n実は寝坊してしまいまして\n지츠와 네보-시테 시마이마시테\n사실은 늦잠을 자 버려서요\n뒤에 申し訳ございません을 꼭 붙여 주세요",
+         "layout": "2장과 같은 배치로, 상단에 텍스트를 두고 하단에 a4 거북이를 고정합니다.",
+         "art": "a4",
+         "cast": "거북이"
+        },
+        {
+         "no": 6,
+         "role": "정리",
+         "text_on_image": "遅延・渋滞・体調を崩す・寝坊\n〜まして로 끝내는 사과 4문장",
+         "layout": "회색 노이즈 천 배경 가운데에 단어 4개를 노란 하이라이트로 크게 나열하고, 그 아래에 요약 한 줄을 둡니다. 그림은 없습니다.",
+         "art": "",
+         "cast": "캐릭터 없음"
+        },
+        {
+         "no": 7,
+         "role": "마무리",
+         "text_on_image": "핑계는 하나만,\n단어는 네 개 다 챙겨가요",
+         "layout": "상단 35%에 마무리 문구를 크게 둡니다. 하단 65%에는 a5의 토끼와 거북이를 나란히, 하단 가장자리에 잘리게 크게 배치합니다.",
+         "art": "a5",
+         "cast": "거북이+토끼"
+        }
+       ],
+       "art": [
+        {
+         "id": "a4",
+         "cast": "거북이",
+         "visual": "배경 없이 거북이만 허리 위까지 정면 가운데에 그립니다. 오른팔로 스마트폰을 귀에 대고 왼팔은 배 앞에 내린 채 살짝 고개 숙여 사과하는 포즈입니다. 반쯤 감긴 졸린 눈, 작게 벌린 입, 비뚤어진 구겨진 줄무늬 파티 모자, 파란 식은땀 한 방울로 송년회 다음 날의 숙취 느낌을 냅니다. 몸 아래쪽은 화면 하단에서 잘립니다.",
+         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Our bright green glossy round turtle with tiny black dot eyes and an orange-brown shell on its back, shown from the waist up, centered and front-facing, the figure cut off at the bottom edge of the frame. It has exactly two arms only: its right arm raised holding a smartphone to its ear, its left arm resting down in front of its belly, simple mitten-like hands, no extra hands. It bows very slightly in apology on the phone, looking hungover and sleepy with droopy half-closed eyelids and a small open mouth, a crumpled striped paper party hat from last night tilted on its head, one blue sweat drop beside its face. Isolated character only, plain white background, no scenery. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+         "aspect_ratio": "1:1",
+         "transparent": true
+        },
+        {
+         "id": "a5",
+         "cast": "거북이+토끼",
+         "visual": "배경 없이 토끼와 거북이를 허리 위까지 나란히 가운데에 그리며, 둘 다 하단에서 잘립니다. 왼쪽의 토끼는 작은 알림 표시(글자 없는 동그라미)가 튀어나온 스마트폰을 두 손으로 들고 눈을 반짝이며 놀랍니다. 오른쪽의 거북이는 한 손으로 폰을 가리키며 뿌듯하게 웃습니다. 그림 위쪽은 마무리 문구 자리로 여유를 둡니다.",
+         "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Two characters side by side, shown from the waist up and cut off at the bottom edge, filling the lower two thirds of the frame. On the left, the fluffy white bunny with pink inner ears, big round glossy dark eyes, a small pink nose and a chubby soft body holds up a smartphone with both hands, a small blank round notification pop bursting from the screen, its eyes sparkling in happy surprise. On the right, the bright green glossy round turtle with tiny black dot eyes and an orange-brown shell on its back points at the bunny's phone with one hand and smiles proudly, as if explaining something useful. Each character has exactly two arms with simple mitten-like hands. Front-facing, eye-level framing. Keep the upper 35% empty as space for a text overlay. Isolated character only, plain white background, no scenery. No text, no letters, no numbers, no logo, no watermark, no speech bubbles.",
+         "aspect_ratio": "4:5",
+         "transparent": true
+        }
+       ],
+       "check": "1) 그림 목록에 표지 그림이 없어서 1장은 텍스트만으로 구성했습니다. 레퍼처럼 표지에 연출 일러스트가 필요하면 디자인에서 그림 자리를 추가해 주세요. 2) a4는 2~5장에 공통으로 재사용되니 파티 모자와 팔 두 개가 제대로 나왔는지 확인해 주세요. 3) a5의 폰 화면과 알림에 글자나 숫자가 생기지 않았는지 확인해 주세요. 4) 투명 처리는 흰 배경으로 생성한 뒤 누끼를 따는 방식입니다.",
+       "made_at": "2026-12-11 07:56"
+      },
+      "hf_images": [],
+      "draw": {
+       "status": "대기",
+       "slides": [
+        "a4",
+        "a5"
+       ],
+       "est": 4.5,
+       "at": "2026-12-11 16:56",
+       "reason": "거북이 팔이 3개야 2개로 고쳐줘. \n마지막에 카톡으로 이런거 알림 받을 수 있다는 걸 보여주고 싶어 우리 회사 명 \n\n스티디365\nsteady365랑"
+      }
      }
     ]
    },
