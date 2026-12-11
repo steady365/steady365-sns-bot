@@ -65,5 +65,5 @@ def queue(c: dict, reason: str = "") -> str:
     est = round(len(todo) * PRICE["image"] + tr * PRICE.get("bg_remove", 1.0), 2)
     ok = est <= AUTO_CAP
     c["draw"] = {"status": "대기" if ok else "승인 필요", "slides": todo, "est": est, "at": now(), "reason": reason}
-    return (f"🎨 그림 {len(todo)}장 힉스필드로 그리기 대기 중 (약 {est}크레딧) — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요" if ok
+    return (f"🎨 그림 {len(todo)}장 힉스필드로 그리기 대기 중 (약 {est}크레딧) — 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" if ok
             else f"🎨 그림 {len(todo)}장 · 약 {est}크레딧이라 5크레딧을 넘어요 → 위의 '진행'을 눌러 주세요")

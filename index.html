@@ -698,7 +698,7 @@ function planBox(s, c, locked, ej){
 // 🎨 맨 위: 힉스필드 그림 (Claude가 요청서대로 바로 그림 · 한 번에 5크레딧 넘으면 '진행'을 기다림)
 function drawTop(s, c){
   const D = c.draw || {}, I = c.hf_images || [], k = edKey(c.n, s.slot), aj = jobs.find(j => j.hgok === k && !j.end);
-  const st = D.status === "대기" ? `<span class="dws">⏳ 힉스필드로 그림 ${D.slides.length}장 그리기 대기 중 · 약 ${D.est}크레딧 · Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요</span>`
+  const st = D.status === "대기" ? `<span class="dws">⏳ 힉스필드로 그림 ${D.slides.length}장 그리기 대기 중 · 약 ${D.est}크레딧 · 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)</span>`
     : D.status === "승인 필요" ? `<span class="dws warn">🎨 그림 ${D.slides.length}장 · 약 ${D.est}크레딧이라 5크레딧을 넘어요</span><button class="gob" data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "승인 중…" : "진행"}</button>`
     : D.status === "멈춤" ? `<span class="dws warn">⚠️ 그림 멈춤: ${esc(D.why || "")}</span><button data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "요청 중…" : "다시 그리기"}</button>`
     : D.status === "완료" ? `<span class="dws ok">✅ 힉스필드 그림 ${I.length}장${D.spent != null ? ` · ${D.spent}크레딧 씀` : ""}${D.done_at ? ` · ${esc(D.done_at.slice(5))}` : ""}</span>` : "";
@@ -1058,7 +1058,7 @@ async function poll(){
         j.state = run_.status === "queued" ? "앞 작업이 끝나길 기다리는 중" : `진행 중 · ${now ? now.name.replace(/^Run /, "") : "준비"}`;
       } else if (run_.conclusion === "success") {
         j.waitData = true; j.doneT = Date.now();
-        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요" : j.hg ? "요청서 저장 — 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 Claude에게 “그림 그려줘”라고 하시면 힉스필드 그림이 위에 올라와요" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : j.cxl ? "뺐어요 (지우지 않고 보관)" : j.vmake ? "완료! 다른 언어 시안이 나타났어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 Claude에게 “그림 그려줘”라고 하시면 다시 그려요";
+        j.doneMsg = j.tchat ? "고쳤어요 — 기획안 채팅에 답을 남겼어요. 확인하고 ‘이대로 그리기’를 눌러 주세요" : j.hgok ? "승인했어요 — 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.hg ? "요청서 저장 — 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.bmk ? "저장했어요" : j.thr ? "완료! 🧵 쓰레드 메뉴에서 보세요" : j.thx ? (j.thk ? "초안을 저장했어요" : "다른 글로 바꿨어요 (새 초안 포함)") : j.tren ? "이름을 바꿨어요" : j.trend ? "완료! 위의 ‘🔥 오늘의 트렌드·밈’을 열어 보세요" : j.tsave ? "완료! 위의 ‘⭐ 우리 양식’에 저장됐어요" : j.tdel ? "양식을 지웠어요" : j.tmake ? "완료! 양식으로 만든 시안이 나타났어요" : j.make ? "완료! 기획안이 나왔고 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)" : j.swap ? "완료! 새 레퍼로 바뀌었어요" : j.cxl ? "뺐어요 (지우지 않고 보관)" : j.vmake ? "완료! 다른 언어 시안이 나타났어요" : "고쳤어요 — 채팅에 답을 남겼고, 바뀐 장은 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)";
         j.state = "거의 다 됐어요 · 화면에 올리는 중";
       } else {
         j.end = "bad"; j.endT = Date.now(); j.state = "실패했어요. Claude에게 알려 주세요";
@@ -1150,7 +1150,7 @@ function renderTrend(){
       const drawn = new Map((d.images || []).map(m => [m.no, m.prompt])), need = sc.filter(c => drawn.get(c.no) !== c.prompt.trimEnd() + (/turtle/i.test(c.prompt) && !/NO headband/.test(c.prompt) ? " The turtle wears NO headband." : ""));
       const cr = Math.round(need.length * ((d.cost || {}).image || 0.75) * 100) / 100, bj = jobs.find(j => j.bmk === tfile + ":" + i && !j.end);
       const busy = /승인|그리는/.test(d.status || "");
-      return `<div class="dwbar">${busy ? `<span class="dws">⏳ ${esc(d.status)} · Claude 채팅에서 “그림 그려줘”라고 하시면 바로 그려요</span>`
+      return `<div class="dwbar">${busy ? `<span class="dws">⏳ ${esc(d.status)} · 평일 9~19시엔 10분 안에 힉스필드로 자동으로 그려요 (그 밖엔 Claude에게 “그림 그려줘”)</span>`
         : d.status === "멈춤" ? `<span class="dws warn">⚠️ 그림 멈춤: ${esc(d.hold || "")}</span>` : ""}
         ${!busy && need.length ? `<button data-bmgo="${i}" ${bj ? "disabled" : ""}>${bj ? "요청 중…" : `✅ 이대로 그리기 · ${need.length}장 약 ${cr}크레딧`}</button><span class="note">${HFB ? `남은 크레딧 ${HFB.credits}` : ""}</span>` : !busy ? `<span class="dws ok">✅ 힉스필드 그림 완성${d.spent != null ? ` · ${d.spent}크레딧 씀` : ""}</span>` : ""}</div>
       <details class="hg" data-hgt="${i}"><summary>🔧 힉스필드에 넣는 영어 지시문 (참고용 · 고칠 땐 아래 채팅으로)</summary>
