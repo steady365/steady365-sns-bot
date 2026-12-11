@@ -675,11 +675,11 @@ function planBox(s, c, locked, ej){
       ${locked ? "" : `<button data-palt="${k}" data-n="${c.n}" data-slot="${s.slot}" ${ej ? "disabled" : ""}>이 기획으로 바꾸기 (그림도 새로)</button>`}</div>`).join("")}</details>
     ${(P.log || []).length ? `<details class="mtg"><summary>💬 기획 회의록</summary>${P.log.map(x => `<div class="mt ${x.who === P.by ? "l" : "r"}"><b>${PWHO[x.who] || ""} ${esc(x.who)}</b><p>${esc(x.say)}</p></div>`).join("")}</details>` : ""}</div>`;
 }
-// 🎨 맨 위: 힉스필드 그림 (Claude가 요청서대로 바로 그림 · 한 번에 10크레딧 넘으면 '진행'을 기다림)
+// 🎨 맨 위: 힉스필드 그림 (Claude가 요청서대로 바로 그림 · 한 번에 5크레딧 넘으면 '진행'을 기다림)
 function drawTop(s, c){
   const D = c.draw || {}, I = c.hf_images || [], k = edKey(c.n, s.slot), aj = jobs.find(j => j.hgok === k && !j.end);
   const st = D.status === "대기" ? `<span class="dws">⏳ 힉스필드로 ${D.slides.length}장 그리기 대기 중 · 약 ${D.est}크레딧 · 이 컴퓨터가 켜져 있으면 10~20분 안에 올라와요</span>`
-    : D.status === "승인 필요" ? `<span class="dws warn">🎨 ${D.slides.length}장 · 약 ${D.est}크레딧이라 10크레딧을 넘어요</span><button class="gob" data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "승인 중…" : "진행"}</button>`
+    : D.status === "승인 필요" ? `<span class="dws warn">🎨 ${D.slides.length}장 · 약 ${D.est}크레딧이라 5크레딧을 넘어요</span><button class="gob" data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "승인 중…" : "진행"}</button>`
     : D.status === "멈춤" ? `<span class="dws warn">⚠️ 그림 멈춤: ${esc(D.why || "")}</span><button data-hgok="${c.n}" data-slot="${s.slot}" ${aj ? "disabled" : ""}>${aj ? "요청 중…" : "다시 그리기"}</button>`
     : D.status === "완료" ? `<span class="dws ok">✅ 힉스필드 그림 ${I.length}장${D.spent != null ? ` · ${D.spent}크레딧 씀` : ""}${D.done_at ? ` · ${esc(D.done_at.slice(5))}` : ""}</span>` : "";
   return st ? `<div class="dwbar">${st}</div>` : "";
@@ -708,7 +708,7 @@ function hgText(s, c){ const k = edKey(c.n, s.slot), G = c.hf_guide;
     `── ${x.no}장 · ${x.role} · ${x.aspect_ratio} · 참고 캐릭터: ${x.cast} ──\n[그림 안 글자]\n${hgVal(k, "t" + i, x.text_on_image)}\n[배치]\n${hgVal(k, "l" + i, x.layout)}\n[힉스필드 지시문]\n${hgVal(k, "p" + i, x.prompt)}`).join("\n\n"); }
 function guideBox(s, c){
   const k = edKey(c.n, s.slot), G = c.hf_guide, gj = jobs.find(j => j.hg === k && !j.end);
-  if (!G) return `<div class="hg empty"><b>🎨 힉스필드 그림</b><p class="note">이 시안은 아직 힉스필드 요청서가 없어요. 누르면 요청서를 쓰고 바로 힉스필드로 그려요 (10크레딧 이하).</p>
+  if (!G) return `<div class="hg empty"><b>🎨 힉스필드 그림</b><p class="note">이 시안은 아직 힉스필드 요청서가 없어요. 누르면 요청서를 쓰고 바로 힉스필드로 그려요 (5크레딧 이하).</p>
     <button class="go" data-hgmk="${c.n}" data-slot="${s.slot}" ${gj ? "disabled" : ""}>${gj ? `쓰는 중… ${mm(gj.t)}분째` : "🎨 요청서 쓰고 힉스필드로 그리기"}</button></div>`;
   const ta = (f, v, r = 3) => `<textarea data-hg="${f}" data-n="${c.n}" data-slot="${s.slot}" rows="${r}">${esc(hgVal(k, f, v))}</textarea>`;
   return `<details class="hg"><summary>🔧 힉스필드 요청서 — ${G.slides.length}장 · Claude가 이대로 그려요 (직접 고쳐도 돼요)${G.edited_at ? ` <span class="note">(${esc(G.edited_at.slice(5))} 담당자 수정본)</span>` : ""}</summary>

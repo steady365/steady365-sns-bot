@@ -497,7 +497,7 @@ def guide_save(day: str, slot: str, stem: str, data: str):
 
 
 def draw_approve(day: str, slot: str, stem: str):
-    """10크레딧 넘는 그리기를 담당자가 '진행'으로 승인."""
+    """5크레딧 넘는 그리기를 담당자가 '진행'으로 승인."""
     import draw
     f = POSTS / day / slot / f"{stem}.json"
     c = json.loads(f.read_text(encoding="utf-8"))

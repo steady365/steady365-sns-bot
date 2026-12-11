@@ -5,7 +5,7 @@
   c["hf_images"] = [{"no": 장, "path": 그림 파일, "prompt": 그릴 때 쓴 지시문}]
   c["chat"]      = 수정 채팅 기록 [{"who": "담당자"|"Claude", "text": ..., "at": ...}]
 
-담당자 결정 (2026-12-11): 한 번에 10크레딧 이하는 묻지 않고 바로 그림, 넘으면 대시보드 '진행' 버튼을 기다림.
+담당자 결정 (2026-12-11): 한 번에 5크레딧 이하는 묻지 않고 바로 그림, 넘으면 대시보드 '진행' 버튼을 기다림.
 """
 import json
 from datetime import datetime, timedelta, timezone
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 PRICE = json.loads((ROOT / "assets" / "chars" / "higgsfield_price.json").read_text(encoding="utf-8"))
-AUTO_CAP = 10  # 크레딧
+AUTO_CAP = 5  # 크레딧
 KST = timezone(timedelta(hours=9))
 
 
@@ -58,4 +58,4 @@ def queue(c: dict, reason: str = "") -> str:
     ok = est <= AUTO_CAP
     c["draw"] = {"status": "대기" if ok else "승인 필요", "slides": todo, "est": est, "at": now(), "reason": reason}
     return (f"🎨 {len(todo)}장 힉스필드로 그리기 대기 중 (약 {est}크레딧) — 이 컴퓨터가 켜져 있으면 10~20분 안에 그림이 올라와요" if ok
-            else f"🎨 {len(todo)}장 · 약 {est}크레딧이라 10크레딧을 넘어요 → 위의 '진행'을 눌러 주세요")
+            else f"🎨 {len(todo)}장 · 약 {est}크레딧이라 5크레딧을 넘어요 → 위의 '진행'을 눌러 주세요")
