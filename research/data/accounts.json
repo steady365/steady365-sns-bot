@@ -977,17 +977,782 @@
   {
    "username": "mem.eglish",
    "group": "영어",
-   "error": "Invalid user id"
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "#영어애니",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "_fromjinny",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "bookit_official_",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "boxbox.english",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "brain_study",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "cosmojina",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "emily.newyorker",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "english.at.2pm",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "eonduck_linguistics",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hi_na.love",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "infor_park",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "issue_orbit",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "jihubrother",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "julie.lalangs.academy",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "kate_english_foryou",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "kerry_educator",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "lady_life_info",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "leaderbaek",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "mentor_ggumpooh",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "narangmoon",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "onedaytenwords",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ra_cooncoon",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "sarahykim_",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "temmentenglish",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "un_ni_tip",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "unni_secret_note",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "youpass_edu",
+   "group": "영어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "_tripgoing",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "a.the.rock",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "cdh158282",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "daa1.jp",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hackersjapan_official",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hellowooya",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hidden.kor",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "jp.yeonsangso",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "koseonyeong",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "list_tou",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "locally.official",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "mochimochi_jpn",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "mz_.life",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "q0_0p_030",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "simsimjap",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "sisabooks",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "sisajapan",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "unnies_all",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "wish_junhee",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "yuhadayo_japanese",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "yuil_sensei",
+   "group": "일본어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
   },
   {
    "username": "banzhongguoren",
    "group": "중국어",
-   "error": "Invalid user id"
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
   },
   {
    "username": "haniruyin",
    "group": "중국어",
-   "error": "Invalid user id"
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "big_todayissue",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "cai.class",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "chinese_shenjie",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ctrlk.mag",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "doi_qingya",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "eot.enter",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "garam_chinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "go_china__trip",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hackerschina_official",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "haini.chinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "honeytoast.chinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "horiboclass",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "iqiyikorea",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "learnchinesewithyuna",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "maopao_mag",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "realdailychinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ryuri_chinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "skycrew.academy",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "soruruon",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "whitecheong",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "yomagazine_",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "yu_chinese",
+   "group": "중국어",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "1_bbunyang",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "_hey.news_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "_tripgoing",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "aitrend",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "apt_lap",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "basic_newsreader",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "biscit.co.kr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "bu_cae_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ctrl.f_news",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "econo_card",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ekke.now",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "go._.lab",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hankyungmedia_official",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "hyigeuginkr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ilil_ilsik",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ingsss_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "kinetic_trigger",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "lee.um",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "magazine_kr_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "moodcloud.official",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "mooze.mag",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "sammy.the.nomad",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "seoul_economic_daily",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "snack__idea",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "trenddalkak.ai",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "trendissue.news",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "whynotmag_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "koreadispatch",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "brainfiller.kr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "firstincome_now",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "luxmag.kr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "newsourcemag",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "wikitree",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "econ.genz",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ri_bon__pig",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ggang_bubu",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "_joojinwoo",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "still___mag",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "young.spirit_official",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "marieclairekorea",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "gukmin_question",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "nail_brow_shop12",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "aji_bbangzip",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ai_freaks.kr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "layermag.kr",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "rogerseconomics",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "donstachio",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "bullish_bee",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "cashflow_economy",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ho_ho_ju_ju",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "siho_toon_",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "bak.seung.a",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "humorphim",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "zigbang",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "golf_trainer_henry",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "motive_thinknote",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "zzlnl__",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "eyesmag",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "newstapa",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "zzalqueen",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "egen.husband",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "kiyominosekai",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "l_ar_2",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "beauty_regrams34",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "yeonana.zip",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "jeong.woo.joo",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "aha.original.io",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "upplan0413",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "aiplus.kor",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "macro_floww",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "go.bongoo",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "irum_log",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "2za.now",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "redzacal",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "dalshavet69",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ant_chart",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "joongangilbo",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "kjbank_official",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "zipbonyang",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "potat0_kim",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "b_journal_official",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "areumdesign",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
+  },
+  {
+   "username": "ra_mi30",
+   "group": "뉴스",
+   "error": "You cannot access the app till you log in to www.facebook.com and follow the instructions given."
   }
  ]
 }
