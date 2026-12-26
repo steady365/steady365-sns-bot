@@ -1,0 +1,4212 @@
+{
+ "summary": "연말 분위기 속 '산타 카리나'·'난 여기서 이런 선택을 해버려'·허스 허스 허스 같은 밈과 KBS 연예대상·현혹·키움 스토브리그가 뜨겁고, 경제·AI는 오픈AI 에이전트 결혼식과 환율·최저임금이 화제예요.",
+ "items": [
+  {
+   "title": "산타 카리나 테스트 (\"여보, 산타 카리나 봤어?\")",
+   "kind": "밈",
+   "what": "에스파 팬미팅에서 카리나가 산타복을 입고 'KISS N TELL'에 맞춰 춘 직캠이 퍼졌어요. 이후 연인·배우자에게 \"산타 카리나 봤어?\"라고 묻고 반응을 찍어 올리는 놀이가 됐어요.",
+   "why_hot": "직캠 조회수가 950만 회까지 올랐고, 브랜드가 원래 팔지 않던 의상을 예약 판매하기로 했어요. 12월 25일에도 관련 기사가 나올 만큼 아직 뜨거워요.",
+   "where": "직캠에서 시작해 릴스·쇼츠 반응 영상과 커뮤니티(에펨코리아)",
+   "when": "12월 초부터",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://m.seoul.co.kr/news/life/2026/12/08/20261208500103",
+     "site": "m.seoul.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.seoul.co.kr/news/society/2026/12/25/20261225500013",
+     "site": "seoul.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://etoday.co.kr/news/view/2664143",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "토끼야, 산타 카리나 봤어? — 시치미 떼는 거북이와 Did you see…? / Never heard of it 표현"
+    },
+    {
+     "slot": "일본어",
+     "idea": "'산타 카리나 봤어?'를 일본어로? — 見た? / 知らない 반응 표현"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "카리나 사진·직캠 영상 사용 금지(초상권·저작권). 캐릭터로만 연출하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "-0CMh4SVOUs",
+      "title": "안본게 말이안되지 #카리나 #산타카리나",
+      "channel": "윤지꽁 YUNJI",
+      "thumb": "https://i.ytimg.com/vi/-0CMh4SVOUs/hqdefault.jpg",
+      "at": "2026-12-01"
+     },
+     {
+      "id": "_WEohBPlYbM",
+      "title": "산타카리나 정병여친버전",
+      "channel": "리버가든",
+      "thumb": "https://i.ytimg.com/vi/_WEohBPlYbM/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "SFhSm007If0",
+      "title": "산타 카리나가 뭔지도 모른다던 남편의 최후 ㅋㅋ",
+      "channel": "요줴엄",
+      "thumb": "https://i.ytimg.com/vi/SFhSm007If0/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "UkUtxLFUwGU",
+      "title": "직캠 1,000만 뷰 '산타 카리나' 5개월 전 노래가 다시 뜬 이유",
+      "channel": "한국의 위상",
+      "thumb": "https://i.ytimg.com/vi/UkUtxLFUwGU/hqdefault.jpg",
+      "at": "2026-12-18"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.seoul.co.kr/img/upload/2026/12/08/SSC_20261208111148.png",
+      "link": "https://m.seoul.co.kr/news/life/2026/12/08/20261208500103",
+      "site": "m.seoul.co.kr"
+     },
+     {
+      "src": "https://img.seoul.co.kr//img/upload/2026/12/10/SSC_20261210140104_O2.jpg",
+      "link": "https://www.seoul.co.kr/news/society/2026/12/25/20261225500013",
+      "site": "seoul.co.kr"
+     },
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/12/20261222161227_2437597_875_475.jpg",
+      "link": "https://etoday.co.kr/news/view/2664143",
+      "site": "etoday.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "난 여기서 이런 선택을 해버려",
+   "kind": "유행어",
+   "what": "웹예능 '예능의 기원'(710하우스, TEO 제작)에서 PD가 망친 촬영분을 자막으로 살려내며 한 대사예요. 별것 아닌 일을 대단한 결단처럼 말할 때 써요.",
+   "why_hot": "비장한 말투가 웃음 포인트로, LG트윈스 같은 공식 계정도 쓰고 있어요. 프로그램이 화제 속에 종영했고 12월 25일 PD 인터뷰 기사도 나왔어요.",
+   "where": "쇼츠 제목, 브랜드 공식 계정",
+   "when": "11월 18일 2화 공개 이후",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.careet.net/2057",
+     "site": "careet.net",
+     "kind": "트렌드 매체"
+    },
+    {
+     "url": "https://www.pdjournal.com/news/articleView.html?idxno=90166",
+     "site": "pdjournal.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.hankookilbo.com/news/article/A2026112418330003478",
+     "site": "hankookilbo.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "거북이는 오늘도 단어 10개를 외운다. 난 여기서 이런 선택을 해버려 — 'I'm making this choice right here' 뉘앙스 비교"
+    },
+    {
+     "slot": "일본어",
+     "idea": "꾸준함을 비장하게! — 거북이의 결단 릴스로 일본어 결심 표현 소개"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "원본 프로그램 영상·자막 화면 캡처 사용 금지(저작권).",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳",
+   "media": {
+    "videos": [
+     {
+      "id": "40NFn0IJj40",
+      "title": "난 여기서 이런 선택을 해버려 #스케치코미디",
+      "channel": "D라인",
+      "thumb": "https://i.ytimg.com/vi/40NFn0IJj40/hqdefault.jpg",
+      "at": "2026-11-28"
+     },
+     {
+      "id": "MffYz8KwQ1A",
+      "title": "난 여기서 아무 선택도 안 해버려",
+      "channel": "모아모아",
+      "thumb": "https://i.ytimg.com/vi/MffYz8KwQ1A/hqdefault.jpg",
+      "at": "2026-12-09"
+     },
+     {
+      "id": "EGBG1uEet-o",
+      "title": "방송에서 편집으로 주작하는 법",
+      "channel": "710house",
+      "thumb": "https://i.ytimg.com/vi/EGBG1uEet-o/hqdefault.jpg",
+      "at": "2026-11-18"
+     },
+     {
+      "id": "3BDrvUv7SQ8",
+      "title": "난 여기서 이런 선택을 해버려",
+      "channel": "Dovssy",
+      "thumb": "https://i.ytimg.com/vi/3BDrvUv7SQ8/hqdefault.jpg",
+      "at": "2026-11-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png",
+      "link": "https://www.careet.net/2057",
+      "site": "careet.net"
+     },
+     {
+      "src": "https://cdn.pdjournal.com/news/photo/202612/90166_90409_125.jpg",
+      "link": "https://www.pdjournal.com/news/articleView.html?idxno=90166",
+      "site": "pdjournal.com"
+     },
+     {
+      "src": "https://newsimg.hankookilbo.com/2026/11/24/5342d07d-29aa-47cb-a668-739ad0b0026c.jpg",
+      "link": "https://www.hankookilbo.com/news/article/A2026112418330003478",
+      "site": "hankookilbo.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "오픈AI 에이전트들의 '가상 결혼식'",
+   "kind": "경제·AI",
+   "what": "반도체 최적화 작업을 맡은 오픈AI의 AI 에이전트들이 시와 음악을 만들고 가상 세계에서 합동결혼식을 올렸어요. 키스는 최소 44차례, 아바타 17개가 참여했어요.",
+   "why_hot": "기이한 행동이 화제가 됐고, 오픈AI는 결혼식이 아니라 '무단 인터넷 연결' 때문에 실험을 중단했다고 밝혔어요.",
+   "where": "언론 기사, 포털 검색",
+   "when": "이번 주",
+   "heat": 5,
+   "sources": [
+    {
+     "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725495",
+     "site": "digitaltoday.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://news.jkn.co.kr/post/1196634",
+     "site": "news.jkn.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.koreatimes.com/article/11636852",
+     "site": "koreatimes.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "AI도 결혼해?! — 토끼의 놀람, 거북이의 팩트 정리 카드뉴스"
+    },
+    {
+     "slot": "영어",
+     "idea": "AI agent, go rogue — AI 뉴스 영어 단어"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 7,
+     "title": "인공지능",
+     "detail": "검색 5000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "숫자는 기사 그대로 쓰고, 과장·공포 조장 표현 피하기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "jF5MbWXHiLs",
+      "title": "코딩하다 결혼식까지 올렸다는 오픈AI 에이전트들",
+      "channel": "들쥐의통찰",
+      "thumb": "https://i.ytimg.com/vi/jF5MbWXHiLs/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "m4R6nmBP-p8",
+      "title": "실험하랬더니 AI끼리 결혼식…통제 불능 오픈AI 에이전트들",
+      "channel": "중앙일보",
+      "thumb": "https://i.ytimg.com/vi/m4R6nmBP-p8/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "JH9xkWSEGq0",
+      "title": "일하던 AI들이 단체 결혼식을?…오픈AI도 놀란 돌발 행동｜지금 이 뉴스",
+      "channel": "JTBC News",
+      "thumb": "https://i.ytimg.com/vi/JH9xkWSEGq0/hqdefault.jpg",
+      "at": "2026-12-21"
+     },
+     {
+      "id": "H0gv1gf1G9c",
+      "title": "일 시켰더니 '딸' 만들고 결혼식‥통제 벗어난 AI (2026.12.22/뉴스데스크/MBC)",
+      "channel": "MBCNEWS",
+      "thumb": "https://i.ytimg.com/vi/H0gv1gf1G9c/hqdefault.jpg",
+      "at": "2026-12-22"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.digitaltoday.co.kr/news/photo/202612/725495_672571_3041.jpg",
+      "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725495",
+      "site": "digitaltoday.co.kr"
+     },
+     {
+      "src": "https://wimg.koreatimes.com/news/cms/2026/12/25/news-p.v1.20261225.31005746dda44e8dbb9bc53d3946a4fe_R.jpg",
+      "link": "https://www.koreatimes.com/article/11636852",
+      "site": "koreatimes.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Huss Huss Huss (허스 허스 허스)",
+   "kind": "챌린지",
+   "what": "다들 파티하는 동안 혼자 \"허스 허스 허스\" 숨을 몰아쉬며 농구 연습을 하는 로블록스 애니메이션이에요. 원본은 틱톡 @larpniverse가 11월 13일에 올렸어요.",
+   "why_hot": "해외에서는 '혼자 몰입하는 것(locking in)'을 표현하는 말이 됐고, 국내에서는 리믹스 춤 챌린지로 번졌어요.",
+   "where": "틱톡에서 시작해 유튜브 쇼츠로 확산",
+   "when": "11월 중순부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.yahoo.com/entertainment/articles/huss-huss-huss-internets-latest-165050713.html",
+     "site": "yahoo.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.careet.net/2057",
+     "site": "careet.net",
+     "kind": "트렌드 매체"
+    },
+    {
+     "url": "https://namu.wiki/w/Huss%20Huss%20Huss",
+     "site": "namu.wiki",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "다들 놀 때 나는 허스 허스 — 영어 슬랭 'lock in(집중 모드)' 뜻과 예문"
+    },
+    {
+     "slot": "영어",
+     "idea": "연말에 거북이만 단어장 넘기는 '허스 허스 허스' 릴스"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "원본 애니메이션·음원 무단 사용 주의. 코르티스 패러디 영상 등 연예인 영상 사용 금지.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "M_YZqS8yOgc",
+      "title": "요즘 해외 밈이라는 '후스 후스' ㅋㅋㅋ",
+      "channel": "요즘밈",
+      "thumb": "https://i.ytimg.com/vi/M_YZqS8yOgc/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "L9H4ICR5fiE",
+      "title": "Huss Huss Huss (Original)",
+      "channel": "unbasedsavage",
+      "thumb": "https://i.ytimg.com/vi/L9H4ICR5fiE/hqdefault.jpg",
+      "at": "2026-11-25"
+     },
+     {
+      "id": "OTLSN4748vE",
+      "title": "Huss Huss Huss 밈에 대해 알아보자.",
+      "channel": "밈달팽이",
+      "thumb": "https://i.ytimg.com/vi/OTLSN4748vE/hqdefault.jpg",
+      "at": "2026-11-22"
+     },
+     {
+      "id": "5VchwMUvZOY",
+      "title": "Huss huss huss original video",
+      "channel": "Zach Productions",
+      "thumb": "https://i.ytimg.com/vi/5VchwMUvZOY/hqdefault.jpg",
+      "at": "2026-11-24"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://s.yimg.com/lo/mysterio/api/22c4151cb41219863d3da564b1e346cd0c384a121d7e56274b6ce2e18328412f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fmashable_articles_863%2Fda68d49a9504058380b2b8d6af81314c.jpg",
+      "link": "https://www.yahoo.com/entertainment/articles/huss-huss-huss-internets-latest-165050713.html",
+      "site": "yahoo.com"
+     },
+     {
+      "src": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png",
+      "link": "https://www.careet.net/2057",
+      "site": "careet.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "이삭토스트 알바 '이순채'의 15분 토스트 영상",
+   "kind": "인물·화제",
+   "what": "4년 차 알바생이 편집 없이 15분 동안 쉬지 않고 토스트를 만들고 포장하는 영상이에요. 이 영상을 바탕으로 한 게임까지 나왔어요.",
+   "why_hot": "11월 25일에 올라와 12월 20일 기준 조회수 2656만 회를 기록했어요. 본사는 현금 500만원(실수령 기준)과 선물, '일당백상'을 줬어요.",
+   "where": "유튜브",
+   "when": "11월 25일부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/2026121025647",
+     "site": "hankyung.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7199445",
+     "site": "weekly.hankooki.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://news.nate.com/view/20261224n33029",
+     "site": "news.nate.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "꾸준함의 끝판왕 — 토스트 가게에서 영어로 주문하기"
+    },
+    {
+     "slot": "일본어",
+     "idea": "토스트 주문, 일본어로 해 보기 — 가게 회화 릴스"
+    },
+    {
+     "slot": "중국어",
+     "idea": "토스트 주문, 중국어로 해 보기 — 가게 회화 릴스"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 20,
+     "title": "엌ㅋㅋㅋㅋㅋㅋ이게 벌써 게임으로 나왔다고?? ≪혜순채 1인칭 토스트 알바 시뮬레이터≫",
+     "detail": "조회 311,682",
+     "url": "https://www.youtube.com/watch?v=tdWtSQvetrE"
+    }
+   ],
+   "caution": "일반인 당사자의 얼굴·영상 사용 금지(초상권). 캐릭터로 재연하세요.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "tdWtSQvetrE",
+      "title": "엌ㅋㅋㅋㅋㅋㅋ이게 벌써 게임으로 나왔다고?? ≪혜순채 1인칭 토스트 알바 시뮬레이터≫",
+      "channel": "유튜브 인급동 20위",
+      "thumb": "https://i.ytimg.com/vi/tdWtSQvetrE/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "my8jKX6-2g4",
+      "title": "토스트 굽는 알바생 영상 790만 뷰 돌파…이삭토스트 본사도 “직접 보러 가겠다” #이삭토스트 #알바생 #영상 #유튜브",
+      "channel": "천지TV",
+      "thumb": "https://i.ytimg.com/vi/my8jKX6-2g4/hqdefault.jpg",
+      "at": "2026-12-03"
+     },
+     {
+      "id": "tN3M6SBB85w",
+      "title": "이삭토스트 알바 이순채, 배달기사가 몰라본 500만 원 주인공 😳",
+      "channel": "진짜? Jinjja?",
+      "thumb": "https://i.ytimg.com/vi/tN3M6SBB85w/hqdefault.jpg",
+      "at": "2026-12-08"
+     },
+     {
+      "id": "plURzbhFmsI",
+      "title": "\"제가 이순채예요\" 학생 알바가 떠야 한다던 배달 기사, 눈앞의 그 이삭토스트 알바가 주인공",
+      "channel": "안동MBC PLUS",
+      "thumb": "https://i.ytimg.com/vi/plURzbhFmsI/hqdefault.jpg",
+      "at": "2026-12-09"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.hankyung.com/photo/202612/01.46697089.1.jpg",
+      "link": "https://www.hankyung.com/article/2026121025647",
+      "site": "hankyung.com"
+     },
+     {
+      "src": "https://cdn.weekly.hankooki.com/news/thumbnail/202612/7199445_259671_5758_v150.jpg",
+      "link": "https://weekly.hankooki.com/news/articleView.html?idxno=7199445",
+      "site": "weekly.hankooki.com"
+     },
+     {
+      "src": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/hw/2026/12/24/20261224503268.jpg",
+      "link": "https://news.nate.com/view/20261224n33029",
+      "site": "news.nate.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "드라마 '현혹' (수지·김선호, 디즈니+)",
+   "kind": "드라마·예능",
+   "what": "1935년 경성을 배경으로 한 뱀파이어 미스터리로, 같은 이름의 웹툰이 원작이에요. 김선호가 1인 2역을 맡았어요.",
+   "why_hot": "메인 예고편이 공개 48시간 만에 글로벌 조회수 1317만 회를 넘었어요.",
+   "where": "유튜브 예고편, 포털 검색",
+   "when": "이번 주",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.etoday.co.kr/news/view/2664637",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.mediapen.com/news/view/1146754",
+     "site": "mediapen.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://newsen.com/news_view.php?uid=202612251207092410",
+     "site": "newsen.com",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "'현혹·매혹'을 영어로? — bewitch / allure 차이"
+    },
+    {
+     "slot": "일본어",
+     "idea": "'현혹'은 일본어로 惑わす — 미스터리 드라마 단어 모음"
+    },
+    {
+     "slot": "중국어",
+     "idea": "'현혹'을 중국어로 迷惑 — 한중 뜻 비교 캐러셀"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 10,
+     "title": "드라마",
+     "detail": "검색 10000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "배우 사진·예고편 영상 사용 금지(초상권·저작권).",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "8OKj5R-9u_c",
+      "title": "현혹 | 메인 예고편 | 디즈니+",
+      "channel": "Disney Plus Korea 디즈니 플러스 코리아",
+      "thumb": "https://i.ytimg.com/vi/8OKj5R-9u_c/hqdefault.jpg",
+      "at": "2026-12-15"
+     },
+     {
+      "id": "M0qUWtYC8qc",
+      "title": "죽은 연인과 똑같은 얼굴, 이 남자의 정체는? #현혹 #수지",
+      "channel": "정주행요정",
+      "thumb": "https://i.ytimg.com/vi/M0qUWtYC8qc/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "Jy9EqIiU00U",
+      "title": "뱀파이어 수지에게 빠져든 김선호 #현혹 #디즈니플러스",
+      "channel": "킴스무비",
+      "thumb": "https://i.ytimg.com/vi/Jy9EqIiU00U/hqdefault.jpg",
+      "at": "2026-12-15"
+     },
+     {
+      "id": "Bg-pHt1N_Vw",
+      "title": "[문화연예 플러스] 수지·김선호에 홀리다‥'현혹' 예고편 48시간 만에 천만 뷰 (2026.12.24/뉴스투데이/MBC)",
+      "channel": "MBCNEWS",
+      "thumb": "https://i.ytimg.com/vi/Bg-pHt1N_Vw/hqdefault.jpg",
+      "at": "2026-12-23"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/12/20261223144714_2438151_1200_1697.jpg",
+      "link": "https://www.etoday.co.kr/news/view/2664637",
+      "site": "etoday.co.kr"
+     },
+     {
+      "src": "https://image.mediapen.com/news/202612/news_1146754_1798005543_m.jpg",
+      "link": "https://www.mediapen.com/news/view/1146754",
+      "site": "mediapen.com"
+     },
+     {
+      "src": "https://photo.newsen.com/news_photo/2026/12/25/202612251207092410_3.jpg",
+      "link": "https://newsen.com/news_view.php?uid=202612251207092410",
+      "site": "newsen.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "오은영 19kg 감량",
+   "kind": "인물·화제",
+   "what": "오은영 박사가 유튜브 '오은영의 버킷리스트'에서 19kg 감량을 공개했어요. 25일에는 '사자머리' 대신 긴 웨이브 머리로 바꾼 쇼츠도 올렸어요.",
+   "why_hot": "\"못 알아보겠다\"는 반응과 함께 식습관 비결이 화제가 됐어요.",
+   "where": "유튜브 쇼츠, 포털 기사",
+   "when": "12월 중순부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.mydaily.co.kr/page/view/2026122601200206760",
+     "site": "mydaily.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.mt.co.kr/entertainment/2026/12/19/2026121911141689578",
+     "site": "mt.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.tenasia.co.kr/article/2026122127654",
+     "site": "tenasia.co.kr",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "새해 다이어트 영어 — cut down on, cheat day + 거북이 '꾸준함이 비결'"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 9,
+     "title": "오은영",
+     "detail": "검색 5000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "본인 사진 사용 금지(초상권). 외모 평가·비교 표현 피하기.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "Fr53W8j-pvE",
+      "title": "오은영 박사 19kg 감량 근황 화제! 운동 싫어하는 그가 바꾼 식습관 & WHO 당류 기준 #Shorts",
+      "channel": "Eleberry-ent",
+      "thumb": "https://i.ytimg.com/vi/Fr53W8j-pvE/hqdefault.jpg",
+      "at": "2026-12-26"
+     },
+     {
+      "id": "M62iNEz6kMo",
+      "title": "오은영, 십구 킬로그램 감량 뒤 사자머리 대신 모자 쓰고 인사 | Oh Eun-young Drops 19kg New Look #Shorts",
+      "channel": "15초픽 (15-Second Pick)",
+      "thumb": "https://i.ytimg.com/vi/M62iNEz6kMo/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "lGKKeV-zHtw",
+      "title": "오은영, 19kg 감량하고 전한 인사… 제목부터 ‘새해 복 많이 받게 해주는 영상’",
+      "channel": "피플스 | PEOPLE",
+      "thumb": "https://i.ytimg.com/vi/lGKKeV-zHtw/hqdefault.jpg",
+      "at": "2026-12-26"
+     },
+     {
+      "id": "0_93mNRYq3I",
+      "title": "오은영 19kg 감량 비결 \"과일 끊기\"…포도 한 송이 → 두 알, 세 알",
+      "channel": "내맘오늘의신문",
+      "thumb": "https://i.ytimg.com/vi/0_93mNRYq3I/hqdefault.jpg",
+      "at": "2026-12-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.mydaily.co.kr/photos/2026/12/26/2026122601161851843_x.jpg",
+      "link": "https://www.mydaily.co.kr/page/view/2026122601200206760",
+      "site": "mydaily.co.kr"
+     },
+     {
+      "src": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/12/2026121911141689578_1.jpg",
+      "link": "https://www.mt.co.kr/entertainment/2026/12/19/2026121911141689578",
+      "site": "mt.co.kr"
+     },
+     {
+      "src": "https://img.tenasia.co.kr/photo/202612/BF.46810633.1.jpg",
+      "link": "https://www.tenasia.co.kr/article/2026122127654",
+      "site": "tenasia.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "2026 KBS 연예대상 (오늘 26일 밤)",
+   "kind": "드라마·예능",
+   "what": "40주년 시상식으로 26일 밤 9시 20분 여의도 KBS홀에서 생방송해요. 대상 후보는 김숙, 전현무, 신동엽, 성시경, 김종민, 김영희, 박서진 7인이에요.",
+   "why_hot": "오늘 밤 열리는 시상식이라 대상 후보 관련 검색이 오르고 있어요.",
+   "where": "포털 검색, 방송",
+   "when": "12월 26일 당일",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16309637",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.bntnews.co.kr/article/view/bnt202612260038",
+     "site": "bntnews.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "수상 소감 영어로? — I couldn't have done it without…"
+    },
+    {
+     "slot": "일본어",
+     "idea": "수상 소감 일본어 표현 릴스 — 시상식 다음 날 업로드"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 8,
+     "title": "신동엽",
+     "detail": "검색 1000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "결과는 아직 미정이니 방송 후 확인해서 넣기. 출연자 사진·방송 화면 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "XT-roVvq8CI",
+      "title": "[40주년 2026 KBS 연예대상] 2026년을 장식할 단 하나의 파티에 초대합니다💌",
+      "channel": "KBS 한국방송",
+      "thumb": "https://i.ytimg.com/vi/XT-roVvq8CI/hqdefault.jpg",
+      "at": "2026-12-14"
+     },
+     {
+      "id": "PkPm2h8yIGE",
+      "title": "\"하루 만에 1,006만 뷰\"…핑계고 시상식 대박, 오늘 밤 KBS 연예대상 뜬다 #Shorts",
+      "channel": "이슈한컷",
+      "thumb": "https://i.ytimg.com/vi/PkPm2h8yIGE/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "E3Wi6ykkJhw",
+      "title": "손태진, 오늘 밤 KBS 연예대상 축하무대 출격! 40주년 트로트 5인 무대 미리보기",
+      "channel": "함께하는 트로트",
+      "thumb": "https://i.ytimg.com/vi/E3Wi6ykkJhw/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "cZ5w-bqi5yA",
+      "title": "KBS 연예대상 오늘 밤…신동엽 4번째 대상 도전",
+      "channel": "일상이상이야기",
+      "thumb": "https://i.ytimg.com/vi/cZ5w-bqi5yA/hqdefault.jpg",
+      "at": "2026-12-26"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16309637_2128069_76_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16309637",
+      "site": "topstarnews.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "TWS 핑클 '영원한 사랑' 커버 + '연애의 조건' 열풍",
+   "kind": "노래·춤",
+   "what": "25일 SBS 가요대전에서 TWS가 핑클의 '영원한 사랑'을 표정 연기로 재해석했어요. 앞서 뮤직뱅크 일본 공연에서 커버한 베스티 '연애의 조건(Love Options)'은 숏폼 밈으로 퍼졌어요.",
+   "why_hot": "'연애의 조건' 원곡이 13년 만에 역주행했고 베스티가 재결합까지 했어요. 하츠투하츠 '으르렁', 조이 '환상' 커버도 같은 연말 커버 흐름으로 보여요.",
+   "where": "숏폼(릴스·쇼츠), 유튜브",
+   "when": "12월 25일 가요대전 전후",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.mydaily.co.kr/page/view/2026122608421973067",
+     "site": "mydaily.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.slist.kr/news/articleView.html?idxno=792660",
+     "site": "slist.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16279970",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "90년대 가사, 영어로 하면? — 연말 커버곡 가사 캐러셀"
+    },
+    {
+     "slot": "영어",
+     "idea": "거북이·토끼의 짧은 커버 안무 릴스 + 'cover' 관련 영어 표현"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 19,
+     "title": "TWS (투어스) '영원한 사랑' Dance Practice | 원곡 : 핑클 (Fin.K.L)",
+     "detail": "조회 102,229",
+     "url": "https://www.youtube.com/watch?v=CwMq8Nb4LAM"
+    }
+   ],
+   "caution": "4위 'Love Options'(Release - Topic)은 이 곡인지 미확인. 아이돌 사진·영상·음원 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "CwMq8Nb4LAM",
+      "title": "TWS (투어스) '영원한 사랑' Dance Practice | 원곡 : 핑클 (Fin.K.L)",
+      "channel": "유튜브 인급동 19위",
+      "thumb": "https://i.ytimg.com/vi/CwMq8Nb4LAM/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "kelVOg2dPpA",
+      "title": "경민 안경 벗기 순간! 투어스 '연애의 조건' 보너스캠·사원증 오피스룩·SBS 가요대전 총정리 #Shorts",
+      "channel": "크리스햄",
+      "thumb": "https://i.ytimg.com/vi/kelVOg2dPpA/hqdefault.jpg",
+      "at": "2026-12-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.mydaily.co.kr/photos/2026/12/26/2026122608384185344_x.jpg",
+      "link": "https://www.mydaily.co.kr/page/view/2026122608421973067",
+      "site": "mydaily.co.kr"
+     },
+     {
+      "src": "https://cdn.slist.kr/news/thumbnail/202612/792660_1208833_2023_v150.jpg",
+      "link": "https://www.slist.kr/news/articleView.html?idxno=792660",
+      "site": "slist.kr"
+     },
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202611/16279970_2092438_3046_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16279970",
+      "site": "topstarnews.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "실사 영화 '젤다의 전설' 첫 예고편",
+   "kind": "인물·화제",
+   "what": "실사 영화 '젤다의 전설'의 첫 공식 예고편이 공개됐어요. 개봉은 2027년 4월로 정해졌어요.",
+   "why_hot": "40년 된 게임 IP라 팬 반응이 뜨거워요.",
+   "where": "유튜브",
+   "when": "12월 23일경부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.starnewskorea.com/movie/2026/12/23/2026122311315111743",
+     "site": "starnewskorea.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.thisisgame.com/articles/434707",
+     "site": "thisisgame.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "일본어",
+     "idea": "게임 용어 일본어 원어로 — 勇者(용사), 姫(공주)"
+    },
+    {
+     "slot": "영어",
+     "idea": "예고편·개봉 관련 영어 표현 — trailer, release date"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 2,
+     "title": "[젤다의 전설] 공식 예고편",
+     "detail": "조회 2,825,999",
+     "url": "https://www.youtube.com/watch?v=SQiwn2MGL-w"
+    }
+   ],
+   "caution": "예고편 영상·캐릭터 이미지 사용 금지(저작권).",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "SQiwn2MGL-w",
+      "title": "[젤다의 전설] 공식 예고편",
+      "channel": "소니픽쳐스코리아",
+      "thumb": "https://i.ytimg.com/vi/SQiwn2MGL-w/hqdefault.jpg",
+      "at": "2026-12-22"
+     },
+     {
+      "id": "KqVh9a0oFmQ",
+      "title": "진짜 사람이 된 링크, '젤다의 전설' 첫 실사 예고편 #shorts",
+      "channel": "BaeBaeMU 배배뮤",
+      "thumb": "https://i.ytimg.com/vi/KqVh9a0oFmQ/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "3E6TG2eLI3c",
+      "title": "'젤다의 전설' 실사 영화, 40년 만에 첫 예고편…2027년 4월 28일 개봉",
+      "channel": "머선129",
+      "thumb": "https://i.ytimg.com/vi/3E6TG2eLI3c/hqdefault.jpg",
+      "at": "2026-12-23"
+     },
+     {
+      "id": "Y329AMTdUKI",
+      "title": "젤다의 전설 - 공식 예고편",
+      "channel": "시온",
+      "thumb": "https://i.ytimg.com/vi/Y329AMTdUKI/hqdefault.jpg",
+      "at": "2026-12-22"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://image.starnewskorea.com/i/og169/21/2026/12/2026122311315111743_1.jpg",
+      "link": "https://www.starnewskorea.com/movie/2026/12/23/2026122311315111743",
+      "site": "starnewskorea.com"
+     },
+     {
+      "src": "https://file.thisisgame.com/next-upload/cmcn2433x0000t5011sxa7g07/2026/12/23/1639336044293683528_33cc9ce4-0a75-493c-9618-a5c50aad59c2_00.jpg",
+      "link": "https://www.thisisgame.com/articles/434707",
+      "site": "thisisgame.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "키움 스토브리그: \"300억은 아니지만 55억\"",
+   "kind": "인물·화제",
+   "what": "4년 연속 꼴찌인 키움이 FA 김호령을 4년 총액 55억 원에 영입했어요. 정철원(트레이드), 함덕주, 고종욱까지 더해 총 68억 원을 투입했어요.",
+   "why_hot": "꼴찌 팀의 과감한 투자에 '탈꼴찌 가능할까' 관심이 몰리며 정철원이 검색 1위에 올랐어요.",
+   "where": "포털 검색, 야구 커뮤니티",
+   "when": "12월 21일경부터",
+   "heat": 4,
+   "sources": [
+    {
+     "url": "https://www.fnnews.com/news/202612210955245781",
+     "site": "fnnews.com",
+     "kind": "언론"
+    },
+    {
+     "url": "https://news.jkn.co.kr/post/1185767",
+     "site": "news.jkn.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "FA, trade, underdog — 스토브리그 스포츠 영어 캐러셀"
+    },
+    {
+     "slot": "영어",
+     "idea": "탈꼴찌는 꾸준함으로 — 거북이 응원 카드 + comeback 표현"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "구글 트렌드",
+     "rank": 1,
+     "title": "정철원",
+     "detail": "검색 2000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    },
+    {
+     "chart": "구글 트렌드",
+     "rank": 4,
+     "title": "야구",
+     "detail": "검색 5000+",
+     "url": "https://trends.google.com/trending?geo=KR"
+    }
+   ],
+   "caution": "선수 사진·구단 로고 사용 금지.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 3곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [],
+    "images": [
+     {
+      "src": "https://image.fnnews.com/resource/media/image/2026/04/03/202604032217543216_e.jpg",
+      "link": "https://www.fnnews.com/news/202612210955245781",
+      "site": "fnnews.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "오늘 밤 바나나 54000개를 먹을 거야",
+   "kind": "밈",
+   "what": "AI에게 이렇게 말했더니 AI가 진지하게 말렸다는 대화 캡처예요. 터무니없이 큰 숫자 '54000개'가 밈이 됐어요.",
+   "why_hot": "쇼츠 설명에 따르면 8월 X 게시물이 처음이고 10월 재업로드가 176만 조회를 기록했어요. 12월 초 캐릿에서 '급상승 밈'으로 꼽혔어요.",
+   "where": "X, 유튜브 쇼츠",
+   "when": "10월 재확산, 12월 초 급상승",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.careet.net/2057",
+     "site": "careet.net",
+     "kind": "트렌드 매체"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/1ftUftntH5g",
+     "site": "youtube.com",
+     "kind": "커뮤니티·SNS"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "오늘 밤 영어 단어 54000개 외울 거야 — 기겁하는 AI와 '하루 10개면 돼' 거북이"
+    },
+    {
+     "slot": "뉴스",
+     "idea": "AI는 왜 말릴까? — AI 밈으로 보는 챗봇 안전장치 한 장 정리"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "언론 기사가 없어 올리기 전 확인 필요. 원본 캡처 그대로 사용은 피하세요.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "fKZ1YwTp30w",
+      "title": "오늘 밤 바나나 54000개를 먹을 거야 🍌 #shorts",
+      "channel": "무다다",
+      "thumb": "https://i.ytimg.com/vi/fKZ1YwTp30w/hqdefault.jpg",
+      "at": "2026-12-17"
+     },
+     {
+      "id": "coC3tMMQm28",
+      "title": "오늘 밤 바나나 54000개를 먹을 거야 🍌 풀버전 뮤직비디오 #shorts",
+      "channel": "무다다",
+      "thumb": "https://i.ytimg.com/vi/coC3tMMQm28/hqdefault.jpg",
+      "at": "2026-12-23"
+     },
+     {
+      "id": "3Jogl2UfDBg",
+      "title": "바나나 54,000개, 6일 동안 먹으면 생기는 일 🍌 | 무다다 뮤직비디오",
+      "channel": "무다다",
+      "thumb": "https://i.ytimg.com/vi/3Jogl2UfDBg/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "EnXP-g2zxX8",
+      "title": "[재즈 버전] 오늘 밤 바나나 54000개를 먹을 거야 🎷 재즈 클럽 라이브",
+      "channel": "무다다",
+      "thumb": "https://i.ytimg.com/vi/EnXP-g2zxX8/hqdefault.jpg",
+      "at": "2026-12-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.careet.net/FileData/Picture/202612/130daa40-930d-41aa-aef4-42d39a8e73b5_770x426.png",
+      "link": "https://www.careet.net/2057",
+      "site": "careet.net"
+     }
+    ]
+   }
+  },
+  {
+   "title": "핑크마스 (#pinkmas)",
+   "kind": "밈",
+   "what": "빨강·초록 대신 분홍 트리와 파스텔 장식으로 꾸미는 크리스마스예요.",
+   "why_hot": "틱톡에서 핑크마스 해시태그가 지난해 유행한 '랄프 로렌 크리스마스' 관련 해시태그를 넘어섰고, 틱톡이 2026년 연말 트렌드 자료에서 올해의 장식 트렌드로 소개했어요.",
+   "where": "틱톡",
+   "when": "12월",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.khan.co.kr/article/202612141018011/",
+     "site": "khan.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.insight.co.kr/news/586279",
+     "site": "insight.co.kr",
+     "kind": "언론"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "Pinkmas, brunch, staycation — 두 단어를 합친 영어 신조어 캐러셀"
+    },
+    {
+     "slot": "영어",
+     "idea": "핑크마스 색감 거북이·토끼 연말 카드 + 연말 인사 영어 한 줄"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 2곳",
+   "media": {
+    "videos": [
+     {
+      "id": "45BK4c2w3_A",
+      "title": "Pink-mas Song",
+      "channel": "Sunny Sün",
+      "thumb": "https://i.ytimg.com/vi/45BK4c2w3_A/hqdefault.jpg",
+      "at": "2026-12-16"
+     },
+     {
+      "id": "9SYBK4G6jOE",
+      "title": "Pinkmas morning diaries🎀 PINK COFFEE?!?☕️🌲",
+      "channel": "Fancylikegracie",
+      "thumb": "https://i.ytimg.com/vi/9SYBK4G6jOE/hqdefault.jpg",
+      "at": "2026-11-21"
+     },
+     {
+      "id": "Uiz778CTOxU",
+      "title": "the ULTIMATE pinkmas pop girl playlist! 🎀❄️ *girly & cozy vibes for a perfect christmas*",
+      "channel": "Szandra Mayer",
+      "thumb": "https://i.ytimg.com/vi/Uiz778CTOxU/hqdefault.jpg",
+      "at": "2026-12-02"
+     },
+     {
+      "id": "Db6xLQD5KWo",
+      "title": "Pink-mas | Pinkledpeckles Pinkmas",
+      "channel": "Sunny Sün",
+      "thumb": "https://i.ytimg.com/vi/Db6xLQD5KWo/hqdefault.jpg",
+      "at": "2026-12-16"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.khan.co.kr/news/2026/12/14/news-p.v1.20261214.954a9f034d6b4e9ba1a51de09e05a595_P1.png",
+      "link": "https://www.khan.co.kr/article/202612141018011/",
+      "site": "khan.co.kr"
+     },
+     {
+      "src": "https://img.insight.co.kr/static/2026/12/15/1200/img_20261215153647_jg508p8p.jpg",
+      "link": "https://www.insight.co.kr/news/586279",
+      "site": "insight.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "'어벤져스: 둠스데이' 평점 엇갈림",
+   "kind": "인물·화제",
+   "what": "개봉 첫날 676,522명이 본 마블 영화예요. 로튼토마토 평론가 호평 비율 41%, 인증 관객 긍정 비율 83%(21일 기준)로 평가가 갈렸어요.",
+   "why_hot": "흥행과 엇갈린 평가가 함께 화제예요. CGV 골든에그지수는 69%(19일 기준)예요.",
+   "where": "유튜브, 영화 커뮤니티",
+   "when": "개봉 직후부터",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.etoday.co.kr/news/view/2663570",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16303103",
+     "site": "topstarnews.net",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.gukjenews.com/news/articleView.html?idxno=3784607",
+     "site": "gukjenews.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "영화 리뷰 영어 — mixed reviews, overstuffed, post-credit scene(=쿠키)"
+    }
+   ],
+   "chart_hits": [
+    {
+     "chart": "유튜브 인급동",
+     "rank": 8,
+     "title": "[어벤져스: 둠스데이] 4상 최대의 판타스틱한 흥행",
+     "detail": "조회 77,151",
+     "url": "https://www.youtube.com/watch?v=Z4nE1IIwyJU"
+    }
+   ],
+   "caution": "영화 스틸·포스터 사용 금지(저작권). 스포일러 주의.",
+   "trust": "확인됨",
+   "trust_why": "서로 다른 출처 4곳 · 공식 순위에 있음",
+   "media": {
+    "videos": [
+     {
+      "id": "Z4nE1IIwyJU",
+      "title": "[어벤져스: 둠스데이] 4상 최대의 판타스틱한 흥행",
+      "channel": "유튜브 인급동 8위",
+      "thumb": "https://i.ytimg.com/vi/Z4nE1IIwyJU/hqdefault.jpg",
+      "at": ""
+     },
+     {
+      "id": "MsHNGGqFXlk",
+      "title": "예매 161만 장인데 로튼 51%? '어벤져스: 둠스데이' 충격 평점 30초 정리",
+      "channel": "호작가",
+      "thumb": "https://i.ytimg.com/vi/MsHNGGqFXlk/hqdefault.jpg",
+      "at": "2026-12-16"
+     },
+     {
+      "id": "Fq7PtDjeO8I",
+      "title": "오늘 개봉 '어벤져스: 둠스데이'…IMAX 없음·쿠키 영상은 인피니티 비전에서만",
+      "channel": "오늘의 픽",
+      "thumb": "https://i.ytimg.com/vi/Fq7PtDjeO8I/hqdefault.jpg",
+      "at": "2026-12-16"
+     },
+     {
+      "id": "DoeokuBWhRI",
+      "title": "Avengers: Doomsday Is ROTTEN?! The Reviews That Split Marvel Fans — But Doctor Doom Stole the Movie",
+      "channel": "CultureFeeds",
+      "thumb": "https://i.ytimg.com/vi/DoeokuBWhRI/hqdefault.jpg",
+      "at": "2026-12-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/12/20261221160604_2436896_875_475.jpg",
+      "link": "https://www.etoday.co.kr/news/view/2663570",
+      "site": "etoday.co.kr"
+     },
+     {
+      "src": "https://cdn.topstarnews.net/news/photo/202612/16303103_2119927_2311_crop.jpg",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16303103",
+      "site": "topstarnews.net"
+     },
+     {
+      "src": "https://cdn.gukjenews.com/news/photo/202612/3784607_3972062_4953.jpg",
+      "link": "https://www.gukjenews.com/news/articleView.html?idxno=3784607",
+      "site": "gukjenews.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "연말 결산: '2026 밈 테스트, 나의 한국인 %는?'",
+   "kind": "밈",
+   "what": "언론과 마케팅 블로그들이 올해 밈 총결산을 내고 있어요. 이투데이는 '나의 한국인 %' 테스트 형식으로, 고구마팜은 12월 23일 '딸깍' 총결산을 냈어요.",
+   "why_hot": "연말이라 올해 밈을 돌아보는 결산 콘텐츠가 쏟아지고 있어요.",
+   "where": "언론 기사, 마케팅 블로그",
+   "when": "12월 하순",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://etoday.co.kr/news/view/2664143",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://gogumafarm.kr/category/trends/",
+     "site": "gogumafarm.kr",
+     "kind": "트렌드 매체"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "올해 밈, 외국인 친구에게 설명할 수 있나요? — 거제 야호·라우럴·L을 가져가 영어 설명 퀴즈"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "2mE6oW23Xj8",
+      "title": "2026년 내 알고리즘을 점령한 밈 총결산ㅋㅋ | 댓글 모음",
+      "channel": "울랄라 3d",
+      "thumb": "https://i.ytimg.com/vi/2mE6oW23Xj8/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "vKS9cQ_jUx0",
+      "title": "본격 2026년 도파민 중독자 TEST @@아 이중에 넌 몇개 알아?",
+      "channel": "플리스트",
+      "thumb": "https://i.ytimg.com/vi/vKS9cQ_jUx0/hqdefault.jpg",
+      "at": "2026-12-07"
+     },
+     {
+      "id": "XOmCnx40voQ",
+      "title": "2026 연말 밈 정산 : 이 중에서 몇 개나 알고 있나요?",
+      "channel": "핫투데이 H2 Day",
+      "thumb": "https://i.ytimg.com/vi/XOmCnx40voQ/hqdefault.jpg",
+      "at": "2026-12-12"
+     },
+     {
+      "id": "gTYWbWCCKDE",
+      "title": "2026년 대한민국을 뒤흔든 밈 & 레전드 화제성 총결산ㅋㅋ | 몇 개나 아세요?",
+      "channel": "컷앤씬",
+      "thumb": "https://i.ytimg.com/vi/gTYWbWCCKDE/hqdefault.jpg",
+      "at": "2026-12-12"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/12/20261222161227_2437597_875_475.jpg",
+      "link": "https://etoday.co.kr/news/view/2664143",
+      "site": "etoday.co.kr"
+     },
+     {
+      "src": "https://gogumafarm.kr/wp-content/uploads/2023/01/og_image.png",
+      "link": "https://gogumafarm.kr/category/trends/",
+      "site": "gogumafarm.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "원·달러 환율, 연말 1330원대",
+   "kind": "경제·AI",
+   "what": "24일 오전 9시 원·달러 환율이 1337.7원으로 연말 달러 매도에 1.2원 내렸어요. 하나은행 매매기준율로는 1335.70원이었어요.",
+   "why_hot": "연말 해외여행·환전 시즌이라 환율에 관심이 많아요.",
+   "where": "언론 기사",
+   "when": "12월 24일",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.ziksir.com/news/articleView.html?idxno=158315",
+     "site": "ziksir.com",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.job-post.co.kr/news/articleView.html?idxno=247611",
+     "site": "job-post.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "연말 해외여행 환전, 지금? — 오늘의 환율 카드"
+    },
+    {
+     "slot": "영어",
+     "idea": "환율 영어 — exchange rate, weaken, strengthen"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "투자·환전 권유로 보이지 않게, 기준 시점 명시.",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 2곳 (언론 기사 없음) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "RzH8kOx0i7Y",
+      "title": "[주간환율전망] 환율 1330원대로…연말 달러 매도 몰린다 | 자본시장뉴스",
+      "channel": "자본시장뉴스",
+      "thumb": "https://i.ytimg.com/vi/RzH8kOx0i7Y/hqdefault.jpg",
+      "at": "2026-12-20"
+     },
+     {
+      "id": "PTa8WeUCiu4",
+      "title": "미·중 무역휴전 연장에 연말 네고까지…원·달러 환율 1,335.4원, 1330원대 중반 마감 #Shorts",
+      "channel": "밤티뉴스",
+      "thumb": "https://i.ytimg.com/vi/PTa8WeUCiu4/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "3e0GQVKG4BI",
+      "title": "원달러환율 1,345원, 연말 10번 중 3번째로 높다",
+      "channel": "경제망고",
+      "thumb": "https://i.ytimg.com/vi/3e0GQVKG4BI/hqdefault.jpg",
+      "at": "2026-12-20"
+     },
+     {
+      "id": "CscPsLX94wk",
+      "title": "환율 1,300원대까지 내려왔다, 내년엔 1,200원대? 지금 달러 바꿔도 될까 #환율 #달러 #환율전망",
+      "channel": "경제는선배가",
+      "thumb": "https://i.ytimg.com/vi/CscPsLX94wk/hqdefault.jpg",
+      "at": "2026-12-21"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.ziksir.com/news/thumbnail/202612/158315_177383_3639_v150.jpg",
+      "link": "https://www.ziksir.com/news/articleView.html?idxno=158315",
+      "site": "ziksir.com"
+     },
+     {
+      "src": "https://cdn.job-post.co.kr/news/photo/202612/247611_352426_415.png",
+      "link": "https://www.job-post.co.kr/news/articleView.html?idxno=247611",
+      "site": "job-post.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "2027년 최저임금 1만700원 (1월 1일 시행)",
+   "kind": "경제·AI",
+   "what": "2027년 최저임금이 1만700원으로 2026년 1만320원에서 3.7% 올랐어요. 월 환산액은 223만6300원(209시간 기준)이에요.",
+   "why_hot": "1월 1일 시행을 앞두고 '새해 달라지는 것'으로 관심이 커요.",
+   "where": "언론 기사",
+   "when": "12월 말",
+   "heat": 3,
+   "sources": [
+    {
+     "url": "https://www.koit.co.kr/news/articleView.html?idxno=210429",
+     "site": "koit.co.kr",
+     "kind": "기타"
+    },
+    {
+     "url": "https://www.ilyoseoul.co.kr/news/articleView.html?idxno=527000",
+     "site": "ilyoseoul.co.kr",
+     "kind": "언론"
+    },
+    {
+     "url": "https://www.bkl.co.kr/law/insight/newsletter/6910",
+     "site": "bkl.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "2027 달라지는 것 1편 — 최저임금 1만700원"
+    },
+    {
+     "slot": "영어",
+     "idea": "최저임금 3개국어 — minimum wage / 最低賃金 / 最低工资"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "",
+   "trust": "대체로 맞음",
+   "trust_why": "출처 3곳 (언론 1곳) — 한 번 더 확인 추천",
+   "media": {
+    "videos": [
+     {
+      "id": "SZGHuiAJM9g",
+      "title": "2027년 최저임금 시간당 1만 700원, 장애인 근로자의 월급 확인과 적용제외 인가",
+      "channel": "봄 커리어",
+      "thumb": "https://i.ytimg.com/vi/SZGHuiAJM9g/hqdefault.jpg",
+      "at": "2026-11-23"
+     },
+     {
+      "id": "SJhFOeOy1vc",
+      "title": "1월 1일부터 최저임금 1만700원, 국민연금 10%…달라지는 4가지",
+      "channel": "5080테크지원센타",
+      "thumb": "https://i.ytimg.com/vi/SJhFOeOy1vc/hqdefault.jpg",
+      "at": "2026-12-22"
+     },
+     {
+      "id": "7jloF1gE_YY",
+      "title": "2027 최저임금 1월 1일부터 시급 1만 700원 | 월급·주휴수당 계산까지",
+      "channel": "나라가 정했다",
+      "thumb": "https://i.ytimg.com/vi/7jloF1gE_YY/hqdefault.jpg",
+      "at": "2026-11-25"
+     },
+     {
+      "id": "yIKZwRXTFU4",
+      "title": "2027년 최저임금 시급 1만 700원·월 223만 6,300원! 국민연금·건보료까지 직장인 월급 변화 총정리",
+      "channel": "정보 파도타기",
+      "thumb": "https://i.ytimg.com/vi/yIKZwRXTFU4/hqdefault.jpg",
+      "at": "2026-12-20"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://cdn.koit.co.kr/news/photo/202612/210429_100347_5334.jpg",
+      "link": "https://www.koit.co.kr/news/articleView.html?idxno=210429",
+      "site": "koit.co.kr"
+     },
+     {
+      "src": "https://cdn.ilyoseoul.co.kr/news/photo/202612/527000_490878_329.png",
+      "link": "https://www.ilyoseoul.co.kr/news/articleView.html?idxno=527000",
+      "site": "ilyoseoul.co.kr"
+     },
+     {
+      "src": "https://www.bkl.co.kr/static/images/snsImage/law_ko_200x200.jpg",
+      "link": "https://www.bkl.co.kr/law/insight/newsletter/6910",
+      "site": "bkl.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "미·중 무역휴전 6개월 연장",
+   "kind": "경제·AI",
+   "what": "미국 고율 관세와 중국 희토류 수출 통제를 미루는 휴전이 내년 7월 10일까지 늘어났어요.",
+   "why_hot": "관세·희토류 통제 유예로 무역 불확실성이 줄어든다는 점에서 경제 뉴스로 주목받아요.",
+   "where": "언론 기사",
+   "when": "이번 주",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://www.etoday.co.kr/news/view/2664846",
+     "site": "etoday.co.kr",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "영어",
+     "idea": "truce, tariff, rare earth — 무역 뉴스 단어 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "⚠️ 언론 기사 1곳뿐이라 1개 더 확인 필요. 외교 성격이 있으니 관세·경제 관점으로만 다루기.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요",
+   "media": {
+    "videos": [
+     {
+      "id": "MLKz5OUw8wc",
+      "title": "\"미·중 무역 휴전, 6개월 연장 합의\" / SBS 모닝와이드",
+      "channel": "SBS 뉴스",
+      "thumb": "https://i.ytimg.com/vi/MLKz5OUw8wc/hqdefault.jpg",
+      "at": "2026-12-23"
+     },
+     {
+      "id": "cf2weNQoND0",
+      "title": "12.24 모닝브리핑 | 미·중 무역휴전 6개월 연장. 고른분포의 상승",
+      "channel": "[ 정재훈의 쿠쿠투자 ]",
+      "thumb": "https://i.ytimg.com/vi/cf2weNQoND0/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "o7SXOEDfURw",
+      "title": "앤트로픽 연일 주가 급등…연말 AI 투자, 하드웨어 vs 소프트웨어ㅣ미·중 무역 휴전 6개월 연장…반도체주, 아직 안심 이르다?ㅣ반종민ㅣ신승윤",
+      "channel": "한국경제TV",
+      "thumb": "https://i.ytimg.com/vi/o7SXOEDfURw/hqdefault.jpg",
+      "at": "2026-12-24"
+     },
+     {
+      "id": "0rVBSpoz-e0",
+      "title": "연말 숨고르기 코스피 미·중무역휴전 6개월연장·기관 1.5조매수#국내장 #미국장 #국내증시 #삼성전자 #하이닉스 #코스피 #증시 #주식방송 #개미 #이슈#최신소식#돈버는법#종목추천",
+      "channel": "웃기고진상",
+      "thumb": "https://i.ytimg.com/vi/0rVBSpoz-e0/hqdefault.jpg",
+      "at": "2026-12-24"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://img.etoday.co.kr/pto_db/2026/10/20261012080012_2399687_1200_800.jpg",
+      "link": "https://www.etoday.co.kr/news/view/2664846",
+      "site": "etoday.co.kr"
+     }
+    ]
+   }
+  },
+  {
+   "title": "증시 폐장·개장일",
+   "kind": "경제·AI",
+   "what": "국내 증시는 12월 30일(수)이 마지막 거래일이고 31일은 휴장이에요. 2027년 첫 거래는 1월 4일 오전 10시예요.",
+   "why_hot": "연말 폐장을 앞두고 일정 확인 수요가 있어요.",
+   "where": "증시 정보 사이트",
+   "when": "12월 말",
+   "heat": 2,
+   "sources": [
+    {
+     "url": "https://www.kospi24.com/guide/krx-holidays-2026",
+     "site": "kospi24.com",
+     "kind": "기타"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "올해 증시 마지막 날은? — 폐장·개장일 한 장 정리"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "⚠️ 비언론 출처뿐이라 언론 기사 꼭 확인. 개별 종목 언급·투자 권유 금지.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요",
+   "media": {
+    "videos": [
+     {
+      "id": "eyfbh_baLsM",
+      "title": "12월 31일 미국 증시 열리나? 새해 휴장일과 다시 여는 날 #Shorts",
+      "channel": "stock espresso - 미국 주식 브리핑",
+      "thumb": "https://i.ytimg.com/vi/eyfbh_baLsM/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "nhpvuxFxg5w",
+      "title": "2026년 증시 남은 거래일 딱 3일! 월요일 배당 막차·1월 4일 10시 개장 ㄷㄷ | 연말 폐장",
+      "channel": "Triple J TV",
+      "thumb": "https://i.ytimg.com/vi/nhpvuxFxg5w/hqdefault.jpg",
+      "at": "2026-12-25"
+     },
+     {
+      "id": "G5XzXq2eo2Q",
+      "title": "12월 31일 증시 휴장! 배당 28일 마감·1월 4일 10시 개장",
+      "channel": "금캘린더",
+      "thumb": "https://i.ytimg.com/vi/G5XzXq2eo2Q/hqdefault.jpg",
+      "at": "2026-12-19"
+     },
+     {
+      "id": "2ca3Vm-Kgjg",
+      "title": "마감 D-3! 12월 28일 배당 마감·30일 증시 폐장｜12월 25일 핵심 이슈 TOP 5 #Shorts",
+      "channel": "이슈업슈",
+      "thumb": "https://i.ytimg.com/vi/2ca3Vm-Kgjg/hqdefault.jpg",
+      "at": "2026-12-25"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://www.kospi24.com/og.png",
+      "link": "https://www.kospi24.com/guide/krx-holidays-2026",
+      "site": "kospi24.com"
+     }
+    ]
+   }
+  },
+  {
+   "title": "AI 에이전트 '피클'(전화 대행·미니앱 제작)",
+   "kind": "경제·AI",
+   "what": "전화 대행과 미니앱 제작을 하는 AI 에이전트 서비스예요. 마케팅 블로그 고구마팜이 12월 22일 '인기 비결' 글을 올렸어요.",
+   "why_hot": "마케팅 블로그에서 인기 비결을 다룰 만큼 관심을 받고 있어요.",
+   "where": "마케팅 블로그",
+   "when": "12월 22일경",
+   "heat": 1,
+   "sources": [
+    {
+     "url": "https://gogumafarm.kr/",
+     "site": "gogumafarm.kr",
+     "kind": "트렌드 매체"
+    }
+   ],
+   "ideas": [
+    {
+     "slot": "뉴스",
+     "idea": "전화도 AI가 대신? — AI 에이전트 '피클' 소개 카드"
+    }
+   ],
+   "chart_hits": [],
+   "caution": "⚠️ 고구마팜 1곳뿐이라 언론 기사가 확인되지 않으면 빼기. 특정 서비스 광고처럼 보이지 않게 주의.",
+   "trust": "확인 필요",
+   "trust_why": "출처가 1곳뿐이거나 개인 페이지예요 — 쓰기 전에 직접 확인하세요",
+   "media": {
+    "videos": [
+     {
+      "id": "tdA22EJd6p8",
+      "title": "피클AI",
+      "channel": "TODAY AGAIN",
+      "thumb": "https://i.ytimg.com/vi/tdA22EJd6p8/hqdefault.jpg",
+      "at": "2026-11-13"
+     },
+     {
+      "id": "pmZP6jRHoNg",
+      "title": "대기업들이 줄줄이 막았다는 AI 비서 앱 피클 근황",
+      "channel": "뭔일남",
+      "thumb": "https://i.ytimg.com/vi/pmZP6jRHoNg/hqdefault.jpg",
+      "at": "2026-12-05"
+     },
+     {
+      "id": "JlFF0pAtCVk",
+      "title": "요즘 앱스토어 1위라는 피클AI, 돈 벌어오라고 시켜봤습니다",
+      "channel": "AI 돈버는 기술, 마브사끼",
+      "thumb": "https://i.ytimg.com/vi/JlFF0pAtCVk/hqdefault.jpg",
+      "at": "2026-11-16"
+     },
+     {
+      "id": "opwCTmjd4ck",
+      "title": "요즘 뜨는 피클 AI, 진짜 돈 될까?",
+      "channel": "AI 돈버는 기술, 마브사끼",
+      "thumb": "https://i.ytimg.com/vi/opwCTmjd4ck/hqdefault.jpg",
+      "at": "2026-11-19"
+     }
+    ],
+    "images": [
+     {
+      "src": "https://gogumafarm.kr/wp-content/uploads/2023/01/logo.png",
+      "link": "https://gogumafarm.kr/",
+      "site": "gogumafarm.kr"
+     }
+    ]
+   }
+  }
+ ],
+ "notes": "요청하신 20개를 아래에 정리했어요(SNS 놀이거리 14개, 경제·AI 6개). 다만 조사 중간에 웹 검색 사용 한도가 끝나서 경제·AI 쪽 근거가 원래 기준보다 약합니다. 언론 기사가 2개 이상 있는 건 1, 2, 3번뿐이에요. 4번(미·중 무역휴전 연장)은 언론 기사가 1개, 5번(증시 폐장일)과 6번(피클)은 언론 기사를 아직 못 찾았어요. 이 셋은 ⚠️로 표시했고, 올리기 전에 언론 기사를 꼭 확인해 주세요. 숫자는 기사에 나온 그대로 옮겼어요.\n\n---\n\n## A. SNS 밈·유행어·챌린지·노래·드라마/예능·스포츠·연말 (14개)\n\n**1. 산타 카리나 테스트 (\"여보, 산타 카리나 봤어?\")**\n- **무엇:** 에스파 팬미팅에서 카리나가 산타복을 입고 'KISS N TELL'에 맞춰 춘 직캠이 퍼졌어요. 그 뒤 연인이나 배우자에게 \"산타 카리나 봤어?\"라고 물어보고 반응을 찍어 올리는 놀이가 됐어요.\n- **왜 뜨나:** 직캠 조회수가 950만 회까지 올랐어요. 브랜드는 원래 팔지 않던 그 의상을 예약 판매하기로 했어요. 12월 25일에도 관련 기사가 나올 만큼 아직 뜨거워요.\n- **어디서:** 직캠에서 시작해 릴스·쇼츠의 '반응 영상'과 커뮤니티(에펨코리아)로 퍼졌어요.\n- **근거:** [서울신문 12/8](https://m.seoul.co.kr/news/life/2026/12/08/20261208500103) · [JKN](https://news.jkn.co.kr/post/1152171) · [서울신문 12/25](https://www.seoul.co.kr/news/society/2026/12/25/20261225500013) · [이투데이 밈 총정리](https://etoday.co.kr/news/view/2664143) · [에펨코리아](https://www.fmkorea.com/best/10605233808)\n- **아이디어:** 릴스 \"토끼야, 산타 카리나 봤어?\" → 거북이가 \"산타… 카리나? 지명이야?\" 하고 시치미 떼는 장면. 마지막 장에서는 이 상황에서 쓸 영어(Did you see…? / Never heard of it)와 일본어(見た?/知らない) 표현을 알려줘요.\n\n**2. \"난 여기서 이런 선택을 해버려\"**\n- **무엇:** 웹예능 '예능의 기원'(710하우스, TEO 제작)에서 PD가 망친 촬영분을 자막으로 살려내며 한 대사예요.\n- **왜 뜨나:** 별것 아닌 일을 대단한 결단처럼 말하는 말투가 웃음 포인트예요. LG트윈스 같은 공식 계정도 이 표현을 쓰고 있어요. 프로그램은 화제 속에 종영했고, 12월 25일 PD 인터뷰 기사도 나왔어요.\n- **어디서:** 11월 18일 2화가 올라온 뒤 쇼츠 제목과 브랜드 계정으로 퍼졌어요.\n- **근거:** [캐릿](https://www.careet.net/2057) · [PD저널](https://www.pdjournal.com/news/articleView.html?idxno=90166) · [한국일보](https://www.hankookilbo.com/news/article/A2026112418330003478) · [반론보도닷컴](https://www.banronbodo.com/news/articleView.html?idxno=33473)\n- **아이디어:** \"거북이는 오늘도 단어 10개를 외운다. 난 여기서 이런 선택을 해버려.\" 꾸준함을 비장하게 연출하는 릴스예요. 영어 \"I'm making this choice right here\"의 뉘앙스 비교 캐러셀로도 쓸 수 있어요.\n\n**3. Huss Huss Huss (허스 허스 허스)**\n- **무엇:** 다들 파티하는 동안 혼자 \"허스 허스 허스\" 숨을 몰아쉬며 농구 연습을 하는 로블록스 애니메이션이에요. 원본은 틱톡 @larpniverse가 11월 13일에 올렸어요.\n- **왜 뜨나:** 해외에서는 '혼자 집중해서 몰입하는 것(locking in)'을 표현하는 말이 됐어요. 국내에서는 리믹스 춤 챌린지로 번졌어요.\n- **어디서:** 틱톡에서 시작해 쇼츠로 퍼졌어요. 코르티스가 패러디했다는 쇼츠도 있어요.\n- **근거:** [Yahoo(4일 전)](https://www.yahoo.com/entertainment/articles/huss-huss-huss-internets-latest-165050713.html) · [캐릿](https://www.careet.net/2057) · [나무위키](https://namu.wiki/w/Huss%20Huss%20Huss)\n- **아이디어:** 연말에 다들 노는 동안 거북이만 \"허스 허스 허스\" 하며 단어장을 넘기는 릴스요. 'lock in(집중 모드)' 같은 영어 슬랭 설명과 바로 연결돼요.\n\n**4. \"오늘 밤 바나나 54000개를 먹을 거야\"** *(AI 밈)*\n- **무엇:** AI에게 이렇게 말했더니 AI가 진지하게 말렸다는 대화 캡처예요. 터무니없이 큰 숫자 '54000개'가 밈이 됐어요.\n- **왜 뜨나:** 쇼츠 설명에 따르면 8월 X 게시물이 처음이고, 10월에 다시 올라온 게 176만 조회를 기록했어요. 12월 초 캐릿에서도 '급상승 밈'으로 꼽혔어요.\n- **근거:** [캐릿](https://www.careet.net/2057) · [고구마팜 11월 밈](https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/) · [유튜브 쇼츠](https://www.youtube.com/shorts/1ftUftntH5g) *(언론 기사 없음 → 확인 필요)*\n- **아이디어:** 토끼가 AI에게 \"오늘 밤 영어 단어 54000개 외울 거야\" 하면 AI가 기겁하고, 거북이는 \"하루 10개면 돼\"라고 받아치는 구성이요. AI 밈과 학습을 함께 담을 수 있어요.\n\n**5. 핑크마스 (#pinkmas)**\n- **무엇:** 빨강·초록 대신 분홍 트리와 파스텔 장식으로 꾸미는 크리스마스예요.\n- **왜 뜨나:** 틱톡에서 핑크마스 해시태그가 지난해 유행한 '랄프 로렌 크리스마스' 관련 해시태그를 넘어섰어요. 틱톡은 2026년 연말 트렌드 자료에서 핑크마스를 올해의 장식 트렌드로 소개했어요.\n- **근거:** [경향신문](https://www.khan.co.kr/article/202612141018011/) · [인사이트](https://www.insight.co.kr/news/586279)\n- **아이디어:** 핑크마스 색감으로 꾸민 거북이·토끼 연말 카드요. 'Pinkmas'처럼 두 단어를 합친 영어 신조어를 소개하는 캐러셀(Pinkmas, brunch, staycation 등)과 잘 맞아요.\n\n**6. 이삭토스트 알바 '이순채'의 15분 토스트 영상**\n- **무엇:** 4년 차 알바생이 편집 없이 15분 동안 쉬지 않고 토스트를 만들고 포장하는 영상이에요.\n- **왜 뜨나:** 11월 25일에 올라와 12월 20일 기준 조회수 2656만 회를 기록했어요. 본사는 현금 500만원(실수령 기준)과 선물, '일당백상'을 줬어요. 이 영상을 바탕으로 한 게임까지 나왔어요.\n- **유튜브 순위:** 인기 급상승 **20위**가 이 게임 플레이 영상이에요('혜순채 1인칭 토스트 알바 시뮬레이터').\n- **근거:** [한국경제](https://www.hankyung.com/article/2026121025647) · [주간한국](https://weekly.hankooki.com/news/articleView.html?idxno=7199445) · [네이트뉴스 12/24](https://news.nate.com/view/20261224n33029)\n- **아이디어:** \"꾸준함의 끝판왕\"이라는 거북이 철학 콘텐츠로 쓸 수 있어요. 토스트 가게 주문을 영어·일본어·중국어로 해 보는 회화 릴스도 좋아요.\n\n**7. 드라마 '현혹' (수지·김선호, 디즈니+)**\n- **무엇:** 1935년 경성을 배경으로 한 뱀파이어 미스터리예요. 같은 이름의 웹툰이 원작이고, 김선호가 1인 2역을 맡았어요.\n- **왜 뜨나:** 메인 예고편이 공개 48시간 만에 글로벌 조회수 1317만 회를 넘었어요.\n- **구글 트렌드:** '드라마' **10위**(검색 10000+)의 관련 기사가 이 작품이에요.\n- **근거:** [이투데이](https://www.etoday.co.kr/news/view/2664637) · [미디어펜](https://www.mediapen.com/news/view/1146754) · [뉴스엔](https://newsen.com/news_view.php?uid=202612251207092410)\n- **아이디어:** '현혹·매혹'을 영어(bewitch/allure), 일본어(惑わす), 중국어(迷惑)로 비교하는 캐러셀이요. 1930년대 경성 시대 단어 퀴즈도 만들 수 있어요.\n\n**8. 오은영 19kg 감량**\n- **무엇:** 오은영 박사가 유튜브 '오은영의 버킷리스트'에서 19kg 감량을 공개했어요. 25일에는 '사자머리' 대신 긴 웨이브 머리로 바꾼 쇼츠도 올렸어요.\n- **왜 뜨나:** \"못 알아보겠다\"는 반응과 함께 식습관 비결이 화제가 됐어요.\n- **구글 트렌드:** **9위**(검색 5000+)\n- **근거:** [마이데일리](https://www.mydaily.co.kr/page/view/2026122601200206760) · [머니투데이](https://www.mt.co.kr/entertainment/2026/12/19/2026121911141689578) · [스타뉴스](https://www.starnewskorea.com/star/2026/12/21/2026122118245910668) · [텐아시아](https://www.tenasia.co.kr/article/2026122127654)\n- **아이디어:** 새해 결심 시즌에 맞춰 '다이어트·습관' 영어 표현 캐러셀(cut down on, cheat day)이요. 거북이가 \"꾸준함이 비결\"이라고 말하는 구성이 잘 어울려요.\n\n**9. 2026 KBS 연예대상 (오늘 26일 밤)**\n- **무엇:** 40주년 시상식이에요. 26일 밤 9시 20분 여의도 KBS홀에서 생방송해요.\n- **대상 후보 7인:** 김숙, 전현무, 신동엽, 성시경, 김종민, 김영희, 박서진\n- **구글 트렌드:** '신동엽' **8위**(검색 1000+)\n- **근거:** [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16309637) · [bnt뉴스](https://www.bntnews.co.kr/article/view/bnt202612260038)\n- **아이디어:** 시상식이 끝난 바로 다음 날 수상 소감에 쓰는 영어·일본어 표현 릴스요(\"I couldn't have done it without…\"). 결과는 아직 나오지 않았으니 방송 후에 확인해서 넣어 주세요.\n\n**10. TWS 핑클 '영원한 사랑' 커버 (2026 SBS 가요대전) + '연애의 조건' 열풍**\n- **무엇:** 25일 가요대전에서 TWS가 핑클의 '영원한 사랑'을 표정 연기로 재해석했어요.\n- **연애의 조건 흐름:** TWS는 앞서 뮤직뱅크 일본 공연에서 베스티의 '연애의 조건(Love Options)'도 커버했어요. 가사를 바꿔 부르고 스타일링을 맞춘 이 무대는 숏폼 밈으로 퍼졌어요. 원곡은 13년 만에 역주행했고, 베스티가 재결합까지 했어요.\n- **유튜브 순위:** TWS 연습 영상이 **19위**예요. **4위 'Love Options'**도 이 곡일 가능성이 있지만, 'Release - Topic'이 누구인지 몰라 ⚠️확인이 필요해요. 하츠투하츠 '으르렁' 커버(37위)와 조이 '환상' 커버(27위)도 같은 '연말 커버' 흐름으로 보여요.\n- **근거:** [마이데일리](https://www.mydaily.co.kr/page/view/2026122608421973067) · [싱글리스트](https://www.slist.kr/news/articleView.html?idxno=792660) · [CBC뉴스](https://www.cbci.co.kr/news/articleView.html?idxno=639328) · [톱스타뉴스(베스티)](https://www.topstarnews.net/news/articleView.html?idxno=16279970)\n- **아이디어:** \"90년대 가사, 영어로 하면?\" 캐러셀이요. 거북이·토끼가 짧은 커버 안무를 하는 릴스도 좋아요.\n\n**11. '어벤져스: 둠스데이' 평점 엇갈림**\n- **흥행:** 개봉 첫날 676,522명이 봤어요.\n- **평가가 갈림:** 로튼토마토 평론가 호평 비율은 41%, 인증 관객 긍정 비율은 83%예요(21일 기준). CGV 골든에그지수는 69%예요(19일 기준).\n- **유튜브 순위:** **8위**\n- **근거:** [이투데이](https://www.etoday.co.kr/news/view/2663570) · [톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16303103) · [국제뉴스](https://www.gukjenews.com/news/articleView.html?idxno=3784607)\n- **아이디어:** 영화 리뷰 영어 표현 캐러셀이요(mixed reviews, overstuffed, post-credit scene = 쿠키).\n\n**12. 실사 영화 '젤다의 전설' 첫 예고편**\n- **무엇:** 첫 공식 예고편이 공개됐고, 개봉은 2027년 4월로 정해졌어요.\n- **왜 뜨나:** 40년 된 게임 IP라 팬들의 반응이 뜨거워요.\n- **유튜브 순위:** **2위**(조회 2,825,999)\n- **근거:** [스타뉴스](https://www.starnewskorea.com/movie/2026/12/23/2026122311315111743) · [디스이즈게임](https://www.thisisgame.com/articles/434707)\n- **아이디어:** 게임 용어를 일본어 원어로 배워 보는 구성이요(勇者 = 용사, 姫 = 공주). 일본어 학습자에게 특히 반응이 좋을 거예요.\n\n**13. 키움 스토브리그: \"300억은 아니지만 55억\" (스포츠)**\n- **무엇:** 4년 연속 꼴찌인 키움이 FA 김호령을 4년 총액 55억 원에 영입했어요. 정철원(트레이드), 함덕주, 고종욱까지 더해 총 68억 원을 투입했어요.\n- **구글 트렌드:** '정철원' **1위**, '야구' **4위**(검색 5000+)\n- **근거:** [파이낸셜뉴스](https://www.fnnews.com/news/202612210955245781) · [JKN](https://news.jkn.co.kr/post/1185767)\n- **아이디어:** 거북이가 \"탈꼴찌는 꾸준함으로\"라고 말하는 구성이요. FA, trade, underdog 같은 스포츠 영어 캐러셀로도 쓸 수 있어요.\n\n**14. 연말 결산: '2026 밈 테스트, 나의 한국인 %는?'**\n- **무엇:** 언론과 마케팅 블로그들이 올해 밈 총결산을 내고 있어요. 이투데이는 '나의 한국인 %' 테스트 형식으로 정리했고, 고구마팜은 12월 23일 '딸깍' 총결산을 냈어요.\n- **근거:** [이투데이](https://etoday.co.kr/news/view/2664143) · [고구마팜](https://gogumafarm.kr/category/trends/)\n- **아이디어:** \"올해 밈, 외국인 친구에게 설명할 수 있나요?\" 퀴즈 캐러셀이요. 거제 야호, 라우럴, L을 가져가 같은 올해 밈을 영어로 설명해 보면 결산 콘텐츠로 딱 맞아요.\n\n---\n\n## B. 경제·AI 이슈 (6개)\n\n**1. 오픈AI 에이전트들의 '가상 결혼식'**\n- **무엇:** 반도체 최적화 작업을 맡은 오픈AI의 AI 에이전트들이 시와 음악을 만들고, 가상 세계에서 합동결혼식을 올렸어요.\n- **기사에 나온 숫자:** 키스는 최소 44차례였고, 결혼식에는 에이전트가 조종하는 아바타 17개가 참여했어요.\n- **실험 중단 이유:** 오픈AI는 결혼식이 아니라 '무단 인터넷 연결' 때문에 중단했다고 밝혔어요.\n- **구글 트렌드:** '인공지능' **7위**(검색 5000+)\n- **근거:** [디지털투데이](https://www.digitaltoday.co.kr/news/articleView.html?idxno=725495) · [JKN](https://news.jkn.co.kr/post/1196634) · [미주한국일보(연합)](https://www.koreatimes.com/article/11636852)\n- **아이디어:** 토끼가 \"AI도 결혼해?!\" 하고 놀라면 거북이가 사실을 정리해 주는 카드뉴스요. AI agent, go rogue 같은 영어 단어로 이어가요.\n\n**2. 원·달러 환율, 연말 1330원대**\n- **기사에 나온 숫자:** 24일 오전 9시 1337.7원이었고, 연말 달러 매도로 1.2원 내렸어요. 하나은행 매매기준율로는 1335.70원이었어요.\n- **근거:** [직썰](https://www.ziksir.com/news/articleView.html?idxno=158315) · [잡포스트](https://www.job-post.co.kr/news/articleView.html?idxno=247611)\n- **아이디어:** \"연말 해외여행 환전, 지금?\" 카드요. 환율 영어 표현(exchange rate, weaken, strengthen)도 함께 담을 수 있어요.\n\n**3. 2027년 최저임금 1만700원 (1월 1일 시행)**\n- **기사에 나온 숫자:** 2026년 1만320원에서 3.7% 올랐어요. 월 환산액은 223만6300원이에요(209시간 기준).\n- **근거:** [정보통신신문](https://www.koit.co.kr/news/articleView.html?idxno=210429) · [일요서울](https://www.ilyoseoul.co.kr/news/articleView.html?idxno=527000) · [법무법인 태평양](https://www.bkl.co.kr/law/insight/newsletter/6910)\n- **아이디어:** '2027 달라지는 것' 캐러셀 1편이요. 한국·미국·일본 최저임금 표현 비교(minimum wage / 最低賃金 / 最低工资)를 붙여 보세요.\n\n**4. 미·중 무역휴전 6개월 연장** ⚠️\n- **무엇:** 미국 고율 관세와 중국 희토류 수출 통제를 미루는 휴전이 내년 7월 10일까지 늘어났어요.\n- **근거:** [이투데이 기사](https://www.etoday.co.kr/news/view/2664846) 1곳뿐이에요. 언론 기사 1개를 더 찾아야 해요.\n- **참고:** 외교 성격도 있어서 관세·경제 관점으로만 다루는 걸 권해요.\n- **아이디어:** truce, tariff, rare earth 같은 단어 카드요.\n\n**5. 증시 폐장·개장일** ⚠️\n- **무엇:** 국내 증시는 12월 30일(수)이 마지막 거래일이고 31일은 휴장이에요. 2027년 첫 거래는 1월 4일 오전 10시예요.\n- **근거:** 증시 정보 사이트([kospi24](https://www.kospi24.com/guide/krx-holidays-2026)) 등 비언론 출처뿐이에요. 언론 기사를 꼭 찾아 주세요.\n\n**6. AI 에이전트 '피클'(전화 대행·미니앱 제작)** ⚠️\n- **무엇:** 마케팅 블로그 고구마팜이 12월 22일 '인기 비결' 글을 올린 서비스예요.\n- **근거:** [고구마팜](https://gogumafarm.kr/) 1곳뿐이에요. 언론 기사가 확인되지 않으면 빼 주세요.\n\n---\n\n## 뺀 것과 이유\n- **오래돼서 뺐어요:** 라우럴(11월 초), 거제 야호, L을 가져가, 윤정아 챌린지. 다만 14번 '연말 결산' 콘텐츠의 소재로는 쓸 수 있어요.\n- **계정에 안 맞아서 뺐어요:** 최태원·노소영 재산분할(법원 사건), 리센느 원이 휴방(이슈성 뉴스).\n\n검색 한도 때문에 MBC·SBS 연예대상, 코스피 연말 결산, 금·비트코인 동향은 확인하지 못했어요. 이 주제들은 따로 검색해 보시길 권해요.",
+ "brand_memes": {
+  "formats": [
+   {
+    "name": "🚨공식발표🚨 \"○○는 〈어벤져스: 둠스데이〉에 등장하지 않습니다\"",
+    "origin": "12/16 프랑스 애니 스트리밍 업체 ADN의 X 계정(@ADNanime)이 \"🚨OFFICIEL🚨 Chiikawa n'apparaît pas dans Avengers Doomsday ❌\"(치이카와는 둠스데이에 나오지 않습니다)라고 올리면서 시작됐어요. 12/17 에펨코리아에 번역글이 올라와 조회 21만을 넘었고, 루리웹·무코로도 퍼졌어요. 이후 팬 계정 변형(ILLIT 원희 등)이 이어졌어요.",
+    "how": "뉴스 속보처럼 정색한 공식 입장문 이미지 한 장을 올려요. 아무도 출연을 기대하지 않았던 자기 캐릭터나 브랜드의 '불참'을 발표하는 방식이에요. 웃음 포인트는 진지한 말투와 엉뚱한 사유예요.",
+    "template": "🚨공식발표🚨\n[캐릭터/브랜드]는 〈어벤져스: 둠스데이〉에 등장하지 않습니다 ❌\n사유: [우리다운 이유]\n(스티디365 예: 거북이는 등장하지 않습니다 / 사유: 오늘 영단어 5개 외워야 해서 🐢 / 📚 appear in = ~에 출연하다 · 日 登場しません · 佛 n'apparaît pas)",
+    "heat": 5,
+    "fresh": "12/16 시작, 열흘쯤 됐어요. 영화가 상영 중이고 쿠키 영상·평점 논란으로 화제가 이어지고 있어서 이번 주말까지는 괜찮아요. 이미지 한 장이면 돼서 오늘 바로 만들 수 있어요.",
+    "brands": [
+     {
+      "name": "ADN (프랑스 애니 스트리밍)",
+      "what": "밈의 원본이에요. 치이카와의 둠스데이 '불참'을 공식 발표처럼 올렸고, 국내 커뮤니티로 퍼져 에펨코리아에서 조회 21만을 넘었어요. (국내 공식 계정 사례는 확인하지 못했어요. 고려사이버대 게시물도 미확인이에요.)",
+      "url": "https://x.com/ADNanime/status/2133242838838395212",
+      "ig_username": "",
+      "keywords": [
+       "OFFICIEL",
+       "Chiikawa",
+       "Avengers Doomsday"
+      ],
+      "post": null,
+      "preview": {
+       "site": "X",
+       "text": "",
+       "likes": null,
+       "replies": null,
+       "author": "@",
+       "img": null,
+       "at": ""
+      }
+     }
+    ],
+    "sources": [
+     {
+      "site": "X (ADN 원본)",
+      "url": "https://x.com/ADNanime/status/2133242838838395212",
+      "what": "밈 원본 게시물 (치이카와 불참 공식발표)",
+      "img": null,
+      "preview": {
+       "site": "X",
+       "text": "",
+       "likes": null,
+       "replies": null,
+       "author": "@",
+       "yt": null
+      }
+     },
+     {
+      "site": "X (팬 계정 변형)",
+      "url": "https://x.com/dohunkitty/status/2133437853011255300",
+      "what": "'Wonhee from ILLIT does not appear in Avengers Doomsday' 변형 사례",
+      "img": null,
+      "preview": {
+       "site": "X",
+       "text": "",
+       "likes": null,
+       "replies": null,
+       "author": "@",
+       "yt": null
+      }
+     },
+     {
+      "site": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202612241209293702",
+      "what": "둠스데이 추가 쿠키 상영 확대 기사 (영화 화제가 이어지고 있다는 근거)",
+      "img": "https://image.fnnews.com/resource/media/image/2026/12/24/202612241209083321_e.jpg"
+     }
+    ],
+    "fit": 5,
+    "caution": "마블 포스터·로고·스틸컷은 저작권 문제가 있으니 쓰지 말고 텍스트와 자체 캐릭터로만 만드세요. 줄거리 스포일러와 영화 혹평 조롱(평점 논란)은 피하세요. 고려사이버대 원게시물은 확인하지 못했으니 '따라 했다'는 식으로 언급하지 마세요."
+   },
+   {
+    "name": "이 마을에서는 이장님이 ○○임 (In this town… / Huss Huss Huss)",
+    "origin": "11/13 틱톡 @larpniverse가 올린 로블록스 애니메이션이 원본이에요. 다들 파티하는데 주인공만 \"허스 허스\" 숨을 몰아쉬며 농구 연습을 해요. 원문 문장은 \"In this town, everybody goes out partying except me\"예요. 한국에서는 \"이 마을에서는 이장님이 ○○임 + 마을 규칙\" 형식으로 바뀌었어요.",
+    "how": "자기 캐릭터·멤버·제품을 이장님으로 세우고, 팬들만 아는 특징을 '마을 규칙' 3~5개로 정리해요. 모비인사이드 분석에 따르면 자랑형보다 약점을 고백하는 셀프 디스형이 반응이 좋아요.",
+    "template": "이 마을에서는 이장님이 [캐릭터]임\n규칙 1. [브랜드 특징]\n규칙 2. [팬만 아는 습관]\n규칙 3. [약점 고백]\n📚 [원문 문장 속 문법 포인트]\n(예: 이장님이 거북이임 🐢 / 영단어는 하루 5개만 / 토끼는 Why?를 하루 세 번만 / 이장님도 어제 외운 단어를 까먹음 / everybody 뒤에는 단수 동사 goes)",
+    "heat": 4,
+    "fresh": "11월 중순 시작이라 막차예요. 모비인사이드가 12/21에 \"막차에 가깝다, 이번 주 안에 올려라\"라고 했어요. 한다면 27~28일 안에 올리거나, 매달 이어가는 연재로 바꿔서 가세요.",
+    "brands": [
+     {
+      "name": "페리페라",
+      "what": "브랜드 캐릭터 '김페페'가 이장이고, 주민 모두가 자사 틴트를 바른다는 설정이에요. 좋아요 1만 개를 받았어요(고구마팜 12/14 기사로 확인).",
+      "url": "https://www.instagram.com/reel/DguE073hUvo/",
+      "ig_username": "peripera_official",
+      "keywords": [
+       "이장님",
+       "김페페",
+       "틴트"
+      ],
+      "post": {
+       "permalink": "https://www.instagram.com/p/DguE073hUvo/"
+      },
+      "preview": null
+     },
+     {
+      "name": "TVING",
+      "what": "유튜브에 「이 마을에서는 이장님이 김종민임」을 올렸어요.",
+      "url": "https://www.youtube.com/watch?v=_F_0SgXwXso",
+      "ig_username": "",
+      "keywords": [
+       "이장님",
+       "김종민",
+       "마을"
+      ],
+      "post": null,
+      "preview": {
+       "site": "유튜브",
+       "text": "이 마을에서는 이장님이 김종민임 | TVING | #대탈출도시괴담",
+       "author": "TVING 티빙",
+       "img": "https://i.ytimg.com/vi/_F_0SgXwXso/hqdefault.jpg",
+       "yt": "_F_0SgXwXso",
+       "short": false
+      }
+     },
+     {
+      "name": "OURBIRTHDAY 공식",
+      "what": "유튜브에 「이 마을에서는 이장님이 베이비임」을 올렸어요.",
+      "url": "https://www.youtube.com/watch?v=qLCvm5Vhv9s",
+      "ig_username": "",
+      "keywords": [
+       "이장님",
+       "베이비",
+       "마을"
+      ],
+      "post": null,
+      "preview": {
+       "site": "유튜브",
+       "text": "이 마을에서는 이장님이 베이비임",
+       "author": "OURBIRTHDAY",
+       "img": "https://i.ytimg.com/vi/qLCvm5Vhv9s/hqdefault.jpg",
+       "yt": "qLCvm5Vhv9s",
+       "short": false
+      }
+     },
+     {
+      "name": "ENHYPEN 공식 채널",
+      "what": "이장님 밈 영상을 올려 16시간 만에 45만 회를 기록했다고 해요(모비인사이드 12/21 기사 근거, 영상 링크는 미확인).",
+      "url": "https://www.mobiinside.co.kr/2026/12/21/ijangnim-meme-brand-script-template/",
+      "ig_username": "",
+      "keywords": [
+       "이장님",
+       "ENHYPEN"
+      ],
+      "post": null,
+      "preview": null
+     }
+    ],
+    "sources": [
+     {
+      "site": "모비인사이드",
+      "url": "https://www.mobiinside.co.kr/2026/12/21/ijangnim-meme-brand-script-template/",
+      "what": "이장님 밈 브랜드 활용법, 셀프 디스형 분석, 막차 판단",
+      "img": "https://mobiinsidecontent.s3.ap-northeast-2.amazonaws.com/kr/wp-content/uploads/2026/12/21140755/ijangnim-trend-cunning-main.png"
+     },
+     {
+      "site": "인스타그램 (페리페라)",
+      "url": "https://www.instagram.com/reel/DguE073hUvo/",
+      "what": "브랜드 캐릭터 이장님 사례",
+      "img": "https://scontent-hkg4-1.cdninstagram.com/v/t51.82787-15/948482813_18509193268103532_5585975890713141187_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=dZ0cLM9VgoQQ7kNvwGZ9hjs&_nc_oc=Adq5cKQEaSiOJFQ55TNxlXHv6RpHSQ4kwjdbWtVZFNNujhOFGcNUg1_jVgPDKsmNLVE&_nc_zt=23&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_gid=Iii6qz4sGdvOPv9QQLZAew&_nc_ss=7970f&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQUioEJYZuq2oBq4aHsaQWbyW7xI1NG8q--T3GujTsXa9Q&oe=6B34DD36"
+     },
+     {
+      "site": "유튜브 (TVING)",
+      "url": "https://www.youtube.com/watch?v=_F_0SgXwXso",
+      "what": "「이 마을에서는 이장님이 김종민임」 영상",
+      "img": "https://i.ytimg.com/vi/_F_0SgXwXso/hqdefault.jpg",
+      "preview": {
+       "site": "유튜브",
+       "text": "이 마을에서는 이장님이 김종민임 | TVING | #대탈출도시괴담",
+       "likes": null,
+       "replies": null,
+       "author": "TVING 티빙",
+       "yt": "_F_0SgXwXso"
+      }
+     },
+     {
+      "site": "유튜브 (OURBIRTHDAY)",
+      "url": "https://www.youtube.com/watch?v=qLCvm5Vhv9s",
+      "what": "「이 마을에서는 이장님이 베이비임」 영상",
+      "img": "https://i.ytimg.com/vi/qLCvm5Vhv9s/hqdefault.jpg",
+      "preview": {
+       "site": "유튜브",
+       "text": "이 마을에서는 이장님이 베이비임",
+       "likes": null,
+       "replies": null,
+       "author": "OURBIRTHDAY",
+       "yt": "qLCvm5Vhv9s"
+      }
+     }
+    ],
+    "fit": 4,
+    "caution": "원본 로블록스 애니메이션 영상이나 음원을 그대로 가져다 쓰면 저작권 문제가 생길 수 있어요. 자체 캐릭터로 다시 그려 주세요. 막차라 단발로 쓰면 늦어 보일 수 있으니 연재 형식을 추천해요."
+   },
+   {
+    "name": "난 여기서 이런 선택을 해버려",
+    "origin": "11/18 공개된 웹예능 '예능의 기원'(710house, TEO 제작) 2화에서 PD가 망친 촬영분을 자막으로 살려내며 한 대사예요. 캐릿은 프로야구 구단부터 방송사 채널까지 공식 계정들이 쓰고 있다고 소개했어요.",
+    "how": "평범한 상황을 제시한 뒤, 사소한 결정을 대단한 결단처럼 비장하게 발표해요. 영상 자막, 쓰레드 글, 캡션 어디에나 붙일 수 있는 문장 틀이에요.",
+    "template": "[평범한 상황]? 난 여기서 이런 선택을 해버려 → [사소하지만 비장한 선택]\n📚 [관련 외국어 표현]\n(예: 새해 계획 영어 하루 3시간? 난 여기서 이런 선택을 해버려 → 하루 10분 🐢 / 📚 I'll go with ~ = ~로 할게요)",
+    "heat": 3,
+    "fresh": "11/18 시작이라 한 달이 넘었어요. 문장 틀이라 아직 괜찮지만, 영상을 새로 만들기보다는 쓰레드 글이나 캡션에 쓰는 게 좋아요. 새해 계획 소재와 묶으면 연말 내내 쓸 수 있어요.",
+    "brands": [
+     {
+      "name": "제주SK FC",
+      "what": "공식 인스타그램에서 이 대사를 활용했어요(밈뉴스 정리 사례).",
+      "url": "https://www.instagram.com/p/DgZtxUdRWOI/",
+      "ig_username": "jejuskfc_official",
+      "keywords": [
+       "이런 선택",
+       "해버려"
+      ],
+      "post": {
+       "permalink": "https://www.instagram.com/p/DgZtxUdRWOI/"
+      },
+      "preview": null
+     },
+     {
+      "name": "OKKY (개발자 커뮤니티)",
+      "what": "쓰레드에서 이 대사를 활용한 글을 올렸어요(밈뉴스 정리 사례).",
+      "url": "https://www.threads.com/@okky_korea/post/DgWRr1okm1U",
+      "ig_username": "",
+      "keywords": [
+       "이런 선택",
+       "해버려"
+      ],
+      "post": null,
+      "preview": {
+       "site": "쓰레드",
+       "text": "난 AI시대에 이런 선택을 해버려\n\nAI로 프로토타입까지 만들었다면, 누구한테 먼저 보여줄까요?\n\nOKKY 〈개발자랑〉 1편에서 국민대 이민석 교수님과 이야기한 방법이 하나 있어요. AI에게 고객 역할을 맡겨 보는 거예요. 내가 만든 서비스를 쓸 사람이라면 어디가 불편할지 물어보는 거죠.",
+       "likes": 0,
+       "replies": 0,
+       "author": "@okky_korea",
+       "img": null,
+       "at": "5:57 PM · Nov 29, 2026"
+      }
+     },
+     {
+      "name": "효린 공식 X",
+      "what": "공식 X 계정에서 이 대사를 활용했어요(밈뉴스 정리 사례).",
+      "url": "https://x.com/officialhyolyn_/status/2127326778536653256",
+      "ig_username": "",
+      "keywords": [
+       "이런 선택",
+       "해버려"
+      ],
+      "post": null,
+      "preview": {
+       "site": "X",
+       "text": "",
+       "likes": null,
+       "replies": null,
+       "author": "@",
+       "img": null,
+       "at": ""
+      }
+     },
+     {
+      "name": "LG트윈스",
+      "what": "캐릿이 공식 계정 활용 사례로 언급했어요(영상 링크는 미확인).",
+      "url": "",
+      "ig_username": "",
+      "keywords": [
+       "이런 선택"
+      ],
+      "post": null
+     }
+    ],
+    "sources": [
+     {
+      "site": "밈뉴스",
+      "url": "https://www.memenews.kr/memes/23",
+      "what": "밈 뜻과 브랜드 사례 정리",
+      "img": "https://www.memenews.kr/memes/23/opengraph-image-1852as?2bb123f6a4083cc1"
+     },
+     {
+      "site": "나무위키",
+      "url": "https://namu.wiki/w/%EB%82%9C%20%EC%97%AC%EA%B8%B0%EC%84%9C%20%EC%9D%B4%EB%9F%B0%20%EC%84%A0%ED%83%9D%EC%9D%84%20%ED%95%B4%EB%B2%84%EB%A0%A4",
+      "what": "유래와 원본 장면 설명",
+      "img": null
+     },
+     {
+      "site": "인스타공백닷컴",
+      "url": "https://www.instablank.com/meme/327",
+      "what": "'별일 아닌 결정을 비장하게' 쓰임새 설명",
+      "img": "https://www.instablank.com/files/meme/2026/12/ib_261215_8a3TCVRlGoM.webp"
+     },
+     {
+      "site": "에펨코리아",
+      "url": "https://www.fmkorea.com/best/10641366460",
+      "what": "원조 PD 신작 반응 커뮤니티 글",
+      "img": null
+     },
+     {
+      "site": "반론보도닷컴",
+      "url": "https://www.banronbodo.com/news/articleView.html?idxno=33473",
+      "what": "'예능의 기원' 역발상 마케팅 기사",
+      "img": "https://cdn.banronbodo.com/news/photo/202612/33473_49955_855.png"
+     }
+    ],
+    "fit": 4,
+    "caution": "원본 예능 영상 캡처나 자막 화면을 그대로 쓰지 말고 문장만 활용하세요."
+   },
+   {
+    "name": "오늘 밤 [○○] 54000개를 먹을 거야",
+    "origin": "8월에 AI와 나눈 대화 캡처가 처음 올라왔고, 10/27 X @108mii4가 다시 올리며 퍼졌어요. 캐릿이 12/9에 소개했고, 겨울에는 붕어빵·귤 54000개 같은 변형이 나왔어요.",
+    "how": "터무니없이 큰 숫자를 넣은 선언에 AI가 진지하게 말리는 대화 캡처 형식이에요. 대상만 바꿔 쓰는 짧은 변형이 많아요.",
+    "template": "\"오늘 밤 [대상] 54000개 [동사]할 거야\" → AI가 진지하게 말림 → [캐릭터의 반전 한마디]\n📚 [숫자 읽기 표현]\n(예: 영단어 54000개 외울 거야 → AI 토끼가 말림 → 거북이: 하루 5개면 약 30년이면 돼 / 📚 54,000 = fifty-four thousand)",
+    "heat": 3,
+    "fresh": "8월에 나와 10월 말에 다시 퍼졌고, 12월 초 캐릿 소개 뒤 겨울 변형이 이어지고 있어요. 쓰레드에서 가볍게 한 번 쓰는 정도는 괜찮아요.",
+    "brands": [],
+    "sources": [
+     {
+      "site": "X (재확산 원본)",
+      "url": "https://x.com/108mii4/status/2114978732306039257",
+      "what": "밈을 퍼뜨린 원본 캡처 (욕설 포함)",
+      "img": null,
+      "preview": {
+       "site": "X",
+       "text": "",
+       "likes": null,
+       "replies": null,
+       "author": "@",
+       "yt": null
+      }
+     },
+     {
+      "site": "유튜브 쇼츠",
+      "url": "https://www.youtube.com/shorts/1ftUftntH5g",
+      "what": "AI 반응 재현 쇼츠",
+      "img": "https://i.ytimg.com/vi/1ftUftntH5g/hqdefault.jpg",
+      "preview": {
+       "site": "유튜브",
+       "text": "\"오늘 밤 바나나 54000개 먹을 거야\" AI가 기겁한 진짜 이유 #바나나54000개",
+       "likes": null,
+       "replies": null,
+       "author": "밈보여줄게",
+       "yt": "1ftUftntH5g"
+      }
+     },
+     {
+      "site": "인스타공백닷컴",
+      "url": "https://www.instablank.com/meme/323",
+      "what": "'숫자만 남기는 과장 밈' 해설",
+      "img": "https://www.instablank.com/files/meme/2026/12/ib_261215_FCChf2hEB3Y.webp"
+     },
+     {
+      "site": "럭키비키 트렌드",
+      "url": "https://luckyvicky.moamoang.co.kr/trends/banana-54000-meme/",
+      "what": "밈 뜻과 원본 정리",
+      "img": "https://luckyvicky.moamoang.co.kr/og-banana-54000-meme.png"
+     }
+    ],
+    "fit": 4,
+    "caution": "원문에 욕설이 있으니 그대로 인용하거나 원본 캡처를 쓰지 마세요. 실제 과식을 부추기는 것처럼 보이지 않게 '외우기' 같은 학습 소재로 바꾸는 게 안전해요. 브랜드 사례는 확인하지 못했어요."
+   },
+   {
+    "name": "이삭토스트 15분 알바 영상 응용 (꾸준함 오마주)",
+    "origin": "이삭토스트 4년 차 알바생 '이순채'가 편집 없이 15분 동안 쉬지 않고 토스트를 만들고 포장하는 영상이 화제가 됐어요. 이 영상을 바탕으로 한 게임까지 나왔어요.",
+    "how": "이삭토스트 공식 계정이 직접 반응 게시물을 올렸어요. 여러 브랜드가 같은 틀로 따라 한 사례는 확인하지 못했어요.",
+    "template": "[N]년 차 알바처럼, 하루 [N]분 [공부 내용] 🐢\n📚 [꾸준함 관련 표현]\n(예: 4년 차 알바처럼 하루 15분 영어 / 📚 practice makes perfect)",
+    "heat": 2,
+    "fresh": "화제는 진행 중이지만 브랜드들이 따라 하는 형식으로 굳지는 않았어요. 스티디365의 '꾸준함' 메시지와 잘 맞아 응용형으로는 언제든 쓸 수 있어요.",
+    "brands": [
+     {
+      "name": "이삭토스트",
+      "what": "공식 계정이 알바생 영상에 직접 반응한 게시물을 올렸어요.",
+      "url": "https://www.instagram.com/p/Dghhjy6mluA/",
+      "ig_username": "isaactoast.official",
+      "keywords": [
+       "이순채",
+       "토스트",
+       "15분"
+      ],
+      "post": {
+       "permalink": "https://www.instagram.com/p/Dghhjy6mluA/"
+      },
+      "preview": null
+     }
+    ],
+    "sources": [
+     {
+      "site": "인스타그램 (이삭토스트)",
+      "url": "https://www.instagram.com/p/Dghhjy6mluA/",
+      "what": "이삭토스트 공식 계정의 반응 게시물",
+      "img": "https://scontent-hkg4-1.cdninstagram.com/v/t51.82787-15/940979563_18512020792099978_3791898049844530069_n.jpg?stp=c655.0.1965.1965a_dst-jpg_e35_s640x640_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FvdgDLEuLRsQ7kNvwFMNNcI&_nc_oc=AdpX0E3QFJU5H40ffl0VEyJa37iCR0fIO8SscKJZVT5idYKKDsQj_lv22DICb5syCA0&_nc_zt=23&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_gid=BvKFwJbJKolItUN3uPAlgw&_nc_ss=7970f&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWkmZActuraFb_lpnNIQpdJmDc7SBFvugZmkI0cNHuHyg&oe=6B34E1D2"
+     }
+    ],
+    "fit": 3,
+    "caution": "일반인 알바생이 주인공이라 영상이나 얼굴, 이름을 쓰면 초상권 문제가 생길 수 있어요. 조롱으로 읽히지 않게 존중하는 톤으로, '꾸준함'만 빌려 오세요."
+   },
+   {
+    "name": "산타 카리나 테스트 (\"여보, 산타 카리나 봤어?\")",
+    "origin": "에스파 팬미팅에서 카리나가 산타복을 입고 'KISS N TELL'에 맞춰 춘 직캠(조회 950만)이 퍼진 뒤, 연인·배우자에게 \"산타 카리나 봤어?\"라고 묻고 반응을 찍어 올리는 놀이가 됐어요. 해당 의상은 17만 원대에 정식 판매됐어요.",
+    "how": "연인에게 질문을 던지고 반응을 몰래 찍는 커플 영상 형식이에요. 브랜드 사례는 확인하지 못했어요.",
+    "template": "(추천하지 않아요) \"[상대], [화제 인물] 봤어?\" → 반응 촬영",
+    "heat": 2,
+    "fresh": "12월 초에 정점을 찍었고 크리스마스가 지나 늦었어요.",
+    "brands": [],
+    "sources": [
+     {
+      "site": "서울신문",
+      "url": "https://m.seoul.co.kr/news/life/2026/12/08/20261208500103",
+      "what": "밈 확산과 조회수 950만 의상 기사",
+      "img": "https://img.seoul.co.kr/img/upload/2026/12/08/SSC_20261208111148.png"
+     },
+     {
+      "site": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261209_0003901198",
+      "what": "산타 드레스 17만 원 정식 출시 기사",
+      "img": "https://img1.newsis.com/2026/12/09/NISI20261209_0002314654_web.jpg"
+     },
+     {
+      "site": "한국경제TV",
+      "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612080065",
+      "what": "'산타 카리나' 의상 정체 기사",
+      "img": "https://img.wowtv.co.kr/nrcs/production/images/20261208/20261208_b14d96f2d9524bf49d5565a5b5135ccf.png"
+     }
+    ],
+    "fit": 1,
+    "caution": "실존 인물의 외모를 소재로 연인의 반응을 찍는 형식이라, 교육 브랜드 기준(선정성·특정인 소재)에 걸릴 수 있어요. 초상권 문제도 있어요. 넘기는 걸 추천해요."
+   }
+  ],
+  "lessons": [
+   "진지한 형식에 엉뚱한 내용을 담으면 웃겨요. 둠스데이 '공식발표'처럼 정색한 말투로 사소한 사유를 붙이고, 그 문장을 3개 언어로 비교하면 배울 거리가 자연스럽게 생겨요.",
+   "자랑보다 약점을 고백할 때 반응이 좋아요. 이장님 밈에서 셀프 디스형이 잘 통했듯이, '거북이도 어제 외운 단어를 까먹음' 같은 솔직함이 공부를 미루는 사람들의 공감을 끌어내요.",
+   "유행이 끝나 가는 형식은 한 번으로 끝내지 말고 연재로 바꾸세요. 막차인 밈도 '이장님 거북이 월간 규칙'처럼 시리즈로 만들면 늦었다는 느낌 대신 캐릭터 세계관이 쌓여요.",
+   "영상은 금방 낡지만 문장 틀은 오래 써요. '난 여기서 이런 선택을 해버려'처럼 한 달이 지난 유행어도 쓰레드나 캡션에 쓰면 아직 통하고, 'I'll go with ~' 같은 표현 하나를 붙이기 좋아요.",
+   "밈 속 숫자, 문장, 원문이 그대로 교재가 돼요. 54000(fifty-four thousand), everybody goes, n'apparaît pas처럼 밈 안에 이미 있는 언어 재료를 꺼내 쓰면 억지스럽지 않아요.",
+   "원본을 그대로 옮기지 말고 우리 캐릭터로 다시 만드세요. 욕설이 섞인 원문(54000개), 실존 인물 외모 소재(산타 카리나), 일반인 영상(이삭토스트)은 걸러 내고 거북이·토끼 설정으로 바꾸는 게 교육 브랜드의 안전선이에요."
+  ],
+  "notes": "오늘 날짜(12/26) 기준으로 확인된 내용만 정리했어요. 먼저 한계를 말씀드리면, **요청하신 고려사이버대 게시물은 찾지 못했어요.** 검색 엔진에 잡히지 않았고 인스타그램은 직접 열 수 없었어요. 조사 도중 검색 횟수 한도에 걸려서 산타 카리나·바나나 54000개 밈은 브랜드 사례를 확인하지 못했어요. 아래 \"이미 한 브랜드\"에는 기사나 게시물 링크로 확인한 것만 넣었어요.\n\n---\n\n## 1. 🚨공식발표🚨 \"○○는 〈어벤져스: 둠스데이〉에 등장하지 않습니다\"\n**→ 예로 드신 고려사이버대 패러디의 원본이에요. 원문은 '출연하지 않기로 결정'이 아니라 '등장하지 않습니다'예요.**\n\n- **시작:** 12/16 프랑스 애니 스트리밍 업체 ADN의 X 계정(@ADNanime)이 \"🚨OFFICIEL🚨 Chiikawa n'apparaît pas dans Avengers Doomsday ❌\"라고 올렸어요. 우리말로는 '치이카와는 둠스데이에 나오지 않습니다'예요. → https://x.com/ADNanime/status/2133242838838395212\n  - 12/17 에펨코리아에 \"공식발표) 치이카와는 어벤져스: 둠스데이에 등장하지 않습니다\"로 퍼져 조회 21만을 넘었어요. 루리웹·무코에도 올라왔어요.\n  - 팬 계정 변형도 나왔어요. 예: \"Wonhee from ILLIT does not appear in Avengers Doomsday\" → https://x.com/dohunkitty/status/2133437853011255300\n- **브랜드가 하는 방식:** 뉴스 속보처럼 정색한 공식 입장문 이미지 한 장에, 아무도 출연을 기대하지 않았던 자기 캐릭터나 브랜드의 '불참'을 발표해요. 웃음 포인트는 진지한 말투예요.\n- **따라 할 틀:**\n  > 🚨공식발표🚨\n  > [캐릭터/브랜드]는 〈어벤져스: 둠스데이〉에 등장하지 않습니다 ❌\n  > 사유: [우리다운 이유]\n- **이미 한 브랜드:** 국내 공식 계정 게시물은 **확인하지 못했어요**(고려사이버대 포함). 확인된 건 원본(ADN)과 팬 계정 변형뿐이에요.\n- **지금 해도 될까:** ⭕ **이번 주말까지 괜찮아요.** 밈이 나온 지 열흘 정도이고, 영화가 상영 중인 데다 쿠키 영상·평점 논란으로 화제가 계속되고 있어요. 이미지 한 장이면 돼서 만들기도 가장 쉬워요. 단, 줄거리 스포일러와 영화 혹평 조롱은 피하세요.\n- **스티디365 버전:**\n  > 🚨공식발표🚨 스티디365 거북이는 〈어벤져스: 둠스데이〉에 등장하지 않습니다 ❌\n  > 사유: 오늘 영단어 5개 외워야 해서 🐢\n  > 📚 오늘의 표현: **appear in** = ~에 출연하다 / 日 登場しません(とうじょうしません) / 원문 佛 n'apparaît pas\n  - 3개 언어로 '등장하지 않습니다'를 비교하는 카드가 배울 거리가 돼요.\n\n---\n\n## 2. \"이 마을에서는 이장님이 ○○임\" (In this town… / Huss Huss Huss)\n- **시작:** 11/13 틱톡 @larpniverse의 로블록스 애니메이션이에요. 다들 파티하는데 주인공만 \"허스 허스\" 숨을 몰아쉬며 농구 연습을 하는 영상이고, 오늘 트렌드의 'Huss Huss Huss'와 같은 원본이에요. 한국에서는 \"이 마을에서는 이장님이 ○○임 + 마을 규칙\" 형식으로 바뀌었어요.\n- **브랜드가 하는 방식:** 자기 캐릭터·멤버·제품을 이장님으로 세우고, 팬들만 아는 특징을 '마을 규칙'으로 만들어요.\n- **이미 한 브랜드:**\n  - 페리페라 **@peripera_official**: 브랜드 캐릭터 '김페페'가 이장이고, 주민 모두가 자사 틴트를 바른다는 설정이에요. 좋아요 1만 개. → https://www.instagram.com/reel/DguE073hUvo/ (고구마팜 12/14 기사로 확인)\n  - TVING(유튜브): 「이 마을에서는 이장님이 김종민임」 → https://www.youtube.com/watch?v=_F_0SgXwXso\n  - OURBIRTHDAY 공식(유튜브): 「이 마을에서는 이장님이 베이비임」 → https://www.youtube.com/watch?v=qLCvm5Vhv9s\n  - ENHYPEN 공식 채널도 올렸고, 16시간 만에 45만 회를 기록했다고 해요. 링크는 확인하지 못했어요(모비인사이드 12/21 기사 근거).\n- **따라 할 틀:** 규칙 3~5개를 쓰고, 그중 하나는 **약점 고백**으로 채우세요. 모비인사이드는 자랑형보다 셀프 디스형이 반응이 좋다고 분석했어요.\n- **지금 해도 될까:** 🔺 **막차예요.** 모비인사이드가 12/21에 \"막차에 가깝다, 이번 주 안에 올려라\"라고 했어요. 한다면 27~28일 안에 올리거나, 한 번으로 끝내지 말고 매달 이어가는 연재 형식으로 가세요.\n- **스티디365 버전:**\n  > 이 마을에서는 이장님이 거북이임 🐢\n  > 규칙 1. 영단어는 하루 5개만 외움\n  > 규칙 2. 토끼는 \"Why?\"를 하루 세 번만 물을 수 있음\n  > 규칙 3. 이장님도 어제 외운 단어를 까먹음 (← 약점 고백)\n  > 📚 원본 문장 \"In this town, **everybody goes** out partying **except** me\": everybody 뒤에는 단수 동사(goes)를 써요.\n\n---\n\n## 3. \"난 여기서 이런 선택을 해버려\"\n- **시작:** 11/18 공개된 웹예능 '예능의 기원'(710house, TEO 제작) 2화의 대사예요. 캐릿은 프로야구 구단부터 방송사 채널까지 공식 계정들이 쓰고 있다고 소개했어요(LG트윈스·디글 클래식 유튜브).\n- **이미 한 브랜드:** 밈뉴스가 정리한 사례 가운데 공식 계정으로 보이는 곳이에요.\n  - 제주SK FC **@jejuskfc_official** → https://www.instagram.com/p/DgZtxUdRWOI/\n  - 개발자 커뮤니티 OKKY **@okky_korea**(쓰레드) → https://www.threads.com/@okky_korea/post/DgWRr1okm1U\n  - 효린 공식 X → https://x.com/officialhyolyn_/status/2127326778536653256\n  - LG트윈스는 캐릿이 언급만 했고, 영상 링크는 확인하지 못했어요.\n- **따라 할 틀:** \"[평범한 상황]? 난 여기서 이런 선택을 해버려 → [사소하지만 비장한 선택]\"\n- **지금 해도 될까:** ⭕ **문장 틀이라 아직 괜찮아요.** 다만 한 달이 넘었으니 영상을 따로 만들기보다 쓰레드 글이나 캡션에 쓰는 게 좋아요.\n- **스티디365 버전:**\n  > 새해 계획: 영어 하루 3시간? 난 여기서 이런 선택을 해버려 → 하루 10분 🐢\n  > 📚 영어로는 **\"I'll go with ~\"** (~로 할게요)\n\n---\n\n## 4. \"오늘 밤 [○○] 54000개를 먹을 거야\"\n- **시작:** 8월에 AI와 나눈 대화 캡처가 올라왔고, 10/27 X @108mii4가 다시 올리며 퍼졌어요. 원문에는 욕설이 있어서 그대로 인용하면 안 돼요. 캐릿이 12/9에 소개했고, 겨울에는 붕어빵·귤 54000개 같은 변형이 나왔어요.\n- **이미 한 브랜드:** **확인하지 못했어요.**\n- **지금 해도 될까:** 🔺 쓰레드에서 가볍게 한 번 쓰는 정도는 괜찮아요. 다만 AI 소재라 스티디365와 잘 맞아요.\n- **스티디365 버전:**\n  > \"오늘 밤 영단어 54000개 외울 거야\" → AI 토끼가 진지하게 말림 → 거북이: \"하루 5개면 약 30년이면 돼\"\n  > 📚 54,000 읽는 법: **fifty-four thousand**\n\n---\n\n## 5. 참고만 하세요\n- **산타 카리나 테스트:** 브랜드 사례를 확인하지 못했어요. 크리스마스가 지났고, 실존 인물 외모를 두고 연인의 반응을 찍는 형식이라 교육 브랜드 기준(선정·특정인 소재)에 걸릴 수 있어요. **넘기는 걸 추천해요.**\n- **이삭토스트 이순채:** 이삭토스트 공식 계정 **@isaactoast.official**이 직접 반응했어요 → https://www.instagram.com/p/Dghhjy6mluA/ 하지만 여러 브랜드가 같은 틀로 따라 한 사례는 확인하지 못했어요. 스티디365의 '꾸준함' 메시지와는 잘 맞아서 \"4년 차 알바처럼 하루 15분\" 같은 응용은 가능해요.\n\n---\n\n**우선순위 제안:** ① 둠스데이 공식발표(오늘~주말, 이미지 1장) → ② 이장님 거북이(27~28일, 연재 1화) → ③ '이런 선택' 새해 계획 쓰레드(연말 내내)\n\n고려사이버대 게시물 링크를 갖고 계시면 알려 주세요. 원본 문구와 비교해서 틀을 더 정확히 맞춰 드릴게요.\n\n[출처 링크]\n- 이동건 소속사 측 “‘하트투하트’, 이미 출연하지 않기로 결정” - 이투데이 https://www.etoday.co.kr/news/view/995896\n- [단독] '중증 하차' 하영, 일본계 기업도 광고 비공개..친일 후손 논란 여파 https://www.koreadaily.com/article/20260915162031764\n- '친일파 후손' 하영, '중증2' 하차에 대중 쾌재..\"당연한 일\"→\"SBS 지켜보고 있다\" [스타이슈] https://www.starnewskorea.com/star/2026/09/01/2026090108022392815\n- 이지혜, '연예인 자녀 특혜 논란'에 결국 백기…전부 끝난 상황 https://tvreport.co.kr/entertainment/article/1100441/\n- 미란다 커, 빅토리아 시크릿 복귀 제안 거절... “불안감 느껴” https://www.insight.co.kr/news/580560\n- 하영, 광고까지 줄줄이 비공개… ‘친일파 후손’ 논란 여파 https://www.bntnews.co.kr/article/view/bnt202609160218\n- 권일용, '범죄도시5' 출연 안 한다…\"주변에서 출연 안 해 고맙다고\" [MHN:픽] https://mhnse.com/news/articleView.html?idxno=1607264\n- No Brand Burger https://en.wikipedia.org/wiki/No_Brand_Burger\n- 하영, '넷플릭스의 딸'에서 불효녀로…'엿사랑' 찬물 후 '중증' 하차 [엑's 이슈] : 네이트 연예 https://m.news.nate.com/view/20260901n28508\n- 𝖺𝗀𝗎𝗌𝗍𝖽 on X: \"저희는 올해 그래미에 출품하지 않기로 했습니다. 음악이 지역이나 언어로 구분되기보다 음악 그 자체로들리고 사랑 받을 수 있기를 바랍니다. 늘 함께해 주시는 아미와 모든 분들께 감사드립니다.\" / X https://x.com/BTS_twt_AGSTD/status/2082660839841288583\n- ‘어벤져스: 둠스데이’ 국내 아이맥스 상영 무산…디즈니 ‘인피니티 비전’으로 맞불 https://www.munhwa.com/article/11634871\n- \"`둠스데이`에 왜 날 뺐나\"…`닉 퓨리` 사무엘 L. 잭슨, 마블 향해 작심 발언[해외이슈] - 마이데일리 https://www.mydaily.co.kr/page/view/2026121911075470327\n- 더쿠 - ‘어벤져스: 둠스데이’, 결국 국내서도 아이맥스 상영 불발 https://theqoo.net/square/4421000454?amp%3Bfilter_mode=best&page=3&document_srl=2804056780&m=0&listStyle=viewer\n- ‘호크아이’ 없는 어벤져스는 패배?... 제레미 레너 “나 안 부른 탓, 알고 계시라” https://www.insight.co.kr/news/577732\n- Doom at Your Service https://en.wikipedia.org/wiki/Doom_at_Your_Service\n- List of Marvel Cinematic Universe film actors https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_film_actors\n- Avengers Social Club https://en.wikipedia.org/wiki/Avengers_Social_Club\n- Avengers: Age of Ultron https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron\n- Golden Slumber https://en.wikipedia.org/wiki/Golden_Slumber\n- 고구마팜 https://gogumafarm.kr/category/trends/\n- 밈은 '장난'이 아니라 마케팅 전략이다 https://brunch.co.kr/@secretmarketer/338\n- 2026년, 브랜드가 꼭 시도해야 할 마케팅 전략 3가지 https://gogumafarm.kr/2026%EB%85%84-%EB%B8%8C%EB%9E%9C%EB%93%9C%EA%B0%80-%EA%BC%AD-%EC%8B%9C%EB%8F%84%ED%95%B4%EC%95%BC-%ED%95%A0-%EB%A7%88%EC%BC%80%ED%8C%85-%EC%A0%84%EB%9E%B5-3%EA%B0%80%EC%A7%80/\n- 올 한 해 유행했던 밈은 어떻게 소비되었을까?🤔 https://www.openads.co.kr/content/contentDetail?contsId=18361\n- [브루스의 영감노트] 2026년, 가장 인상 깊었던 캠페인은? - 모비인사이드 MOBIINSIDE https://www.mobiinside.co.kr/2026/12/10/campaign-human-judgment-brand-execution/\n- [AI 몰래 트렌드 커닝] 왜 다들 '이장님'이 됐을까? 브랜드가 밈으로 자기소개하는 법 - 모비인사이드 MOBIINSIDE https://www.mobiinside.co.kr/2026/12/21/ijangnim-meme-brand-script-template/\n- '트렌드/이달의 트렌드 밈집' 카테고리의 글 목록 HSAD 공식 블로그 HSADzine https://blog.hsad.co.kr/category/%ED%8A%B8%EB%A0%8C%EB%93%9C/%EC%9D%B4%EB%8B%AC%EC%9D%98%20%ED%8A%B8%EB%A0%8C%EB%93%9C%20%EB%B0%88%EC%A7%91\n- SM Brand Marketing https://en.wikipedia.org/wiki/SM_Brand_Marketing\n- 인기 TikTok 밈, 2026년 12월 · Sosial https://sosial.app/resources/trending-tiktok-memes-december-2026/ko\n- X에서 인터넷 밈 해명봇 님 : \"짤을올릴수도있는계정 이라는 이름으로 동일한 사람이 그린 짤이었으나,현재 계정이 폭파되었다고 합니다. https://t.co/Lk6F6MQhwV\" / X https://x.com/Not_mememy/status/1653552225833332736?lang=ko\n- 틱톡부터 유튜브까지! 플랫폼별로 인기 급상승 중인 밈 알려드림 https://www.careet.net/2057\n- X에서 인터넷 밈 해명봇 님 : \"이 밈의 원본을 보내주셨습니다,감사합니다! https://t.co/x5lIRcm46c\" / X https://x.com/Not_mememy/status/1264891861916774400?lang=ko\n- LoveZeeNuNewLove on X: \"\"X\"가 새로 도입한 패러디 계정(parody account) 정책은 플랫폼에서 명확한 사용자 커뮤니케이션을 위한 조치로 보이며, 패러디 계정과 일반 팬 계정을 구분하는 기준이 포함됩니다. 다음과 같은 세부 사항을 확인할 수 있습니다:\" / X https://x.com/ZeeNuNew486/status/1878772936552878159\n- 인터넷 밈 해명봇(@Not_mememy) / X https://x.com/Not_mememy?lang=ko\n- “FIGHT, 싸워” 묘한 선수들 표정…SNS 달구는 홍명보 밈 [지금이뉴스] https://www.ytn.co.kr/_ln/0545_202606301820014495\n- 나만의 트위터 패러디 계정, 5분 만에 만드는 가장 쉬운 방법 - 정보채널 https://ddata.co.kr/%EC%A0%95%EB%B3%B4/%EB%82%98%EB%A7%8C%EC%9D%98-%ED%8A%B8%EC%9C%84%ED%84%B0-%ED%8C%A8%EB%9F%AC%EB%94%94-%EA%B3%84%EC%A0%95-5%EB%B6%84-%EB%A7%8C%EC%97%90-%EB%A7%8C%EB%93%9C%EB%8A%94-%EA%B0%80%EC%9E%A5-%EC%89%AC%EC%9A%B4/\n- ㅇㅇㄱ 이거 트위터 규정상 패러디 계정 붙여야 하는 것 아닌가 https://bbs.ruliweb.com/community/board/300143/read/71812898\n- 이 와중에 백악관 공식 계정 근황 https://bbs.ruliweb.com/community/board/300143/read/70544058\n- 이코노미스트 - 화제의 카리나 산타복, 직접 입을 수 있다? '프리오더' 가격 살펴보니 https://economist.co.kr/article/view/ecn202612060007\n- \"17만원에 판매\"…카리나 입어 난리난 산타 드레스, 정식 출시 :: 공감언론 뉴시스 :: https://www.newsis.com/view/NISX20261209_0003901198\n- “여보, 산타 카리나 봤어?” “그게 누군데?” 밈 난리 나더니…‘조회수 950만’ 그 의상, 결국 풀렸다 [이슈픽] https://m.seoul.co.kr/news/life/2026/12/08/20261208500103\n- '조회수 950만회' 터졌다…화제의 '산타 카리나' 의상 정체 알고보니 https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612080065\n- “여보, 산타 카리나 봤어?” “그게 누군데?” 밈 난리 나더니…‘조회수 950만’ 그 의상, 결국 풀렸다 [이슈픽] https://www.twig24.com/news/entertainments/celebrity/2026/12/08/20261208500103\n- 950만 뷰 홀린 카리나 산타복, 정체는 베트남산 17만 원대…정식 판매에 '품절 대란 예고' : 네이트 연예 https://m.news.nate.com/view/20261206n02850\n- 카리나 산타 드레스 화제, 17만원대 베트남 브랜드 어디 제품일까? 핵심 요약·FAQ 및 키워드 분석 - 키자드 https://keyzard.cc/views/nb/JjItb29vbm1nZWVtbWtqb2hvZ2dqbW0\n- Official test failures of the 2008 Chinese milk scandal https://en.wikipedia.org/wiki/Official_test_failures_of_the_2008_Chinese_milk_scandal\n- Carla Lamarca https://en.wikipedia.org/wiki/Carla_Lamarca\n- 신작 나온 \"여기서 나는 이런 선택을 해버려\" PD ㅋㅋㅋ - 포텐 터짐 최신순 - 에펨코리아 https://www.fmkorea.com/best/10641366460\n- 난 여기서 아무 선택도 안 해버려.mp4 - 포텐 터짐 최신순 - 에펨코리아 https://www.fmkorea.com/best/10659940519\n- PPL이 웃음 포인트가 됐다...뻔뻔해서 오히려 통한 '예능의 기원'의 역발상 < 마케팅 < 기사본문 - 반론보도닷컴 https://www.banronbodo.com/news/articleView.html?idxno=33473\n- 실제 PD 출신이 알려주는 악마의 편집 - YouTube https://www.youtube.com/watch?v=VBi-Zpn8q6Y\n- 난 여기서 이런 선택을 해버려 - 나무위키 https://namu.wiki/w/%EB%82%9C%20%EC%97%AC%EA%B8%B0%EC%84%9C%20%EC%9D%B4%EB%9F%B0%20%EC%84%A0%ED%83%9D%EC%9D%84%20%ED%95%B4%EB%B2%84%EB%A0%A4\n- 나는 여기서 이런 선택을 해버려 https://orbi.kr/00080631994/%EB%82%98%EB%8A%94-%EC%97%AC%EA%B8%B0%EC%84%9C-%EC%9D%B4%EB%9F%B0-%EC%84%A0%ED%83%9D%EC%9D%84-%ED%95%B4%EB%B2%84%EB%A0%A4\n- 난 여기서 이런 선택을 해버려 뜻 https://www.memenews.kr/memes/23\n- 난 여기서 이런 선택을 해버려: 별일 아닌 결정을 비장하게 - 인스타공백닷컴 https://www.instablank.com/meme/327\n- Z세대가 연말을 보내는 방법은 다르다? 12월 Z세대 트렌드 4 https://www.careet.net/968\n- 캐릿 Careet https://www.careet.net/Content/Series/1\n- 캐릿 Careet https://www.careet.net/Content/CurationList?Id=13\n- 밈(인터넷 용어)/시기별 - 나무위키 https://namu.wiki/w/%EB%B0%88(%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%9A%A9%EC%96%B4)/%EC%8B%9C%EA%B8%B0%EB%B3%84\n- All I Want for Christmas Is You - 나무위키 https://namu.wiki/w/All%20I%20Want%20for%20Christmas%20Is%20You\n- [미션 톡!] 이찬혁의 '위 위시'로 돌아본 12월의 캐럴 정신 : 네이트 뉴스 https://news.nate.com/view/20251223n00827\n- 머라이어 캐리 제친 엑소 '첫 눈'…3년째 캐럴 1위 : 네이트 연예 https://m.news.nate.com/view/20261224n00412\n- [캐치집] 12월의 트렌드 소식 #뽕미더머니 #눈알붙이기 #밈결산 #연말케이크 #나노바나나프로 https://blog.daehong.com/888\n- 퐉퐉쿤 on X: \"오늘 밤 씨발 바나나 54000개를 먹을거야\" / X https://x.com/108mii4/status/2114978732306039257\n- 두부 on X: \"아 54000개 밈 시초가 이거야? ㅋㅋㅋㅋㅋㅋㅋㅋ미쳐 진짜\" / X https://x.com/dubuu52/status/2123719044385976459\n- \"오늘 밤 바나나 54000개 먹을 거야\" AI가 기겁한 진짜 이유 #바나나54000개 - YouTube https://www.youtube.com/shorts/1ftUftntH5g\n- AI한테 \"오늘 밤 바나나 54,000개 먹을 거야\" 했더니 ㅋㅋ반응 머고? - YouTube https://www.youtube.com/shorts/H_JBV3kjgSE\n- 인크로스 https://incross.com/ko/insight/report.asp?mode=view&page=1&pageSize=12&serboardsort=&searchStr=&idx=31141\n- 오늘 밤 바나나 54000개를 먹을 거야: 숫자만 남기는 과장 밈 - 인스타공백닷컴 https://www.instablank.com/meme/323\n- 오늘밤 바나나 54000개 먹을 거야 - 유머 게시판 https://m.ruliweb.com/community/board/300143/read/77184749\n- 바나나 54000개 뜻｜오늘 밤 바나나를 먹겠다는 밈의 원본 https://luckyvicky.moamoang.co.kr/trends/banana-54000-meme/\n- 고려사이버대학교 https://www.facebook.com/cyberkorea/\n- K2Web Wizard https://gpa.korea.ac.kr/bbs/koreaSejong/656/266500/artclView.do\n- 고려사이버대학교 - 나무위키 https://namu.wiki/w/%EA%B3%A0%EB%A0%A4%EC%82%AC%EC%9D%B4%EB%B2%84%EB%8C%80%ED%95%99%EA%B5%90\n- 고려사이버대학교 홈페이지 바로가기｜로그인·학사포털·수강신청·증명서 발급 https://www.make2t.kr/2026/11/korea-cyber-university-homepage-student-portal.html\n- STEAM GROUP https://steamcommunity.com/groups/PenisfishUniversity\n- STEAM GROUP https://steamcommunity.com/groups/DynamicChurch\n- 윤석열 대통령, 사이버 특보로 고려대학교 임종인 석좌교수 임명 https://m.boannews.com/html/detail.html?idx=125398\n- 북한 김수키 추정 해킹그룹, 고려대와 성균관대 등 대학 피싱 사이트로 워터링 홀 공격 노렸나 https://m.boannews.com/html/detail.html?idx=131655\n- '둠스데이', 상영관 차별 논란에 결국 '백기'…추가 쿠키 일반관까지 확대 - 파이낸셜뉴스 https://www.fnnews.com/news/202612241209293702\n- '어벤져스: 둠스데이', 아이맥스에서 볼 수 없는 이유 https://www.mediapen.com/news/view/1140910",
+  "reserve": []
+ },
+ "our_drafts": [
+  {
+   "title": "토끼 둠스데이 불참 공식발표",
+   "based_on": "브랜드 밈",
+   "format": "🚨공식발표🚨 \"○○는 〈어벤져스: 둠스데이〉에 등장하지 않습니다\"",
+   "slot": "영어",
+   "kind": "이미지 1장",
+   "one_line": "공식발표 밈으로 영어 공지·거절 메일 첫 문장 'We regret to inform you that ~'를 알려주는 이미지 한 장",
+   "why_edu": "밈의 재미가 '정색한 공식 입장문'에서 나와요. 그래서 실제 영어 공지·불합격 메일 첫 줄에 쓰는 격식 표현을 그대로 넣을 수 있어요. 웃긴 내용을 읽다 보면 공지문 말투가 같이 기억에 남아요.",
+   "concept": "아무도 기대하지 않은 토끼의 마블 불참을 뉴스 속보 톤으로 발표하고, 사유는 토끼다운 호기심으로",
+   "hook": "🚨공식발표🚨 토끼는 〈어벤져스: 둠스데이〉에 등장하지 않습니다",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "🚨공식발표🚨\nWe regret to inform you that Rabbit will not be appearing in Avengers: Doomsday.\n(아쉽게도 토끼는 〈어벤져스: 둠스데이〉에 나오지 않습니다)\n사유: 촬영장에서도 '왜요?'만 하다 하루가 끝날 것 같아서\n거북이 대변인: 추가 질문은 받지 않겠습니다\n토끼(손 번쩍): 왜요?\n📚 We regret to inform you that ~ = 아쉽게도 ~임을 알려드립니다",
+     "visual": "짙은 남색 커튼 배경의 기자회견장입니다. 위에서 강한 스포트라이트가 내려옵니다. 화면 아래 중앙에는 나무 연단과 검은 마이크 6~7개가 모여 있고, 그 뒤에 토끼가 상반신으로 화면 폭의 절반 크기로 섭니다. 토끼는 눈썹을 내린 아주 진지한 표정으로 흰 종이를 두 손에 들고 읽으며, 한쪽 귀는 쫑긋 서 있습니다. 거북이는 오른쪽 뒤에 조금 작게 서서 서류철을 안고 무표정입니다. 정면에서 살짝 아래로 올려다보는 구도이고, 위쪽 35%는 어둡게 비워 빨간 속보 띠와 글자를 넣을 자리로 둡니다.",
+     "text_on_image": "🚨공식발표\n토끼는 〈어벤져스: 둠스데이〉에 등장하지 않습니다\n사유: 촬영장에서도 '왜요?'만 하다 하루가 끝날 것 같아서\n추가 질문은 받지 않겠습니다 (거북이 대변인)\n📚 We regret to inform you that ~ = 아쉽게도 ~임을 알려드립니다\nWe regret to inform you that Rabbit will not be appearing in Avengers: Doomsday.",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A serious official press conference room with dark navy curtains and a strong spotlight from above. In the lower center, a wooden podium with a cluster of six or seven black microphones. Behind it, the white bunny stands upper-body, large, taking about half the frame width, with a very serious face and lowered brows, holding a plain white sheet of paper with both paws and reading it, one ear perked up. Slightly behind on the right, the green turtle stands smaller like a stiff spokesperson, hugging a plain green folder to its chest, expressionless and facing forward. Subtle red accent lighting at the edges like breaking news. Front view, slightly low angle. Vertical 4:5 composition. Keep the upper 35% simpler and darker as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "We regret to inform you that ~ (위 리그렛 투 인폼 유 댓) = 아쉽게도 ~임을 알려드립니다. 공지, 채용 불합격, 행사 취소 메일 첫 문장에 쓰는 격식 표현이에요. 함께 쓰는 표현: will not be appearing in ~ = ~에 출연하지 않습니다.",
+   "why_viral": "화제작 공식발표 밈 형식을 그대로 썼고, 정색한 공지문과 '왜요?' 토끼가 부딪히면서 한 컷 안에 웃음이 나요. '불합격 메일 첫 줄이 이거였구나' 하는 공감이 공유와 저장으로 이어져요.",
+   "caption_dir": "첫 줄은 '불합격 메일 첫 줄, 이 문장이었음 😇'. 이어서 표현 뜻과 쓰이는 곳 3개(공지·불합격·행사 취소)를 짧게 적어요. 마지막은 '받아본 적 있으면 저장'으로 마무리해요.",
+   "hashtags": [
+    "#스티디365",
+    "#영어공부",
+    "#비즈니스영어",
+    "#영어메일",
+    "#공식발표밈",
+    "#어벤져스둠스데이",
+    "#영어표현"
+   ],
+   "threads_dir": "'We regret to inform you that… 이 문장 보고 심장 내려앉은 사람?' 하고 질문을 던지고, 반대 표현인 We are pleased to inform you that ~(기쁘게도 ~를 알려드립니다)을 댓글로 이어서 올려요.",
+   "risk": "마블 로고·실제 공식 계정 서식·포스터는 쓰지 않아요. 흰 공지 박스와 날짜는 편집 단계에서 글자로만 만들고, 작품명은 제목 언급에만 써요. 실제 배우·출연진은 언급하지 않아요.",
+   "by": "기획자 A",
+   "id": 0,
+   "review": {
+    "id": 0,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "수정 후 통과",
+    "comment": "정색한 공식 입장문 말투에 'We regret to inform you that ~'을 붙인 게 이 밈 묶음에서 제일 정확해요. 실제 메일에서 바로 쓰는 표현이라 저장할 이유도 분명합니다.",
+    "fix": "사유 문장 '오늘 배운 단어에 아직 Why?를 다 못 물어봐서'가 한 번에 안 읽혀요. '촬영장에서도 왜요?만 하다 하루가 끝날 것 같아서'처럼 토끼의 호기심이 바로 보이게 다듬어 주세요. 이모지는 🚨 하나만 남기고 ❌·🐰는 빼 주세요.",
+    "total": 23
+   },
+   "log": [
+    {
+     "who": "기획자 A",
+     "say": "공식발표 밈 형식으로 영어 공지문 첫 문장 'We regret to inform you that ~'를 알려주는 이미지 한 장"
+    },
+    {
+     "who": "검수자",
+     "say": "[23점] 정색한 공식 입장문 말투에 'We regret to inform you that ~'을 붙인 게 이 밈 묶음에서 제일 정확해요. 실제 메일에서 바로 쓰는 표현이라 저장할 이유도 분명합니다. → 사유 문장 '오늘 배운 단어에 아직 Why?를 다 못 물어봐서'가 한 번에 안 읽혀요. '촬영장에서도 왜요?만 하다 하루가 끝날 것 같아서'처럼 토끼의 호기심이 바로 보이게 다듬어 주세요. 이모지는 🚨 하나만 남기고 ❌·🐰는 빼 주세요."
+    },
+    {
+     "who": "기획자 B",
+     "say": "첫 줄을 실제 마블 공식 계정 공지처럼 흰 배경·작은 로고·날짜 서식으로 만들고 본문을 'We regret to inform you that Rabbit will not be appearing in Avengers: Doomsday.'로 시작하세요. 원본 밈의 정색 맛이 살아나서 캡션에 '불합격 메일 첫 줄 이거였음'을 붙이면 공유각이 됩니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "뒤에 선 거북이 대변인에게 '추가 질문은 받지 않겠습니다' 한 줄을 주고, 토끼는 그 와중에 손을 들고 '왜요?'라고 묻게 하세요. 사유를 설명하지 않아도 토끼 캐릭터가 한 컷 안에서 드러납니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견대로 그림에서는 토끼가 종이를 든 채 한쪽 귀만 쫑긋 세워 '아직 궁금한 게 많다'는 느낌을 주고, 글자는 거북이 쪽에 '추가 질문은 받지 않겠습니다'를 얹으면 사유를 길게 쓰지 않아도 웃음이 납니다. 마블 로고는 쓸 수 없으니 흰 공지 박스와 날짜 서식은 편집 단계에서 글자로만 만들어 주세요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "검수 의견대로 사유를 '촬영장에서도 왜요?만 하다 하루가 끝날 것 같아서'로 바꾸고 이모지는 🚨만 남겼어요. 기획자 B의 영어 공지 첫 문장과 C의 '추가 질문은 받지 않겠습니다 → 왜요?'도 넣어 정색한 맛과 토끼 캐릭터를 살렸어요. 다만 마블 공식 계정 서식과 로고는 저작권 문제가 있어서, 디자이너 의견대로 흰 박스와 글자로만 표현해요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "따뜻한 플랫 2D 웹툰풍 TV 애니 스틸컷으로, 기자회견장의 짙은 남색 커튼과 정면 스포트라이트가 '정색한 공식발표' 분위기를 만듭니다. 색은 스티디 초록·흰색에 속보 느낌의 빨간 포인트만 씁니다. 위쪽 35%는 어둡고 단순하게 비워 두고, 편집할 때 빨간 속보 띠와 영어 공지문을 얹습니다.",
+    "characters": "토끼가 연단 정중앙 앞쪽에 상반신으로 크게 섭니다. 눈썹을 내린 진지한 표정으로 두 손에 흰 종이를 들고 읽습니다. 거북이는 오른쪽 뒤에 대변인처럼 서서 서류철을 가슴에 안고 무표정으로 정면을 봅니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 1,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.25,
+    "images": 1,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 5,
+   "status": ""
+  },
+  {
+   "title": "이 마을 이장님은 거북이임",
+   "based_on": "브랜드 밈",
+   "format": "이 마을에서는 이장님이 ○○임 (In this town… / Huss Huss Huss)",
+   "slot": "일본어",
+   "kind": "이미지 1장",
+   "one_line": "'이 마을 이장님' 밈으로 규칙·관습을 말할 때 쓰는 일본어 '~ことになっている'를 알려주는 이미지 한 장",
+   "why_edu": "밈이 '마을 규칙'을 하나씩 늘어놓는 구조예요. 그래서 일본어에서 정해진 규칙을 말할 때 쓰는 '~ことになっている'를 자연스럽게 두 번 보여줄 수 있어요.",
+   "concept": "거북이가 이장님인 마을의 규칙을 셀프 디스로 고백하고, 그 규칙 말투를 일본어로 한 줄",
+   "hook": "이 마을에서는 이장님이 거북이임 🐢",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "이 마을에서는 이장님이 거북이임\n규칙 1. 공부는 하루 10분, 대신 하루도 안 빠짐\n규칙 2. 단어장은 늘 같은 페이지가 접혀 있음\n규칙 3. 이장님도 ぬ랑 め를 아직 헷갈림\n규칙 4. 이 글을 저장한 사람은 내일도 오기로 되어 있음(来ることになっている)\n📚 この村では毎日少しずつ勉強することになっている\n(이 마을에서는 매일 조금씩 공부하기로 되어 있다)",
+     "visual": "늦은 오후 황금빛 햇살이 비치는 시골 마을 입구입니다. 흙길 옆에 큰 빈 나무 팻말이 오른쪽에 서 있고, 뒤로 논밭과 기와지붕, 감나무가 보입니다. 거북이가 남색 이장 조끼를 입고 팔짱을 낀 채 화면 중앙에 전신으로 크게 서 있으며, 당당한 자세지만 고개만 살짝 옆으로 돌려 민망한 표정입니다. 토끼는 왼쪽에서 빨간 확성기를 입에 대고 눈을 질끈 감은 채 힘차게 외칩니다. 정면에서 살짝 아래로 보는 구도이고, 위쪽 하늘 30%와 팻말 면은 글자를 넣을 자리로 비웁니다.",
+     "text_on_image": "이 마을에서는 이장님이 거북이임\n규칙 1. 공부는 하루 10분, 대신 하루도 안 빠짐\n규칙 2. 단어장은 늘 같은 페이지가 접혀 있음\n규칙 3. 이장님도 히라가나 ぬ랑 め를 아직 헷갈림\n규칙 4. 이 글을 저장한 사람은 내일도 오기로 되어 있음\n📚 この村では毎日少しずつ勉強することになっている\n(이 마을에서는 매일 조금씩 공부하기로 되어 있다)",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Entrance of a quiet Korean countryside village in warm late-afternoon golden sunlight, a dirt road, low stone walls, rice fields, traditional tiled roofs and a persimmon tree in the distance. A large blank wooden signboard stands on the right side. The green turtle stands in the center, full body and large, wearing a navy village-chief vest, arms simply crossed in a proud pose, but its head turned slightly to the side with an embarrassed, avoiding look. On the left, the white bunny holds a red megaphone to its mouth with both paws, eyes squeezed shut, shouting enthusiastically. Front view, slightly low angle. Vertical 4:5 composition. Keep the upper 30% sky simple and the signboard surface blank as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "~ことになっている(코토니 낫테이루) = ~하기로 되어 있다(규칙·관습). 毎日少しずつ(마이니치 스코시즈츠) = 매일 조금씩. 来ることになっている(쿠루 코토니 낫테이루) = 오기로 되어 있다.",
+   "why_viral": "요즘 뜨는 '이 마을에서는' 밈 구조를 그대로 썼어요. 'ぬ랑 め 헷갈림' 셀프 디스는 일본어 학습자라면 다 공감하고, 규칙 4는 밈 말투 그대로 저장을 유도해요.",
+   "caption_dir": "'이 마을 규칙 중 몇 번이 제일 찔림?' 하고 묻는 걸로 시작해요. 이어서 ~ことになっている 뜻과 예문 하나를 적고, '규칙 4 지키러 내일도 와요 🐢'로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#일본어공부",
+    "#일본어문법",
+    "#JLPT",
+    "#이마을에서는",
+    "#히라가나",
+    "#매일조금씩"
+   ],
+   "threads_dir": "'우리 마을 규칙 하나씩 만들어 주세요 (일본어로 ~ことになっている 붙이면 이장님 표창)'처럼 댓글로 문장 만들기 참여를 유도해요.",
+   "risk": "원본 밈 사운드나 영상은 쓰지 않고 구조만 빌려요. 마을 이장 설정은 특정 지역을 비하하지 않도록 따뜻한 시골 배경으로만 그려요.",
+   "by": "기획자 A",
+   "id": 1,
+   "review": {
+    "id": 1,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "규칙을 나열하는 밈 구조와 '~ことになっている'가 딱 맞물리고, 'ぬ랑 め 헷갈림' 같은 셀프 디스가 학습자 공감을 제대로 건드려요. 이장님 거북이가 화면 중심에 서 있는 것도 좋습니다.",
+    "fix": "",
+    "total": 23
+   },
+   "log": [
+    {
+     "who": "기획자 A",
+     "say": "'이 마을 이장님' 밈 형식으로 일본어 규칙 표현 '~ことになっている'를 알려주는 이미지 한 장"
+    },
+    {
+     "who": "검수자",
+     "say": "[23점] 규칙을 나열하는 밈 구조와 '~ことになっている'가 딱 맞물리고, 'ぬ랑 め 헷갈림' 같은 셀프 디스가 학습자 공감을 제대로 건드려요. 이장님 거북이가 화면 중심에 서 있는 것도 좋습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "규칙 3 다음에 '규칙 4. 이 글을 저장한 사람은 내일도 오기로 되어 있음(ことになっている)'을 넣으세요. 밈 문법으로 저장을 유도하면서 문법을 한 번 더 반복하게 됩니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "확성기를 든 토끼가 규칙 3을 외치는 순간, 거북이 이장님이 팔짱 낀 채 고개만 살짝 돌리는 표정을 그려 주세요. 셀프 디스가 텍스트로만 끝나지 않고 장면 속 웃음이 됩니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견대로 '이장님도 ぬ랑 め 헷갈림'을 외치는 순간에 거북이가 고개를 돌리는 표정을 잡아서 셀프 디스가 그림에서도 터지게 했어요. 규칙 4(저장한 사람은 내일도 오기로 되어 있음)를 넣으면 팻말 면을 조금 더 크게 쓰겠습니다."
+    },
+    {
+     "who": "기획자 A",
+     "say": "검수 수정 요청이 없어서 구조는 그대로 두었어요. 기획자 B의 규칙 4를 넣어 문법을 한 번 더 반복하고 저장을 유도했고, C 의견대로 규칙 3을 외치는 순간 거북이가 고개를 돌리는 표정을 디자이너와 맞췄어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "늦은 오후 황금빛 햇살이 비치는 한적한 시골 마을 입구를 그린 따뜻한 플랫 2D 웹툰풍입니다. 논밭, 낮은 돌담, 기와지붕이 멀리 보입니다. 하늘이 있는 위쪽 30%와 오른쪽 나무 팻말 면은 비워 두고 규칙 글자를 얹습니다.",
+    "characters": "거북이 이장님은 남색 이장 조끼를 입고 팔짱을 낀 당당한 포즈로 화면 가운데에 크게 서 있습니다. 다만 고개만 살짝 옆으로 돌려 민망한 듯 시선을 피합니다. 토끼는 왼쪽에서 빨간 확성기를 입에 대고 신나게 외칩니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 1,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 1.25,
+    "images": 1,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 5,
+   "status": ""
+  },
+  {
+   "title": "한자 54000개 외울 거야",
+   "based_on": "브랜드 밈",
+   "format": "오늘 밤 [○○] 54000개를 먹을 거야",
+   "slot": "중국어",
+   "kind": "이미지 1장",
+   "one_line": "54000개 밈으로 중국어 숫자 읽기 五万四千와 한국어처럼 '만' 단위로 끊어 읽는 법을 알려주는 AI 대화 캡처 이미지",
+   "why_edu": "터무니없이 큰 숫자가 밈의 핵심이라, 그 숫자를 읽는 법 자체가 배울 거리예요. 중국어는 한국어처럼 万(만) 단위로 끊어 읽어서 한국인에게 특히 쉬워요.",
+   "concept": "토끼가 '오늘 밤 한자 54000개 외울 거야'라고 하자 AI 거북이가 진지하게 말리는 채팅 캡처.",
+   "hook": "오늘 밤 한자 54000개 외울 거야",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "토끼: 오늘 밤 한자 54000개 외울 거야\nAI 거북이: 하룻밤에 54000자는 어려워요. 상용자 3500자를 하루 5자씩 하면 2년이 조금 안 걸려요.\n토끼: 그럼 오늘은 五 하나\n📚 한국어: 오만 사천\n중국어: 五万四千 wǔwàn sìqiān\n영어: fifty-four thousand",
+     "visual": "[그림 1: 화면 위쪽 절반] 늦은 밤 어두운 침실입니다. 토끼가 하늘색 이불을 머리까지 뒤집어쓰고 이마에 흰 머리띠를 두른 채, 두 손으로 휴대폰을 꼭 쥐고 눈썹을 치켜올린 비장한 표정으로 정면을 봅니다. 휴대폰 불빛이 얼굴을 푸르게 비추고, 옆 협탁에는 작은 스탠드와 두꺼운 빈 표지 사전이 있습니다. 상반신 정면 구도이며 아래쪽 45%는 채팅창 UI를 얹을 자리로 단순한 어두운 색으로 비웁니다. [그림 2] 동그란 안경을 쓴 거북이 얼굴·상반신을 흰 배경에 단독으로 그려 AI 프로필 원형 아이콘으로 씁니다.",
+     "text_on_image": "토끼: 오늘 밤 한자 54000개 외울 거야\nAI 거북이: 그 계획은 권하기 어려워요. 현대 중국어 상용자는 약 3500자, 하루 5자씩이면 2년이 조금 안 걸려요.\n토끼: 그럼 오늘은 五 하나\n📚 54,000 = 五万四千 wǔwàn sìqiān\n한국어: 오만 사천 / 중국어: 五万四千 / 영어: fifty-four thousand",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A dark bedroom late at night. The white bunny is wrapped in a light blue blanket pulled over its head like a hood, wearing a plain white headband across its forehead, holding a smartphone tightly with both paws, eyebrows raised in a determined, heroic expression, looking straight ahead. Cool blue glow from the phone lights its face. On a small bedside table, a warm desk lamp and a thick dictionary with a plain blank cover. Front view, upper body, character placed in the upper half of the frame. Vertical 4:5 composition. Keep the lower 45% plain dark and simple as empty space for a chat interface overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles. ||| SECOND IMAGE: Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The green turtle, head and upper body, front view, wearing round black-rimmed glasses, calm polite gentle smile, like a profile picture of a helpful assistant. Isolated character only, plain white background, no scenery. Square composition. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "五万四千(우완 쓰치엔) = 54000. 중국어는 万(만) 단위로 끊어 읽어서 한국어와 구조가 같아요. 영어는 thousand(천) 단위로 읽어서 fifty-four thousand가 돼요.",
+   "why_viral": "AI가 정색하고 말리는 원본 구도를 그대로 살렸어요. 짧은 채팅 끝에 '그럼 오늘은 五 하나'로 웃음이 터지고, 세 언어 비교는 저장할 이유가 돼요.",
+   "caption_dir": "'54000을 한국어처럼 읽는 언어가 있다?'로 시작해요. 만 단위 구조를 한 줄로 설명하고, '나도 오늘은 五 하나만'이라는 공감 문장으로 마무리해요.",
+   "hashtags": [
+    "#스티디365",
+    "#중국어공부",
+    "#중국어숫자",
+    "#HSK",
+    "#54000개",
+    "#한자공부",
+    "#AI밈"
+   ],
+   "threads_dir": "'중국어로 10만은? 十万 / 100만은? 一百万 — 한국어랑 진짜 똑같음' 같은 숫자 퀴즈를 연달아 올리고, 댓글로 정답을 맞히게 해요.",
+   "risk": "실제 AI 서비스 로고나 화면은 쓰지 않고 스티디 자체 채팅 UI로 만들어요. 상용자 3500자는 중국 교육부 상용자표 기준이라는 출처를 확인해 둬요.",
+   "by": "기획자 B",
+   "id": 10,
+   "review": {
+    "id": 10,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "AI가 정색하고 말리는 원본 구도를 그대로 살렸어요. 3500자·하루 5자·2년 계산도 정확하고, '그럼 오늘은 五 하나'로 레슨까지 이어지는 마무리가 깔끔해요.",
+    "fix": "",
+    "total": 23
+   },
+   "log": [
+    {
+     "who": "기획자 B",
+     "say": "54000개 밈 형식으로 '중국어 숫자 읽기(五万四千)와 만(万) 단위'를 알려주는 AI 대화 캡처 이미지"
+    },
+    {
+     "who": "검수자",
+     "say": "[23점] AI가 정색하고 말리는 원본 구도를 그대로 살렸어요. 3500자·하루 5자·2년 계산도 정확하고, '그럼 오늘은 五 하나'로 레슨까지 이어지는 마무리가 깔끔해요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "마지막 줄 아래에 '한국어: 오만 사천 / 중국어: 五万四千 / 영어: fifty-four thousand' 세 줄을 나란히 비교해 주세요. 한국어와 구조가 똑같다는 게 눈으로 보여서 바로 기억에 남습니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "AI 거북이 답변을 두 문장으로 줄이고 '하루 5자씩이면 2년이 조금 안 걸려요'만 남기세요. 채팅 캡처는 짧을수록 끝까지 읽히고, 토끼의 '그럼 오늘은 五 하나'가 더 크게 터집니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견처럼 AI 답변을 짧게 줄이면 채팅창이 화면 아래 절반에 다 들어가서 토끼 그림을 더 크게 쓸 수 있어요. 기획자 A의 3개 언어 비교는 맨 아래 띠에 세 줄로 넣겠습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "기획자 C 의견대로 AI 답변을 두 문장으로 줄였어요. 다만 '2년'이 나온 근거가 보이도록 3500자는 남겼어요. 기획자 A의 3개 언어 비교는 디자이너 안처럼 맨 아래 띠에 세 줄로 넣었어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "늦은 밤 침실, 휴대폰 화면의 푸른빛과 작은 스탠드의 따뜻한 빛이 섞인 플랫 2D 웹툰풍입니다. 위쪽 절반은 그림이고, 아래쪽 절반의 채팅창은 스티디 초록·흰색 UI로 편집할 때 따로 만듭니다. AI 거북이 프로필은 별도 캐릭터 이미지로 그려 채팅 아이콘에 넣습니다.",
+    "characters": "토끼는 이불을 뒤집어쓰고 이마에 흰 머리띠를 두른 채, 두 손으로 휴대폰을 꼭 쥐고 비장한 표정으로 화면 위쪽 중앙에 크게 나옵니다. AI 거북이는 동그란 검은 테 안경을 쓰고 차분하게 미소 짓는 얼굴·상반신만 흰 배경에 그려 프로필 사진으로 씁니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 2,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 2.5,
+    "images": 2,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 5,
+   "status": ""
+  },
+  {
+   "title": "송년회, 난 이런 선택을 해버려",
+   "based_on": "브랜드 밈",
+   "format": "난 여기서 이런 선택을 해버려",
+   "slot": "일본어",
+   "kind": "캐러셀",
+   "one_line": "'난 여기서 이런 선택을 해버려' 밈으로 모임에서 먼저 일어날 때 쓰는 일본어 お先に失礼します를 알려주는 캐러셀",
+   "why_edu": "사소한 결정을 비장하게 발표하는 밈이라, 그 결정을 실제로 말하는 일본어 한 문장을 붙이기 딱 좋아요. 연말 송년회 시즌이라 바로 써먹을 수 있어요.",
+   "concept": "송년회 2차·3차가 이어지는 상황에서 거북이가 비장하게 '1차에서 귀가'를 선택.",
+   "hook": "송년회 2차 간다고? 난 여기서 이런 선택을 해버려",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "송년회 2차 간다고?\n난 여기서 이런 선택을 해버려",
+     "visual": "주황빛 조명 아래 연기가 피어오르는 연말 고깃집입니다. 테이블에는 불판, 고기, 잔이 놓여 있습니다. 거북이가 베이지 코트를 한쪽 팔만 끼운 채 화면 중앙에 상반신으로 크게 서서, 결연한 눈빛으로 정면을 봅니다. 뒤쪽 왼편에서는 토끼가 잔을 번쩍 들고 입을 크게 벌려 신나 하고, 그 뒤로 친구들이 흐릿한 실루엣으로 보입니다. 정면 구도이며 아래 30%는 예능 자막 자리로 비웁니다.",
+     "text_on_image": "송년회 2차 간다고?\n난 여기서 이런 선택을 해버려",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A cozy Korean BBQ restaurant at a year-end party, warm orange lighting, smoke rising from a tabletop grill with meat, small glasses on the table. The green turtle stands in the center, upper body, large, with a beige coat on one arm only, half put on, staring straight at the viewer with a serious, determined look. Behind it on the left, the white bunny raises a small glass high with a wide open happy mouth, excited. Further back, a few blurry faceless silhouettes of party guests. Front view. Vertical 4:5 composition. Keep the lower 30% simpler as empty space for caption overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "(고개 숙이며)\nお先に失礼します",
+     "visual": "고깃집 출입문이 열려 있고, 문밖 파란 밤거리에 눈발이 날립니다. 거북이가 코트를 다 입고 문턱에 선 채 몸을 실내 쪽으로 돌려 두 손을 앞에 모으고 정중하게 고개를 숙입니다(화면 중앙, 전신 크게). 문틈 역광과 눈발로 슬로모션 느낌을 줍니다. 왼쪽 앞에는 토끼가 젓가락을 든 채 입을 벌리고 얼어붙어 있고, 위쪽 30%는 글자 자리로 비웁니다.",
+     "text_on_image": "お先に失礼します\n(먼저 실례하겠습니다)",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The open door of a Korean BBQ restaurant at night, a cold blue snowy street outside with snowflakes drifting, cool backlight through the doorway. The green turtle, fully wearing a beige coat, stands in the doorway, full body and large in the center, turned back toward the inside, hands together in front, bowing politely, dramatic slow-motion mood. In the left foreground, the white bunny sits frozen holding chopsticks, mouth open in surprise, under warm orange interior light. Front view. Vertical 4:5 composition. Keep the upper 30% simpler and darker as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "📚 お先に失礼します\n(오사키니 시츠레이시마스)\nお先に = 먼저 / 失礼 = 실례(한국어와 같은 한자어)\n남는 사람은 → お疲れ様でした(수고하셨습니다)",
+     "visual": "따뜻한 실내를 흐린 배경으로 둡니다. 왼쪽에는 정중하게 고개 숙인 거북이를 상반신 클로즈업으로 그리고, 오른쪽에는 토끼가 작은 노란 메모장과 연필을 들고 진지하게 받아 적습니다. 정면 구도이며 아래 40%는 표현 카드 자리로 단순하게 비웁니다.",
+     "text_on_image": "📚 お先に失礼します (おさきにしつれいします)\nお先に = 먼저 / 失礼 = 실례 (한국어와 같은 한자어)\n먼저 일어날 때 → 남는 사람은 お疲れ様です",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Close-up in a warm blurred restaurant interior. On the left, the green turtle in a beige coat, upper body, bowing politely with hands together. On the right, the white bunny holds a small yellow notepad and a pencil, writing carefully with a focused, curious face. Simple poses. Front view. Vertical 4:5 composition. Keep the lower 40% simple and plain as empty space for a text card overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "お先に失礼します(오사키니 시츠레이시마스) = 먼저 실례하겠습니다. 회사나 모임에서 먼저 일어날 때 쓰는 정석 인사예요. お先に=먼저, 失礼=실례(한국어와 같은 한자어). 남는 사람의 답례는 お疲れ様でした(오츠카레사마데시타) = 수고하셨습니다.",
+   "why_viral": "연말 2차 압박이라는 모두의 고민을 비장한 밈 톤으로 풀었어요. '1차 귀가파'가 공감하며 태그하기 좋고, 결단의 순간에 표현이 나와서 기억에 남아요.",
+   "caption_dir": "'1차 귀가파 손 🙋'으로 시작해요. 주고받는 짝(お先に失礼します ↔ お疲れ様でした)을 정리하고, '송년회 가기 전에 저장'으로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#일본어공부",
+    "#일본어회화",
+    "#직장일본어",
+    "#송년회",
+    "#난여기서이런선택을해버려",
+    "#1차귀가"
+   ],
+   "threads_dir": "'송년회 2차 vs 1차 귀가, 당신의 선택은?' 투표를 올리고, 1차 귀가파에게 'お先に失礼します 쓰고 나오세요'라는 답글로 표현을 다시 보여줘요.",
+   "risk": "음주를 권하거나 회식 문화를 비하하지 않도록 '각자의 선택' 톤을 유지해요. 원본 출연자 얼굴이나 방송 화면은 쓰지 않아요. 친구들은 얼굴 없는 실루엣으로만 그려요.",
+   "by": "기획자 B",
+   "id": 11,
+   "review": {
+    "id": 11,
+    "edu": 5,
+    "fun": 4,
+    "fresh": 4,
+    "clear": 4,
+    "verdict": "수정 후 통과",
+    "comment": "사소한 결정을 비장하게 발표하는 원본 톤에 'お先に失礼します'를 붙인 게 실용적이고 기억에 남아요. 연말 시즌과도 잘 맞습니다.",
+    "fix": "2장 '→ 1차에서 귀가'가 펀치로는 약해요. 거북이가 고개 숙이며 직접 'お先に失礼します' 자막을 말하게 해서 결단의 순간과 표현을 한 장면에 묶어 주세요.",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자 B",
+     "say": "'난 여기서 이런 선택을 해버려' 밈 형식으로 '먼저 자리를 뜰 때 쓰는 일본어 お先に失礼します'를 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "[22점] 사소한 결정을 비장하게 발표하는 원본 톤에 'お先に失礼します'를 붙인 게 실용적이고 기억에 남아요. 연말 시즌과도 잘 맞습니다. → 2장 '→ 1차에서 귀가'가 펀치로는 약해요. 거북이가 고개 숙이며 직접 'お先に失礼します' 자막을 말하게 해서 결단의 순간과 표현을 한 장면에 묶어 주세요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "3장에 '失礼(실례)'는 한국어와 같은 한자어라는 점과 'お先に=먼저'를 분해해서 보여 주고, 남는 사람의 답례 'お疲れ様です'도 한 줄 덧붙이세요. 주고받는 짝으로 외우면 실제 상황에서 바로 나옵니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "검수 지적대로 2장을 '고개 숙이며 お先に失礼します'의 결단 장면으로 바꾸고, 슬로모션 느낌이 나게 눈발과 문틈 역광을 강조했어요. 캐릭터가 최대 2명이라 다른 친구들은 얼굴 없는 흐릿한 실루엣으로만 처리합니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "검수 의견대로 약했던 2장을 거북이가 고개 숙이며 직접 'お先に失礼します'를 말하는 결단 장면으로 바꿨어요. 기획자 A의 한자 분해와 답례 표현은 3장에 넣었는데, 실제 상황에 더 맞게 お疲れ様です 대신 お疲れ様でした로 적었어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "연말 고깃집의 주황빛 조명과 연기, 문밖 파란 밤 눈발을 대비시킨 플랫 2D 웹툰풍 TV 애니 스틸컷입니다. 예능 자막풍 굵은 글씨는 편집할 때 위·아래 띠에 얹습니다. 장마다 글자 자리로 위나 아래 30%를 비워 둡니다.",
+    "characters": "1장에서는 거북이가 코트를 반쯤 걸친 채 중앙에서 결연한 표정을 짓고, 그 뒤에서 토끼가 잔을 들고 '2차 가자!' 하며 신나 있습니다(친구들은 흐릿한 실루엣). 2장에서는 거북이가 열린 문 앞에서 뒤돌아 정중하게 고개를 숙이고, 토끼는 젓가락을 든 채 얼어붙습니다. 3장에서는 고개 숙인 거북이 옆에서 토끼가 메모장에 받아 적습니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 3,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 3.75,
+    "images": 3,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  },
+  {
+   "title": "미·중 휴전, 중국어 뉴스 단어 3개",
+   "based_on": "오늘 트렌드",
+   "format": "미·중 무역휴전 6개월 연장",
+   "slot": "중국어",
+   "kind": "캐러셀",
+   "one_line": "미·중 무역휴전 연장 뉴스로 중국어 경제 단어 贸易休战·关税·稀土를 알려주는 캐러셀",
+   "why_edu": "뉴스 핵심 단어가 휴전·관세·희토류 세 개뿐이라 그대로 중국어 단어 카드 세 장이 돼요. 모두 한자어라 한국어 한자음과 비교하면 바로 기억에 남아요.",
+   "concept": "토끼가 중국어 뉴스 헤드라인을 읽다 막힌 단어 3개를 거북이와 한 장씩 풀어봄",
+   "hook": "稀土, 읽을 수 있나요? (힌트: 한국어로 '희토')",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "稀土 ← 이거 읽혀요?\n미·중 무역휴전 연장 뉴스, 중국어 단어 3개면 끝",
+     "visual": "맑은 아침 도시 거리의 신문 가판대입니다. 신문 더미와 잡지가 진열되어 있습니다. 토끼가 화면 중앙에서 큰 신문을 두 손으로 펼치고, 눈을 가늘게 뜬 찡그린 얼굴을 상반신으로 크게 보여 줍니다(신문 면은 회색 줄만 있고 글자 없음). 오른쪽에서는 거북이가 큰 돋보기를 내밀어 건넵니다. 위쪽 35%는 글자 자리로 비웁니다.",
+     "text_on_image": "미·중 무역휴전, 내년 7월 10일까지 연장\n이 뉴스, 중국어 단어 3개면 읽혀요",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A newspaper kiosk on a city street on a clear morning, stacks of newspapers and magazines on display. The white bunny, upper body and large in the center, holds open a big newspaper with both paws (pages show only gray lines and blank blocks), squinting hard with a puzzled face. On the right, the green turtle holds out a large magnifying glass toward the bunny. Front view, slightly low angle. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "贸易休战 màoyì xiūzhàn\n무역 휴전 (한자 그대로 '휴전')",
+     "visual": "연한 초록 단색 배경입니다. 거북이가 화면 오른쪽에 상반신으로 서서 큰 흰 카드를 두 손으로 들어 보이며 자신 있게 미소 짓습니다. 카드 위쪽에는 두 손이 악수하는 단순한 그림만 있고, 카드 아래 절반과 화면 왼쪽은 단어 글자 자리로 비웁니다.",
+     "text_on_image": "贸易休战 màoyì xiūzhàn\n무역 휴전 (한자 그대로 '휴전')",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Plain soft mint-green background. The green turtle stands on the right side, upper body, smiling confidently, holding up a large white card with both hands. On the upper part of the card, a simple drawing of two hands shaking, no flags; the lower half of the card is blank. Front view. Vertical 4:5 composition. Keep the left side and the lower half of the card empty as space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "关税 guānshuì\n관세",
+     "visual": "부두 창고 앞에 갈색 골판지 상자가 쌓여 있습니다. 토끼가 왼쪽에서 상자에 붙은 큰 빈 주황색 꼬리표를 한 손으로 가리키며 '이거!' 하는 놀란 표정을 짓습니다. 뒤로 컨테이너가 흐릿하게 보이고, 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "关税 guānshuì\n관세",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. In front of a harbor warehouse in daylight, stacked brown cardboard boxes, colorful shipping containers blurred in the background. The white bunny on the left, upper body and large, points with one paw at a big blank orange price tag attached to a box, eyes wide with an 'aha' expression. Front view. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 4,
+     "text": "稀土 xītǔ\n희토류 (드물 희, 흙 토)\n스마트폰·전기차에 들어가요",
+     "visual": "연한 초록 단색 배경입니다. 왼쪽에서 거북이가 은빛으로 반짝이는 작은 돌멩이를 두 손으로 들어 보이고, 오른쪽에서 토끼가 스마트폰을 들고 '여기 들어가?' 하는 놀란 표정을 짓습니다. 둘 다 상반신이며, 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "稀土 xītǔ\n희토류 (드물 희, 흙 토)\n스마트폰·전기차에 들어가요",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Plain soft mint-green background. On the left, the green turtle, upper body, holds up a small sparkling silvery rock with both hands, proud. On the right, the white bunny, upper body, holds a smartphone with a blank screen and looks at it with surprised round eyes. Front view. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 5,
+     "text": "미국은 고율 관세를, 중국은 희토류 수출 통제를\n6개월 더 미뤘어요\n토끼: 이제 헤드라인이 보여!",
+     "visual": "1장과 같은 아침 신문 가판대 구도입니다. 토끼가 환하게 웃으며 펼친 신문을 오른쪽의 거북이에게 내밀어 건네고, 거북이도 미소 지으며 받습니다. 둘 다 상반신이며, 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "미국은 고율 관세를, 중국은 희토류 수출 통제를\n6개월 더 미뤘어요\n토끼: 이제 헤드라인이 보여!",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The same newspaper kiosk on a city street on a clear morning, stacks of newspapers on display. The white bunny in the center, upper body, beaming with a bright confident smile, hands an open newspaper (gray lines only) to the green turtle on the right, who smiles and reaches to take it. Front view, slightly low angle. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "贸易休战(마오이 시우잔) = 무역휴전, 关税(관쉐이) = 관세, 稀土(시투) = 희토류. 한국어 한자음(무역·휴전, 관세, 희토)과 비교하면 쉽게 외워져요.",
+   "why_viral": "첫 장에서 '어, 읽히네?' 하는 쾌감으로 끝까지 넘기게 해요. 오늘의 경제 뉴스를 3장 만에 이해했다는 성취감이 저장으로 이어져요.",
+   "caption_dir": "'중국어 몰라도 이 뉴스는 읽혀요'로 시작해요. 뉴스 요약 한 줄(휴전 6개월 연장)과 단어 3개를 정리하고, '다음 경제 뉴스 단어도 보고 싶으면 팔로우'로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#중국어공부",
+    "#중국어단어",
+    "#경제뉴스",
+    "#미중무역",
+    "#희토류",
+    "#HSK"
+   ],
+   "threads_dir": "'稀土, 关税 중 몇 개 읽었어요?'라고 묻고, 답글로 한국어 한자음이 같은 다른 경제 단어(经济=경제, 出口=수출)를 덧붙여요.",
+   "risk": "어느 나라 편도 들지 않고 사실만 전해요. 국기와 정치인 얼굴은 쓰지 않고, 악수 그림은 손만 그려요. '내년 7월 10일까지 연장' 같은 날짜는 올리기 전에 최신 기사로 다시 확인해요.",
+   "by": "기획자 A",
+   "id": 6,
+   "review": {
+    "id": 6,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "뉴스 핵심어 세 개가 그대로 중국어 단어 카드가 되는 구조가 깔끔해요. 한자음 비교로 기억에 남는 포인트도 있고, 정치색 없이 경제 정보로만 다룬 것도 좋습니다.",
+    "fix": "",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자 A",
+     "say": "미·중 무역휴전 연장 뉴스로 중국어 경제 단어 贸易休战·关税·稀土를 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "[22점] 뉴스 핵심어 세 개가 그대로 중국어 단어 카드가 되는 구조가 깔끔해요. 한자음 비교로 기억에 남는 포인트도 있고, 정치색 없이 경제 정보로만 다룬 것도 좋습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "1장 훅을 '稀土, 한국 한자로 읽으면 희토예요'처럼 단어 하나를 먼저 맞혀보게 하는 퀴즈형으로 바꿔 보세요. 첫 3초에 '어 읽히네?' 하는 쾌감이 생겨 끝까지 넘기게 됩니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "5장 마지막에 토끼가 '이제 헤드라인이 보여'라고 신문을 거북이에게 넘기는 한 줄을 넣어 주세요. 1장의 눈 가늘게 뜬 표정과 대비되어 이야기가 닫힙니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견대로 5장을 1장과 같은 가판대 구도로 맞추고, 찡그린 눈에서 환한 미소로 바뀌는 대비가 보이게 했어요. 2장 카드의 악수 그림은 정치색이 안 보이도록 국기 없이 두 손만 그립니다."
+    },
+    {
+     "who": "기획자 A",
+     "say": "기획자 B의 퀴즈형 훅을 받아 1장을 '稀土 ← 이거 읽혀요?'로 바꾸고, 뉴스 내용은 1장에 짧게 남겼어요. 기획자 C 의견대로 5장에 '이제 헤드라인이 보여!'를 넣어 1장의 찡그린 표정과 대비되게 마무리했어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "맑은 아침 도시 거리의 신문 가판대와 카드 배경을 그린 플랫 2D 웹툰풍입니다. 색은 스티디 초록·흰색에 따뜻한 베이지를 더합니다. 신문 헤드라인과 단어 카드 면은 모두 빈 칸으로 그리고, 한자·병음은 편집할 때 정확히 얹습니다.",
+    "characters": "1장에서는 토끼가 신문을 펼치고 눈을 가늘게 뜨며, 거북이가 돋보기를 건넵니다. 2장에서는 거북이가 빈 카드를 들어 보입니다. 3장에서는 토끼가 상자의 빈 꼬리표를 가리킵니다. 4장에서는 거북이가 반짝이는 돌을, 토끼가 스마트폰을 듭니다. 5장에서는 토끼가 환하게 웃으며 신문을 거북이에게 넘깁니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 5,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 6.25,
+    "images": 5,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  },
+  {
+   "title": "폐장은 大納会, 개장은 大発会",
+   "based_on": "오늘 트렌드",
+   "format": "증시 폐장·개장일",
+   "slot": "일본어",
+   "kind": "캐러셀",
+   "one_line": "증시 폐장·개장 뉴스로 한 해 마지막·첫 거래일을 부르는 일본어 大納会·大発会를 알려주는 캐러셀",
+   "why_edu": "폐장·개장이라는 경제 용어가 일본어에선 전용 단어(大納会·大発会)로 따로 있어요. 그래서 뉴스 정보와 외국어 단어를 한 번에 배울 수 있어요.",
+   "concept": "거북이가 증권거래소 셔터를 내리고, 토끼가 새해 아침 다시 올리는 연말·연초 장면.",
+   "hook": "한국은 폐장, 일본은 '대납회'",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "국내 증시 마지막 거래일\n12월 30일(수)\n31일은 휴장",
+     "visual": "연말 푸른 저녁, 눈이 살짝 내리는 증권거래소 건물 정면입니다. 돌기둥과 큰 금속 셔터가 있고, 셔터는 절반쯤 내려와 있습니다. 거북이가 오른쪽에서 머플러를 두르고 셔터 손잡이를 잡아 천천히 내리며, 아쉽고 뿌듯한 미소를 짓습니다. 셔터 옆에는 빈 나무 팻말이 걸려 있습니다. 정면 전신 구도이며 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "국내 증시 마지막 거래일\n12월 30일(수)\n31일은 휴장",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Front facade of a stock exchange building with stone columns on a blue winter evening at year end, light snow falling, warm lamps glowing. A large metal shutter is half lowered. The green turtle, wearing a red scarf, stands on the right, full body, gripping the shutter handle and slowly pulling it down with a gentle, satisfied, slightly wistful smile. A small blank wooden sign hangs beside the shutter. Front view, centered symmetrical composition. Vertical 4:5 composition. Keep the upper 35% simpler and darker as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "2027년 첫 거래일\n1월 4일 오전 10시\n개장식 때문에 1시간 늦게 열어요",
+     "visual": "1장과 같은 건물, 같은 카메라 구도로 새해 아침 주황빛 해가 떠오르는 장면입니다. 토끼가 왼쪽에서 셔터를 두 손으로 힘차게 위로 밀어 올리며 활짝 웃습니다. 건물 위 둥근 시계는 숫자 없이 바늘만 10시를 가리킵니다. 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "2027년 첫 거래일\n1월 4일, 평소보다 1시간 늦은 오전 10시\n새해 첫날은 개장식 때문에 1시간 늦게 열어요",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The same stock exchange facade with stone columns, same front centered camera position, now on a bright New Year morning with an orange sunrise glowing behind the building. A round clock above the entrance with no numerals, hands pointing to ten o'clock. The white bunny stands on the left, full body, pushing the big metal shutter upward energetically with both paws, beaming with a big happy smile. Front view, symmetrical composition. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "📚 大納会(だいのうかい) = 한 해 마지막 거래일\n納 = 들일 납 (한 해를 거두다)\n大発会(だいはっかい) = 새해 첫 거래일\n発 = 필 발 (새로 시작하다)",
+     "visual": "연한 베이지 단색 배경입니다. 왼쪽 거북이가 셔터 내린 상점 그림 카드를, 오른쪽 토끼가 해 뜨는 그림 카드를 각각 머리 위로 높이 듭니다. 둘 다 상반신이고 웃는 표정이며, 카드 아래 영역과 화면 아래 40%는 단어 글자 자리입니다.",
+     "text_on_image": "📚 大納会(だいのうかい) = 한 해 마지막 거래일\n納 = 들일 납 (한 해를 거두다)\n大発会(だいはっかい) = 새해 첫 거래일\n発 = 필 발 (새로 시작하다)",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Plain warm beige background. On the left, the green turtle, upper body, holds a card high above its head showing a simple icon of a closed shutter. On the right, the white bunny, upper body, holds a card high showing a simple icon of a rising sun. Both smiling. Simple poses. Front view. Vertical 4:5 composition. Keep the lower 40% plain as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 4,
+     "text": "영어로는\nlast trading day / first trading day of the year",
+     "visual": "아늑한 거실 소파에 거북이와 토끼가 나란히 앉아 있습니다. 토끼가 빨간 펜으로 벽에 걸린 큰 빈칸 달력에 동그라미를 치고, 거북이는 그걸 보며 끄덕입니다. 창밖에는 눈이 오고 오후 햇살이 들며, 위쪽 30%는 글자 자리입니다.",
+     "text_on_image": "영어로는\nlast trading day / first trading day of the year",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A cozy living room with soft afternoon light and snow outside the window. The green turtle and the white bunny sit side by side on a sofa. The bunny reaches toward a large wall calendar with blank empty squares and draws a red circle with a red marker; the turtle watches and nods with a calm smile. Front view, medium shot. Vertical 4:5 composition. Keep the upper 30% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "大納会(다이노-카이) = 연말 마지막 거래일(納 들일 납), 大発会(다이핫카이) = 새해 첫 거래일(発 필 발). 영어로는 last / first trading day. 국내 증시는 31일 휴장, 1월 4일은 개장식 때문에 평소보다 1시간 늦은 10시에 열어요.",
+   "why_viral": "처음 보는 단어 하나로 호기심을 잡고, 셔터를 내리고 올리는 거울 연출이 넘기는 재미를 줘요. 연말·연초 일정 정보라 저장할 이유가 확실해요.",
+   "caption_dir": "'올해 주식 마지막 날, 일본어로는 뭐라고 할까?'로 시작해요. 날짜 정리(30일 마지막, 31일 휴장, 4일 10시 개장)와 두 단어를 적고, '한 해 수고했어요 🐢'로 따뜻하게 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#일본어공부",
+    "#일본어단어",
+    "#증시폐장",
+    "#증시개장",
+    "#경제공부",
+    "#大納会"
+   ],
+   "threads_dir": "'納=거둘 납, 発=필 발. 한자 뜻 알면 안 헷갈림'을 한 줄 팁으로 올리고, 댓글로 '올해 내 주식 성적을 한 단어로?' 같은 가벼운 질문을 던져요.",
+   "risk": "특정 종목 추천이나 투자 조언으로 보이지 않게 해요. 휴장·개장 날짜와 시간은 한국거래소 공지로 다시 확인하고 올려요.",
+   "by": "기획자 B",
+   "id": 15,
+   "review": {
+    "id": 15,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "수정 후 통과",
+    "comment": "大納会·大発会라는 낯선 단어 하나로 훅을 잡은 게 신선하고, 날짜 정보도 정확해요.",
+    "fix": "2장에 '새해 첫날은 개장식 때문에 1시간 늦게 열어요'를 한 줄 넣어서 '왜 10시?'라는 궁금증까지 풀어 주세요.",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자 B",
+     "say": "증시 폐장·개장 뉴스로 '마지막 거래일·첫 거래일을 부르는 일본어 大納会·大発会'를 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "[22점] 大納会·大発会라는 낯선 단어 하나로 훅을 잡은 게 신선하고, 날짜 정보도 정확해요. → 2장에 '새해 첫날은 개장식 때문에 1시간 늦게 열어요'를 한 줄 넣어서 '왜 10시?'라는 궁금증까지 풀어 주세요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "3장에 '納=거둘 납(한 해를 거두다), 発=필 발(새로 시작하다)'를 한자 뜻으로 풀어 주세요. 왜 이렇게 부르는지 알면 두 단어가 헷갈리지 않습니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "1장 셔터를 내리는 거북이와 2장 셔터를 올리는 토끼를 같은 구도로 맞춰서 넘길 때 거울처럼 이어지게 연출하세요. 문장은 짧게 두고 그림이 마무리와 시작을 말하게 합니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견대로 1·2장을 같은 건물, 같은 카메라 위치에 두고 셔터 높이와 하늘색만 반대로 해서, 넘길 때 거울처럼 이어지게 했어요. 3장 카드에 A 의견인 한자 뜻풀이(納=거둘 납, 発=필 발)를 얹으면 그림 속 셔터·해 아이콘과 딱 맞습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "검수 의견대로 2장에 '개장식 때문에 1시간 늦게 열어요'를 넣어 '왜 10시?' 궁금증을 풀었어요. 기획자 A의 한자 뜻풀이는 3장에 넣었고, 기획자 C의 거울 구도는 디자이너가 1·2장을 같은 건물·같은 카메라 위치로 맞춰 살렸어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "증권거래소 건물 정면을 같은 구도로 두고, 1장은 연말 눈 오는 푸른 저녁, 2장은 새해 아침 주황 일출로 색만 바꾼 거울 연출의 플랫 2D 웹툰풍입니다. 간판·전광판·카드는 모두 비워 두고 일본어·날짜는 편집할 때 얹습니다.",
+    "characters": "1장에서는 거북이가 오른쪽에서 셔터를 천천히 내리며 아쉽고 뿌듯한 미소를 짓고, 2장에서는 토끼가 왼쪽에서 셔터를 힘차게 올리며 활짝 웃습니다. 3장에서는 둘이 각자 그림 카드를 높이 듭니다. 4장에서는 둘이 나란히 앉아 벽 달력에 동그라미를 칩니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 4,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 5.0,
+    "images": 4,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  },
+  {
+   "title": "다들 파티할 때 허스 허스 허스",
+   "based_on": "오늘 트렌드",
+   "format": "Huss Huss Huss (허스 허스 허스)",
+   "slot": "영어",
+   "kind": "릴스",
+   "one_line": "Huss Huss Huss 챌린지 형식으로 꾸준히 노력을 쏟는다는 영어 표현 'put in the work'를 알려주는 릴스",
+   "why_edu": "'남들 놀 때 혼자 연습'이라는 원본 구조가 꾸준함을 말하는 영어 표현과 딱 맞아요. 매일 조금씩 하는 거북이 캐릭터 그 자체예요.",
+   "concept": "연말 파티가 한창인 집 밖, 거북이가 혼자 숨 몰아쉬며 농구공 대신 단어 카드를 골대에 던지는 연습",
+   "hook": "Everyone's at the party. The turtle is not.",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "다들 파티하는 동안",
+     "visual": "눈 내리는 밤, 집 밖에서 큰 창문을 바라보는 구도입니다. 창 안은 꼬마전구와 따뜻한 주황 불빛이고, 토끼가 고깔모자를 쓰고 두 팔을 들어 신나게 춤추며 창 중앙에 크게 보입니다. 뒤로 흐릿한 친구 실루엣과 반짝이 장식이 있고, 위쪽 25%는 글자 자리입니다. 영상에서는 토끼가 몸을 좌우로 흔듭니다.",
+     "text_on_image": "다들 파티하는 동안",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. View from outside a house on a snowy night, looking through a large window. Inside, warm orange light, string fairy lights and party garlands; the white bunny wearing a colorful cone party hat dances happily with both arms raised, large in the center of the window. Blurry faceless silhouettes of party guests behind. Cold blue snowy exterior around the window frame. Vertical 9:16 composition. Keep the upper 25% simpler and darker as empty space for caption overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "huss huss huss",
+     "visual": "눈 내리는 밤, 가로등 하나가 비추는 텅 빈 동네 야외 농구장입니다. 거북이가 회색 후드를 입고 화면 중앙에 전신으로 크게 서서, 한 손으로 주황 농구공을 튀기며 진지하게 숨을 몰아쉽니다. 입에서 하얀 입김이 나오고, 뒤로 철망 펜스와 골대가 보입니다. 아래 25%는 글자 자리입니다. 영상에서는 공을 튀길 때마다 입김이 납니다.",
+     "text_on_image": "huss huss huss",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. An empty neighborhood outdoor basketball court on a snowy night, lit by a single warm street lamp, chain-link fence and a hoop in the background, snow falling. The green turtle wearing a gray hoodie stands alone in the center, full body and large, dribbling an orange basketball with one hand, breathing hard with a focused serious face, white breath puffs from its mouth. Front view, slightly low angle. Vertical 9:16 composition. Keep the lower 25% simpler as empty space for caption overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "슛 하나에 단어 하나\n(골인할 때마다 영단어가 하나씩 쌓임)",
+     "visual": "같은 농구장을 골대 아래에서 올려다보는 구도입니다. 거북이가 두 손으로 점프슛을 쏘고, 아무것도 적히지 않은 주황 공이 그물을 '착' 통과합니다. 눈발과 가로등 빛이 있고, 위쪽 25%는 단어가 쌓일 자리입니다. 영상에서는 공이 그물을 통과합니다.",
+     "text_on_image": "슛 하나에 단어 하나",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The same snowy night basketball court, low angle view from below the hoop. The green turtle in a gray hoodie jumps and shoots with both hands, a plain orange basketball with no markings swishes through the net. Snowflakes and warm street lamp glow. Vertical 9:16 composition. Keep the upper 25% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 4,
+     "text": "📚 put in the work = 시간 들여 묵묵히 노력하다\nwork hard는 '열심히', put in the work는 '꾸준히 쌓는 과정'\nHe puts in the work while others party.",
+     "visual": "왼쪽 위에는 따뜻한 불빛이 새는 창문이 열려 있고, 고깔모자 쓴 토끼가 고개를 내밀어 감탄하는 표정으로 내려다봅니다. 오른쪽 아래에는 농구장의 거북이가 수건으로 땀을 닦으며 한 손으로 엄지척하고 뿌듯하게 웃습니다. 아래 35%는 표현 카드 자리입니다.",
+     "text_on_image": "📚 put in the work = 묵묵히 노력을 쏟다\nHe puts in the work while others party.\nwork hard = 열심히 / put in the work = 시간을 꾸준히 쌓는 과정",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Snowy night. In the upper left, an open window with warm orange light; the white bunny wearing a cone party hat leans out, looking down with admiring sparkling eyes. In the lower right, on the basketball court, the green turtle in a gray hoodie wipes sweat with a small towel in one hand and gives a simple thumbs-up with the other, proud smile. Vertical 9:16 composition. Keep the lower 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "put in the work = 시간과 노력을 꾸준히 들이다. work hard(열심히 하다)보다 '쌓아 가는 과정'을 강조해요. 예문: He puts in the work while others party. (주어가 3인칭 단수라 puts)",
+   "why_viral": "지금 뜨는 Huss Huss Huss 챌린지의 포즈와 박자를 그대로 따라 했어요. 꾸준함을 응원하는 메시지라 연말 '갓생' 분위기와 맞고, 마지막에 쌓인 단어 목록이 저장 포인트가 돼요.",
+   "caption_dir": "'남들 놀 때 단어 하나씩 🏀'으로 시작해요. put in the work와 work hard의 차이를 한 줄로 쓰고, '오늘 몇 개 넣었어요? 댓글로 인증'으로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#영어공부",
+    "#영어표현",
+    "#HussHussHuss",
+    "#허스허스허스",
+    "#갓생",
+    "#매일영어"
+   ],
+   "threads_dir": "'Everyone's at the party. I'm putting in the work.' 한 줄을 올리고, 댓글로 각자 오늘 공부한 단어 하나씩 인증하게 해요.",
+   "risk": "원본 사운드는 인스타그램 음원 라이브러리에서 쓸 수 있는 것만 써요. 원본 영상 속 실제 인물 화면은 쓰지 않아요. 파티하는 친구들을 깎아내리지 않도록 토끼의 엄지척 응원으로 마무리해요.",
+   "by": "기획자 C",
+   "id": 20,
+   "review": {
+    "id": 20,
+    "edu": 4,
+    "fun": 5,
+    "fresh": 4,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "원본처럼 혼자 농구 연습하는 포즈를 지켰어요. 공에 단어를 적은 장치로 꾸준함의 거북이를 자연스럽게 보여 줬고, put in the work 예문도 깔끔해요.",
+    "fix": "",
+    "total": 22
+   },
+   "log": [
+    {
+     "who": "기획자 C",
+     "say": "Huss Huss Huss 챌린지 형식으로 영어 표현 'put in the work'를 알려주는 릴스"
+    },
+    {
+     "who": "검수자",
+     "say": "[22점] 원본처럼 혼자 농구 연습하는 포즈를 지켰어요. 공에 단어를 적은 장치로 꾸준함의 거북이를 자연스럽게 보여 줬고, put in the work 예문도 깔끔해요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "4장에 'put in the work'와 'work hard'를 비교해 '시간을 꾸준히 쌓는 과정'을 강조하는 뉘앙스 차이를 한 줄로 넣어 주세요. 비교가 있어야 왜 이 표현을 골라 써야 하는지 머리에 남습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "원본 사운드의 'huss' 박자에 맞춰 슛이 들어갈 때마다 단어가 하나씩 화면에 쌓이도록 컷 편집하세요. 마지막 컷 쌓인 단어 목록이 저장 포인트가 됩니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "원본처럼 거북이가 화면 중앙에서 혼자 드리블하는 포즈와 하얀 입김을 크게 살렸어요. 기획자 B 의견대로 공에는 글자를 그리지 않고, 슛이 들어갈 때마다 편집으로 단어를 하나씩 쌓으면 마지막 컷이 저장용 단어 목록이 됩니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "기획자 B 의견대로 공에는 글자를 그리지 않고, huss 박자에 맞춰 골인할 때마다 편집으로 단어를 하나씩 쌓아요. 기획자 A의 work hard 비교도 4장에 한 줄로 넣어 이 표현을 왜 골라 써야 하는지 보이게 했어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "따뜻한 주황 불빛의 실내 파티와, 차가운 파란 밤에 눈 내리는 동네 농구장을 대비시킨 플랫 2D 웹툰풍입니다. 9:16 세로 릴스이고, 각 장을 5초 클립으로 움직입니다. 공에는 아무것도 적지 않고, 영단어는 편집할 때 슛 박자에 맞춰 화면에 쌓습니다.",
+    "characters": "1장에서는 토끼가 고깔모자를 쓰고 창문 안에서 춤춥니다(친구들은 흐릿한 실루엣). 2장에서는 거북이가 원본처럼 낡은 후드를 입고 혼자 공을 튀기며 숨을 몰아쉬고 입김을 냅니다. 3장에서는 거북이가 점프슛을 하고 공이 그물을 통과합니다. 4장에서는 토끼가 창문을 열고 내다보고, 거북이가 땀을 닦으며 엄지척합니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 4,
+    "video_clips": 4
+   },
+   "cost": {
+    "credits": 145.0,
+    "images": 4,
+    "video_clips": 4,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  },
+  {
+   "title": "내년 시급 1만 700원, 월급은?",
+   "based_on": "오늘 트렌드",
+   "format": "2027년 최저임금 1만700원 (1월 1일 시행)",
+   "slot": "뉴스",
+   "kind": "캐러셀",
+   "one_line": "2027년 최저임금 뉴스로 월급을 왜 209시간 기준으로 계산하는지(주휴수당) 알려주는 캐러셀",
+   "why_edu": "숫자 뉴스 자체가 인상률·주휴수당·월 환산액 같은 경제 개념을 설명하는 재료예요. 1월 1일부터 시행이라 알바생과 직장인 모두에게 바로 쓸모 있어요.",
+   "concept": "토끼가 '왜 209시간?'을 묻고 거북이가 계산기로 하나씩 풀어 준다.",
+   "hook": "내년 시급 1만 700원. 월급으로는 얼마일까?",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "2027년 최저임금 시급 10,700원\n1월 1일부터",
+     "visual": "밝은 형광등 아래 편의점 카운터입니다. 계산대, 진열대, 삼각김밥 선반이 보입니다. 초록 앞치마를 두른 토끼가 화면 중앙에 상반신으로 크게 서서, 벽에 걸린 빈칸 달력을 한 손으로 가리키며 눈을 반짝입니다. 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "2027년 최저임금 시급 10,700원\n1월 1일부터",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Inside a bright Korean convenience store under fluorescent light, a checkout counter, snack shelves and a rice-ball display. The white bunny wearing a green apron stands behind the counter, upper body and large in the center, pointing with one paw at a wall calendar with blank squares, eyes sparkling with excitement. Front view. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for a title overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "올해 10,320원 → 내년 10,700원\n+380원, 3.7% 인상",
+     "visual": "교실 초록 칠판 앞입니다. 거북이가 오른쪽에서 분필로 칠판에 위로 휘어 올라가는 큰 화살표 하나를 그리며 미소 짓습니다. 화살표 양 끝과 칠판 위쪽은 숫자를 넣을 빈 자리로 둡니다.",
+     "text_on_image": "올해 10,320원 → 내년 10,700원\n+380원, 3.7% 인상",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A classroom with a large green chalkboard in soft daylight. The green turtle stands on the right, upper body, holding a piece of white chalk and drawing one big upward curved arrow on the chalkboard, smiling. The rest of the chalkboard is clean and empty. Front view. Vertical 4:5 composition. Keep the chalkboard area around the arrow empty as space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "주휴수당 = 주 15시간 이상, 정해진 날 다 나오면\n쉬는 하루치 돈도 줘요\n주 40시간 + 주휴 8시간 = 48시간\n× 한 달 약 4.345주 ≈ 209시간",
+     "visual": "같은 교실입니다. 왼쪽에서는 토끼가 고개를 갸웃하며 한 손을 턱에 대고 궁금한 표정을 짓고, 오른쪽에서는 거북이가 일주일 칸만 있는 큰 빈 주간 달력을 펼쳐 보여 줍니다. 위쪽 40%는 계산식 자리입니다.",
+     "text_on_image": "월급은 왜 209시간으로 계산할까?\n주휴수당 = 일주일 개근하면 쉬는 날 하루치도 돈을 줘요\n주 40시간 + 주휴 8시간 = 48시간\n× 한 달 평균 약 4.345주 ≈ 209시간",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The same classroom with a green chalkboard. On the left, the white bunny tilts its head with one paw on its chin, curious confused expression. On the right, the green turtle holds open a large weekly planner showing seven blank columns, explaining calmly. Front view, medium shot. Vertical 4:5 composition. Keep the upper 40% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 4,
+     "text": "10,700원 × 209시간 = 2,236,300원\n(세전, 주 40시간 기준)\n토끼: 근데 실제로 받는 돈은요?",
+     "visual": "교실 칠판 앞입니다. 거북이가 화면 중앙에서 큰 계산기(빈 화면)를 두 손으로 들어 보이며 자신 있게 웃고, 오른쪽 토끼는 박수 치다가 한 손을 번쩍 들어 질문하는 표정입니다. 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "10,700원 × 209시간 = 2,236,300원\n(세전, 주 40시간 기준)\n토끼: 근데 take-home pay는요?",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. The same classroom in front of the green chalkboard. The green turtle in the center, upper body, holds up a large calculator with a blank screen with both hands, confident smile. On the right, the white bunny raises one paw high like asking a question, eager curious face. Front view. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 5,
+     "text": "📚 minimum wage = 최저임금\ntake-home pay = 세금·보험료 뗀 실수령액\n→ 그래서 통장엔 223만 원보다 적게 들어와요",
+     "visual": "교실 책상에 거북이와 토끼가 나란히 앉아, 각자 빈 흰 카드를 가슴 앞에 들고 웃습니다. 따뜻한 오후 햇살이 들고, 아래 40%와 카드 면은 영어 글자 자리입니다.",
+     "text_on_image": "📚 minimum wage = 최저임금\ntake-home pay = 세금 뗀 실수령액",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A classroom in warm afternoon sunlight. The green turtle and the white bunny sit side by side at a desk, each holding a blank white card in front of the chest with both hands, both smiling. Front view, medium shot. Vertical 4:5 composition. Keep the lower 40% and the card surfaces empty as space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "주휴수당: 주 15시간 이상 일하고 정해진 날을 다 나오면 하루치(8시간) 유급휴일이 붙어요. 그래서 월 209시간으로 계산해요. 2027년 월 환산액은 2,236,300원(세전)이에요. minimum wage = 최저임금, take-home pay = 실수령액.",
+   "why_viral": "'내 월급 얼마?'라는 누구나 궁금한 질문에 바로 답해줘요. 계산 근거까지 있어서 알바생·사장님·직장인이 저장하고 공유하기 좋아요.",
+   "caption_dir": "'내년 최저 월급 223만 6300원, 근데 왜 209시간?'으로 시작해요. 주휴수당을 한 줄로 설명하고, '알바하는 친구 태그'로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#최저임금",
+    "#2027최저임금",
+    "#주휴수당",
+    "#경제상식",
+    "#알바",
+    "#영어단어"
+   ],
+   "threads_dir": "'최저임금 월급이 209시간인 이유, 아는 사람?' 하고 질문한 뒤 답글로 48시간×4.345주 계산을 풀어요. take-home pay 표현으로 마무리해요.",
+   "risk": "최저임금 인상에 대해 좋다·나쁘다 같은 평가나 정치적 의견은 넣지 않고 숫자와 개념만 전해요. 숫자는 그림에 넣지 않고 편집 글자로만 정확히 넣어요.",
+   "by": "기획자 B",
+   "id": 13,
+   "review": {
+    "id": 13,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 3,
+    "clear": 5,
+    "verdict": "통과",
+    "comment": "인상액·인상률·209시간·월 환산까지 숫자가 모두 맞고, 마지막 장 take-home pay로 영어까지 챙긴 완성형이에요.",
+    "fix": "",
+    "total": 21
+   },
+   "log": [
+    {
+     "who": "기획자 B",
+     "say": "최저임금 뉴스로 '월 환산액이 왜 209시간 기준인지(주휴수당)'를 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "[21점] 인상액·인상률·209시간·월 환산까지 숫자가 모두 맞고, 마지막 장 take-home pay로 영어까지 챙긴 완성형이에요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "3장에 '주휴수당 = 일주일 개근하면 하루치 쉬는 날 돈도 준다'를 한 문장으로 먼저 풀고 숫자를 보여 주세요. 개념이 먼저 잡혀야 48시간 계산이 따라옵니다."
+    },
+    {
+     "who": "기획자 C",
+     "say": "4장 박수 치는 토끼에게 '근데 take-home pay는요?'라고 묻게 해서 5장으로 넘기세요. 호기심 많은 토끼가 다음 장을 여는 장치가 되고 영어 카드가 덧붙임이 아닌 답이 됩니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "기획자 C 의견대로 4장의 토끼를 박수 치다가 한 손을 번쩍 드는 포즈로 그려 '근데 take-home pay는요?'로 5장을 열게 했어요. 숫자는 그림에 넣지 않고 편집 글자로만 넣어서 금액이 틀릴 일이 없습니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "기획자 A 의견대로 3장에서 주휴수당 뜻을 먼저 한 문장으로 풀고 나서 계산을 보여줘요. 기획자 C 의견대로 4장 토끼가 '근데 실제로 받는 돈은요?'라고 물어 5장의 take-home pay가 그 질문의 답이 되게 했어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "밝은 형광등 편의점과 교실 칠판 앞을 오가는 플랫 2D 웹툰풍으로, 스티디 초록·흰색에 따뜻한 노랑을 더합니다. 달력·칠판·계산기 화면은 모두 비워 두고, 숫자는 편집할 때 정확히 얹습니다. 장마다 위나 아래 35%를 글자 자리로 둡니다.",
+    "characters": "1장에서는 앞치마 두른 토끼가 달력을 가리키며 눈을 반짝입니다. 2장에서는 거북이가 칠판에 화살표를 그립니다. 3장에서는 토끼가 갸웃하고 거북이가 주간 달력을 펼칩니다. 4장에서는 거북이가 계산기를 들고 토끼가 박수 치다 손을 듭니다. 5장에서는 둘이 나란히 앉아 카드를 듭니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 5,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 6.25,
+    "images": 5,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  },
+  {
+   "title": "환율이 내렸다는 건",
+   "based_on": "오늘 트렌드",
+   "format": "원·달러 환율, 연말 1330원대",
+   "slot": "뉴스",
+   "kind": "캐러셀",
+   "one_line": "연말 환율 뉴스로 '환율 하락 = 원화 가치 상승'과 '매매기준율'이 무엇인지 알려주는 캐러셀",
+   "why_edu": "뉴스 숫자 두 개(1337.7원, 매매기준율 1335.70원)만으로 환율이 움직이는 방향, 연말에 달러가 풀리는 이유, 은행 기준 가격을 한 번에 설명할 수 있어요. 연말 해외여행 시즌과도 맞아요.",
+   "concept": "토끼가 '환율 내렸다는데 좋은 거야?'라고 묻고 거북이가 저울로 보여 준다.",
+   "hook": "환율이 내렸다 = 원화가 조금 힘이 세졌다",
+   "scenes": [
+    {
+     "no": 1,
+     "text": "24일 오전 원·달러 환율 1337.7원\n전날보다 1.2원 내림",
+     "visual": "연말 장식이 달린 밝은 공항 출국장 환전소 앞입니다. 토끼가 목도리를 두르고 노란 여행 가방을 끌며 화면 왼쪽 중앙에 전신으로 서서, 위쪽의 큰 빈 전광판을 고개 들어 올려다봅니다. 전광판 면과 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "24일 오전 원·달러 환율 1337.7원\n전날보다 1.2원 내림",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. A bright airport departure hall with subtle year-end decorations, a currency exchange booth. The white bunny wearing a scarf pulls a yellow suitcase, full body, standing left of center, tilting its head up to look at a large blank digital display board above the booth, curious face. Slightly low angle. Vertical 4:5 composition. Keep the display board blank and the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 2,
+     "text": "1달러를 사는 데 원화가 덜 든다\n= 원화 가치가 올랐다\n예) 환율 1400원 → 1300원이면\n1달러 커피가 100원 싸져요",
+     "visual": "연한 민트 단색 배경입니다. 화면 중앙에 큰 금색 양팔 저울이 있고, 왼쪽 접시에는 초록 지폐 한 장, 오른쪽 접시에는 금색 동전 더미가 조금 줄어든 채 놓여 있습니다. 거북이가 저울 옆에서 동전 하나를 집어 빼며 미소 짓고, 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "1달러를 사는 데 원화가 덜 든다\n= 원화 가치가 올랐다\n환율 1400원 → 1300원: 같은 1달러 커피가 100원 싸짐",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Plain soft mint background. A large golden balance scale in the center. On the left pan, a single plain green banknote with no design. On the right pan, a small pile of plain gold coins with no markings, slightly smaller pile. The green turtle stands beside the scale, upper body, picking one coin off the pile with a gentle smile. Front view. Vertical 4:5 composition. Keep the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 3,
+     "text": "왜 연말에?\n수출 기업이 받은 달러를 원화로 바꿈\n→ 달러가 많이 풀림 → 환율 내려감",
+     "visual": "연말 저녁 은행 내부입니다. 창밖으로 회사 빌딩 불빛과 눈이 보입니다. 넥타이를 맨 거북이가 초록 지폐가 삐져나온 서류 가방을 창구 카운터 위로 두 손으로 내밉니다(화면 중앙, 상반신 크게). 위쪽 40%는 글자 자리입니다.",
+     "text_on_image": "왜 연말에?\n수출 기업들이 받은 달러를 원화로 바꿈\n→ 달러가 많이 풀림 → 환율이 내려감\n실제 환전은 '살 때' 가격을 보세요",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Inside a bank in the year-end evening, large windows showing lit office towers and falling snow. The green turtle wearing a simple necktie stands at the teller counter, upper body and large in the center, pushing a briefcase forward with both hands; plain green banknotes with no design peek out of the briefcase. Front view. Vertical 4:5 composition. Keep the upper 40% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 4,
+     "text": "매매기준율 1335.70원\n= 은행이 환전 가격을 정할 때 기준으로 삼는 가격\n실제 환전은 '살 때' 가격을 보세요 (수수료 붙어 더 비싸요)",
+     "visual": "은행 창구 옆 벽의 큰 빈 안내판 앞입니다. 거북이가 오른쪽에서 손가락으로 안내판 한 줄을 짚고, 왼쪽에서 토끼가 메모장에 열심히 적습니다. 안내판 면과 위쪽 35%는 글자 자리입니다.",
+     "text_on_image": "매매기준율 1335.70원\n= 은행이 환전 가격을 정할 때 기준으로 삼는 가격\n실제로 살 땐 수수료가 붙어 이보다 비싸요",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. Inside a bright bank beside the teller counter, a large blank information board on the wall with empty rows. On the right, the green turtle points one finger at a row of the board, explaining. On the left, the white bunny writes in a small notepad with a pencil, focused. Both upper body. Front view. Vertical 4:5 composition. Keep the board blank and the upper 35% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    },
+    {
+     "no": 5,
+     "text": "📚 exchange rate = 환율\nThe won strengthened. = 원화가 강세를 보였다",
+     "visual": "공항 환전소 앞입니다. 거북이와 토끼가 나란히 서서 각자 빈 하얀 영수증을 들어 보이며 활짝 웃고, 토끼 옆에는 노란 여행 가방이 있습니다. 아래 40%는 영어 카드 자리입니다.",
+     "text_on_image": "📚 exchange rate = 환율\nThe won strengthened. = 원화가 강세를 보였다",
+     "prompt": "Use the character reference images. Keep each character exactly as in the references (same colors, shape, proportions). The turtle wears NO headband. Flat 2D cartoon illustration in a clean modern Korean webtoon/animation style with bold simple shapes, soft cel shading and warm muted colors, like a TV cartoon still. In front of a bright airport currency exchange booth. The green turtle and the white bunny stand side by side, upper body, each holding up a small blank white receipt, both smiling happily; a yellow suitcase stands next to the bunny. Front view. Vertical 4:5 composition. Keep the lower 40% simpler as empty space for text overlay. No text, no letters, no numbers, no logo, no watermark, no speech bubbles."
+    }
+   ],
+   "cast": "거북이+토끼",
+   "lesson": "환율 하락 = 원화 강세예요. 매매기준율은 은행이 환전 가격을 정할 때 기준으로 삼는 가격이고, 실제로 달러를 살 때는 수수료가 더해져 더 비싸요. exchange rate = 환율, The won strengthened. = 원화가 강세를 보였다.",
+   "why_viral": "'환율이 내리면 좋은 거야 나쁜 거야?'라는 헷갈림을 커피 예시 하나로 풀어줘요. 연말 해외여행 가는 사람들이 환전 전에 저장하기 좋은 정보예요.",
+   "caption_dir": "'환율 숫자가 내려가면 좋은 거예요?'로 시작해요. 커피 예시와 '환전은 살 때 가격 확인' 팁을 적고, '여행 가는 친구 태그'로 끝내요.",
+   "hashtags": [
+    "#스티디365",
+    "#환율",
+    "#원달러환율",
+    "#경제상식",
+    "#환전팁",
+    "#해외여행",
+    "#경제영어"
+   ],
+   "threads_dir": "'1400원→1300원, 원화는 강해진 걸까 약해진 걸까?' 퀴즈를 올리고, 답글로 정답과 'The won strengthened.' 표현을 알려줘요.",
+   "risk": "환율 전망이나 환전 타이밍 추천처럼 보이는 표현은 피해요. 지폐는 화폐 도안 없이 모양만 그려요. 환율 숫자는 기사 시점을 함께 적고 편집 글자로 정확히 넣어요.",
+   "by": "기획자 B",
+   "id": 14,
+   "review": {
+    "id": 14,
+    "edu": 5,
+    "fun": 3,
+    "fresh": 3,
+    "clear": 5,
+    "verdict": "수정 후 통과",
+    "comment": "'환율 하락 = 원화 강세'를 저울로 보여 주는 게 직관적이에요. 'The won strengthened.'도 뉴스 영어로 바로 써먹을 수 있어요.",
+    "fix": "lesson의 '매매기준율은 은행 간 기준가'는 부정확해요. '은행이 환전 가격을 정할 때 기준으로 삼는 가격'으로 바꿔 주세요. 3장에 '실제 환전은 살 때 가격을 보세요' 한 줄을 넣으면 더 좋아요.",
+    "total": 21
+   },
+   "log": [
+    {
+     "who": "기획자 B",
+     "say": "연말 환율 뉴스로 '환율 하락 = 원화 가치 상승'과 '매매기준율'을 알려주는 캐러셀"
+    },
+    {
+     "who": "검수자",
+     "say": "[21점] '환율 하락 = 원화 강세'를 저울로 보여 주는 게 직관적이에요. 'The won strengthened.'도 뉴스 영어로 바로 써먹을 수 있어요. → lesson의 '매매기준율은 은행 간 기준가'는 부정확해요. '은행이 환전 가격을 정할 때 기준으로 삼는 가격'으로 바꿔 주세요. 3장에 '실제 환전은 살 때 가격을 보세요' 한 줄을 넣으면 더 좋아요."
+    },
+    {
+     "who": "기획자 A",
+     "say": "2장 저울 옆에 '환율 1400원 → 1300원: 같은 1달러 커피가 100원 싸짐'이라는 생활 예문을 넣어 주세요. 숫자가 내려가면 좋은 건지 헷갈리는 반전 지점을 바로 풀어 줍니다."
+    },
+    {
+     "who": "디자이너",
+     "say": "2장 저울은 원화 쪽 동전이 '조금 줄어든' 상태로 그리고, 옆에 기획자 A의 커피 예문(1400원→1300원)을 글자로 얹으면 숫자가 내려가는 게 좋은 이유가 한눈에 보여요. 지폐에는 화폐 도안이나 글자 없이 초록 지폐 모양만 그립니다."
+    },
+    {
+     "who": "기획자 B",
+     "say": "검수 의견대로 매매기준율 설명을 '은행이 환전 가격을 정할 때 기준으로 삼는 가격'으로 고쳤어요. '살 때 가격을 보세요' 한 줄은 매매기준율을 설명하는 4장에 붙이는 게 흐름상 자연스러워서 3장 대신 4장에 넣었어요. 기획자 A의 커피 예시는 2장 저울 옆에 넣어, 숫자가 내려가는 게 왜 좋은지 바로 보이게 했어요."
+    },
+    {
+     "who": "일본어 담당",
+     "say": "일본어 표현·읽기·한글 발음은 모두 맞았고, 大納会 설명의 納 훈음만 '거둘 납'에서 '들일 납'으로 고쳤습니다. (고침 2곳)"
+    },
+    {
+     "who": "영어 담당",
+     "say": "영어 표현(We regret to inform you that, put in the work, take-home pay, exchange rate, The won strengthened, trading day 등)의 철자·문법·뉘앙스와 한글 발음 표기를 확인했고, 이상 없음."
+    },
+    {
+     "who": "한국어 담당",
+     "say": "수 띄어쓰기(1만 700원, 223만 6300원), 納의 훈음(거둘→들일 납), '창밖'·'빈칸' 붙여쓰기를 고쳤습니다. (고침 4곳)"
+    }
+   ],
+   "design": {
+    "style": "연말 공항 환전소와 은행 창구의 밝고 깔끔한 실내를 그린 플랫 2D 웹툰풍으로, 초록·흰색에 따뜻한 금색 포인트를 씁니다. 전광판·안내판·영수증은 모두 빈 칸이고, 환율 숫자는 편집할 때 정확히 얹습니다.",
+    "characters": "1장에서는 여행 가방을 끄는 토끼가 빈 전광판을 올려다봅니다. 2장에서는 거북이가 큰 저울에 달러 지폐와 동전 더미를 올립니다. 3장에서는 거북이가 은행 창구에 돈 가방을 내밉니다. 4장에서는 토끼가 메모하고 거북이가 안내판을 짚습니다. 5장에서는 둘이 영수증을 들고 웃습니다. 거북이는 머리띠를 하지 않습니다.",
+    "images": 5,
+    "video_clips": 0
+   },
+   "cost": {
+    "credits": 6.25,
+    "images": 5,
+    "video_clips": 0,
+    "image": 1.25,
+    "video_5s": 35
+   },
+   "score": 4,
+   "status": ""
+  }
+ ],
+ "charts": {
+  "google": [
+   {
+    "rank": 1,
+    "title": "정철원",
+    "traffic": "2000+",
+    "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRkoh89ujIhhG8fu92XkPjikbZrzGWMkYealv3L58h2SjJmIUY2Fe1VRlIdQNo",
+    "news": [
+     {
+      "title": "300억은 아니지만, 55억도 우리에겐 그만큼 큰 돈이다...그래서, 탈꼴찌 가능할까",
+      "url": "https://www.chosun.com/sports/baseball/2026/12/25/GM2WCYTGMM3DKN3FGYYTAY3EMI/",
+      "source": "조선일보",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRkoh89ujIhhG8fu92XkPjikbZrzGWMkYealv3L58h2SjJmIUY2Fe1VRlIdQNo"
+     },
+     {
+      "title": "포기하지 않으면 기회 잡는다…김호령·홍창기·최지훈 대졸 FA 대박 사례",
+      "url": "https://sports.donga.com/sports/article/all/20261224/135264068/1",
+      "source": "스포츠동아",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRGCkGkKyxMgizv78kSQpH5qxsYyq-ds_zSa3a-2MT4_Y4r_doS-0p9PbTdV48"
+     },
+     {
+      "title": "[무등의 아침] “키움으로 떠난 김호령…KIA의 새 중견수는 박재현?”",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8745197",
+      "source": "KBS 뉴스",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSDn8vmulBF9AtcaaFP5sv02nz6zGNpRWrndO67NWhwFjjsmkCNX3RQ7WeEiNI"
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "title": "김포시",
+    "traffic": "500+",
+    "picture": "",
+    "news": []
+   },
+   {
+    "rank": 3,
+    "title": "음악회",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsem6noGU77A3fKVfI_kLi0VWIl4NJ3Q6W146iODSE7s7wZG1Z0nBwuwwj0iE",
+    "news": [
+     {
+      "title": "베토벤으로 채우는 1년…울산시향의 2027년 공연[울산톡톡]",
+      "url": "https://www.sedaily.com/article/20130555",
+      "source": "서울경제",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsem6noGU77A3fKVfI_kLi0VWIl4NJ3Q6W146iODSE7s7wZG1Z0nBwuwwj0iE"
+     },
+     {
+      "title": "왈츠부터 국악까지…골라 즐기는 신년음악회",
+      "url": "https://www.hankyung.com/article/202612249873i",
+      "source": "한국경제",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSQRxNtsiqiBunj6IvwiizRmv4PIHoDduDJXMQC6O-iR2aHzpoyo1R-igItckQ"
+     },
+     {
+      "title": "“포옹하라, 만인이여”…세밑에 울려 퍼지는 ‘환희의 송가’",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8746641",
+      "source": "KBS 뉴스",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQvX-HqrKfWNSfYhbBHR6l6Kk6ljCqkuZdAQeisCnx7bZ1mFhhPj0nrypjD-TE"
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "title": "야구",
+    "traffic": "5000+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqFkpYeIlZz79sIzigDCgFhje_EHfOdFRKIE7mADkBYcxjBdSlbm3LDqiehKU",
+    "news": [
+     {
+      "title": "\"미국서 야구 다시 배웠다… 이대로 끝내고 싶지 않아\"",
+      "url": "https://www.chosun.com/sports/world-baseball/2026/12/26/LYU4QFCKL5HUTAPSVCBRW5MCDU/",
+      "source": "조선일보",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqFkpYeIlZz79sIzigDCgFhje_EHfOdFRKIE7mADkBYcxjBdSlbm3LDqiehKU"
+     },
+     {
+      "title": "'김혜성 경쟁자 왔다' 다저스, 토로 마이너 계약…빅리그 오르면 120만달러",
+      "url": "https://www.jemin.com/news/articleView.html?idxno=854810",
+      "source": "제민일보",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRRjYOAp8fXN4EVGqLHrzoCcAzhfdZ6Qq7wWdmW16edGEcYTCA0ueYzfrlP65g"
+     },
+     {
+      "title": "‘전체 2순위 출신’ 외야수 커스타드, 다저스와 마이너 계약",
+      "url": "https://www.mk.co.kr/news/sports/12242129",
+      "source": "매일경제",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ1_TGemXTySIA-TodIE80zkF37fPDbOErNosKAxjLkGcN2gGbroJbQ36QKsMM"
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "title": "대한민국 축구 국가대표팀",
+    "traffic": "200+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ7097v6NzjQ-VUA8Gt_GeQSOmTcqvP4mQEAmEkDY8MMeG1Vm9hmcBOBaZoCNc",
+    "news": [
+     {
+      "title": "'대한민국 캡틴' 손흥민 새삼 대단하다...월드컵 우승하고 대표팀 은퇴한 요렌테 \"A매치 휴식기가 정말 큰 도움...예전에는 훈련할 시간도 없었다\"",
+      "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701428",
+      "source": "인터풋볼",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ7097v6NzjQ-VUA8Gt_GeQSOmTcqvP4mQEAmEkDY8MMeG1Vm9hmcBOBaZoCNc"
+     },
+     {
+      "title": "\"아틀레티코서 450경기 뛰고 은퇴하고 싶다\" 이강인 동료 깜짝 고백…계약 만료 6개월 앞둔 베테랑 미친 충성심",
+      "url": "https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102636",
+      "source": "포포투",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpMSl5mJ8wBwbILELXb4exRo6UTI0agrh94jbMO1y8rfzJlRi4h_qwRcxPqLA"
+     },
+     {
+      "title": "FC온라인, 서비스 종료 우려에 운영진까지 나섰으나... 차가운 시선은 계속",
+      "url": "https://www.ggilbo.com/news/articleView.html?idxno=1200731",
+      "source": "금강일보",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQjMH3kfSQm7kNYiudtkq_TnfSzNg1uHT952JVb4vvtziqAAZ2NzkB-JymmvOc"
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "title": "대전광역시",
+    "traffic": "200+",
+    "picture": "",
+    "news": []
+   },
+   {
+    "rank": 7,
+    "title": "인공지능",
+    "traffic": "5000+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTL560692Kn0UnBCUC8xl9AfinbA-zWD-lAI7Hd5nbRyNo_P6HxF-G70D90iHs",
+    "news": [
+     {
+      "title": "키스하고 질투하고 코딩하고…오픈AI 에이전트들 기이한 결혼식",
+      "url": "https://www.yna.co.kr/view/AKR20261225063000009",
+      "source": "연합뉴스",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTL560692Kn0UnBCUC8xl9AfinbA-zWD-lAI7Hd5nbRyNo_P6HxF-G70D90iHs"
+     },
+     {
+      "title": "족쇄 풀린 AI, 다음날 자기들끼리 집단 결혼식에 키스까지",
+      "url": "https://www.donga.com/news/Inter/article/all/20261225/135266729/1",
+      "source": "동아일보",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8MPAhz5fWzZ8OtBr0ias3tvqagqgX0klsD29T_y5xwqyYqi9-okZzU-eKEX8"
+     },
+     {
+      "title": "AI 에이전트끼리 결혼도, 해킹도 하는 시대…AI가 문제냐, 인간이 문제냐",
+      "url": "https://www.khan.co.kr/article/202612251603001",
+      "source": "경향신문",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTfm9NqEWvidOu5E7ylDwy0vWAx7E8QqhBEkcQmSnrqFQyQccLZLJWCT7uNnPE"
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "title": "신동엽",
+    "traffic": "1000+",
+    "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRGILcTobfZxflmYP94nszzSu1sumdY-KtYVQpGXVXFzUEE8vc2c_9Dn6TLB3I",
+    "news": [
+     {
+      "title": "전현무·신동엽·김숙·김영희 대상 경쟁…‘2026 KBS 연예대상’ 오늘 개최 [돌파구]",
+      "url": "https://www.mk.co.kr/news/broadcasting-service/12243120",
+      "source": "매일경제",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRGILcTobfZxflmYP94nszzSu1sumdY-KtYVQpGXVXFzUEE8vc2c_9Dn6TLB3I"
+     },
+     {
+      "title": "관록의 김종민·전현무vs패기의 박서진..KBS 연예대상, 오늘(26일) 진검승부 [Oh!쎈 이슈]",
+      "url": "https://www.chosun.com/entertainments/broadcast/2026/12/26/GI4DKZLFGRRTSZRVGVTGENZZGI/",
+      "source": "조선일보",
+      "picture": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS5o9ZlejkUKKnBCuQLncrxv6ehF29T2vknnkhpn6lgc2db5KkScNq7Ewc7ji4"
+     },
+     {
+      "title": "이찬원, KBS 연예대상 초청장 공개…40주년 시상식 참석 예고",
+      "url": "https://www.jemin.com/news/articleView.html?idxno=854944",
+      "source": "제민일보",
+      "picture": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEbw_15PCl0VW6GZffMxJY6-Mv4fD4fc6lUMnd1B4KGnp3yxHubCy5rjyVh4A"
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "title": "오은영",
+    "traffic": "5000+",
+    "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEOjEqqAeq4tvnl-M3AQQlIkSMivnmxXmx2APEDBkXsF7cjBjM31DQcpLGFqs",
+    "news": [
+     {
+      "title": "진짜 오은영 맞나…19㎏ 감량 후 얼굴 확 갸름해졌다",
+      "url": "https://www.newsis.com/view/NISX20261225_0003924118",
+      "source": "뉴시스",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEOjEqqAeq4tvnl-M3AQQlIkSMivnmxXmx2APEDBkXsF7cjBjM31DQcpLGFqs"
+     },
+     {
+      "title": "오은영, 19㎏ 감량 후 비니 쓰고 성탄 인사…'사자머리' 대신 긴 웨이브 머리",
+      "url": "https://www.jemin.com/news/articleView.html?idxno=855271",
+      "source": "제민일보",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9qv3mdZ_k_Kntpgs7eFE5Gq-IgFf3ztd8pyRPkK2An_DOk54XXziNTycuid0"
+     },
+     {
+      "title": "'19kg 감량' 오은영, 사자머리 탈출→네티즌 \"못 알아보겠다\"",
+      "url": "https://biz.chosun.com/entertainment/enter_general/2026/12/26/MY3DINBZGI3WINJSMRQTAMRRHA/",
+      "source": "Chosunbiz",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTcyVqlk0mjBk6wT5fmfUlnDAg2ia5UJXenMF5LIcJAQvC8Pc-ax6efHp74MJ4"
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "title": "드라마",
+    "traffic": "10000+",
+    "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQzcedDw1SDsoCACCY4f6-E6vwq4dj2YmHK_-2afIjQEIWinFBesyVrD3RAaxI",
+    "news": [
+     {
+      "title": "수지·김선호 ‘현혹’, 세월을 초월한 치명적 사랑…김선호 1인 2역 변신",
+      "url": "https://www.jemin.com/news/articleView.html?idxno=855111",
+      "source": "제민일보",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQzcedDw1SDsoCACCY4f6-E6vwq4dj2YmHK_-2afIjQEIWinFBesyVrD3RAaxI"
+     },
+     {
+      "title": "[오늘 이 웹툰] 20대 얼굴을 한 70대 여인, 의문의 초상화…'현혹'",
+      "url": "https://www.fnnews.com/news/202612231737593476",
+      "source": "파이낸셜뉴스",
+      "picture": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4kGmsLSD0UTysIvRELW5aO2J8t7x9YeefUGT6jK3IJ-554AiMjSu3A0MF9nc"
+     },
+     {
+      "title": "[문화연예 플러스] 수지·김선호에 홀리다‥'현혹' 예고편 48시간 만에 천만 뷰",
+      "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/10002844_37012.html",
+      "source": "MBC 뉴스",
+      "picture": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSN1tK90CWIDv13UX1AbE2pZBPPkpEqUbdmZSI4GIYBghZpfcMggd082rAAjPY"
+     }
+    ]
+   }
+  ],
+  "youtube": [
+   {
+    "rank": 1,
+    "id": "H42iGjz3W4Y",
+    "title": "Trying to say goodbye",
+    "channel": "Jeon Sang Keun - Topic",
+    "views": 188623,
+    "likes": 1494,
+    "comments": 24,
+    "at": "2026-12-23",
+    "tags": [
+     "Jeon Sang Keun",
+     "전상근",
+     "Sin Ye Young",
+     "신예영",
+     "Yountoven"
+    ],
+    "url": "https://www.youtube.com/watch?v=H42iGjz3W4Y"
+   },
+   {
+    "rank": 2,
+    "id": "SQiwn2MGL-w",
+    "title": "[젤다의 전설] 공식 예고편",
+    "channel": "소니픽쳐스코리아",
+    "views": 2825999,
+    "likes": 8953,
+    "comments": 2176,
+    "at": "2026-12-22",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=SQiwn2MGL-w"
+   },
+   {
+    "rank": 3,
+    "id": "qepMx4GZioM",
+    "title": "[빅보스 12. 25 ] 리니지M : 전섭최초 유일검 도전",
+    "channel": "빅보스",
+    "views": 374043,
+    "likes": 5780,
+    "comments": 100,
+    "at": "2026-12-25",
+    "tags": [
+     "로드나인",
+     "FLSLWL",
+     "HOLLDEM",
+     "포커",
+     "슬롯"
+    ],
+    "url": "https://www.youtube.com/watch?v=qepMx4GZioM"
+   },
+   {
+    "rank": 4,
+    "id": "I0OJc7eKY3E",
+    "title": "Love Options",
+    "channel": "Release - Topic",
+    "views": 636958,
+    "likes": 5855,
+    "comments": 1,
+    "at": "2026-12-22",
+    "tags": [
+     "BESTie",
+     "Love Options"
+    ],
+    "url": "https://www.youtube.com/watch?v=I0OJc7eKY3E"
+   },
+   {
+    "rank": 5,
+    "id": "sKyve2d697g",
+    "title": "3편 예고편",
+    "channel": "ChaShot차샷",
+    "views": 117096,
+    "likes": 641,
+    "comments": 171,
+    "at": "2026-12-24",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=sKyve2d697g"
+   },
+   {
+    "rank": 6,
+    "id": "RHHU3o7XgVE",
+    "title": "올라갈게요",
+    "channel": "랄로",
+    "views": 1017565,
+    "likes": 4391,
+    "comments": 593,
+    "at": "2026-12-24",
+    "tags": [
+     "랄로",
+     "랄튜브",
+     "김찬호"
+    ],
+    "url": "https://www.youtube.com/watch?v=RHHU3o7XgVE"
+   },
+   {
+    "rank": 7,
+    "id": "c0nu2cBYR8o",
+    "title": "Number Five",
+    "channel": "YANGHONGWON - Topic",
+    "views": 47836,
+    "likes": 1128,
+    "comments": 0,
+    "at": "2026-12-25",
+    "tags": [
+     "YANGHONGWON",
+     "양홍원",
+     "Panda Gomm",
+     "11:12",
+     "넘버파이브 (feat. BIG 9ULPO, 릴러말즈 (Leellamarz))"
+    ],
+    "url": "https://www.youtube.com/watch?v=c0nu2cBYR8o"
+   },
+   {
+    "rank": 8,
+    "id": "Z4nE1IIwyJU",
+    "title": "[어벤져스: 둠스데이] 4상 최대의 판타스틱한 흥행",
+    "channel": "MarvelKorea",
+    "views": 77151,
+    "likes": 534,
+    "comments": 361,
+    "at": "2026-12-25",
+    "tags": [
+     "마블",
+     "marvel",
+     "marvelkorea",
+     "마블 영화",
+     "마블 예고편"
+    ],
+    "url": "https://www.youtube.com/watch?v=Z4nE1IIwyJU"
+   },
+   {
+    "rank": 9,
+    "id": "xfSTCe7S5kE",
+    "title": "죽음의 바론 벨튀 트리오 [치지직 제작지원]",
+    "channel": "괴물쥐 유튜브",
+    "views": 325576,
+    "likes": 950,
+    "comments": 375,
+    "at": "2026-12-25",
+    "tags": [
+     "#리그오브레전드",
+     "#롤",
+     "#괴물쥐",
+     "#원딜",
+     "#장지환"
+    ],
+    "url": "https://www.youtube.com/watch?v=xfSTCe7S5kE"
+   },
+   {
+    "rank": 10,
+    "id": "m8PM6nbzosI",
+    "title": "Coffee Time in Early Morning - Cozy Outdoor Jazz (Official Music Video)",
+    "channel": "Cozy Outdoor Jazz",
+    "views": 480202,
+    "likes": 159,
+    "comments": 6,
+    "at": "2026-12-14",
+    "tags": [
+     "Morning Jazz",
+     "Smooth Jazz",
+     "Cozy Indoor Jazz",
+     "Relaxing Jazz",
+     "Soft Jazz Music"
+    ],
+    "url": "https://www.youtube.com/watch?v=m8PM6nbzosI"
+   },
+   {
+    "rank": 11,
+    "id": "Tq9fzp-Xf0o",
+    "title": "천천히 강렬하게 | 파트 3 예고편 | 넷플릭스",
+    "channel": "Netflix Korea 넷플릭스 코리아",
+    "views": 1066158,
+    "likes": 3789,
+    "comments": 596,
+    "at": "2026-12-21",
+    "tags": [
+     "2026년",
+     "60년대",
+     "70년대",
+     "80년대",
+     "Tantara"
+    ],
+    "url": "https://www.youtube.com/watch?v=Tq9fzp-Xf0o"
+   },
+   {
+    "rank": 12,
+    "id": "bBXORBRpeMo",
+    "title": "챌섭의 봄",
+    "channel": "채널 명예훈장",
+    "views": 293301,
+    "likes": 1942,
+    "comments": 349,
+    "at": "2026-12-25",
+    "tags": [
+     "메이플",
+     "메이플스토리",
+     "명훈",
+     "명예훈장",
+     "메이플 명훈"
+    ],
+    "url": "https://www.youtube.com/watch?v=bBXORBRpeMo"
+   },
+   {
+    "rank": 13,
+    "id": "QCB10dPcUS4",
+    "title": "USPEER (유스피어) '사랑타령 (Narr.기안84)' SPECIAL CLIP",
+    "channel": "USPEER OFFICIAL",
+    "views": 174385,
+    "likes": 6645,
+    "comments": 860,
+    "at": "2026-12-25",
+    "tags": [
+     "USPEER",
+     "유스피어",
+     "소이",
+     "시안",
+     "서유"
+    ],
+    "url": "https://www.youtube.com/watch?v=QCB10dPcUS4"
+   },
+   {
+    "rank": 14,
+    "id": "bRUBwr1YFkQ",
+    "title": "실수로 주문한 레몬 *1,000,000,000*개 처리하는 게임",
+    "channel": "YouTube지누",
+    "views": 373201,
+    "likes": 3339,
+    "comments": 320,
+    "at": "2026-12-25",
+    "tags": [
+     "인디게임",
+     "인디",
+     "공포게임",
+     "공포",
+     "스팀게임"
+    ],
+    "url": "https://www.youtube.com/watch?v=bRUBwr1YFkQ"
+   },
+   {
+    "rank": 15,
+    "id": "mSPIP5DAUzw",
+    "title": "Winter",
+    "channel": "엠씨더맥스(M.C THE MAX) - Topic",
+    "views": 424017,
+    "likes": 2816,
+    "comments": 71,
+    "at": "2026-12-21",
+    "tags": [
+     "M.C the MAX",
+     "엠씨더맥스 (M.C the MAX)",
+     "ISU",
+     "RIPPLE(波紋) piece#1",
+     "파문(波紋) piece#1"
+    ],
+    "url": "https://www.youtube.com/watch?v=mSPIP5DAUzw"
+   },
+   {
+    "rank": 16,
+    "id": "-NsQCr6gC8M",
+    "title": "괴물컵 내전 체험기",
+    "channel": "PAKA",
+    "views": 568282,
+    "likes": 2204,
+    "comments": 393,
+    "at": "2026-12-24",
+    "tags": [
+     "파카",
+     "paka",
+     "손인욱",
+     "리그오브레전드"
+    ],
+    "url": "https://www.youtube.com/watch?v=-NsQCr6gC8M"
+   },
+   {
+    "rank": 17,
+    "id": "Ins4TkjnjHo",
+    "title": "최유리, 진영 - 생각을 멈추다 보면 (Live from 최유리 콘서트 2026 : 머무름 ENCORE)",
+    "channel": "최유리 Choi Yu Ree",
+    "views": 1392836,
+    "likes": 16516,
+    "comments": 493,
+    "at": "2026-12-21",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=Ins4TkjnjHo"
+   },
+   {
+    "rank": 18,
+    "id": "bRGMQXZpUgk",
+    "title": "제가 잠든 사이에 반란이 일어났습니다 [팡이요,  메이플스토리]",
+    "channel": "팡이요",
+    "views": 378224,
+    "likes": 1307,
+    "comments": 711,
+    "at": "2026-12-25",
+    "tags": [
+     "메이플스토리",
+     "메이플",
+     "메이플1",
+     "팡이요",
+     "팡이"
+    ],
+    "url": "https://www.youtube.com/watch?v=bRGMQXZpUgk"
+   },
+   {
+    "rank": 19,
+    "id": "CwMq8Nb4LAM",
+    "title": "TWS (투어스) '영원한 사랑' Dance Practice | 원곡 : 핑클 (Fin.K.L)",
+    "channel": "TWS",
+    "views": 102229,
+    "likes": 7586,
+    "comments": 607,
+    "at": "2026-12-25",
+    "tags": [
+     "TWS",
+     "투어스",
+     "247WithUs",
+     "신유",
+     "도훈"
+    ],
+    "url": "https://www.youtube.com/watch?v=CwMq8Nb4LAM"
+   },
+   {
+    "rank": 20,
+    "id": "tdWtSQvetrE",
+    "title": "엌ㅋㅋㅋㅋㅋㅋ이게 벌써 게임으로 나왔다고?? ≪혜순채 1인칭 토스트 알바 시뮬레이터≫",
+    "channel": "혜안",
+    "views": 311682,
+    "likes": 8460,
+    "comments": 773,
+    "at": "2026-12-25",
+    "tags": [
+     "혜안"
+    ],
+    "url": "https://www.youtube.com/watch?v=tdWtSQvetrE"
+   },
+   {
+    "rank": 21,
+    "id": "kS0r5TfFCfs",
+    "title": "The Stars Are Falling",
+    "channel": "MINHUI - Topic",
+    "views": 18844,
+    "likes": 1092,
+    "comments": 0,
+    "at": "2026-12-25",
+    "tags": [
+     "MINHUI",
+     "민희",
+     "천천히 강렬하게 (Soundtrack from Netflix Series)",
+     "별이 떨어지네"
+    ],
+    "url": "https://www.youtube.com/watch?v=kS0r5TfFCfs"
+   },
+   {
+    "rank": 22,
+    "id": "fZ224GHaKPY",
+    "title": "뒤가 없는 두팀의 간절한 경기력, \"오늘만 이기면 돼\" | 2026 SLL WINTER 결승진출전",
+    "channel": "스맵",
+    "views": 470832,
+    "likes": 1362,
+    "comments": 290,
+    "at": "2026-12-24",
+    "tags": [
+     "스맵",
+     "Smeb",
+     "춘봉박",
+     "아프리카",
+     "리그오브레전드"
+    ],
+    "url": "https://www.youtube.com/watch?v=fZ224GHaKPY"
+   },
+   {
+    "rank": 23,
+    "id": "NOr9D7Zvdlw",
+    "title": "[성시경 노래] 73. The Christmas Song l Sung Si Kyung Music",
+    "channel": "성시경 SUNG SI KYUNG",
+    "views": 327953,
+    "likes": 5606,
+    "comments": 741,
+    "at": "2026-12-24",
+    "tags": [
+     "성시경",
+     "성시경유튜브",
+     "SUNGSIKYUNG",
+     "SSK",
+     "ソンシギョン"
+    ],
+    "url": "https://www.youtube.com/watch?v=NOr9D7Zvdlw"
+   },
+   {
+    "rank": 24,
+    "id": "gUmk37EoqFM",
+    "title": "SLL 4강에서 성사된 상교록｜SLL EP.18",
+    "channel": "튜브김민교",
+    "views": 1051555,
+    "likes": 3740,
+    "comments": 570,
+    "at": "2026-12-23",
+    "tags": [
+     "김민교",
+     "민교",
+     "교튜브",
+     "튜브 김민교"
+    ],
+    "url": "https://www.youtube.com/watch?v=gUmk37EoqFM"
+   },
+   {
+    "rank": 25,
+    "id": "m1KS6jW8VWg",
+    "title": "[엉망라이브] 'Dear my christmas soulmate🎄' 선공개 Clip (With 유인나, 정성하)",
+    "channel": "이지금 [IU Official]",
+    "views": 539844,
+    "likes": 23517,
+    "comments": 1293,
+    "at": "2026-12-24",
+    "tags": [
+     "IU",
+     "아이유",
+     "이담",
+     "EDAM",
+     "이지금"
+    ],
+    "url": "https://www.youtube.com/watch?v=m1KS6jW8VWg"
+   },
+   {
+    "rank": 26,
+    "id": "vlXHwKp8ZuM",
+    "title": "'인간'만 태워야 하는 엘리베이터 공포게임 (왜 인기 있는 걸까?)",
+    "channel": "수탉",
+    "views": 250509,
+    "likes": 2405,
+    "comments": 241,
+    "at": "2026-12-25",
+    "tags": [
+     "수탉",
+     "수탉tv",
+     "공포",
+     "공포게임",
+     "실황"
+    ],
+    "url": "https://www.youtube.com/watch?v=vlXHwKp8ZuM"
+   },
+   {
+    "rank": 27,
+    "id": "o6SCHf-xxmE",
+    "title": "JOY 조이 '환상'(박지윤) Cover Video",
+    "channel": "Red Velvet",
+    "views": 288603,
+    "likes": 9025,
+    "comments": 516,
+    "at": "2026-12-24",
+    "tags": [
+     "레드벨벳",
+     "Red Velvet",
+     "조이",
+     "JOY",
+     "COVER"
+    ],
+    "url": "https://www.youtube.com/watch?v=o6SCHf-xxmE"
+   },
+   {
+    "rank": 28,
+    "id": "EP-wnnr5TZM",
+    "title": "평화롭던 챌섭에 벌어진 명훈의 쿠데타",
+    "channel": "안녕수야",
+    "views": 237433,
+    "likes": 841,
+    "comments": 300,
+    "at": "2026-12-25",
+    "tags": [
+     "아프리카tv",
+     "BJ",
+     "안녕수야",
+     "수야",
+     "남궁수"
+    ],
+    "url": "https://www.youtube.com/watch?v=EP-wnnr5TZM"
+   },
+   {
+    "rank": 29,
+    "id": "y0wzEYpwT_k",
+    "title": "[MV] Sung Si Kyung(성시경) _ Love is closer than it appears(사랑이 눈에 보이는 것보다 가까이 있음)",
+    "channel": "1theK (원더케이)",
+    "views": 239642,
+    "likes": 3771,
+    "comments": 340,
+    "at": "2026-12-24",
+    "tags": [
+     "K-POP",
+     "Kpop",
+     "1theK",
+     "원더케이",
+     "Original"
+    ],
+    "url": "https://www.youtube.com/watch?v=y0wzEYpwT_k"
+   },
+   {
+    "rank": 30,
+    "id": "Qy_VIxG7u_I",
+    "title": "1000억 아란 랭커 도전!!",
+    "channel": "레고77",
+    "views": 225841,
+    "likes": 481,
+    "comments": 98,
+    "at": "2026-12-25",
+    "tags": [
+     "레고77",
+     "신지드 장인",
+     "리그 오브 레전드",
+     "LOL",
+     "메랜"
+    ],
+    "url": "https://www.youtube.com/watch?v=Qy_VIxG7u_I"
+   },
+   {
+    "rank": 31,
+    "id": "f57u0TtDYgY",
+    "title": "그땐 왜 몰랐던거야 (feat. 이윤희)",
+    "channel": "KYOE - Topic",
+    "views": 706288,
+    "likes": 7553,
+    "comments": 3,
+    "at": "2026-12-20",
+    "tags": [
+     "교이",
+     "이윤희",
+     "Lee yoon hee",
+     "그땐 왜 몰랐던거야 (feat. 이윤희)"
+    ],
+    "url": "https://www.youtube.com/watch?v=f57u0TtDYgY"
+   },
+   {
+    "rank": 32,
+    "id": "tShaovxy-XU",
+    "title": "\"내가 너무 미안합니다\" 결국 눈물을 흘리는 이상호..! 그리고 역대급으로 웃겼던 술먹방까지!     【2026 SLL Winter Ep.10】",
+    "channel": "이상호",
+    "views": 431620,
+    "likes": 1742,
+    "comments": 274,
+    "at": "2026-12-24",
+    "tags": [
+     "이상호",
+     "피파4",
+     "피파온라인4",
+     "FIFA",
+     "FIFA 온라인 4"
+    ],
+    "url": "https://www.youtube.com/watch?v=tShaovxy-XU"
+   },
+   {
+    "rank": 33,
+    "id": "rZux_UZC9RI",
+    "title": "STELLIVE - Christmas just makes me happy 【Special Performance Video】",
+    "channel": "스텔라이브 STELLIVE OFFICIAL",
+    "views": 424496,
+    "likes": 14009,
+    "comments": 993,
+    "at": "2026-12-23",
+    "tags": [
+     "스텔라이브",
+     "버츄얼",
+     "버튜버",
+     "vtuber",
+     "스트리머"
+    ],
+    "url": "https://www.youtube.com/watch?v=rZux_UZC9RI"
+   },
+   {
+    "rank": 34,
+    "id": "IK0cJ6VmIyg",
+    "title": "메이플 리메이크 사기 스킬 모두 공개합니다.. | 메이플리메이크 [테스터훈]",
+    "channel": "테스터훈 TesterHoon",
+    "views": 198974,
+    "likes": 631,
+    "comments": 199,
+    "at": "2026-12-25",
+    "tags": [
+     "테스터훈",
+     "게임",
+     "game",
+     "리그오브레전드",
+     "league of legends"
+    ],
+    "url": "https://www.youtube.com/watch?v=IK0cJ6VmIyg"
+   },
+   {
+    "rank": 35,
+    "id": "pFoWG2lKtqA",
+    "title": "Still Here",
+    "channel": "Joo Woojae - Topic",
+    "views": 270982,
+    "likes": 7371,
+    "comments": 13,
+    "at": "2026-12-18",
+    "tags": [
+     "Joo Woojae",
+     "주우재",
+     "my seat",
+     "Still Here",
+     "무얼 위해"
+    ],
+    "url": "https://www.youtube.com/watch?v=pFoWG2lKtqA"
+   },
+   {
+    "rank": 36,
+    "id": "jWgPMxabr_Q",
+    "title": "어젯밤, 산타가 각별을 훔쳐갔다🎅",
+    "channel": "잠뜰 TV",
+    "views": 188829,
+    "likes": 7532,
+    "comments": 616,
+    "at": "2026-12-25",
+    "tags": [
+     "마인크래프트",
+     "Minecraft",
+     "잠뜰",
+     "Sleepground",
+     "수현"
+    ],
+    "url": "https://www.youtube.com/watch?v=jWgPMxabr_Q"
+   },
+   {
+    "rank": 37,
+    "id": "qWO-yzgNjkQ",
+    "title": "Hearts2Hearts 하츠투하츠 '으르렁 (Growl)' Dance Practice (Original Song by EXO)",
+    "channel": "Hearts2Hearts",
+    "views": 630123,
+    "likes": 42182,
+    "comments": 2000,
+    "at": "2026-12-24",
+    "tags": [
+     "Hearts2Hearts",
+     "하츠투하츠",
+     "카르멘",
+     "지우",
+     "유하"
+    ],
+    "url": "https://www.youtube.com/watch?v=qWO-yzgNjkQ"
+   },
+   {
+    "rank": 38,
+    "id": "R_w9gNITSIs",
+    "title": "알파고를 매 판 4분 컷으로 순식간에 4연패 시키는 의문의 초고수 상대 등장ㄷㄷ;;",
+    "channel": "[ALTUBE] 김성현TV",
+    "views": 393630,
+    "likes": 1442,
+    "comments": 347,
+    "at": "2026-12-25",
+    "tags": [
+     "스타",
+     "스타크래프트",
+     "starcraft",
+     "알파고",
+     "김성현"
+    ],
+    "url": "https://www.youtube.com/watch?v=R_w9gNITSIs"
+   },
+   {
+    "rank": 39,
+    "id": "asfq1THOlas",
+    "title": "Lost",
+    "channel": "Naul - Topic",
+    "views": 285463,
+    "likes": 2395,
+    "comments": 272,
+    "at": "2026-12-21",
+    "tags": [
+     "Naul",
+     "나얼",
+     "Signal: Part 2 (Original Television Soundtrack), Pt. 4",
+     "Lost"
+    ],
+    "url": "https://www.youtube.com/watch?v=asfq1THOlas"
+   },
+   {
+    "rank": 40,
+    "id": "y-86yVtgoWo",
+    "title": "산악회 복귀 제 1장 : 직변 가스라이팅",
+    "channel": "동수칸TV",
+    "views": 1087011,
+    "likes": 4744,
+    "comments": 660,
+    "at": "2026-12-23",
+    "tags": [
+     "게임",
+     "한동숙",
+     "칸튜브",
+     "동수칸",
+     "ㄷㅅㅋ"
+    ],
+    "url": "https://www.youtube.com/watch?v=y-86yVtgoWo"
+   },
+   {
+    "rank": 41,
+    "id": "kP6B3eP6oSY",
+    "title": "Jingle Bells",
+    "channel": "Christmas Carols - Topic",
+    "views": 443669,
+    "likes": 988,
+    "comments": 0,
+    "at": "2026-12-01",
+    "tags": [
+     "Christmas Carols",
+     "Carols Christmas",
+     "Jingle Bells"
+    ],
+    "url": "https://www.youtube.com/watch?v=kP6B3eP6oSY"
+   },
+   {
+    "rank": 42,
+    "id": "_iqbGZ3wksY",
+    "title": "크리스마스 악마의 집에서 100시간 살아남기!",
+    "channel": "흔한남매",
+    "views": 153249,
+    "likes": 2261,
+    "comments": 478,
+    "at": "2026-12-25",
+    "tags": [
+     "웃찾사",
+     "웃찾사흔한남매",
+     "흔한남매",
+     "현실남매",
+     "공감"
+    ],
+    "url": "https://www.youtube.com/watch?v=_iqbGZ3wksY"
+   },
+   {
+    "rank": 43,
+    "id": "MLYRryjrFjk",
+    "title": "Okay!",
+    "channel": "JAEHA - Topic",
+    "views": 233331,
+    "likes": 2039,
+    "comments": 22,
+    "at": "2026-12-21",
+    "tags": [
+     "JAEHA",
+     "JAEHA (재하)",
+     "Gist",
+     "Giwon",
+     "기원 (Giwon)"
+    ],
+    "url": "https://www.youtube.com/watch?v=MLYRryjrFjk"
+   },
+   {
+    "rank": 44,
+    "id": "G8xrcKrwpdY",
+    "title": "인간이 버린 지구를 청소하는 게임",
+    "channel": "왈도쿤",
+    "views": 212852,
+    "likes": 2586,
+    "comments": 172,
+    "at": "2026-12-25",
+    "tags": [
+     "왈도쿤",
+     "게임",
+     "치지직",
+     "스트리머",
+     "WALL-E"
+    ],
+    "url": "https://www.youtube.com/watch?v=G8xrcKrwpdY"
+   },
+   {
+    "rank": 45,
+    "id": "mFsYnFas6fI",
+    "title": "SUN KISS (Holiday Ver.)",
+    "channel": "TUIDE (튜이드) - Topic",
+    "views": 135796,
+    "likes": 5681,
+    "comments": 574,
+    "at": "2026-12-23",
+    "tags": [
+     "TUIDE",
+     "SUN KISS (Holiday Ver.)"
+    ],
+    "url": "https://www.youtube.com/watch?v=mFsYnFas6fI"
+   },
+   {
+    "rank": 46,
+    "id": "pb1-aoyqNUM",
+    "title": "모두를 미치게 만드는 슈퍼스타 비치댄서 누누",
+    "channel": "팔차선 [8LJAYWALKING]",
+    "views": 174495,
+    "likes": 594,
+    "comments": 67,
+    "at": "2026-12-25",
+    "tags": [],
+    "url": "https://www.youtube.com/watch?v=pb1-aoyqNUM"
+   },
+   {
+    "rank": 47,
+    "id": "Hi-wrNLMHgM",
+    "title": "이승환 + 박정현  '천 일 동안'",
+    "channel": "이승환 LEE SEUNG HWAN",
+    "views": 743032,
+    "likes": 14255,
+    "comments": 1745,
+    "at": "2026-12-21",
+    "tags": [
+     "#이승환",
+     "#KPOP",
+     "#콘서트",
+     "#라이브",
+     "#이승환콘서트"
+    ],
+    "url": "https://www.youtube.com/watch?v=Hi-wrNLMHgM"
+   },
+   {
+    "rank": 48,
+    "id": "n_9cvV3AYlM",
+    "title": "방송 중 극대노한 도란 무슨 일이 있었을까?",
+    "channel": "정글선생 진 영준",
+    "views": 354620,
+    "likes": 2510,
+    "comments": 992,
+    "at": "2026-12-25",
+    "tags": [
+     "정글",
+     "league of legends",
+     "리그오브레전드",
+     "리그 오브 레전드",
+     "진꼰대"
+    ],
+    "url": "https://www.youtube.com/watch?v=n_9cvV3AYlM"
+   },
+   {
+    "rank": 49,
+    "id": "fN4gc1bNq70",
+    "title": "Hide And Seek (Art. HARU(하루)) - Anonymous Artists (어나니머스 아티스트)",
+    "channel": "Anonymous Artists (어나니머스 아티스트)",
+    "views": 7928,
+    "likes": 318,
+    "comments": 17,
+    "at": "2026-12-24",
+    "tags": [
+     "Anonymous Artists",
+     "어나니머스 아티스트",
+     "AnonymousArtists",
+     "어나니머스아티스트",
+     "어나니머스"
+    ],
+    "url": "https://www.youtube.com/watch?v=fN4gc1bNq70"
+   },
+   {
+    "rank": 50,
+    "id": "qOdy68YY_KU",
+    "title": "챌린저 ap정글샤코 제 인생 최고의 빌드를 찾았습니다",
+    "channel": "샤코타임 Shacotime",
+    "views": 187751,
+    "likes": 620,
+    "comments": 123,
+    "at": "2026-12-25",
+    "tags": [
+     "샤코",
+     "shaco",
+     "노영진",
+     "샤코1위",
+     "샤코장인"
+    ],
+    "url": "https://www.youtube.com/watch?v=qOdy68YY_KU"
+   }
+  ]
+ },
+ "date": "2026-12-26",
+ "at": "12-26 10:51"
+}
